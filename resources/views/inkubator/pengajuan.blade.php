@@ -1,0 +1,1159 @@
+@extends('layouts/app2')
+@section('title','Inkubator Bisnis')
+@section('judul_utama','Inkubator Bisnis')
+@section('isi')
+<?php $level = Session::get('_LEVEL_NAME'); ?>
+
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-toolbar mr-auto no-border">
+                      <label class="mb-0">
+                       <input type="hidden" id="id-validate" class="input-lg text-secondary-l1 bgc-purple-d1 ml-2 ace-switch ace-switch-onoff align-middle" />
+                      </label>
+                    </div>
+
+                    <div class="card-toolbar pl-3">
+                      <!-- buttons used to control/navigate the wizard -->
+                      <button id="wizard-1-prev" type="button" class="mx-2px btn btn-outline-default btn-h-outline-primary btn-bgc-white btn-a-primary border-2 radius-1" disabled>
+                        <i class="fa fa-chevron-left"></i>
+                      </button>
+
+                      <button id="wizard-1-next" type="button" class="mx-2px btn btn-outline-default btn-h-outline-primary btn-bgc-white btn-a-primary border-2 radius-1">
+                        <i class="fa fa-chevron-right"></i>
+                      </button>
+
+                      <button id="wizard-1-finish" type="button" class="d-none mx-2px px-3 btn btn-outline-success btn-h-outline-success btn-bgc-white border-2 radius-1">
+                        <i class="fa fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div id="smartwizard-1" class="d-none mx-n3 mx-sm-auto">
+                      <ul class="mx-auto">
+                        <li class="wizard-progressbar"></li><!-- the progress line connecting wizard steps -->
+
+                        <li>
+                          <a href="#step-1">
+                            <span class="step-title">
+                                1
+                            </span>
+
+                            <span class="step-title-done">
+                                <i class="fa fa-check text-success"></i>
+                            </span>
+                          </a>
+
+                          <span class="step-description">
+                            Deskripsi Produk
+                        </span>
+                        </li>
+
+
+                        <li>
+                          <a href="#step-2">
+                            <span class="step-title">
+                                2
+                            </span>
+
+                            <span class="step-title-done">
+                                <i class="fa fa-check text-success"></i>
+                            </span>
+                          </a>
+                          <span class="step-description">
+                           Produk Inkubator  
+                        </span>
+                        </li>
+
+
+                        <li>
+                          <a href="#step-3">
+                            <span class="step-title">
+                                3
+                            </span>
+
+                            <span class="step-title-done">
+                                <i class="fa fa-check text-success"></i>
+                            </span>
+                          </a>
+                          <span class="step-description">
+                             Metode Inkubator
+                        </span>
+                        </li>
+
+
+                        <li>
+                          <a href="#step-4">
+                            <span class="step-title">
+                                4
+                            </span>
+
+                            <span class="step-title-done">
+                                <i class="fa fa-check text-success"></i>
+                            </span>
+                          </a>
+
+                          <span class="step-description">
+                            Proses Order
+                        </span>
+                        </li>
+                      </ul>
+
+
+    <div class="px-2 py-2 mb-12">
+    <div id="step-1">
+				  
+	<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8">
+    {{ csrf_field() }}
+    <div class="card" style="margin-left: 10px; margin-right: 10px;">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6 col-sm-12 col-md-6">
+                    <table class="table table-borderless table-reponsive table-putih" border="0" style="width: 100%;">
+                        @if($level == 'Pelanggan')
+                            <tr style="vertical-align: middle;">
+                                <td width="35%" align="right" class="form-control-label"><label>Kode Pelanggan</label></td>
+                                <td width="2%" class="form-control-label"><label>:</label></td>
+                                <td>                               
+                                <input type="hidden" name="kode_pelanggan" id="kode_pelanggan" class="form-control" value="{{ Session::get('_KDPEL') }}" disabled>
+                                {{ $pelanggan->kode_pelanggan }}  
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="30%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>  
+                                <input type="hidden" name="kontak" id="kontak" class="form-control" value="{{ $pelanggan->nama_pelanggan }}"  required="">
+                                {{ $pelanggan->nama_pelanggan }}                            
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="30%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>    
+                                {{ $pelanggan->alamat }}
+                                <input type="hidden" name="al_kontak" id="al_kontak" value="{{ $pelanggan->alamat }}" class="form-control" placeholder="Enter your address" required="">                            
+                                </td>
+                            </tr>
+                        @else
+                            <tr style="vertical-align: middle;">
+                                <td width="35%" align="right" class="form-control-label"><label>Pilih Pelanggan</label></td>
+                                <td width="2%" class="form-control-label"><label>:</label></td>
+                                <td width="73%">
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <select style="width: 100%;" name="dtpelanggan" id="dtpelanggan" class="form-control dtpelanggan" required>
+                                                <option value="0" selected>-Pilih Pelanggan-</option>
+                                                @if(!empty($pelanggan))
+                                                    @foreach ($pelanggan as $p)
+                                                    <option value="{{$p->id}}Þ{{$p->kode_pelanggan}}Þ{{$p->nama_pelanggan}}Þ{{$p->alamat}}Þ{{$p->hp}}Þ{{$p->emails}}Þ{{$p->type}}">{{$p->nama_pelanggan}}</option>
+                                                    @endforeach
+                                                @endif
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align: middle;">
+                                <td width="25%" align="right" class="form-control-label"><label>Kode Pelanggan</label></td>
+                                <td width="2%" class="form-control-label"><label>:</label></td>
+                                <td>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <label id="l1"></label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="25%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>
+                                    <span class="label label-danger pull-right kontak_error"></span>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <label id="l2"></label>
+                                            <input type="hidden" name="kontak" id="kontak" class="form-control" value=""  required="">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
+                    </table>
+                </div>
+                <div class="col-lg-6 col-sm-12 col-md-6">
+                    <table class="table table-borderless table-reponsive table-putih" style="width: 100%;">
+                        @if($level == 'Pelanggan')
+                            <tr style="vertical-align:middle;">
+                                <td width="35%" align="right" class="form-control-label"><label>No Telepon / HP (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>  
+                                {{ $pelanggan->hp }}
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value="{{ $pelanggan->hp }}"  required="">							
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="30%" align="right" class="form-control-label"><label>Email (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>                              
+                                    <input type="hidden" name="email" id="email" class="form-control" value="{{ $pelanggan->emails }}" required="">
+                                    {{ $pelanggan->emails }}
+                                </td>
+                            </tr>
+                        @else
+                            <tr style="vertical-align:middle;">
+                                <td width="25%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>
+                                    <span class="label label-danger pull-right al_kontak_error"></span>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <label id="l3"></label>
+                                            <input type="hidden" name="al_kontak" id="al_kontak" class="form-control" value="">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="15%" align="right" class="form-control-label"><label>No Telepon / HP (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>
+                                    <span class="label label-danger pull-right tel_kontak_error"></span>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <label id="l4"></label>
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value=""  required="">	
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="vertical-align:middle;">
+                                <td width="15%" align="right" class="form-control-label"><label>Email (*)</label> </td>
+                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                <td>
+                                    <span class="label label-danger pull-right email_error"></span>
+                                    <div class="form-group">
+                                        <div class="form-line">
+                                            <label id="l5"></label>
+                                            <input type="hidden" name="email" id="email" class="form-control" value="" required="">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endif
+                    </table>
+                </div>
+            </div>
+
+            @if($type == 'perusahaan' )
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <table  class="table table-borderless table-reponsive">
+
+                                <tr style="vertical-align:middle;">
+                                    <td width="30%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
+                                    <td width="2%" class="form-control-label"><label> :</label></td>
+                                    <td>
+                                        <span class="label label-danger pull-right perusahaan_error"></span>
+                                        <div class="form-group">
+                                            <div class="form-line">
+                                                <input type="text" name="perusahaan" id="perusahaan" class="form-control" placeholder="Enter your company" required="">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr style="vertical-align:middle;">
+                                    <td width="30%" align="right" class="form-control-label"><label>Nama Kontak Person</label> </td>
+                                    <td width="2%" class="form-control-label"><label> :</label></td>
+                                    <td>
+                                        <span class="label label-danger pull-right al_prs_error"></span>
+                                        <div class="form-group">
+                                            <div class="form-line">
+                                                <input type="hidden" name="al_prs" id="al_prs" class="form-control" placeholder="Enter your company address" required="">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr style="vertical-align:middle;">
+                                    <td width="30%" align="right" class="form-control-label"><label>No Kontak Person </label> </td>
+                                    <td width="2%" class="form-control-label"><label> :</label></td>
+                                    <td>
+                                        <span class="label label-danger pull-right tel_prs_error"></span>
+                                        <div class="form-group">
+                                            <div class="form-line">
+                                                <input type="text" name="tel_prs" id="tel_prs" class="form-control" placeholder="Enter your company phone" required="">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                        </table>
+                    </div>
+                </div>
+            @endif
+
+        </div>
+    </div>
+
+    <div class="card" style="margin-left: 10px; margin-right: 10px;">
+           <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-lg-6 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Tanggal</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td width="82%">
+                                <span class="label label-danger pull-right tgl_pengujian_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="tgl_pengujian" id="tgl_pengujian" class="form-control" placeholder="Please choose a date ..." required style="width: 70%;">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align: middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Baristand Tempat Inkubator</label></td>
+                            <td width="2%" class="form-control-label"><label>:</label></td>
+                            <td>
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 satker_err"></span>
+                                <div class="form-group" >
+                                    <div class="form-line" >
+                                        <select name="satker" id="satker" class="form-control layanan" data-dependent="jns_uji" style="width: 70%;">
+                                            <option value="0" class="form-control" selected> - Pilih Baristand -</option>
+                                            @if(!empty($satker))
+                                                @foreach ($satker as $s)
+                                                    <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 jns_uji_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <select name="jns_uji" id="jns_uji" class="form-control dynamic" style="width: 70%;">
+                                        <option value="" disabled selected>Pilih Jenis Pengajuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align:middle;display:none">
+                            <td width="30%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td style="padding-top: 0px;">
+							    <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 type_bayar_error"></span>						
+                               <br>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="hidden" name="type_bayar" id="type_bayar" class="form-control" placeholder="Quantity" value="01">
+                                    </div>
+                                </div>
+								<input type="hidden" name="type_bayar" id="type_bayar" class="form-control" placeholder="Quantity" value="01">
+                                @if($level == 'Pelanggan')
+                                    <input type="hidden" name="type" id="type" class="form-control" placeholder="Quantity" value="{{ $pelanggan->type }}">
+                                @else
+                                    <input type="hidden" name="type" id="type" class="form-control" placeholder="Quantity" value="">
+                                    <input type="hidden" name="id_pelanggan" id="id_pelanggan" class="form-control" value="">
+                                @endif
+                            </td>
+                        </tr>
+						
+					    <tr style="vertical-align: middle;" id="grup_kontrak">
+                            <td width="30%" align="right" class="form-control-label"><label>Dokumen Kontrak</label></td>
+                            <td width="2%" class="form-control-label"><label>:</label></td>
+                            <td>
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 satker_err"></span>
+                                <div class="form-group" >
+                                    <div class="form-line" >
+                                     <select name="kontrak" id="kontrak" class="form-control" data-dependent="jns_uji" style="width: 70%;">
+                                            <option value="0" selected>-Pilih Kontrak-</option>
+                                            @if(!empty($kontrak))
+                                                @foreach ($kontrak as $s)
+                                                    <option value="{{ $s->id_kontrak }}">{{$s->nomor_kontrak}} - {{$s->Keterangan_kontrak}}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </table>
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label> Inkubator Yang di inginkan</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 merek_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="merek_sample" id="merek_sample" class="form-control" placeholder="Merek Contoh" required>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <span class="label label-danger pull-right merk_error"></span>
+                            <td width="30%" align="right" class="form-control-label"><label>Acuan Peraturan</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>						   
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 merek_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="acuan" id="acuan" class="form-control" placeholder="Acuan Peraturan" required>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <input type="hidden" name="nama_barang" id="nama_barang" class="form-control" placeholder="Sample" required>
+
+
+                        <tr style="vertical-align:middle;">                            
+                            <td width="30%" align="right" class="form-control-label"><label>Ruang Lingkup yang di ajukan</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 keterangan_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <textarea class="form-control" name="keterangan" id="keterangan" rows="4" placeholder="Other Explanation"></textarea>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr style="vertical-align:middle;display:none">
+                            <td width="30%" align="right" class="form-control-label"><label>Uraian mengenai penawaran yang dikehendaki</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right uraian_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <textarea class="form-control" name="uraian" id="uraian" rows="4" placeholder="Description of testing / calibration required"></textarea>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>	
+	    <div class="card" style="margin-left: 10px; margin-right: 10px;">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                         <td colspan="3" align="left" class="form-control-label" style="background-color:lightblue;"><label>Profile Perusahaan :</label>&nbsp;<input type="checkbox" name="ck3" id="ck3" value="1">
+                         <label for="ck3">Sama dengan profile </label> </td>
+                        </tr>
+
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Nama Perusahaan / Pribadi</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right biaya_nama_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Name" required="">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Alamat Perusahaan /Pribadi Note : * (nama perusahaan akan tercetak pada invoice)</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right alamat_biaya_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="alamat" id="alamat" class="form-control" placeholder="Address">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>						
+					   <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Jumlah Personil</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right alamat_biaya_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="personel" id="personel" class="form-control" placeholder="Personel">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>						
+						<tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Operational</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right alamat_biaya_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="opr" id="opr" class="form-control" placeholder="Jam Operational">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>						
+                    </table>
+                </div>
+                <div class="col-lg-12 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                            <td colspan="3" align="left" class="form-control-label" style="background-color:lightblue;"><label>Informasi Tambahan</label>&nbsp;
+
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Apakah organisasi yang akan proses inkubator merupakan bagian dari organisasi lain/grup?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_nama_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info1" id="info1" class="form-control" placeholder="Apakah organisasi yang akan akan proses alih teknologi merupakan bagian dari organisasi lain/grup?" required="">
+
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Apakah ada proses yang dikerjakan pihak kedua/ketiga (proses dikerjakan di luar organisasi/outsource/subkontrak)?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info2" id="info2" class="form-control" placeholder="Apakah ada proses yang dikerjakan pihak kedua/ketiga (proses dikerjakan di luar organisasi/outsource/subkontrak)?">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						<tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Apakah ada kegiatan merancang atau desain?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info3" id="info3" class="form-control" placeholder="Apakah ada kegiatan merancang atau desain?">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						
+						 <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Apakah set up sistem manajemen menggunakan konsultan?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info4" id="info4" class="form-control" placeholder="Apakah set up sistem manajemen menggunakan konsultan?">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						
+						  <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Apakah organisasi pernah mendapatkan proses Inkubator terkait produk/jasa/sistem manajemen yang lain?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info5" id="info5" class="form-control" placeholder="Apakah organisasi pernah mendapatkan proses Inkubator terkait produk/jasa/sistem manajemen yang lain?">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						
+						<tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Mohon tuliskan peraturan perundangan atau peraturan lainnya yang terkait dengan lingkup yang akan diproses.</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info6" id="info6" class="form-control" placeholder="Mohon tuliskan peraturan perundangan atau peraturan lainnya yang terkait dengan lingkup yang akan diproses">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+						 <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Sudah berapa lama sistem yang akan proses Inkubator ini telah berjalan?</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="info7" id="info7" class="form-control" placeholder="Sudah berapa lama sistem yang akan proses Inkubator ini telah berjalan ?">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+						 			
+						
+						
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	
+    <div class="card" style="margin-left: 10px; margin-right: 10px;">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                            <td colspan="3" align="left" class="form-control-label" style="background-color:lightblue;"><label>Biaya Inkubator Bisnis di Tanggung Oleh :</label>&nbsp;<input type="checkbox" name="ck1" id="ck1" value="1">
+                                    <label for="ck1">Sama dengan profile </label> </td>
+
+                        </tr>
+
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Nama Perusahaan / Pribadi</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right biaya_nama_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="biaya_nama" id="biaya_nama" class="form-control" placeholder="Name" required="">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Alamat Perusahaan /Pribadi Note : * (nama perusahaan akan tercetak pada invoice)</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right alamat_biaya_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="alamat_biaya" id="alamat_biaya" class="form-control" placeholder="Address">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                    <table class="table table-borderless">
+                        <tr style="vertical-align:middle;">
+                            <td colspan="3" align="left" class="form-control-label" style="background-color:lightblue;"><label>Laporan dibuat untuk</label>&nbsp;<input type="checkbox" name="ck2" id="ck2" value="1">
+                                    <label for="tos1">Sama dengan profile </label> </td>
+
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Nama Perusahaan / Proyek / Pribadi</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_nama_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="laporan_nama" id="laporan_nama" class="form-control" placeholder="Name" required="">
+
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Alamat Perusahaan / Proyek</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right laporan_alamat_error"></span>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="text" name="laporan_alamat" id="laporan_alamat" class="form-control" placeholder="Address">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-left: 10px; margin-right: 10px;">
+        <div class="card-body">
+               <div class="row">
+                <div class="col-lg-12 col-sm-12">
+                    <table class="table table-bordered">
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Perubahan pada Laporan</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right tos1_error"></span>
+                                <span id="error_tos1" class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 error_tos1"></span>
+								
+                                <div class="form-group">
+                                    <div class="form-line" style="display: inline;">
+                                        <input type="checkbox" name="tos1" id="tos1" value="1">
+                                        <label for="tos1">Setelah Laporan*) diterbitkan, kami <b>tidak akan</b> meminta diadakannya perubahan pada laporan mengenai tanda-tanda contoh maupun alamat peminta uji.</label><br>    <br>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <input type="hidden" name="bahasa2" id="bahasa2" class="form-control" value="1">
+                        <input type="hidden" name="bahasa" id="bahasa" class="form-control" value="1">
+
+                        <tr style="vertical-align:middle;display:none">
+                            <td width="30%" align="right" class="form-control-label"><label>Sisa Contoh</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right sisa_error"></span>
+                                    <div class="radio-inline">
+                                    <label>
+                                    <input type="radio" name="sisa2" id="2" value="2" checked="checked">
+                                        Tidak Diambil
+                                    </label>
+                                </div>
+                                <div class="radio-inline">
+                                    <label>
+                                    <input type="radio" name="sisa2" id="1" value="1">
+                                        Diambil
+                                    </label>
+                                    </div>
+                                    <input type="hidden" name="sisa" id="sisa" class="form-control" required>
+                            </td>
+                        </tr>
+
+                        <tr style="vertical-align:middle;">
+                            <td width="30%" align="right" class="form-control-label"><label>Pernyataan Pemohon</label> </td>
+                            <td width="2%" class="form-control-label"><label> :</label></td>
+                            <td>
+                                <span class="label label-danger pull-right tos2_error"></span>
+                                <p id="error_tos2" style="color: orange; display: none; font-weight: bold;"></p>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                     <input type="checkbox" name="tos2" id="tos2" value="1">
+                                       <label for="tos2">Kami telah mengisi data dengan benar, agar digunakan sebagaimana mestinya.</label><br>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div> 
+			</div>
+        </div>
+		
+    </div>
+	</form>
+</div>
+					 <div id="step-2">
+						<div class="row">
+						  <div class="col-12">
+
+
+
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <div id="step-3" class="text-center">
+                          <h3 class="font-light text-primary my-4">
+                            Select Payment Method
+                          </h3>
+
+                        </div>
+
+
+                        <div id="step-4" class="text-center">
+                          <h3 class="text-400 text-success mt-4"> Congrats! </h3>
+                          Your product is ready to ship! Click finish to continue!
+                         </div>
+                      </div>
+                    </div><!-- /#smartwizard-1 -->
+
+                  </div><!-- /.card-body -->				  
+				  
+                </div><!-- .card -->
+				
+				
+<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
+<link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
+<script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+
+<script>
+ $(document).ready(function () {
+    function disableBack() {
+        window.history.forward()
+    }
+    window.onload = disableBack();
+    window.onpageshow = function(e) {
+        if (e.persisted)
+            disableBack();
+    }
+    
+$('#dtpelanggan').select2();
+$('.dtpelanggan').change(function(){
+    //var idpelanggan	= $(this).attr('dtpelanggan');
+    var value = $("[name='dtpelanggan'] option:selected").val();
+    var dt = value.split('Þ');
+    var kode_pelanggan = dt[1];
+    var id_pelanggan = dt[0];
+    var nama_pelanggan = dt[2];
+    var alamat = dt[3];
+    var hp = dt[4];
+    var emails = dt[5];
+    var type = dt[6];
+    $("#l1").text(kode_pelanggan);
+    $("#l2").text(nama_pelanggan);
+    $("#l3").text(alamat);
+    $("#l4").text(hp);
+    $("#l5").text(emails);
+    $("#kontak").val(nama_pelanggan);
+    $("#id_pelanggan").val(id_pelanggan);
+    $("#al_kontak").val(alamat);
+    $("#type").val(type);
+    $("#email").val(emails);
+    $("#tel_kontak").val(hp);
+
+});
+ $('#satker').select2();
+ // $('#satker').select2({
+    // width: 'resolve' // need to override the changed default
+// });
+ $('#jns_uji').select2();	 
+ var sisa = $('input[name="sisa2"]:checked').val();
+ $('#sisa').val(sisa);
+
+ $('input:radio[name=sisa2]').change(function () {
+   var sis = $('input[name="sisa2"]:checked').val();
+   $('#sisa').val(sis);
+ });
+//merek_error
+ //$('#sample').selectpicker();
+ 
+var date_now = '<?php echo date('d/m/Y');?>';
+$('#tgl_pengujian').val(date_now);
+
+var date_now = '<?php echo date('d/m/Y');?>';
+$('#tgl_pengujian').val(date_now);
+$('#tgl_pengujian').datetimepicker({
+	dayOfWeekStart : 1,
+	changeYear: false,
+	timepicker:false,
+	scrollInput:false,
+	format:'d-m-Y',
+	lang:'en',
+	minDate: date_now
+});
+	 
+ var stepCount = $('#smartwizard-1').find('li > a').length
+  var left = (100 / (stepCount * 2))
+  $('#smartwizard-1').find('.wizard-progressbar').css( {left: left+'%', right: left+'%'} )
+
+  // enable wizard
+  var selectedStep = 0
+  $('#smartwizard-1').smartWizard({
+    theme: 'circles',
+    useURLhash: false,
+    showStepURLhash: false,
+    autoAdjustHeight: true,
+    transitionSpeed: 150,
+
+    //errorSteps: [0,1],
+    disabledSteps: [1,2,3],
+    selected: selectedStep,
+    toolbarSettings: {
+      toolbarPosition: 'bottom', // none, top, bottom, both
+      toolbarButtonPosition: 'right', // left, right
+      showNextButton: false, // show/hide a Next button
+      showPreviousButton: false, // show/hide a Previous button
+      toolbarExtraButtons: [
+      $('<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px"><i class="fa fa-arrow-left mr-15"></i> Sebelumnya </button>'),
+
+     $('<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>')
+     .on('click', function(){			  
+		var email = $('#email').val();
+		var jns_uji = $('#jns_uji').val();
+		var satker = $('#satker').val();
+		var merek_sample = $('#merek_sample').val();
+		var keterangan = $('#keterangan').val();
+		var type_bayar = $('#type_bayar').val();
+		var jml_personel = $('#jml_personel').val();
+		var jam_operational = $('#jam_operational').val();
+		
+		var info1 = $('#info1').val();		
+		var info2 = $('#info2').val();
+		var info3 = $('#info3').val();		
+		var info4 = $('#info4').val();
+		var info5 = $('#info5').val();		
+		var info6 = $('#info6').val();
+		var info7 = $('#info7').val();	
+		
+		$('.email_error').text('');
+		$('.jns_uji_error').text('');
+		$('.keterangan_error').text('');
+		$('.satker_err').text('');
+		$('.jns_uji_error').text('');
+		$('.merek_error').text('');
+	
+    	if(email <= 0 || email == '') {
+			$('.email_error').text('Email harus diisi');
+			return false;
+		}
+		
+	   if(merek_sample == '') {
+			$('.merek_error').text('harus diisi');
+			return false;
+		}
+		if(keterangan == '') {
+			$('.keterangan_error').text('harus diisi');
+		return false;}
+		 if (satker <= 0)
+		  {
+			$('.satker_err').text('satker harus diisi');
+			return false;
+		  }
+		if(!(validateEmail(email))){
+			$('.email_error').text('Email tidak valid');
+			return false;
+		}
+		if(jns_uji <= 0 || jns_uji == '') {
+			$('.jns_uji_error').text('Jenis Pengujian harus dipilih');
+			return false;
+		}
+        if(info1 == '' || info2 == '' || info3 == '' || info4 == '' || info5 == '' || info6 == '' || info7 == '') {
+		    alert('Data Belum Lengkap');
+           return false;		
+		}
+		
+		var PerubahanPadaPelaporanData = document.getElementById("tos1").checked;
+		var PernyataanPemohon = document.getElementById("tos2").checked;
+
+		if(PerubahanPadaPelaporanData == false){
+			$("#error_tos1").text("Perubahan pada Laporan harus diceklis!");
+			$("#error_tos1").show();
+			return false;
+		}else{
+			$("#error_tos1").text("");
+			$("#error_tos1").hide();
+		}
+
+		if(PernyataanPemohon == false){
+			$("#error_tos2").text("Pernyataan Pemohon harus diceklis!");
+			$("#error_tos2").show();
+			return false;
+		}else{
+			$("#error_tos2").hide();
+			$("#error_tos2").text("");
+			$("#error_tos2").hide();
+		}
+
+		//alert(type_bayar);
+		var dt = $('#frm_cat').serialize();
+		//alert(dt);
+		var url = "{{ URL('Inkubator/store') }}";
+		$('#frm_cat').attr('action', url);
+		$('#frm_cat').submit();	
+	
+          }),		  
+
+          $('<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>')
+          .on('click', function(){
+           alert('maju');
+          }),
+      ]
+    }
+  })
+  .removeClass('d-none')// initially it is hidden, and we show it after it is properly rendered
+  .on("showStep", function(e, anchorObject, stepNumber, stepDirection) {
+    // move the progress bar by increasing its size (width)
+    var progress = parseInt((stepNumber + 1) * 100 / stepCount)
+    var halfStepWidth = parseInt(100 / stepCount) / 2
+    progress -= halfStepWidth //because for example for the first step, we don't want progressbar to move all the way to next step
+
+    $('#smartwizard-1').find('.wizard-progressbar').css('max-width', progress+'%')
+
+    // hide/show card toolbar buttons
+    // if we are not in the first step, previous button should be enabled, otherwise disabled
+    if (stepNumber > 0) {
+      $('#wizard-1-prev').removeAttr('disabled')  
+    }
+    else {
+      $('#wizard-1-prev').attr('disabled', '')     
+    }
+
+    // if we are in the last step, next button should be hidden, and finish button shown instead
+    if (stepNumber == stepCount - 1) {
+      $('#wizard-1-next').addClass('d-none')
+      $('#wizard-1-finish').removeClass('d-none')
+    }
+    else {
+      $('#wizard-1-next').removeClass('d-none')
+      $('#wizard-1-finish').addClass('d-none')
+    }
+ })
+function validateEmail(email) {
+    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(email);
+}
+$("#ck1").on('click', function() {
+            var nama = $("#kontak").val();
+            var alamat = $("#al_kontak").val();
+
+            if ($("#ck1:checked").length) {
+               $("#biaya_nama").val(nama);
+                $("#alamat_biaya").val(alamat);
+
+            } else {
+                $("#biaya_nama").val(null);
+                $("#alamat_biaya").val(null);
+            }
+        });
+
+ $("#ck2").on('click', function() {
+            var nama = $("#kontak").val();
+            var alamat = $("#al_kontak").val();
+
+            if ($("#ck2:checked").length) {
+               $("#laporan_nama").val(nama);
+                $("#laporan_alamat").val(alamat);
+
+            } else {
+                $("#laporan_nama").val(null);
+                $("#laporan_alamat").val(null);
+            }
+  });
+  
+ $("#ck3").on('click', function() {
+            var nama = $("#kontak").val();
+            var alamat = $("#al_kontak").val();
+
+            if ($("#ck3:checked").length) {
+               $("#nama").val(nama);
+                $("#alamat").val(alamat);
+
+            } else {
+                $("#nama").val(null);
+                $("#alamat").val(null);
+            }
+  });
+// hitung total tarif layanan
+function simpan(){	
+
+}	
+function calculateTarif(){
+	// var data = $('.selectpicker').selectpicker('val');
+	var data = $('#layanan_l3').val();
+	var total = 0;
+
+	if (!data || !data.length) {
+		total = 0;
+	}
+	else{
+		data.forEach(function(item){
+			dt = item.split('Þ');
+			total += parseInt(dt[2]);
+		});
+	}
+	$('#total').val(total);
+}
+
+$('.area').change(function(){
+//	alert('demo');
+	if ($(this).val() != '') {
+		var select 		= $(this).attr('id');
+		var value 		= $(this).val();
+		var dependent 	= $(this).data('dependent');
+		var _token 		= $('input[name="_token"]').val();
+
+		$.ajax({
+			url: "{{ route('area') }}",
+			method: "POST",
+			data : { select:select, value:value, dependent:dependent, _token:_token },
+			success:function(result){
+				$('#'+dependent).html(result);
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log(XMLHttpRequest);
+			}
+		});
+	}
+});
+$('.layanan').change(function(){
+	if($(this).val()!=''){
+		var type		= $(this).attr('id_satker');
+		var select 		= 'id_satker';
+		var value 		= $(this).val();
+		var kode 		= "10";
+		var dependent 	= $(this).data('dependent');
+		var _token		= $('input[name="_token"]').val();
+
+		$.ajax({
+			url : "{{ route('layanan_fetch2') }}",
+			method: "POST",
+			data: {select:select, value:value, kode:kode,type:type, dependent:dependent, _token:_token},
+			success:function(response){
+				$('#'+dependent).html(response);
+			},
+			error:function(XMLHttpRequest, textStatus, errorThrown){
+				console.log(XMLHttpRequest);
+			}
+		});
+
+	}
+});
+});
+//hide kolom kontrak
+$("#grup_kontrak").hide();
+$(".jns_pembayaran").on("change",function(){
+    console.log($(this).val());
+
+    if($(this).val() == "02"){
+        $("#kontrak").val("0");
+        $("#grup_kontrak").show();
+    }else if($(this).val() == "07"){
+	    $("#kontrak").val("0");
+        $("#grup_kontrak").show();
+	}	
+	else{
+        $("#kontrak").val("0");
+        $("#grup_kontrak").hide();
+    }
+
+});
+
+</script>
+@endsection
+
+

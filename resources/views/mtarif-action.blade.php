@@ -1,0 +1,1 @@
+<button onClick="editFunc({{ $id }})" class="bt btn-warning btn-xs show_form_edit"><i class="fa fa-edit"></i> Ubah</button>

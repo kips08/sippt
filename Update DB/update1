@@ -1,0 +1,2 @@
+ALTER TABLE `tbl_uji_parameter` ADD `updated_by` INT NOT NULL AFTER `hasil_analisa`;
+UPDATE `tbl_uji_parameter` SET `updated_by` = NULL 

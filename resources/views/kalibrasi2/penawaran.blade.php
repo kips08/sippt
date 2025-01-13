@@ -1,0 +1,209 @@
+<html>
+<head>
+<style>
+.button {
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+.uang {
+  text-align: right;
+  font-weight: bold;
+}
+.header {
+  font-size: 16px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.fontStyle {
+    font-family: arial;
+}
+
+.button1 {background-color: #4CAF50;} /* Green */
+.button2 {background-color: #008CBA;} /* Blue */
+</style>
+</head>
+<body>
+	<?php
+		$no_pengajuan				= !empty($pengajuan->id_pengajuan)? $pengajuan->id_pengajuan : 0;
+		$acuan = !empty($pengajuan->acuan)? $pengajuan->acuan: '';
+		$periode = !empty($pengajuan->periode)? $pengajuan->periode: 0;
+		$jmlhari = !empty($pengajuan->jml_hari)? (int)$pengajuan->jml_hari: 0;
+		$qty_ppc = !empty($pengajuan->qty_ppc)? (int)$pengajuan->qty_ppc: 0;
+		$qty = !empty($pengajuan->qty_pengujian)? (int)$pengajuan->qty_pengujian: '';
+		$bsert = !empty($pengajuan->bsert)? $pengajuan->bsert: 0;
+	    $email = !empty($datasatker->email)? $datasatker->email: '';
+		$website = !empty($datasatker->website)? $datasatker->website: '';
+		$nama_satker = !empty($datasatker->nama_satker)? $datasatker->nama_satker: '';;
+
+		$alamat	= !empty($pengajuan->alamat_kontak_pengusul)? $pengajuan->alamat_kontak_pengusul: '';
+
+		$nama 	= !empty($pengajuan->nama_kontak_pengusul)? $pengajuan->nama_kontak_pengusul: '';
+		$no_berita_acara= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: '';
+		$kode_pelanggan = !empty($pelanggan->kode_pelanggan)? $pelanggan->kode_pelanggan: '';
+
+		$sample_pengujian 			= !empty($pengajuan->sample_pengujian)? $pengajuan->sample_pengujian : '';
+		$keterangan		  			= !empty($pengajuan->ket_pengujian)? $pengajuan->ket_pengujian: '';
+		$uraian 		  			= !empty($pengajuan->uraian_pengujian)? $pengajuan->uraian_pengujian: '';
+		$tgl_pengujian				= !empty($pengajuan->created_at)? date_format(date_create($pengajuan->tgl_pengujian), 'd-m-Y'): '';
+		$tgl_penerimaan 			= !empty($pengajuan->created_at)? (date_format(date_create($pengajuan->created_at), 'd-m-Y')): '';
+
+	?>
+       <table  align="center">
+			<tr style="border-left: 1px;height=200px">
+			<td>
+              <p>&nbsp;</p>
+			  <p>&nbsp;</p>
+			  <p>&nbsp;</p>
+			  <p>&nbsp;</p>
+			  <p>&nbsp;</p>
+	        </td>
+	        </tr>
+     <tr>
+	 <td>
+
+    <table width="770" border="0" class="fontStyle">
+	<tr>
+	<td colspan="3"  style="white-space:nowrap" width="100%" align="left"><div align="center"><b><hr><br><br>HARGA PENAWARAN </b></div><br><br></td>
+	</tr>
+
+	<tr>
+	<td width="25%">Kode Pelanggan</td><td width="2%">:</td><td width="80%"><b><?php echo $kode_pelanggan; ?></b></td>
+	</tr>
+	<tr>
+	<td width="25%">Nama</td><td width="2%">:</td><td width="80%"><b><?php echo $nama; ?></b></td>
+	</tr>
+	<tr>
+	<td width="25%">Alamat</td><td width="2%">:</td><td width="80%"><b><?php echo $alamat; ?></b></td>
+	</tr>
+	<tr>
+	<td width="25%">Nomor Order</td><td width="2%">:</td><td width="80%"><b><?php echo $no_berita_acara; ?></b></td>
+	</tr>
+
+	</table>
+	</td>
+	</tr>
+    <tr>
+    <td>
+
+    <table width="770"   align="left" border="1" style="border:1px solid black;border-collapse:collapse;" class="fontStyle">
+	<tr style="background-color:#CCC;">
+	<td width="2%" height="30"><div class="header">No.</div></td><td width="78%" colspan="3"><div class="header">Uraian</div></td><td width="20%"><div class="header">Harga</div></td>
+	</tr>
+	<?php
+	$total_bayar = 0;
+	$no = 1;
+	foreach($sample as $sp)
+	{
+	$param	= DB::table('tbl_uji_parameter')->where('id_sample',$sp->id_sample)->get();
+	$sub_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_sample', $sp->id_sample)->first();
+	$sub_bayar = $sub_bayar->jml * $sp->qty;
+
+	echo '<tr style="border-bottom-style: double;">
+    <td width="2%" style="padding-left: 3px;">'.$no++.'<td colspan="5" ><b>'.
+        ucwords($sp->ket_sample) .
+    '</b></td>
+	</tr>
+	<tr>
+	<td width="2%" style="padding-left: 10px;">a.</td> <td width="20%" colspan="2">Parameter Uji</td>
+	<td width="40%">';
+	$info = '';
+	foreach($param as $p)
+	{
+	$info = $info.', '.$p->kriteria_uji;
+	}
+	echo substr($info, 2);
+	echo '</td>
+	<td width="20%"></td>';
+	$totalsampling = ((int)$jmlhari *(int)$qty_ppc * 530000);
+	echo '<tr>
+	<td width="2%" style="padding-left: 10px;">b.</td><td width="20%" colspan="2">Acuan Peraturan</td><td width="40%">'.$acuan.'</td><td width="20%"></td>
+	</tr>';
+	echo '<tr>
+	<td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Lokasi Sampling</td><td width="40%">'. $sp->lokasi.'</td><td width="20%"></td>
+	</tr>';
+	echo '<tr>
+	<td width="2%" style="padding-left: 10px;">d.</td><td width="20%" colspan="2">Koordinat Sampling</td><td width="40%">'. $sp->latlot.'</td><td width="20%"></td>
+	</tr>';
+	echo '<tr>
+	<td width="2%" style="padding-left: 10px;">e.</td><td width="20%" colspan="2">Jumlah Titik </td><td width="40%">'. $sp->qty.'</td><td width="20%"></td>
+	</tr>';
+
+
+	echo '<tr>
+	<td width="2%" style="padding-left: 10px;">f.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. '.number_format($sub_bayar,0,',','.').'</div></td>
+	</tr>';
+
+	$total_bayar = $total_bayar + $sub_bayar;
+	}
+
+	$total = $total_bayar + $totalsampling + $bsert;
+	echo '<tr>
+	<td width="20%" colspan="4">Total Biaya Pengujian</td>
+	<td width="20%"><div class="uang">Rp. '.number_format($total_bayar,0,',','.').'</div></td>
+	</tr>';
+	echo '<tr><td width="20%" colspan="3">Biaya Sampling</td><td width="40%">'.$qty_ppc.' x '. $jmlhari.' OH </td><td width="20%"><div class="uang">Rp. '.number_format($totalsampling,0,',','.').'</div></td>
+	</tr>';
+	echo '<tr>
+	<td width="20%" colspan="4">Biaya Sertifikat</td><td width="20%"><div class="uang">Rp. '.number_format($bsert,0,',','.').'</div></td>
+	</tr>';
+	echo '<tr>
+	<td width="20%" colspan="4">Total Biaya Keseluruhan</td>
+	<td width="20%"><div class="uang">Rp. '.number_format($total,0,',','.').'</b></td>
+	</tr>';
+	?>
+</table>
+<tr>
+<td>
+	 <table width="770" border="0" class="fontStyle">
+	 <tr>
+	 <td colspan="4">
+        ** Akomodasi tim PPC selama sampling ditanggung perusahaan
+    </td>
+	<td colspan="1">
+	    <div align="right">
+            <p>
+                <b>
+                    <?php //echo $datasatker->singkatan; ?>
+                    {{-- ,  --}}
+                    <?php //echo $tgl_penerimaan; ?>
+                </b>
+            </p>
+        </div>
+	</td>
+    </tr>
+    <tr>
+        <td colspan="4">
+        </td>
+        <td colspan="1">
+            <div align="right"><p><b><?php echo $datasatker->singkatan; ?> , <?php echo $tgl_penerimaan; ?></b></p></div>
+        </td>
+    </tr>
+	<tr>
+	 <td colspan="4">
+    </td>
+	<td style="text-align: center;">
+	<p>&nbsp;</p>
+	<p>&nbsp;</p>
+
+    @if($pengajuan->nama_ttd_penawaran != null)
+        <b>{{$pengajuan->nama_ttd_penawaran}}<b>
+    @else
+        <div align="right"><p><b>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</b></p></div>
+    @endif
+	</td>
+	</tr>
+    </table>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>

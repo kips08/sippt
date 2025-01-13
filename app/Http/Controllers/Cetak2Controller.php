@@ -1,0 +1,593 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Auth;
+use PDF;
+use Session;
+use setasign\Fpdi\Fpdi;
+
+class Cetak2Controller extends Controller
+{
+    public function index($form_type, $id){
+		
+		//dd($temp);
+		$pengajuan  = DB::table('tbl_uji_kalibrasi')
+    	 ->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+		 ->groupBy('tbl_uji_sample.id_pengajuan')
+		 ->where('tbl_uji_kalibrasi.id_pengajuan', $id)
+		 ->first();
+		$satker     = $pengajuan->id_satker;
+		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $satker)->first();
+		$biaya      = DB::table('tbl_biaya_lain')->where('id_satker', $satker)->whereNull('deleted_at')->get();
+        
+		//dd($id);
+	   
+		$select = array('a.*','b.*','c.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+		->where('a.id_pengajuan', $id)
+		->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+		->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+		->get();
+
+		$dinas      = DB::table('tbl_satuankerja')->where('id_satker', $satker)->whereNull('deleted_at')->first();
+        $pelanggan  = DB::table('tbl_pelanggan')->where('id_pelanggan', $pengajuan->id_kontak_pengusul)->first();
+
+        //penambahan pengambilan nama alat di table jenis alat
+		$select = array('a.*','b.*','c.*','tbl_jenis_alat_dan_mesin.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+        ->where('a.id_pengajuan', $id)
+        ->where('a.jenis_transaksi','pemakaian')
+		->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+        ->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+        ->join('tbl_jenis_alat_dan_mesin','c.id_jenis_alat_dan_mesin','=','tbl_jenis_alat_dan_mesin.id')
+		->get();
+		    $total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
+		    $total_bayar = $total_bayar->jml;
+
+            $select = array('tbl_jadwalppc.*','users.*');
+			$ppc = DB::table('tbl_jadwalppc')->select($select)
+			->where('tbl_jadwalppc.id_pengajuan', $pengajuan->id_pengajuan)
+			->LeftJoin('users', 'tbl_jadwalppc.id_ppc', '=', 'users.id')
+			->get();
+
+			$select = array('tbl_jadwal.*','users.*');
+			$jdw = DB::table('tbl_jadwal')->select($select)
+			->where('tbl_jadwal.id_pengajuan', $pengajuan->id_pengajuan)
+			->LeftJoin('users', 'tbl_jadwal.id_koor', '=', 'users.id')
+            ->Orderby('tbl_jadwal.id_jdw', 'desc')->limit(1)
+			->first();
+
+          
+        if (!empty($pengajuan)) {
+           	$select2 = array('tbl_jadwalkomite.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2');
+		    $parameter = DB::table('tbl_jadwalkomite')
+			->select($select2)
+			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+			->where('tbl_jadwalkomite.id_pengajuan', $pengajuan->id_pengajuan)
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+			->get();	
+			$sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $pengajuan->id_pengajuan)->get();
+			
+			//dd($parameter);
+            $form = '';
+            switch ($form_type) {
+                case 'hasil_uji':
+                     if($temp == 't1'){
+                    $form = 'kalibrasi/laporan_hasil_uji';
+					}else
+					{
+					$form = 'kalibrasi/laporan_hasil_uji2';	
+					}	
+                    break;
+				case 'hasil_uji2':                    
+					if($temp == 't1'){
+                    $form = 'sample/laporan_hasil_uji';
+					}else
+					{
+					$form = 'sample/laporan_hasil_uji2';	
+					}	
+                    break;
+                case 'penerimaan':
+				    if($pengajuan->kode_uji == 02){
+                    $form = 'sample/penawaran';
+					}else
+					{
+					$form = 'pengujian/penawaran';	
+					}	
+                    break;			    
+            }
+			
+		if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
+         $pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+         $pdf->setPaper('A4');
+         $filename = $form.'.pdf';
+         return $pdf->download($filename);
+		}else{
+		 return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+		}
+        }
+    }
+	public function GENT2($form_type,$id,$temp){
+		//dd('asli');
+	    $pengajuan  = DB::table('tbl_uji_sample')
+		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
+		->where('tbl_uji_sample.id_sample', $id)
+		->first();
+		 
+		// dd($pengajuan);
+		$satker     = $pengajuan->id_satker;
+		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $satker)->first();
+		$biaya      = DB::table('tbl_biaya_lain')->where('id_satker', $satker)->whereNull('deleted_at')->get();
+        
+		//dd($id);
+	   
+		$select = array('a.*','b.*','c.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+		->where('a.id_pengajuan', $id)
+		->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+		->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+		->get();
+
+		$dinas      = DB::table('tbl_satuankerja')->where('id_satker', $satker)->whereNull('deleted_at')->first();
+        $pelanggan  = DB::table('tbl_pelanggan')->where('id_pelanggan', $pengajuan->id_kontak_pengusul)->first();
+
+        //penambahan pengambilan nama alat di table jenis alat
+		$select = array('a.*','b.*','c.*','tbl_jenis_alat_dan_mesin.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+        ->where('a.id_pengajuan', $id)
+        ->where('a.jenis_transaksi','pemakaian')
+		->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+        ->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+        ->join('tbl_jenis_alat_dan_mesin','c.id_jenis_alat_dan_mesin','=','tbl_jenis_alat_dan_mesin.id')
+		->get();
+
+
+		$total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
+		$total_bayar = $total_bayar->jml;
+
+		$select = array('tbl_jadwalppc.*','users.*');
+		$ppc = DB::table('tbl_jadwalppc')->select($select)
+		->where('tbl_jadwalppc.id_pengajuan', $pengajuan->id_pengajuan)
+		->LeftJoin('users', 'tbl_jadwalppc.id_ppc', '=', 'users.id')
+		->get();
+
+		$select = array('tbl_jadwal.*','users.*');
+		$jdw = DB::table('tbl_jadwal')->select($select)
+		->where('tbl_jadwal.id_pengajuan', $pengajuan->id_pengajuan)
+		->LeftJoin('users', 'tbl_jadwal.id_koor', '=', 'users.id')
+		->Orderby('tbl_jadwal.id_jdw', 'desc')->limit(1)
+		->first();
+
+		$tampung_temp = explode("&",$temp);
+          
+        if (!empty($pengajuan)) {
+           	$select2 = array('tbl_jadwalkomite.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2');
+		    $parameter = DB::table('tbl_jadwalkomite')
+			->select($select2)
+			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+			->where('tbl_uji_parameter.id_sample', $id)
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+			->get();				
+			
+			$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
+			
+			//dd($sample->jml_print);
+			if($tampung_temp[0] == 't1'){
+				if($sample->jml_print_elektro == 0){
+					$form = '';
+					switch ($form_type) {
+						case 'hasil_uji':
+							if($tampung_temp[0] == 't1'){
+								//asli elektronik
+							$form = 'kalibrasi/laporan_hasil_uji2';
+							}else
+							{
+								//asli cap basah
+							$form = 'kalibrasi/laporan_hasil_uji';	
+							}	
+							break;
+						case 'hasil_uji2':                    
+							if($tampung_temp[0] == 't1'){
+							$form = 'kalibrasi/laporan_hasil_ujiA';
+							}else
+							{
+							$form = 'kalibrasi/laporan_hasil_uji2';	
+							}	
+							break;
+					}
+				}else{
+					$form = 'sample/laporan_error';	
+				}
+			}else{
+				if($sample->jml_print == 0){
+					$form = '';
+					switch ($form_type) {
+						case 'hasil_uji':
+							if($tampung_temp[0] == 't1'){
+								//asli elektronik
+							$form = 'kalibrasi/laporan_hasil_uji2';
+							}else
+							{
+								//asli cap basah
+							$form = 'kalibrasi/laporan_hasil_uji';	
+							}	
+							break;
+						case 'hasil_uji2':                    
+							if($tampung_temp[0] == 't1'){
+							$form = 'kalibrasi/laporan_hasil_ujiA';
+							}else
+							{
+							$form = 'kalibrasi/laporan_hasil_uji2';	
+							}	
+							break;
+					}
+				}else{
+					$form = 'sample/laporan_error';	
+				}
+			}
+
+			$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
+			$kop = 'kop/'.$temp_kop->kop;
+			$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
+			$footer = 'footer/'.$temp_footer->footer;
+			$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+			$footnote = $temp_footnote->footnote;
+			$temp_ttd_kiri = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
+			$jabatan_kiri = $temp_ttd_kiri->jabatan;
+			$jabatan_inggris_kiri = $temp_ttd_kiri->jabatan_inggris;
+			$nama_kiri = $temp_ttd_kiri->nama;
+			$user_kiri = $temp_ttd_kiri->user_id;
+			$temp_ttd_kanan = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
+			$jabatan_kanan = $temp_ttd_kanan->jabatan;
+			$jabatan_inggris_kanan = $temp_ttd_kanan->jabatan_inggris;
+			$nama_kanan = $temp_ttd_kanan->nama;
+			$user_kanan = $temp_ttd_kanan->user_id;
+			if($tampung_temp[6] > 0){
+				$temp_watermark = DB::table('tbl_watermark')->select('watermark')->where('id',$tampung_temp[6])->first();
+				$watermark = 'watermark/'.$temp_watermark->watermark;
+			}else{
+				$watermark = 'kosong';
+			}
+			$temp_judul = DB::table('tbl_judul')->select('judul','sub_judul')->where('id',$tampung_temp[7])->first();
+			$judul = $temp_judul->judul;
+			$sub_judul = $temp_judul->sub_judul;
+			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1','tembusan_2')->where('id',$tampung_temp[8])->first();
+			$tembusan_1 = $temp_tembusan->tembusan_1;
+			$tembusan_2 = $temp_tembusan->tembusan_2;		
+			
+			//dd($form);
+			//  DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1));		
+			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
+				$kode = str_replace("/","_",$sample->kode_lhu);
+				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
+				$pdf->setPaper('A4');
+				if($sample->kode_lhu == null){
+					$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
+				}else{					
+					$filename = 'LHU_'.$kode.'.pdf';					
+				}
+
+				// return $pdf->download($filename);
+				$pdfPath = base_path().'/public/UJI/'.$filename;
+				file_put_contents(base_path().'/public/UJI/'.$filename,$pdf->output());
+				return $pdfPath;
+			}else{
+				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+			}
+        }	
+	}	
+	public function GENT($form_type,$id,$temp){
+		
+		//dd('SALINAN');	   
+	    $pengajuan  = DB::table('tbl_uji_sample')
+		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
+		->where('tbl_uji_sample.id_sample', $id)
+		->first();
+
+		$satker     = $pengajuan->id_satker;
+		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $satker)->first();
+		$biaya      = DB::table('tbl_biaya_lain')->where('id_satker', $satker)->whereNull('deleted_at')->get();
+		$dinas      = DB::table('tbl_satuankerja')->where('id_satker', $satker)->whereNull('deleted_at')->first();
+
+        $pelanggan  = DB::table('tbl_pelanggan')->where('id_pelanggan', $pengajuan->id_kontak_pengusul)->first();
+
+
+		$total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
+		$total_bayar = $total_bayar->jml;
+        //dd($pengajuan);
+		
+		$tampung_temp = explode("&",$temp);
+
+        if (!empty($pengajuan)) {
+		    $select2 = array('tbl_jadwalkomite.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2');
+		    $parameter = DB::table('tbl_jadwalkomite')
+			->select($select2)
+			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+			//->where('tbl_jadwalkomite.id_pengajuan', $pengajuan->id_pengajuan)
+			->where('tbl_uji_parameter.id_sample', $id)
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+			->get();	
+       
+			$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
+			//dd($temp);
+            $form = '';
+            switch ($form_type) {
+                case 'hasil_uji':
+                    if($tampung_temp[0] == 't1'){
+						//salinan elektronik
+                    $form = 'kalibrasi/laporan_hasil_ujiA';
+					}else
+					{
+						//salinan cap basah
+					$form = 'kalibrasi/laporan_hasil_uji2A';	
+					}	
+                    break;
+				case 'hasil_uji2':                    
+					if($tampung_temp[0] == 't1'){
+						//salinan elektronik
+                    $form = 'kalibrasi/laporan_hasil_ujiA';
+					}else
+					{
+						//salinan cap basah
+					$form = 'kalibrasi/laporan_hasil_uji2A';	
+					}
+                    break;
+                case 'penerimaan':
+				    if($pengajuan->kode_uji == 02){
+                    $form = 'sample/penawaran';
+					}else
+					{
+					$form = 'pengujian/penawaran';	
+					}	
+                    break;	
+            }		
+		
+			$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
+			$kop = 'kop/'.$temp_kop->kop;
+			$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
+			$footer = 'footer/'.$temp_footer->footer;
+			$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+			$footnote = $temp_footnote->footnote;
+			$temp_ttd_kiri = DB::table('tbl_ttd')->select('jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
+			$jabatan_kiri = $temp_ttd_kiri->jabatan;
+			$jabatan_inggris_kiri = $temp_ttd_kiri->jabatan_inggris;
+			$nama_kiri = $temp_ttd_kiri->nama;
+			$temp_ttd_kanan = DB::table('tbl_ttd')->select('jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
+			$jabatan_kanan = $temp_ttd_kanan->jabatan;
+			$jabatan_inggris_kanan = $temp_ttd_kanan->jabatan_inggris;
+			$nama_kanan = $temp_ttd_kanan->nama;
+			$user_kanan = $temp_ttd_kanan->user_id;
+			if($tampung_temp[6] > 0){
+					$temp_watermark = DB::table('tbl_watermark')->select('watermark')->where('id',$tampung_temp[6])->first();
+					$watermark = 'watermark/'.$temp_watermark->watermark;
+				}else{
+					$watermark = 'kosong';
+				}
+			$temp_judul = DB::table('tbl_judul')->select('judul','sub_judul')->where('id',$tampung_temp[7])->first();
+			$judul = $temp_judul->judul;
+			$sub_judul = $temp_judul->sub_judul;
+			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1','tembusan_2')->where('id',$tampung_temp[8])->first();
+			$tembusan_1 = $temp_tembusan->tembusan_1;
+			$tembusan_2 = $temp_tembusan->tembusan_2;
+				
+			// dd($jabatan_kiri);	
+			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
+				$kode = str_replace("/","_",$sample->kode_lhu);
+				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
+				$pdf->setPaper('A4');
+				if($sample->kode_lhu == null){
+					$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
+				}else{					
+					$filename = 'LHU_'.$kode.'.pdf';					
+				}
+				// return $pdf->download($filename);
+				$pdfPath = base_path().'/public/UJI/'.$filename;
+				file_put_contents(base_path().'/public/UJI/'.$filename,$pdf->output());
+				return $pdfPath;
+			}else{
+			return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+			}
+        }	
+	}
+	
+	public function gabunganGENT2($form_type,$id,$temp){
+		// Buat PDF dari HTML menggunakan dompdf
+		$dompdfPath = $this->GENT2($form_type,$id,$temp);
+				
+		if (!file_exists($dompdfPath)) {
+			return response()->json(['error' => 'File not found.']);
+		}
+
+		$tampung_temp = explode("&",$temp);
+		$temp_ttd_kiri = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
+		$user_kiri = $temp_ttd_kiri->user_id;
+		$temp_ttd_kanan = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
+		$user_kanan = $temp_ttd_kanan->user_id;
+				
+		$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
+		$kode = str_replace("/","_",$sample->kode_lhu);
+		if($sample->kode_lhu == null){
+			$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
+		}else{					
+			$filename = 'LHU_'.$kode.'.pdf';					
+		}
+		$file_uji = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample',$sample->kode_sample)->get();
+
+		$pdf_files = [];
+		$pdf_files[] = $dompdfPath;
+		foreach ($file_uji as $value) {
+			$existingPdfPath = public_path('UJI/'.$value->file_name);
+			if (file_exists($existingPdfPath)) {
+				$pdf_files[] = $existingPdfPath;
+			}
+		}
+
+		// Inisialisasi FPDI
+		$pdf = new Fpdi();
+		
+		// Tambahkan halaman dari file PDF yang dibuat oleh dompdf
+
+		// $dompdfPageCount = $pdf->setSourceFile($dompdfPath);
+		// for ($i = 1; $i <= $dompdfPageCount; $i++) {
+		// 	$templateId = $pdf->importPage($i);
+		// 	$size = $pdf->getTemplateSize($templateId);
+		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+		// 	$pdf->useTemplate($templateId);
+		// }
+	
+		// Proses setiap file PDF
+		foreach ($pdf_files as $file) {
+			// Pastikan file ada
+			if (!file_exists($file)) {
+				return response()->json(['error' => "File not found: $file"]);
+			}
+	
+			// Ambil halaman dari setiap file PDF
+			$pageCount = $pdf->setSourceFile($file);
+	
+			// Tambahkan setiap halaman dari file PDF ke dokumen gabungan
+			for ($i = 1; $i <= $pageCount; $i++) {
+				$templateId = $pdf->importPage($i);
+				$size = $pdf->getTemplateSize($templateId);
+				$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+				$pdf->useTemplate($templateId);
+			}
+		}
+		// Tambahkan halaman dari file PDF lain
+		// $existingPdfPageCount = $pdf->setSourceFile($existingPdfPath);
+		// for ($i = 1; $i <= $existingPdfPageCount; $i++) {
+		// 	$templateId = $pdf->importPage($i);
+		// 	$size = $pdf->getTemplateSize($templateId);
+		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+		// 	$pdf->useTemplate($templateId);
+		// }
+	
+		// Simpan PDF yang sudah digabungkan
+
+		if($tampung_temp[0] == 't1'){
+			if($sample->jml_print_elektro == 0){
+				//salinan elektronik
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan));
+				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu'=>'TTE'));
+
+				$outputPath = public_path('LHU/ori/'.$filename);
+				$pdf->Output($outputPath, 'F');
+				unlink($dompdfPath);
+			}else{
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1));
+				$outputPath = public_path('UJI/merged-'.$filename);
+				$pdf->Output($outputPath, 'F');
+				unlink($dompdfPath);
+			}
+		}else
+		{
+			//asli cap basah
+			DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1));
+			$outputPath = public_path('UJI/merged-'.$filename);
+			$pdf->Output($outputPath, 'F');
+			unlink($dompdfPath);
+		}
+		// return $pdf->download('merged-output.pdf');
+		// Unduh file PDF yang telah digabungkan
+		return response()->download($outputPath);
+	}
+	public function gabunganGENT($form_type,$id,$temp){
+		// Buat PDF dari HTML menggunakan dompdf
+		$dompdfPath = $this->GENT($form_type,$id,$temp);
+		if (!file_exists($dompdfPath)) {
+			return response()->json(['error' => 'File not found.']);
+		}
+				
+		$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
+		$kode = str_replace("/","_",$sample->kode_lhu);
+		if($sample->kode_lhu == null){
+			$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
+		}else{					
+			$filename = 'LHU_'.$kode.'.pdf';					
+		}
+		$file_uji = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample',$sample->kode_sample)->get();
+
+		$pdf_files = [];
+		$pdf_files[] = $dompdfPath;
+		foreach ($file_uji as $value) {
+			$existingPdfPath = public_path('UJI/'.$value->file_name);
+			if (file_exists($existingPdfPath)) {
+				$pdf_files[] = $existingPdfPath;
+			}
+		}
+
+
+		
+		// Inisialisasi FPDI
+		$pdf = new Fpdi();
+		
+		// Tambahkan halaman dari file PDF yang dibuat oleh dompdf
+
+		// $dompdfPageCount = $pdf->setSourceFile($dompdfPath);
+		// for ($i = 1; $i <= $dompdfPageCount; $i++) {
+		// 	$templateId = $pdf->importPage($i);
+		// 	$size = $pdf->getTemplateSize($templateId);
+		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+		// 	$pdf->useTemplate($templateId);
+		// }
+	
+		// Proses setiap file PDF
+		foreach ($pdf_files as $file) {
+			// Pastikan file ada
+			if (!file_exists($file)) {
+				return response()->json(['error' => "File not found: $file"]);
+			}
+	
+			// Ambil halaman dari setiap file PDF
+			$pageCount = $pdf->setSourceFile($file);
+	
+			// Tambahkan setiap halaman dari file PDF ke dokumen gabungan
+			for ($i = 1; $i <= $pageCount; $i++) {
+				$templateId = $pdf->importPage($i);
+				$size = $pdf->getTemplateSize($templateId);
+				$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+				$pdf->useTemplate($templateId);
+			}
+		}
+		// Tambahkan halaman dari file PDF lain
+		// $existingPdfPageCount = $pdf->setSourceFile($existingPdfPath);
+		// for ($i = 1; $i <= $existingPdfPageCount; $i++) {
+		// 	$templateId = $pdf->importPage($i);
+		// 	$size = $pdf->getTemplateSize($templateId);
+		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+		// 	$pdf->useTemplate($templateId);
+		// }
+	
+		// Simpan PDF yang sudah digabungkan
+		$outputPath = public_path('UJI/merged-'.$filename);
+		$pdf->Output($outputPath, 'F');
+		unlink($dompdfPath);
+		// return $pdf->download('merged-output.pdf');
+		// Unduh file PDF yang telah digabungkan
+		return response()->download($outputPath);
+	}
+	
+	public function cetak($id, $jml){
+
+		$sample = DB::table('tbl_uji_sample')->where('id_sample', $id)->first();
+
+		$kodesample = $sample->kode_sample;
+		return view('sample/cetakkode', ['jml'=>$jml,'kodesample'=>$kodesample]);
+
+	}
+	
+	public function barcode($id){
+         $id = base64_encode($id);
+         $pdf = PDF::loadview('barcode', ['kode'=>$id]);
+		 //$customPaper = array(0,0,360,360);
+         //$pdf->set_paper($customPaper);
+         $pdf->setPaper('A4');
+         $filename = 'barcode.pdf';
+         return $pdf->download($filename);
+	}
+
+
+}

@@ -1,0 +1,61 @@
+version: "3.7"
+
+networks:
+    internal:
+        driver: bridge
+    
+services:
+    web:
+        container_name: sippt_nginx
+        build:
+            context: .
+            dockerfile: ./nginx/Dockerfile
+        restart: always
+        ports:
+            - "8070:80"
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+        depends_on:
+            - "app"
+        networks:
+            - internal
+
+    app:
+        container_name: sippt_app
+        build:
+            context: .
+            dockerfile: ./php/Dockerfile
+        restart: always
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+            - ./php/php.ini:/usr/local/etc/php/php.ini
+        depends_on:
+            - "database"
+        networks:
+            - internal
+    
+    database:
+        image: mysql:8.0.31
+        container_name: sippt_db
+        restart: unless-stopped
+        tty: true
+        volumes:
+            #- ./mysql/data:/var/lib/mysql
+            - mysql-data:/var/lib/mysql:rw
+            - ./mysql/dmp:/dump
+            - ./mysql/conf/mysql.cnf:/etc/mysql/conf.d/mysql.cnf
+        environment:
+            MYSQL_DATABASE: "${DB_DATABASE}"
+            MYSQL_PASSWORD: "${DB_PASSWORD}"
+            MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
+        ports:
+            - "3307:3306"
+        #command: bash -c "chmod 644 /etc/mysql/conf.d/mysql.cnf"
+        networks:
+            - internal
+            
+volumes:
+    mysql-data:
+        driver: local

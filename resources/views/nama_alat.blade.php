@@ -1,0 +1,286 @@
+@extends('layouts/app')
+@section('title','Nama alat ')
+@section('judul_utama','Nama alat ')
+@section('judul_sub','List')
+
+
+@section('isi')
+
+<style type="text/css">
+	.row * {
+		box-sizing: border-box;
+	}
+	.kotak_judul {
+		 border-bottom: 1px solid #fff;
+		 padding-bottom: 2px;
+		 margin: 0;
+	}
+	.box-header {
+		color: #444;
+		display: block;
+		padding: 10px;
+		position: relative;
+	}
+	.breadcrumb{
+		float:right;
+		background:transparent;
+	}
+</style>
+
+<div class="modal fade" role="dialog" id="confirm_del">
+          <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+              <div class="modal-header">
+			  <h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span></button>
+
+              </div>
+
+              <div class="modal-body">
+				<h4 class="text-center">Apakah anda yakin untuk menghapusnya ? </h4>
+				{{ csrf_field() }}
+				<input type="hidden" id="del_id" value="">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success yes_del">Delete</button>
+              </div>
+            </div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" role="dialog" id="frm_user">
+          <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+              <div class="modal-header">
+               <h4 class="modal-title"><p id="title_frm"></p></h4>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span></button>
+
+              </div>
+
+              <div class="modal-body" style="padding-bottom:2px;">
+				<form role="form" id="form_users" autocomplete="off"  enctype="multipart/form-data">
+				{{ csrf_field() }}
+                <!-- text input -->
+
+				<div class="row">
+
+               <div class="form-group" style="width: 100%;">
+                  <label>Nama</label><span class="label label-danger pull-right nama_error"></span>
+                  <input type="text" class="form-control" name="nama" id="nama" value="" placeholder="Nama" autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+		            <label>Satuan Kerja</label><span class="label label-danger pull-right nama_satker_error"></span>
+		            <select class="form-control" name="id_satker" id="id_satker">
+		              	<option value="" disabled selected>--Pilih Satuan Kerja--</option>
+		                  	@if(!empty($satker))
+		                  		@foreach($satker as $s)
+		                  			<option value="{{$s->id_satker}}">{{$s->kode_satker}} - {{$s->nama_satker}}</option>
+		                  		@endforeach
+		                  	@endif
+		            </select>
+		        </div>
+
+				<div class="form-group" style="width: 100%;">
+					<label>Nama alat</label><span class="label label-danger pull-right nama_alat_error"></span>
+					<input type="text" class="form-control" name="nama_alat" id="nama_alat" value="" placeholder="Nama alat" autocomplete="off" />
+				</div>
+
+                </div>
+
+				
+			</div>
+			<div class="modal-footer" style="margin-top:1px;">
+				<input type="hidden" name="id" id="id">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success yes_save">Save</button>
+			</div>
+		</form>
+		</div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+</div>
+
+
+ <div class="box box-success">
+ <div class="box-header">
+    <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Nama Alat </button></a>
+
+</div>
+<div class="card-body">
+<div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
+
+    <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
+    <div id="id_text"><b>Welcome</b></div>
+</div>
+	<div class="table-responsive">
+	<table id="example88" class="table table-bordered table-striped" style="width: 100%;">
+		<thead>
+			<tr>			
+			<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
+			<th style="text-align:center; width:5%">No.</th>
+			<th style="text-align:center; width:20%">Nama</th>
+			<th style="text-align:center; width:15%">Satuan Kerja</th>
+			<th style="text-align:center; width:15%">Nama alat</th>
+			<th style="text-align:center; width:15%">Action</th>
+		</tr>
+		</thead>
+		<tbody class="pos-rel">
+			<?php
+				$i =1;
+
+				if(!empty($nama_alat)){
+					foreach($nama_alat as $n){
+						$info = '';
+
+						$info = $n->id.'Þ'.$n->nama.'Þ'.$n->id_satker.'Þ'.$n->nama_alat;
+
+						echo '<tr>';
+						echo '<td class="td-toggle-details pos-rel">
+                       			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+                      		</td>';
+						echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
+						echo '<td style="vertical-align: middle;">'.$n->nama.'</td>';
+						echo '<td style="vertical-align: middle;">'.$n->nama_satker.'</td>';
+						echo '<td style="vertical-align: middle;">'.$n->nama_alat.'</td>'; //<img src="'.$n->nama_alat.'" alt="">
+						echo '<td align="center" style="vertical-align: middle;">
+							<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
+							<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+						echo '</tr>';
+					}
+				}
+			?>
+		</tbody>
+
+	</table>
+	</div>
+	
+</div>
+
+</div>
+
+
+<script type="text/javascript">
+$("#success-alert").hide();
+$("input").attr("autocomplete", "off");
+
+$('.del_user').click(function(){
+	var val = $(this).get(0).id;
+	$('#del_id').val(val);
+	$('#confirm_del').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+	$("#confirm_del").modal('show');
+});
+
+$('.yes_del').click(function(){
+	var id = $('#del_id').val();
+	var url = "{{ URL('nama_alat/hapus') }}";
+	$.ajax({
+		data : {id_del : id, _token: "{{ csrf_token() }}",},
+		url : url,
+		type : "POST",
+		success:function(response){
+			$('#confirm_del').modal('hide');
+			$("#id_text").html('<b>Success,</b> Data telah dihapus');
+			$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+				$("#success-alert").alert('close');
+				location.reload();
+			});
+		}
+	});
+
+});
+
+
+
+$('.yes_save').click(function(){
+	var id	= $('#id').val();
+	var nama = $('#nama').val();
+	var nama_alat = $('#nama_alat').val();
+	var id_satker = $('#id_satker').val();
+
+	$('.nama_error').text('');
+	$('.nama_alat_error').text('');
+
+	if(nama <= 0 || nama == '') {
+		$('.nama_error').text('Nama harus diisi');
+		return false;
+	}
+
+	var dt = $('#form_users').serialize();
+	var url = "{{ URL('nama_alat/store') }}";
+
+	$.ajax({
+		data:{
+        	"_token": "{{ csrf_token() }}",
+			id : id,
+			nama : nama,
+			id_satker : id_satker,
+			nama_alat : nama_alat
+		},
+		type:'POST',
+		url : url,
+		success:function(response){
+			if(response == 'taken'){
+				$('.kode_lab_error').text('Nama alat sudah digunakan');
+				return false;
+			}
+			if(response > 0){
+
+				$('#frm_user').modal('hide');
+				$("#id_text").html('<b>Success,</b> Data telah disimpan');
+				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+					$("#success-alert").alert('close');
+					location.reload();
+				});
+			}
+		}
+	})
+});
+
+$('.add_user').click(function(){
+	$('.kode_lab_error').text('');
+	$('.nama_error').text('');
+	$('.ket_error').text('');
+	$('#id').val('');
+	$('#form_users').find("input[type=text], select").val("");
+	$('#frm_user').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+    $("#title_frm").text("Add Nama alat ");
+	$('#frm_user').modal('show');
+});
+$(function() {
+    $('#example88').dataTable({responsive: true});
+});
+$('.edit_user').click(function(){
+	$('.kode_lab_error').text('');
+	$('.nama_error').text('');
+	$('#form_users').find("input[type=text], select").val("");
+	var val = $(this).get(0).id;
+	var dt = val.split('Þ');
+	$('#id').val(dt[0]);
+	$('#nama').val(dt[1]);
+	$('#id_satker').val(dt[2]);
+	$('#nama_alat').val(dt[3]);
+
+	$('#frm_user').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+    $("#title_frm").text("Edit Nama alat ");
+	$('#frm_user').modal('show');
+});
+
+</script>
+@endsection

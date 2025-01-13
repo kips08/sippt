@@ -1,0 +1,1521 @@
+@extends('layouts/app')
+@section('title','Pelatihan')
+@section('judul_utama','Pelatihan')
+@section('judul_sub','Pengajuan')
+@section('isi')
+
+<style>
+	table.table-putih {
+		border: 1px solid white;
+	}
+
+	table.table-putih>thead>tr>th {
+		border: 1px solid white;
+	}
+
+	table.table-putih>tbody>tr>td {
+		border: 1px solid white;
+		padding: 6px;
+	}
+
+	table.table-putih-parent {
+		border: 1px solid white;
+	}
+
+	table.table-putih-parent>thead>tr>th {
+		border: 1px solid white;
+		/* padding: 5px; */
+	}
+
+	table.table-putih-parent>tbody>tr>th {
+		border: 1px solid white;
+		/* padding: 5px; */
+	}
+
+	table.table-putih-parent>tbody>tr>td {
+		border: 1px solid white;
+		/* padding: 5px; */
+	}
+</style>
+
+<?php
+$total_bayar 	= !empty($pengajuan->total_bayar) ? (int)$pengajuan->total_bayar : 0;
+$total_e_billing = !empty($tbl_e_billing->total_bayar) ? (int)$tbl_e_billing->total_bayar : 0;
+$jml_sample  	= !empty($pengajuan->qty_pengujian) ? (int)$pengajuan->qty_pengujian : 0;
+
+$rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
+?>
+
+<div class="modal fade" role="dialog" id="confirm_rej">
+	<div class="modal-dialog" style="width:370px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span></button>
+
+			</div>
+
+			<div class="modal-body">
+				<h4 class="text-center text_warning">Apakah anda yakin untuk <br><strong> membatalkan</strong> pengajuan ini ?</h4>
+				<label>Note:</label>
+				<textarea name="notes" id="notes" class="form-control" style="width:94%;" rows="5"></textarea>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-warning yes_rej" id="yes_rej">Reject</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" role="dialog" id="confirm_bayar">
+	<div class="modal-dialog" style="width:500px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Pembayaran</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label>Metode Pembayaran</label>
+							<select class="form-control" name="metode_bayar" id="metode_bayar">
+								<option value="Langsung Kas Negara">Langsung Kas Negara </option>
+								<option value="Transfer / Cash">Transfer / Cash</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-warning bayar">Yes</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" role="dialog" id="upload">
+	<div class="modal-dialog" style="width:370px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Generate Kode Sample</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span></button>
+
+			</div>
+
+
+
+
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-warning bayar">Process</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+
+<div class="modal fade" role="dialog" id="updateba">
+	<div class="modal-dialog" style="width:450px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Update Nomor Berita Acara</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span></button>
+
+			</div>
+
+			<div class="row">
+				<div class="col-md-10">
+					<div class="form-group">
+						<label>Nomor Berita Acara:</label>
+						<input type="text2" name="no_berita_acara" id="no_berita_acara" style="width:84%;" value="">
+					</div>
+				</div>
+			</div>
+
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn-warning updateBA">Update</button>
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+
+
+
+	<!-- /.modal-dialog -->
+</div>
+
+
+
+
+<div class="modal fade" role="dialog" id="uploadfrm">
+	<div class="modal-dialog" style="width:450px">
+
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Upload E-Billing</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span></button>
+
+			</div>
+			<form class="kt-form kt-form--label-right" method="post" action="{{ url('Upload/store') }}" enctype="multipart/form-data">
+
+
+				<div class="form-group row">
+					<label class="col-lg-3 col-form-label file_billing"> Nomor E-BILLING:</label>
+					<div class="col-lg-6">
+						<input type="text" name="no_billing" class="form-control">
+						<input type="text" name="id_pengajuan" class="form-control">
+					</div>
+				</div>
+
+				<div class="form-group row">
+					<label class="col-lg-3 col-form-label file_billing"> File</label>
+					<div class="col-lg-6">
+						<input type="file" name="gambar" id="gambar" accept=".jpeg, .png, .pdf, .jpg">
+						<small class="form-text text-muted">Tipe .pdf/.png/.jpeg dan besar file max 1 MB</small>
+					</div>
+				</div>
+
+
+				<div class="modal-footer">
+
+
+					<button class="btn btn-success upload-image" type="submit">Upload</button>
+					<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				</div>
+
+		</div>
+
+		<!-- /.modal-content -->
+	</div>
+
+
+
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" role="dialog" id="confirm_appr">
+	<div class="modal-dialog" style="width:370px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span></button>
+
+			</div>
+
+			<div class="modal-body">
+				<h5 class="text-center text_warning">Apakah anda yakin untuk <br><strong> memproses</strong> pengajuan ini ?</h5>
+				<!-- <form role="form" id="form_approve" autocomplete="off"> -->
+
+				<!-- text input -->
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label>Note:</label>
+							<textarea name="note" id="note" class="form-control" style="width:94%;" rows="3">Approve oleh {{Auth::user()->name}}</textarea>
+						</div>
+					</div>
+				</div>
+
+
+
+
+				<div class="row">
+					<label></label><span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 next_approver_error"></span>
+				</div>
+				<div class="row">
+					<div class="form-control-label">
+						<?php
+						$hidden = '';
+						$checked = '';
+						if ($next_approver->count() > 1) {
+							foreach ($next_approver as $key => $n) {
+								$val = '' .
+									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+							}
+						} elseif ($next_approver->count() == 1) {
+							foreach ($next_approver as $key => $n) {
+								$val = '' .
+									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+							}
+						}
+
+						?>
+					</div>
+				</div>
+				<!-- </form>		 -->
+
+			</div>
+			<div id="output"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-success yes_app" id="yes_app">Approve</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+
+<?php
+$id_pengajuan = !empty($pengajuan->id_pengajuan) ? (int)$pengajuan->id_pengajuan : 0;
+$nama_kontak_pengusul = !empty($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '-';
+$alamat_kontak_pengusul = !empty($pengajuan->alamat_kontak_pengusul) ? $pengajuan->alamat_kontak_pengusul : '-';
+$hp_pengusul = !empty($pengajuan->hp_pengusul) ? $pengajuan->hp_pengusul : '-';
+$email_pengusul = !empty($pengajuan->email_pengusul) ? $pengajuan->email_pengusul : '-';
+$company_pengusul = !empty($pengajuan->company_pengusul) ? $pengajuan->company_pengusul : '-';
+$alamat_company_pengusul = !empty($pengajuan->alamat_company_pengusul) ? $pengajuan->alamat_company_pengusul : '-';
+$phone_company_pengusul = !empty($pengajuan->phone_company_pengusul) ? $pengajuan->phone_company_pengusul : '-';
+$tgl_pengujian = !empty($pengajuan->created_at) ? date('d-m-Y', strtotime($pengajuan->created_at)) : '-';
+$no_berita_acara = !empty($pengajuan->no_berita_acara) ? $pengajuan->no_berita_acara : '';
+$jns_pengujian = !empty($pengajuan->jns_pengujian) ? $pengajuan->jns_pengujian : '-';
+$sample_pengujian = !empty($pengajuan->sample_pengujian) ? $pengajuan->sample_pengujian : '-';
+$qty_pengujian = !empty($pengajuan->qty_pengujian) ? $pengajuan->qty_pengujian : '-';
+$ket_pengujian = !empty($pengajuan->ket_pengujian) ? $pengajuan->ket_pengujian : '-';
+$uraian_pengujian = !empty($pengajuan->uraian_pengujian) ? $pengajuan->uraian_pengujian : '-';
+$company_biaya = !empty($pengajuan->company_biaya) ? $pengajuan->company_biaya : '-';
+$alamat_company_biaya = !empty($pengajuan->alamat_company_biaya) ? $pengajuan->alamat_company_biaya : '-';
+$company_laporan = !empty($pengajuan->company_laporan) ? $pengajuan->company_laporan : '-';
+$alamat_company_laporan = !empty($pengajuan->alamat_company_laporan) ? $pengajuan->alamat_company_laporan : '-';
+$pernyataan_perubahan = !empty($pengajuan->pernyataan_perubahan) && (int)$pengajuan->pernyataan_perubahan > 0 ? 'checked' : '';
+$pernyataan_setuju = !empty($pengajuan->pernyataan_setuju) && (int)$pengajuan->pernyataan_setuju > 0 ? 'checked' : '';
+$bahasa = !empty($pengajuan->bahasa) && (int)$pengajuan->bahasa > 1 ? 'Inggris' : 'Indonesia';
+$sisa_sample = !empty($pengajuan->sisa_sample) && (int)$pengajuan->sisa_sample > 1 ? 'Tidak Diambil' : 'Diambil';
+$next_urutan = !empty($pengajuan->next_urutan) ? (int)$pengajuan->next_urutan : 0;
+$next_role = !empty($pengajuan->next_role) ? (int)$pengajuan->next_role : 0;
+$id_jenis_pengujian = !empty($pengajuan->id_jenis_pengujian) ? (int)$pengajuan->id_jenis_pengujian : 0;
+$status = !empty($pengajuan->status) ? (int)$pengajuan->status : 0;
+$id_satker = !empty($pengajuan->id_satker) ? (int)$pengajuan->id_satker : 0;
+$jml_approver = !empty($pengajuan->jml_approver) ? (int)$pengajuan->jml_approver : 0;
+$akses = Session::get('_AKSES');
+$lunas = !empty($pengajuan->lunas) ? (int)$pengajuan->lunas : 0;
+$bsert = !empty($pengajuan->bsert) ? (int)$pengajuan->bsert : 0;
+
+$updated_at = date("d-M-y H:i", strtotime($pengajuan->updated_at));
+$role_urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->where('urutan', $next_urutan)->first();
+$inbox		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('role', Session::get('_ROLEID'))->where('urutan', $next_urutan)->first();
+$file_billing = !empty($pengajuan->file_billing) ? $pengajuan->file_billing : 0;
+$jenis_billing = !empty($pengajuan->jenis_billing) ? $pengajuan->jenis_billing : '';
+$no_billing = !empty($pengajuan->no_billing) ? $pengajuan->no_billing : 0;
+
+$type_bayar = !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : '';
+//$inbox		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('role', Session::get('_ROLEID'))->first();
+$next = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))->where([['deleted_at', null], ['id_jns_uji', $id_jenis_pengujian], ['urutan', '>', $next_urutan]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
+$jml_next = !empty($next->urutan) ? $next->urutan : 0;
+$type = !empty($pengajuan->type) ? $pengajuan->type : '';
+$bukti_bayar = !empty($pengajuan->bukti_bayar) ? (int)$pengajuan->bukti_bayar : 0;
+$bukti_bayar2 = !empty($pengajuan->bukti_bayar) ? $pengajuan->bukti_bayar : 0;
+if ($status <> 4) {
+	$jmlinbox		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('status', 1);
+	$cekurutan		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('status', 1)->first();
+	if ($cekurutan->urutan < $next_urutan) {
+		DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('next_urutan' => $cekurutan->urutan));
+	}
+}
+
+$cekbayar = DB::table('tbl_uji_parameter')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('KODE_PARAM')->first();
+$cek_simponi = $cekbayar->count;
+
+$cekbayar2 = DB::table('tbl_uji_parameter')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->where('KODE_PARAM','')->first();
+$cek_simponi2 = $cekbayar2->count;
+
+$cekbayar3 = DB::table('tbl_uji_parameter')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->where('KODE_PARAM','-')->first();
+$cek_simponi3 = $cekbayar3->count;
+
+?>
+<div class='alert alert-info alert-dismissable' id="success-alert">
+	<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
+	<div id="id_text"><b>Welcome</b></div>
+</div>
+<div class="row">
+	<div class="col-lg-8">
+		<div class="card">
+			<div class="card-body">
+				<table class="table table-bordered table-reponsive table-putih-parent">
+					<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
+
+
+						<tr class="header_kolom">
+
+							<th style="vertical-align: middle; text-align:center">Ringkasan Order</th>
+							{{-- <td>
+
+		   </td> --}}
+
+						</tr>
+						<tr>
+
+							<td>
+								<table class="table table-responsive table-putih" style="margin-bottom: 0px;">
+									<tr style="vertical-align:middle;">
+										<td width="25%" align="right" class="form-control-label"><label>Nomor Order</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $no_berita_acara; ?></label>
+										</td>
+
+									</tr>
+									<tr style="vertical-align:middle;">
+										<td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;">{{$pengajuan->type_bayar}}</label>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+
+						<tr class="header_kolom">
+
+							<th style="vertical-align: middle; text-align:center"> PERMINTAAN PELATIHAN</th>
+						</tr>
+						<tr>
+
+							<td>
+								<table class="table table-responsive table-putih" style="margin-bottom: 0px;">
+
+
+
+
+									<tr style="vertical-align:middle;">
+										<td width="25%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $nama_kontak_pengusul; ?></label>
+										</td>
+
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="20%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_kontak_pengusul; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>No Telepon / HP (*)</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $hp_pengusul; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>Email (*)</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $email_pengusul; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="25%" align="right" class="form-control-label"><label>Jenis Pelanggan</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
+										</td>
+									</tr>
+
+
+
+									@if($type == 'perusahaan')
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $company_pengusul; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>Alamat Perusahaan</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_company_pengusul; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>No Telepon</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $phone_company_pengusul; ?></label>
+										</td>
+									</tr>
+									@endif
+
+								</table>
+							</td>
+
+						</tr>
+
+						@if ($pengajuan->is_perusahaan == 1)
+						<tr class="header_kolom">
+							<th colspan="3" style="vertical-align: middle; text-align:center; border: 0;">DAFTAR PESERTA</th>
+						</tr>
+						<tr>
+							<td colspan="3" style="width: 100%;" class="pl-4 pr-4">
+								<div class="table-responsive">
+									<table class="table table-bordered table-striped" style="width: 100%;">
+										<thead>
+											<tr>
+												<th style="width: 60px;">No</th>
+												<th>Nama Lengkap</th>
+											</tr>
+										</thead>
+										<tbody>
+											<?php $daftarPeserta_no = 1 ?>
+											<?php if (isset($daftar_peserta_exist) && count($daftar_peserta_exist) > 0) : ?>
+												<?php foreach ($daftar_peserta_exist as $index => $item) : ?>
+													<tr>
+														<td><?= $daftarPeserta_no++ ?></td>
+														<td><?= $item->nama_lengkap ?></td>
+													</tr>
+												<?php endforeach ?>
+											<?php else : ?>
+												<tr>
+													<td colspan="2">Tidak ditemukan data</td>
+												</tr>
+											<?php endif ?>
+										</tbody>
+									</table>
+								</div>
+							</td>
+						</tr>
+						@endif
+
+
+						<tr class="header_kolom">
+
+							<th style="vertical-align: middle; text-align:center">PELATIHAN</th>
+						</tr>
+						<tr>
+
+							<td>
+								<table class="table table-responsive table-putih" style="margin-bottom: 0px;">
+
+									<tr style="vertical-align:middle;">
+										<td width="25%" align="right" class="form-control-label"><label>Tanggal</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $tgl_pengujian; ?></label>
+										</td>
+
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?></label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td width="15%" align="right" class="form-control-label"><label>Nama Pelatihan</label> </td>
+										<td width="2%" class="form-control-label"><label> :</label></td>
+										<td class="form-control-label">
+											<label style="color:#3A3838; font-weight:500;">
+												<?php $info = '';
+												foreach ($parameter_uji as $p) {
+													$info = $info . ', ' . $p->kriteria_uji;
+												}
+												echo substr($info, 2);
+												?>
+											</label>
+										</td>
+									</tr>
+
+									<tr style="vertical-align:middle;">
+										<td colspan="3">
+											<table id="example88" class="table table-bordered table-striped">
+												<thead>
+													@if ($pengajuan->is_perusahaan == 1)
+													<tr>
+														<th colspan="6">
+															Jumlah Peserta : {{ count($daftar_peserta_exist) }} Orang
+														</th>
+													</tr>
+													@endif
+													<tr>
+														<th style="text-align:center; width:50px;">No.</th>
+														<th style="text-align:center; width:auto;">Jenis Pelatihan</th>
+														<th style="text-align:center; width:auto;">Nama Pelatihan </th>
+														<th style="text-align:center; width:150px;">Tarif</th>
+														<!-- <th style="text-align:center; width:150px;">
+															Sub Total
+															@if ($pengajuan->is_perusahaan == 1)
+															<br><small>(Tarif x Jumlah Peserta)</small>
+															@endif
+														</th> -->
+													</tr>
+												</thead>
+												<tbody>
+													<?php
+													$i = 1;
+													$total = 0;
+													$totalAmount = 0;
+
+													if (!empty($parameter_uji)) {
+														foreach ($parameter_uji as $n) {
+															$tarif = $n->tarif_kriteria_uji;
+															// $subtotal = $tarif * ($pengajuan->is_perusahaan == 1 ? count($daftar_peserta_exist) : 1);
+															$subtotal = $tarif ;
+															$total = $total + $subtotal;
+															$totalAmount = $totalAmount + $subtotal;
+															$diskon = (isset($n->diskon_all)) ? $n->diskon_all : 0;
+
+															echo '<tr>';
+															echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+															echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
+															echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '</td>';
+															echo '<td style="vertical-align: middle;">Rp ' . number_format($tarif, 0, ',', '.') . '</td>';
+															// echo '<td style="vertical-align: middle;">Rp ' . number_format($subtotal, 0, ',', '.') . '</td>';
+															echo '</tr>';
+														}
+													}
+
+													$total = $total - ($diskon / 100 * $total);
+													$rupiah = 'Rp ' . number_format($total, 0, ',', '.');
+													?>
+													<tr style="display:none">
+														<td colspan="4"><b>DISKON</b></td>
+														<td>
+															{{$diskon}} %
+														</td>
+													</tr>
+													<tr style="display:none;">
+														<td colspan="4"><b>1. BIAYA PELATIHAN</b></td>
+														<td>{{$rupiah}}</td>
+													</tr>
+												</tbody>
+
+											</table>
+											<div class="row" style="display:none;">
+												<div class="col-lg-12">
+													<table id="example88" class="table table-bordered">
+														<tr>
+															<td><b>2. BIAYA SERTIFIKAT</b></td>
+															<td style="text-align: right;"><?php echo 'Rp ' . number_format($bsert, 0, ',', '.'); ?></td>
+														</tr>
+													</table>
+												</div>
+											</div>
+
+											<div class="row">
+												<div class="col-lg-12">
+													<table id="example88" class="table table-bordered">
+														<tr>
+															<td><b>TOTAL BIAYA</b></td>
+															<td style="text-align: right;">
+																<?php
+																$totalall =  $total + $bsert;
+																echo 'Rp ' . number_format($total, 0, ',', '.');
+																?>
+															</td>
+														</tr>
+													</table>
+												</div>
+											</div>
+
+										</td>
+
+									</tr>
+
+
+
+
+								</table>
+							</td>
+
+						</tr>
+					</form>
+					<tr>
+						<td>
+
+							@if(!empty($role_urutan))
+								@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3) 
+									@if($type_bayar=="kontrak" ) 
+										<div class="box-footer" style="height:30px; float:right;">
+											<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+											<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve Kontrak</button>
+										</div>
+									@else
+										@if($oto->bayar == 1)
+											@if($lunas != 0)
+												<div class="box-footer" style="height:30px; float:right;">
+													<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+													<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Sudah Membayar</button>
+												</div>
+											@endif
+										@else
+											@if($oto->upload == 1)
+												@if($no_billing)
+													<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+													</div>
+												@endif
+											@else
+												<div class="box-footer" style="height:30px; float:right;">
+													<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+													<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+												</div>
+											@endif
+										@endif
+									@endif
+								@endif
+							@endif
+			</td>
+			</tr>
+			</table>
+		</div>
+	</div>
+
+
+</div>
+<!-- /.col-md-6 -->
+<div class="col-lg-3">
+	<div class="card">
+		<div class="card-header">
+
+		</div>
+		<div class="card-body">
+
+			<table class="table table-reponsive">
+				<tr class="header_kolom">
+
+					<th style="vertical-align: middle; text-align:left"> HISTORY </th>
+				</tr>
+				<tr>
+
+					<td style="border:none;">
+
+						<ul class="todo-list ui-sortable">
+							<?php
+							$status_name = '';
+							$date_point = '';
+							if ($status == 4) {
+								echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
+							<span class="text">Completed<br/>' . $updated_at . '</span>
+
+							</li>';
+							}
+							if ($status == 2) {
+								echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
+							<span class="text">Rejected<br/>' . $updated_at . '</span>
+
+							</li>';
+							}
+							foreach ($history as $ph) {
+								$date_point = '';
+								$notes = '';
+
+								$date_point = date("d-M-y H:i", strtotime($ph->created_at));
+								if ($ph->status == 1) {
+									$status_name = "Pengajuan";
+									echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
+								}
+								if ($ph->status == 2) {
+									echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
+									$status_name = "Rejected by " . $ph->name;
+									$notes = !empty($ph->notes) ? $ph->notes : '-';
+									$notes = '<br/>Note : ' . $notes;
+								}
+								if ($ph->status == 3) {
+									echo '<li style="background:#d2d6de; font-size:12px;">';
+									$status_name = "Approved by " . $ph->name;
+									$notes = !empty($ph->notes) ? $ph->notes : '-';
+									$notes = '<br/>Note : ' . $notes;
+								}
+
+
+								echo	'<span class="text">' . $status_name . '' . $notes . '<br/>' . $date_point . '</span>
+
+					</li>';
+								// echo '<span class="direct-chat-text"><b>'.ucwords($ph['nama_course']).'</b><br/>'.$date_point.'</span>';
+								// echo '</div>';
+							}
+							?>
+						</ul>
+
+					</td>
+				</tr>
+
+				<tr class="header_kolom">
+
+					<th style="vertical-align: middle; text-align:left"> STATUS APPROVAL </th>
+				</tr>
+				<tr>
+					<td style='text-align:center;vertical-align:middle'>
+
+						<ul class="todo-list ui-sortable">
+							<?php
+
+							if ($status == 4) {
+								echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
+							<span class="text">Completed<br/>' . $updated_at . '</span>
+
+							</li>';
+							} else {
+								foreach ($statuse as $ph1) {
+
+									$status_name = "Menunggu Dari";
+									if ($ph1->urutan == 1) {
+										$statuse = "Customer Service ";
+									} else {
+										$statuse = $ph1->name;
+									}
+									echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
+									echo	'<span class="text">' . $status_name . ' : ' . $statuse . '</span>
+
+                    </li>';
+								}
+							}
+							?>
+						</ul>
+
+					</td>
+				</tr>
+				<tr>
+
+					<td style='text-align:center;vertical-align:left'>
+						<div style='text-align:center;vertical-align:left'>
+							@if (Session::get('_WFTERIMA') > 0 )
+							<button type="button" class="btn btn-success pull-left" id="print" style="margin-left:10px;">Print Form</button>
+							@endif
+
+
+							@if (Session::get('_WLHU') > 0 && $oto->lhu == 1)
+							<button type="button" class="btn btn-success pull-left" id="printlhu" style="margin-left:10px;">Print Hasil</button>
+							@endif
+						</div>
+					</td>
+				</tr>
+				<tr class="header_kolom">
+					<th style="vertical-align: middle; text-align:left"> STATUS BAYAR</th>
+				</tr>
+
+				<tr>
+					<td style='text-align:left;vertical-align:middle'>
+						@if($type_bayar == "kontrak")
+						<button type="button" class="btn btn-success pull-left" id="status" style="margin-left:1px;" disabled>KONTRAKTUAL</button>
+						@else
+						@if($lunas == 0)
+						@if (Session::get('_WBAYAR') > 0 && $oto->bayar == 1)
+						@if($bukti_bayar)
+						<button type="button" class="btn btn-danger pull-left" id="bayar">TERIMA BAYAR</button>
+						@else
+						<button type="button" class="btn btn-danger pull-left" id="bayar" disabled>TERIMA BAYAR</button>
+						@endif
+						@else
+						<button type="button" class="btn btn-danger pull-left" id="status" disabled>BELUM BAYAR</button>
+						@endif
+						@else
+						<button type="button" class="btn btn-success pull-left" id="status" disabled>PEMBAYARAN LUNAS</button>
+						@endif
+						@endif
+
+						@if (!is_null($pengajuan->metode_bayar) && !empty($pengajuan->metode_bayar) && $pengajuan->metode_bayar != "0")
+						<p class="m-0 mt-2"><?= $pengajuan->metode_bayar ?></p>
+						@endif
+					</td>
+				</tr>
+				<tr class="header_kolom">
+					<th style="vertical-align: middle; text-align:left">E-BILLING</th>
+				</tr>
+				<tr>
+					<td style='text-align:left;vertical-align:middle'>
+						<?PHP
+						if ($type_bayar == "kontrak") {
+							echo "-";
+						} else {
+							if($file_billing || $lunas == 1){
+								//echo $next_urutan;
+								if($next_urutan == 4){
+									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE E-Billing </button>';
+								}
+								if($oto->upload == 1){
+									// if($pengajuan->jenis_billing == 'simponi'){
+										if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
+											echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+										}else
+										{
+											echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
+										}	
+									// }
+									echo "</br>";
+									echo "</br>";
+								
+								}
+								
+							}else
+							{
+								if ($oto->upload == 1){
+									if($no_billing != null || $no_billing !=''){
+										echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:0px;">UPDATE E-Billing </button>';
+									}else{
+										echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:0px;">UPLOAD E-Billing </button>';
+									}
+
+									// if($pengajuan->jenis_billing == 'simponi'){
+										if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
+											echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+										}else
+										{
+											echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
+										}	
+									// }
+								}
+							}
+							if($file_billing && $jenis_billing == 'manual'){
+								$download = '';
+								$download = URL('BA/'.$file_billing);
+								$link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$file_billing.' </a>' ;	
+								echo "File Upload Manual:" .$link;	 
+							}else
+							{
+								if($no_billing > 0){
+									$billing2 = URL('billing/'.$id_pengajuan.'/'.$no_billing);
+									$link2 = '<a href="'.$billing2.'" target="_blank" ><i class="icon-download-alt"> </i> '.$no_billing.' </a>' ;		
+									echo '<button type="button" class="btn btn-primary pull-left" id="upload2d" name="upload2d" style="margin-left:0px;" >CEK SIMPONI</button>';	
+									echo "File Generate:" .$link2;
+								}
+							}  
+						}
+						?>
+
+					</td>
+				</tr>
+
+				<tr class="header_kolom">
+					<th style="vertical-align: middle; text-align:left"> BUKTI BAYAR</th>
+				</tr>
+
+				<tr>
+					<td style='text-align:left;vertical-align:middle'>
+
+						<?PHP
+						//.echo '<button type="button" class="btn btn-danger pull-right" id="upload2" name="upload2"  style="margin-left:10px;">UPLOAD E-Billing </button>';
+						//$no_billing
+						if ($bukti_bayar) {
+							$download = '';
+							$download = URL('BB/' . $bukti_bayar2);
+							$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $bukti_bayar2 . ' </a>';
+							$ntpn = (!is_null($pengajuan->ntpn) && !empty($pengajuan->ntpn)) ? $pengajuan->ntpn : '-';
+
+							echo "<p>NTPN : $ntpn</p>";
+							echo "Bukti Bayar :" . $link;
+						} else {
+							//if ($oto->upload == 1){
+							echo "BELUM BAYAR";
+						}
+						//}
+						//if($no_billing){
+
+						//echo "<br>No LHU : ".$no_billing;
+						//}
+						?>
+
+					</td>
+				</tr>
+				<tr>
+					<td style='text-align:center;vertical-align:middle'>
+						<?PHP
+						if (!empty($users)) {
+						}
+						?>
+					</td>
+				</tr>
+
+
+
+
+
+
+			</table>
+
+		</div>
+
+	</div>
+
+
+
+	<div>
+
+
+	</div>
+
+
+	<div class="modal fade" role="dialog" id="confirm_del">
+		<div class="modal-dialog" style="width:400px">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">×</span></button>
+					<h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+				</div>
+
+				<div class="modal-body">
+					<h4 class="text-center">Apakah anda yakin untuk menghapusnya ? </h4>
+
+					<input type="hidden" id="del_id" value="">
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-success yes_del">Delete</button>
+				</div>
+			</div>
+			<!-- /.modal-content -->
+		</div>
+		<!-- /.modal-dialog -->
+	</div>
+
+	<div class="modal fade" role="dialog" id="upload_bayar">
+		<div class="modal-dialog" style="width:800px">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">×</span></button>
+				</div>
+
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-md-12">
+							<form method="post" id="upload_form" enctype="multipart/form-data">
+								<div class="alert alert-danger print-error-msg" style="display:none">
+									<ul></ul>
+								</div>
+
+								<input type="hidden" name="_token" value="{{ csrf_token() }}">
+								@if ($errors->any())
+								<div class="alert alert-danger">
+									<ul>
+										@foreach ($errors->all() as $error)
+										<li>{{ $error }}</li>
+										@endforeach
+									</ul>
+								</div>
+								@endif
+								<div class="form-group">
+
+									<input type="hidden" name="id_pengajuan" value="{{@$id_pengajuan}}" class="form-control">
+									<label>Nomor E-Billing:</label>
+									<input type="text" name="no_billing" id="no_billing" class="form-control">
+									<label>File E-Billing : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
+									<input type="file" name="gambar" id="gambar" class="form-control" accept=".jpeg, .png, .pdf, .jpg, .gif, .svg">
+
+								</div>
+
+								<div class="form-group">
+									<button class="btn btn-success upload-image" type="submit">Upload</button>
+								</div>
+							</form>
+						</div>
+					</div>
+
+				</div>
+				<div class="modal-footer">
+
+				</div>
+			</div>
+			<!-- /.modal-content -->
+		</div>
+		<!-- /.modal-dialog -->
+	</div>
+
+<div class="modal fade" role="dialog" id="upload_bayar2">
+	<div class="modal-dialog" style="width:800px">
+	<div class="modal-content">
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">×</span></button>               
+		</div>
+
+		<div class="modal-body">
+			<div class="row">
+				<div class="col-md-12">
+				<form method="post" id="upload_form2" enctype="multipart/form-data">					  
+					<div class="alert alert-danger print-error-msg" style="display:none">
+					<ul></ul>
+					</div>
+					<input type="hidden" name="_token" value="{{ csrf_token() }}">
+						@if ($errors->any())
+							<div class="alert alert-danger">
+								<ul>
+									@foreach ($errors->all() as $error)
+										<li>{{ $error }}</li>
+									@endforeach
+								</ul>
+							</div>
+						@endif
+					<div class="form-group">						 
+						<input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">
+						<label id="text_simponi">Nomor E-Billing akan tergenerate otomatis dari SIMPONI</label>				
+					
+					</div>
+
+					<div class="form-group">
+					<button class="btn btn-success upload-image" type="submit">Generate</button>
+					</div>
+				</form>
+				</div>
+			</div>
+
+		</div>
+		<div class="modal-footer">
+		</div>
+	</div>
+	<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+	<script>
+		$('#bayar').click(function() {
+			$('#confirm_bayar').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$('#confirm_bayar').modal('show');
+
+			$('.bayar').click(function() {
+				var url = "{{ URL('pengajuan/upd_bayar') }}";
+				var id_pengajuan = "{{@$id_pengajuan}}";
+				var lunas = 1;
+				var metode_bayar = $("#metode_bayar").val();
+
+				$.ajax({
+					data: {
+						_token: "{{ csrf_token() }}",
+						id_pengajuan: id_pengajuan,
+						lunas: lunas,
+						metode_bayar: metode_bayar,
+					},
+					url: url,
+					type: "POST",
+					success: function(response) {
+						$('#confirm_bayar').modal('hide');
+						var status = 'diterima';
+
+						$("#id_text").html('<b>Success,</b> Pembayaran untuk pengajuan no ' + id_pengajuan + ' telah ' + status);
+						$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+							$("#success-alert").alert('close');
+							location.reload();
+						});
+					},
+					error: function(XMLHttpRequest) {
+						console.log(XMLHttpRequest);
+					}
+				});
+			});
+
+		});
+
+		$('#upload2').click(function() {
+
+			$('#upload_bayar').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$('#upload_bayar').modal('show');
+			$('#upload_form').on('submit', function(event) {
+				event.preventDefault();
+				var bill = $('#no_billing').val();
+				var id_pengajuan = "{{@$id_pengajuan}}";
+				var lk = "{{ URL('DataPengajuan5/view') }}/" + id_pengajuan;
+				var file = $('#gambar2').val();
+				//alert(file);
+				if (bill == '') {
+					alert('Isi nomor Billing');
+					return false
+				}
+				if (file == '') {
+					alert('File Tidak Boleh Kosong');
+					return false
+				}
+				var dt = $("#upload_form").serialize();
+				var formData = new FormData();
+				formData.append('id_pengajuan', id_pengajuan);
+				formData.append('gambar', document.querySelector('#gambar').files[0]);
+				$.ajax({
+					url: "{{route('Upload.store')}}",
+					method: "POST",
+					data: new FormData(this),
+					dataType: 'JSON',
+					contentType: false,
+					cache: false,
+					processData: false,
+					success: function(data) {
+						window.location = lk;
+					}
+				})
+			});
+		});
+
+		$('#upload').click(function() {
+			var id_pengajuan = "{{@$id_pengajuan}}";
+			$('#no_berita_acara').val(id_pengajuan);
+			$('#uploadfrm').modal('show');
+		});
+
+		$('.del_sample').click(function() {
+			alert('Delete kode Sample');
+			return false;
+
+		});
+
+		$('#print').click(function() {
+			var akses = "{{$akses}}";
+			var id_pengajuan = "{{@$id_pengajuan}}";
+			var form = '';
+			var url = "{{ URL('form/penerimaan') }}/" + id_pengajuan;
+			//var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;
+			window.open(url, '_blank');
+		});
+
+		$('#printlhu').click(function() {
+			$('#confirm_printlhu').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$('#confirm_printlhu').modal('show');
+
+			$('.printlhu').click(function() {
+				var opsi = $('input[name="opsiLayanan"]:checked').val();
+				var kodesample = $('#kodesample').val();
+
+
+				if (opsi == 2) {
+					var id_pengajuan = "{{@$id_pengajuan}}";
+					var url = "{{ URL('frm/hasil_uji2') }}/" + id_pengajuan + "/" + kodesample;
+					window.open(url, '_blank');
+				} else {
+					var id_pengajuan = "{{@$id_pengajuan}}";
+					var url = "{{ URL('form/hasil_uji') }}/" + id_pengajuan;
+					window.open(url, '_blank');
+
+				}
+
+
+			});
+
+
+		});
+
+
+		$('#printlhu2').click(function() {
+			var akses = "{{$akses}}";
+			var id_pengajuan = "{{@$id_pengajuan}}";
+
+			var url = "{{ URL('form/hasil_uji') }}/" + id_pengajuan;
+			//var url 			= "/sippt-bppi/form/hasil_uji/"+id_pengajuan;
+			window.open(url, '_blank');
+		});
+
+
+		$("#success-alert").hide();
+		$('.btn_appr').click(function(){
+	
+			var no_billing = <?= $no_billing ?>;
+			var total_bayar = <?= $total_bayar ?>;
+			var total_e_billing = <?= $total_e_billing ?>;
+			var jenis = '<?= $jenis_billing ?>';
+			var upload = <?= $oto->upload ?>;
+			$('.next_approver_error').text('');
+			if(upload == 1){
+				if(jenis == 'simponi'){
+					if(total_bayar == total_e_billing){
+						$('#confirm_appr').modal({
+							backdrop: 'static',
+							keyboard: false
+						});
+						$('#confirm_appr').modal('show');
+					}else{
+						alert('Silahkan Generate Ulang Simponi');
+						$('#confirm_appr').modal('hide');
+						return false
+					}
+				}else if(jenis == 'manual'){
+					if(no_billing != ''){
+						$('#confirm_appr').modal({
+							backdrop: 'static',
+							keyboard: false
+						});
+						$('#confirm_appr').modal('show');
+					}else{
+						alert('Silahkan Update Billing');
+						$('#confirm_appr').modal('hide');
+						return false
+					}
+				}else{
+					if(no_billing != '' && total_bayar == total_e_billing){
+						$('#confirm_appr').modal({
+							backdrop: 'static',
+							keyboard: false
+						});
+						$('#confirm_appr').modal('show');
+					}else{
+						alert('No. Billing Belum Diisi / Total Bayar Tidak Sama ');
+						alert('Silahkan Update No. Billing atau Generate Simponi Kembali');
+						$('#confirm_appr').modal('hide');
+						return false
+					}
+				}
+			}else{
+				$('#confirm_appr').modal({
+					backdrop: 'static',
+					keyboard: false
+				});
+				$('#confirm_appr').modal('show');
+			}
+			
+		});
+
+		$('.btn_updateba').click(function() {
+			$('#btn_appr2').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			//$('.next_approver_error').text('');
+			$("#updateba").modal('show');
+		});
+		$('.btn_rej').click(function() {
+			$('#confirm_rej').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$("#confirm_rej").modal('show');
+		});
+		$('#upload2b').click(function(){
+			// alert('demo1');
+			$('#upload_bayar2').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$('#upload_bayar2').modal('show');	
+			$('#upload_form2').on('submit', function(event){
+				event.preventDefault();
+				$('.upload-image').text('Loading...');
+				$('.upload-image').attr('disabled', 'disabled');
+				var bill = $('#no_billing').val();	 
+				var id_pengajuan = "{{@$id_pengajuan}}";
+				var lk = "{{ URL('DataPengajuan5/view') }}/"+ id_pengajuan;
+				var file = $('#gambar2').val();
+				
+				var dt = $("#upload_form2").serialize();
+				var formData = new FormData();
+				formData.append('id_pengajuan',id_pengajuan);
+				formData.append('gambar', document.querySelector('#gambar').files[0]);
+
+				$.ajax({
+					url:"{{route('Upload.simponi')}}",
+					method:"POST",
+					data:new FormData(this),
+					dataType:'JSON',
+					contentType: false,
+					cache: false,
+					processData: false,
+					success:function(data)
+					{
+						window.location = lk;
+					},
+					error:function(XMLHttpRequest)
+					{
+						$('.upload-image').text('Generate');
+						$('.upload-image').attr('disabled', false);
+						alert('Gagal Generate')
+					}
+				})
+			});
+
+		});		
+		$('#upload2d').click(function(){
+			// alert('demo1');
+			$('#upload_bayar2').modal({
+				backdrop: 'static',
+				keyboard: false
+			});
+			$('#upload_bayar2').modal('show');	
+			$('#upload_form2').on('submit', function(event){
+			event.preventDefault();
+			var bill = $('#no_billing').val();	 
+			var id_pengajuan = "{{@$id_pengajuan}}";
+			var lk = "{{ URL('DataPengajuan5/view') }}/"+ id_pengajuan;
+			var file = $('#gambar2').val();
+			
+			var dt = $("#upload_form2").serialize();
+			var formData = new FormData();
+			formData.append('id_pengajuan',id_pengajuan);
+			formData.append('gambar', document.querySelector('#gambar').files[0]);
+			$.ajax({
+			url:"{{route('Cek.simponi')}}",
+			method:"POST",
+			data:new FormData(this),
+			dataType:'JSON',
+			contentType: false,
+			cache: false,
+			processData: false,
+			success:function(data)
+			{
+			window.location = lk;
+			}
+			})
+			});
+
+		});		
+		$('.yes_app').click(function() {
+			var id = <?php echo $id_pengajuan; ?>;
+			var nilai = 3;
+			var urutan = <?php echo $next_urutan; ?>;
+			var role = <?php echo $next_role; ?>;
+			var id_jenis_pengujian = <?php echo $id_jenis_pengujian; ?>;
+			var jml_approver = <?php echo $jml_approver; ?>;
+			var note = $('#note').val();
+
+			var approver = [];
+			var id_satker = <?php echo $id_satker; ?>;
+			var ada = <?= $jml_next ?>;
+			$.each($("input[name='approver[]']:checked"), function() {
+				approver.push($(this).val());
+			});
+			$('.next_approver_error').text('');
+
+			if (approver.length == 0 && ada > 0) {
+				$('.next_approver_error').text('Tidak ada approver yang dipilih');
+				return false;
+			}
+			$("#yes_app").attr("disabled", true);
+			$("#output").html('<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>');
+			var url = "{{ URL('pengajuan/upd_status') }}";
+			$.ajax({
+				data: {
+					id: id,
+					nilai: nilai,
+					urutan: urutan,
+					role: role,
+					note: note,
+					id_jenis_pengujian: id_jenis_pengujian,
+					approver: approver,
+					id_satker: id_satker,
+					jml_approver: jml_approver,
+					_token: "{{ csrf_token() }}"
+				},
+				url: url,
+				type: "POST",
+				success: function(response) {
+					$('#confirm_appr').modal('hide');
+					var status = 'approved';
+
+					$("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
+					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+						$("#success-alert").alert('close');
+						location.reload();
+						$("#yes_app").attr("disabled", false);
+					});
+				},
+				error: function(XMLHttpRequest) {
+					console.log(XMLHttpRequest);
+				}
+			});
+		});
+$('#upload2d').click(function(){
+	// alert('demo1');
+	$('#upload_bayar2').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+	$('#upload_bayar2').modal('show');	
+	$('.upload-image').text('Cek');
+	$('#text_simponi').text('Silakan Klik Tombol Cek');
+	$('#upload_form2').on('submit', function(event){
+	event.preventDefault();
+	var bill = $('#no_billing').val();	 
+	var id_pengajuan = "{{@$id_pengajuan}}";
+	var lk = "{{ URL('DataPengajuan5/view') }}/"+ id_pengajuan;
+	var file = $('#gambar2').val();
+	
+	var dt = $("#upload_form2").serialize();
+	var formData = new FormData();
+	formData.append('id_pengajuan',id_pengajuan);
+	formData.append('gambar', document.querySelector('#gambar').files[0]);
+	$.ajax({
+	url:"{{route('Cek.simponi')}}",
+	method:"POST",
+	data:new FormData(this),
+	dataType:'JSON',
+	contentType: false,
+	cache: false,
+	processData: false,
+	success:function(data)
+	{
+	// window.location = lk;
+	}
+	})
+	});
+
+});	
+		$('.yes_rej').click(function() {
+			var id = <?php echo $id_pengajuan; ?>;
+			var nilai = 2;
+			var urutan = <?php echo $next_urutan; ?>;
+			var role = <?php echo $next_role; ?>;
+			var id_jenis_pengujian = <?php echo $id_jenis_pengujian; ?>;
+			var note = $('#notes').val();
+			$("#yes_rej").attr("disabled", true);
+			var url = "{{ URL('pengajuan/upd_status') }}";
+			$.ajax({
+				data: {
+					id: id,
+					nilai: nilai,
+					urutan: urutan,
+					role: role,
+					note: note,
+					id_jenis_pengujian: id_jenis_pengujian,
+					_token: "{{ csrf_token() }}"
+				},
+				url: url,
+				type: "POST",
+				success: function(response) {
+					$('#confirm_rej').modal('hide');
+					var status = 'rejected';
+
+					$("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
+					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+						$("#success-alert").alert('close');
+						location.reload();
+						$("#yes_rej").attr("disabled", false);
+					});
+				},
+				error: function(XMLHttpRequest) {
+					console.log(XMLHttpRequest);
+				}
+			});
+		});
+	</script>
+	@endsection

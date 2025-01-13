@@ -1,0 +1,1456 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\NotificationMessage;
+use Auth;
+use Carbon\Carbon;
+use Dompdf\Options;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use PDF;
+use PhpOffice\PhpWord\TemplateProcessor;
+use Session;
+use Illuminate\Support\Str;
+
+class VerifikasiGrkController extends Controller
+{
+    //
+    public function __construct()
+    {
+        // $this->middleware('auth');
+    }
+
+    public function index()
+    {
+        $user = Auth::user();
+        $user_id = $user->id;
+        $level = Session::get('_LEVEL_NAME');
+        $role_id = Session::get('_ROLEID');
+        $akses = Session::get('_AKSES');
+
+        $jns_uji = DB::table('tbl_jns_uji')
+            ->whereNull('deleted_at')
+            ->get();
+        $satker = DB::table('tbl_satuankerja')
+            ->whereNull('deleted_at')
+            ->get();
+        $type = DB::table('tbl_jenis_pelanggan')
+            ->whereNull('deleted_at')
+            ->get();
+        $type_bayar = DB::table('tbl_type_bayar')
+            ->where('kode', 05)
+            ->whereNull('deleted_at')
+            ->get();
+
+        $select = ["tbl_kontrak.*", "tbl_satuankerja.nama_satker", "tbl_pelanggan.nama_pelanggan", "users.id", "users.email"];
+        $kontrak = DB::table('tbl_kontrak')
+            ->select($select)
+            ->where('tbl_kontrak.id_satker', $satker[0]->id_satker)
+            ->whereNull('tbl_kontrak.deleted_at')
+            ->join("tbl_satuankerja", "tbl_satuankerja.id_satker", "tbl_kontrak.id_satker")
+            ->join("users", "users.id", "tbl_kontrak.kd_lg")
+            ->join("tbl_pelanggan", "tbl_pelanggan.emails", "users.email")
+            ->get();
+
+        if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan') {
+            $pelanggan = DB::table('tbl_pelanggan')
+                ->where('emails', $user->email)
+                ->whereNull('deleted_at')
+                ->first();
+
+            return view('grk/verifikasi/verifikasi', [
+                'jns_uji' => $jns_uji,
+                'type' => $type,
+                'type_bayar' => $type_bayar,
+                'satker' => $satker,
+                'pelanggan' => $pelanggan,
+                'kontrak' => $kontrak
+            ]);
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+            $pelanggan = DB::table('tbl_pelanggan')
+                ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
+                ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->where('users.status', 1)
+                ->whereNull('tbl_pelanggan.deleted_at')
+                ->whereNull('users.deleted_at')
+                ->get();
+
+            return view('grk/verifikasi/verifikasi', [
+                'jns_uji' => $jns_uji,
+                'type' => $type,
+                'type_bayar' => $type_bayar,
+                'satker' => $satker,
+                'pelanggan' => $pelanggan,
+                'kontrak' => $kontrak
+            ]);
+        } else {
+            return abort(401);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        $akses = Session::get('_AKSES');
+        $user = Auth::user();
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+
+        $id_kontak = $request->kode_pelanggan ?? 0;
+        $id_kontrak = $request->kontrak ?? 0;
+        $kontak = !empty($request->kontak) ? ucwords($request->kontak) : '';
+        $al_kontak = $request->al_kontak ?? 0;
+        $tel_kontak = $request->tel_kontak ?? '';
+        $email = $request->email ?? '';
+        $perusahaan = !empty($request->perusahaan) ? ucwords($request->perusahaan) : '';
+        $al_prs = $request->al_prs ?? '';
+        $tel_prs = !empty($request->tel_prs) ? ucwords($request->tel_prs) : '';
+        $tgl_pengujian = !empty($request->tgl_pengujian) ? $request->tgl_pengujian : '';
+        $nama_barang = !empty($request->nama_barang) ? ucwords($request->nama_barang) : '';
+        $merek_sample = !empty($request->merek_sample) ? ucwords($request->merek_sample) : '';
+        $keterangan = $request->keterangan ?? '';
+        $uraian = $request->uraian ?? '';
+        $biaya_nama = $request->biaya_nama ?? '';
+        $alamat_biaya = $request->alamat_biaya ?? '';
+        $laporan_nama = $request->laporan_nama ?? '';
+        $tos1 = !empty($request->tos1) ? 1 : 0;
+        $bahasa = !empty($request->bahasa) ? (int) $request->bahasa : '';
+        $sisa = !empty($request->sisa) ? (int) $request->sisa : '';
+        $tos2 = !empty($request->tos2) ? 1 : 0;
+        $kode_satker = $request->satker ?? '';
+        $type_bayar = $request->type_bayar ?? '01';
+        $type = $request->type ?? '';
+        $acuan = $request->acuan ?? '';
+        $qty_pengujian = $request->qty_pengujian ?? '';
+        $periode = $request->periode ?? '';
+        $tarif_baru = $request->tarif_baru ?? '';
+        $jns_uji = $request->jns_uji ?? '';
+        $val = explode('Þ', $jns_uji);
+        $jns_uji = $val[0];
+        $kode_uji = $val[1];
+
+        $this->validate($request, [
+            'userfile.*' => 'nullable|mimes:xls,jpeg,png,jpg,pdf|max:5000'
+        ]);
+
+        $select = [DB::raw('min(urutan) as urutan')];
+        $_urutan = DB::table('tbl_approval')
+            ->select($select)
+            ->where('id_jns_uji', $jns_uji)
+            ->where('id_satker', $kode_satker)
+            ->orderBy('urutan', 'ASC')
+            ->groupBy(['id_jns_uji'])
+            ->first();
+
+        $approval = DB::table('tbl_approval')
+            ->where('id_jns_uji', $jns_uji)
+            ->where('id_satker', $kode_satker)
+            ->where('urutan', $_urutan->urutan)
+            ->whereNull('deleted_at')
+            ->get();
+
+        $jml_approver = 1;
+        $next_urutan = 1;
+        $next_role = !empty($approval->role_id) ? (int) $approval->role_id : 0;
+        $pelanggan = DB::table('tbl_pelanggan')
+            ->where('emails', $email)
+            ->first();
+        $id_kontak = $pelanggan->id_pelanggan ?? 0;
+
+        $data = [
+            'id_kontak_pengusul' => $id_kontak,
+            'nama_kontak_pengusul' => $kontak,
+            'alamat_kontak_pengusul' => $al_kontak,
+            'hp_pengusul' => $tel_kontak,
+            'email_pengusul' => $email,
+            'company_pengusul' => $perusahaan,
+            'alamat_company_pengusul' => $al_prs,
+            'phone_company_pengusul' => $tel_prs,
+            'tgl_pengujian' => $tgl_pengujian,
+            'id_jenis_pengujian' => $jns_uji,
+            'kode_uji' => $kode_uji,
+            'id_satker' => $kode_satker,
+            'sample_pengujian' => $nama_barang,
+            'merek_sample' => $merek_sample,
+            'sample_oleh' => 'Pelanggan',
+            'ket_pengujian' => 'Verifikasi TKDN',
+            'uraian_pengujian' => $uraian,
+            'company_biaya' => $biaya_nama,
+            'alamat_company_biaya' => $alamat_biaya,
+            'company_laporan' => $laporan_nama,
+            'pernyataan_perubahan' => $tos1,
+            'bahasa' => $bahasa,
+            'sisa_sample' => $sisa,
+            'next_urutan' => $next_urutan,
+            'next_role' => $next_role,
+            'type' => $type,
+            'acuan' => $acuan,
+            'periode' => $periode,
+            'qty_pengujian' => $qty_pengujian,
+            'type_bayar' => $type_bayar,
+            'jml_approver' => $jml_approver,
+            'created_at' => Carbon::now(),
+            'created_by' => $id_pelanggan,
+            'created_pic' => $user->id,
+            "id_kontrak" => $id_kontrak,
+            "tarif_baru" => $tarif_baru,
+            'status' => 1
+        ];
+
+        $savedId = 0;
+        try {
+            DB::beginTransaction();
+            $savedId = DB::table('tbl_uji_kalibrasi')->insertGetId($data);
+
+            $grkId = DB::table('tbl_grk')->insertGetId([
+                'tbl_uji_kalibrasi_id' => $savedId,
+                'submission_type' => $request->submission_type,
+                'nama_pemilik' => $request->nama_pemilik,
+                'nama_pj' => $request->nama_pj,
+                'nama_pimpinan' => $request->nama_pimpinan,
+                'jumlah_fasilitas' => $request->jumlah_fasilitas,
+                'kriteria' => $request->kriteria == 'lainnya' ? $request->kriteria_lainnya : $request->kriteria,
+                'periode' => $request->periode,
+                'jumlah_karyawan' => $request->jumlah_karyawan,
+                'deskripsi_aktivitas' => $request->deskripsi_aktivitas ?? null,
+                'bt_organisasi' => $request->bt_organisasi ?? null,
+                'bt_pelaporan' => $request->bt_pelaporan ?? null,
+                'bt_jns_invetarisasi' => $request->bt_jns_invetarisasi ?? null,
+                'bt_jns_emisi' => $request->bt_jns_emisi ?? null,
+                'metodologi_pengumpulan_data' => $request->metodologi_pengumpulan_data,
+                'tingkat_transfer_data' => $request->tingkat_transfer_data,
+                'tingkat_jaminan' => $request->tingkat_jaminan,
+                'konsultan_nama' => $request->konsultan_nama ?? null,
+                'konsultan_institusi' => $request->konsultan_institusi ?? null,
+                'pihak_eksternal' => $request->pihak_eksternal ?? null,
+                'tanggal_pengajuan' => Carbon::now(),
+                'created_at' => Carbon::now(),
+            ]);
+
+            $kategoriEmisi = $request->kategori_emisi;
+            $emisi = [];
+            foreach ($kategoriEmisi as &$value) {
+                if (isset($value['emisi'])) {
+                    $value['grk_id'] = $grkId;
+                    $value['created_at'] = Carbon::now();
+                    $emisi[] = $value;
+                }
+            }
+
+            DB::table('tbl_grk_emisi')->insert($emisi);
+
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dokumenOrganisasi = $request->dokumenOrganisasi ?? null;
+            if (!empty($dokumenOrganisasi) && !empty($savedId)) {
+                $file = $request->file('dokumenOrganisasi.file');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_organisasi',
+                    'keterangan' => @$dokumenOrganisasi['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenProbis = $request->dokumenProbis ?? null;
+            if (!empty($dokumenProbis) && !empty($savedId)) {
+                // $file = $dokumenProbis->file;
+                $file = $request->file('dokumenProbis.file');
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_probis',
+                    'keterangan' => @$dokumenProbis['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenQc = $request->dokumenQc ?? null;
+            if (!empty($dokumenQc) && !empty($savedId)) {
+                $file = $request->file('dokumenQc.file');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_qc',
+                    'keterangan' => @$dokumenQc['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenProsedur = $request->dokumenProsedur ?? null;
+            if (!empty($dokumenProsedur) && !empty($savedId)) {
+                $file = $dokumenProsedur->file;
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_prosedur',
+                    'keterangan' => @$dokumenProsedur['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenInstruksi = $request->dokumenInstruksi ?? null;
+            if (!empty($dokumenInstruksi) && !empty($savedId)) {
+                $file = $dokumenInstruksi->file;
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_instruksi',
+                    'keterangan' => @$dokumenInstruksi['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $data_history = [];
+            if ($savedId > 0) {
+                $data_history = ['id_pengajuan' => $savedId, 'status' => 1, 'created_at' => date('Y-m-d H:i:s'), 'urutan' => 0];
+                DB::table('tbl_history_pengajuan')->insert($data_history);
+            }
+
+            // //workflow inbox
+            foreach ($approval as $a) {
+                $data_inbox = [
+                    'id_pengajuan' => $savedId,
+                    'approval_by' => '',
+                    'role' => $a->role_id,
+                    'status' => $data_history['status'],
+                    'urutan' => $data['next_urutan'],
+                    'created_at' => Carbon::now()
+                ];
+
+                $inbox = DB::table('tbl_inbox')->insert($data_inbox);
+            }
+
+            DB::commit();
+            return redirect('depan');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return $th->getMessage();
+        }
+    }
+
+    public function indexValidasi()
+    {
+        $user = Auth::user();
+        $user_id = $user->id;
+        $level = Session::get('_LEVEL_NAME');
+        $role_id = Session::get('_ROLEID');
+        $akses = Session::get('_AKSES');
+
+        $jns_uji = DB::table('tbl_jns_uji')
+            ->whereNull('deleted_at')
+            ->get();
+        $satker = DB::table('tbl_satuankerja')
+            ->whereNull('deleted_at')
+            ->get();
+        $type = DB::table('tbl_jenis_pelanggan')
+            ->whereNull('deleted_at')
+            ->get();
+        $type_bayar = DB::table('tbl_type_bayar')
+            ->where('kode', 05)
+            ->whereNull('deleted_at')
+            ->get();
+
+        $select = ["tbl_kontrak.*", "tbl_satuankerja.nama_satker", "tbl_pelanggan.nama_pelanggan", "users.id", "users.email"];
+        $kontrak = DB::table('tbl_kontrak')
+            ->select($select)
+            ->where('tbl_kontrak.id_satker', $satker[0]->id_satker)
+            ->whereNull('tbl_kontrak.deleted_at')
+            ->join("tbl_satuankerja", "tbl_satuankerja.id_satker", "tbl_kontrak.id_satker")
+            ->join("users", "users.id", "tbl_kontrak.kd_lg")
+            ->join("tbl_pelanggan", "tbl_pelanggan.emails", "users.email")
+            ->get();
+
+        if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan') {
+            $pelanggan = DB::table('tbl_pelanggan')
+                ->where('emails', $user->email)
+                ->whereNull('deleted_at')
+                ->first();
+
+            return view('grk/validasi/validasi', [
+                'jns_uji' => $jns_uji,
+                'type' => $type,
+                'type_bayar' => $type_bayar,
+                'satker' => $satker,
+                'pelanggan' => $pelanggan,
+                'kontrak' => $kontrak
+            ]);
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+            $pelanggan = DB::table('tbl_pelanggan')
+                ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
+                ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->where('users.status', 1)
+                ->whereNull('tbl_pelanggan.deleted_at')
+                ->whereNull('users.deleted_at')
+                ->get();
+
+            return view('grk/validasi/validasi', [
+                'jns_uji' => $jns_uji,
+                'type' => $type,
+                'type_bayar' => $type_bayar,
+                'satker' => $satker,
+                'pelanggan' => $pelanggan,
+                'kontrak' => $kontrak
+            ]);
+        } else {
+            return abort(401);
+        }
+    }
+
+    public function storeValidasi(Request $request)
+    {
+        $akses = Session::get('_AKSES');
+        $user = Auth::user();
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+
+        $id_kontak = $request->kode_pelanggan ?? 0;
+        $id_kontrak = $request->kontrak ?? 0;
+        $kontak = !empty($request->kontak) ? ucwords($request->kontak) : '';
+        $al_kontak = $request->al_kontak ?? 0;
+        $tel_kontak = $request->tel_kontak ?? '';
+        $email = $request->email ?? '';
+        $perusahaan = !empty($request->perusahaan) ? ucwords($request->perusahaan) : '';
+        $al_prs = $request->al_prs ?? '';
+        $tel_prs = !empty($request->tel_prs) ? ucwords($request->tel_prs) : '';
+        $tgl_pengujian = !empty($request->tgl_pengujian) ? $request->tgl_pengujian : '';
+        $nama_barang = !empty($request->nama_barang) ? ucwords($request->nama_barang) : '';
+        $merek_sample = !empty($request->merek_sample) ? ucwords($request->merek_sample) : '';
+        $keterangan = $request->keterangan ?? '';
+        $uraian = $request->uraian ?? '';
+        $biaya_nama = $request->biaya_nama ?? '';
+        $alamat_biaya = $request->alamat_biaya ?? '';
+        $laporan_nama = $request->laporan_nama ?? '';
+        $tos1 = !empty($request->tos1) ? 1 : 0;
+        $bahasa = !empty($request->bahasa) ? (int) $request->bahasa : '';
+        $sisa = !empty($request->sisa) ? (int) $request->sisa : '';
+        $tos2 = !empty($request->tos2) ? 1 : 0;
+        $kode_satker = $request->satker ?? '';
+        $type_bayar = $request->type_bayar ?? '01';
+        $type = $request->type ?? '';
+        $acuan = $request->acuan ?? '';
+        $qty_pengujian = $request->qty_pengujian ?? '';
+        $periode = $request->periode ?? '';
+        $tarif_baru = $request->tarif_baru ?? '';
+        $jns_uji = $request->jns_uji ?? '';
+        $val = explode('Þ', $jns_uji);
+        $jns_uji = $val[0];
+        $kode_uji = $val[1];
+
+        $this->validate($request, [
+            'userfile.*' => 'nullable|mimes:xls,jpeg,png,jpg,pdf|max:5000'
+        ]);
+
+        $select = [DB::raw('min(urutan) as urutan')];
+        $_urutan = DB::table('tbl_approval')
+            ->select($select)
+            ->where('id_jns_uji', $jns_uji)
+            ->where('id_satker', $kode_satker)
+            ->orderBy('urutan', 'ASC')
+            ->groupBy(['id_jns_uji'])
+            ->first();
+
+        $approval = DB::table('tbl_approval')
+            ->where('id_jns_uji', $jns_uji)
+            ->where('id_satker', $kode_satker)
+            ->where('urutan', $_urutan->urutan)
+            ->whereNull('deleted_at')
+            ->get();
+
+        $jml_approver = 1;
+        $next_urutan = 1;
+        $next_role = !empty($approval->role_id) ? (int) $approval->role_id : 0;
+        $pelanggan = DB::table('tbl_pelanggan')
+            ->where('emails', $email)
+            ->first();
+        $id_kontak = $pelanggan->id_pelanggan ?? 0;
+
+        $data = [
+            'id_kontak_pengusul' => $id_kontak,
+            'nama_kontak_pengusul' => $kontak,
+            'alamat_kontak_pengusul' => $al_kontak,
+            'hp_pengusul' => $tel_kontak,
+            'email_pengusul' => $email,
+            'company_pengusul' => $perusahaan,
+            'alamat_company_pengusul' => $al_prs,
+            'phone_company_pengusul' => $tel_prs,
+            'tgl_pengujian' => $tgl_pengujian,
+            'id_jenis_pengujian' => $jns_uji,
+            'kode_uji' => $kode_uji,
+            'id_satker' => $kode_satker,
+            'sample_pengujian' => $nama_barang,
+            'merek_sample' => $merek_sample,
+            'sample_oleh' => 'Pelanggan',
+            'ket_pengujian' => 'Verifikasi TKDN',
+            'uraian_pengujian' => $uraian,
+            'company_biaya' => $biaya_nama,
+            'alamat_company_biaya' => $alamat_biaya,
+            'company_laporan' => $laporan_nama,
+            'pernyataan_perubahan' => $tos1,
+            'bahasa' => $bahasa,
+            'sisa_sample' => $sisa,
+            'next_urutan' => $next_urutan,
+            'next_role' => $next_role,
+            'type' => $type,
+            'acuan' => $acuan,
+            'periode' => $periode,
+            'qty_pengujian' => $qty_pengujian,
+            'type_bayar' => $type_bayar,
+            'jml_approver' => $jml_approver,
+            'created_at' => Carbon::now(),
+            'created_by' => $id_pelanggan,
+            'created_pic' => $user->id,
+            "id_kontrak" => $id_kontrak,
+            "tarif_baru" => $tarif_baru,
+            'status' => 1
+        ];
+
+        $savedId = 0;
+        try {
+            DB::beginTransaction();
+            $savedId = DB::table('tbl_uji_kalibrasi')->insertGetId($data);
+
+            $grkId = DB::table('tbl_grk')->insertGetId([
+                'tbl_uji_kalibrasi_id' => $savedId,
+                'submission_type' => $request->submission_type,
+                'nama_pemilik' => $request->nama_pemilik,
+                'nama_pj' => $request->nama_pj,
+                'nama_pimpinan' => $request->nama_pimpinan,
+                'jumlah_fasilitas' => $request->jumlah_fasilitas,
+                'kriteria' => $request->kriteria == 'lainnya' ? $request->kriteria_lainnya : $request->kriteria,
+                'periode' => $request->periode,
+                'jumlah_karyawan' => $request->jumlah_karyawan,
+                'deskripsi_aktivitas' => $request->deskripsi_aktivitas ?? null,
+                'bt_organisasi' => $request->bt_organisasi ?? null,
+                'bt_pelaporan' => $request->bt_pelaporan ?? null,
+                'bt_jns_invetarisasi' => $request->bt_jns_invetarisasi ?? null,
+                'bt_jns_emisi' => $request->bt_jns_emisi ?? null,
+                'metodologi_pengumpulan_data' => $request->metodologi_pengumpulan_data,
+                'tingkat_transfer_data' => $request->tingkat_transfer_data,
+                'tingkat_jaminan' => $request->tingkat_jaminan,
+                'konsultan_nama' => $request->konsultan_nama ?? null,
+                'konsultan_institusi' => $request->konsultan_institusi ?? null,
+                'pihak_eksternal' => $request->pihak_eksternal ?? null,
+                'materialitas' => !empty($request->materialitas) ? $request->materialitas : (!empty($request->materialitas_lain) ? $request->materialitas_lain : null),
+                'jumlah_emisi_serapan' => $request->jumlah_emisi_serapan ?? null,
+                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null, 
+                'sumber_grk' => $request->sumber_grk ?? null, 
+                'tanggal_pengajuan' => Carbon::now(),
+                'created_at' => Carbon::now(),
+            ]);
+
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dokumenOrganisasi = $request->dokumenOrganisasi ?? null;
+            if (!empty($dokumenOrganisasi) && !empty($savedId)) {
+                $file = $request->file('dokumenOrganisasi.file');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_organisasi',
+                    'keterangan' => @$dokumenOrganisasi['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenProbis = $request->dokumenProbis ?? null;
+            if (!empty($dokumenProbis) && !empty($savedId)) {
+                // $file = $dokumenProbis->file;
+                $file = $request->file('dokumenProbis.file');
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_probis',
+                    'keterangan' => @$dokumenProbis['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenQc = $request->dokumenQc ?? null;
+            if (!empty($dokumenQc) && !empty($savedId)) {
+                $file = $request->file('dokumenQc.file');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_qc',
+                    'keterangan' => @$dokumenQc['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenProsedur = $request->dokumenProsedur ?? null;
+            if (!empty($dokumenProsedur) && !empty($savedId)) {
+                $file = $dokumenProsedur->file;
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_prosedur',
+                    'keterangan' => @$dokumenProsedur['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenInstruksi = $request->dokumenInstruksi ?? null;
+            if (!empty($dokumenInstruksi) && !empty($savedId)) {
+                $file = $dokumenInstruksi->file;
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_instruksi',
+                    'keterangan' => @$dokumenInstruksi['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $data_history = [];
+            if ($savedId > 0) {
+                $data_history = ['id_pengajuan' => $savedId, 'status' => 1, 'created_at' => date('Y-m-d H:i:s'), 'urutan' => 0];
+                DB::table('tbl_history_pengajuan')->insert($data_history);
+            }
+
+            // //workflow inbox
+            foreach ($approval as $a) {
+                $data_inbox = [
+                    'id_pengajuan' => $savedId,
+                    'approval_by' => '',
+                    'role' => $a->role_id,
+                    'status' => $data_history['status'],
+                    'urutan' => $data['next_urutan'],
+                    'created_at' => Carbon::now()
+                ];
+
+                $inbox = DB::table('tbl_inbox')->insert($data_inbox);
+            }
+
+            DB::commit();
+            return redirect('depan');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return $th->getMessage();
+        }
+    }
+
+    public function uploadSPKSPH(Request $request, $id)
+    {
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+
+            $dokumenSPH = $request->dokumenSPH;
+            if (!empty($dokumenSPH)) {
+                $file = $request->file('dokumenSPH');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $id,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'section' => 'dokumen_sph_spk',
+                    'document_name' => 'dokumen_sph',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            $dokumenSPK = $request->dokumenSPK;
+            if (!empty($dokumenSPK)) {
+                $file = $request->file('dokumenSPK');
+                $nama_file = $file->getClientOriginalName();
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . $nama_file;
+                $file->move($destinationPath, $filename);
+                $data_file = [
+                    'grk_id' => $id,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'section' => 'dokumen_sph_spk',
+                    'document_name' => 'dokumen_spk',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
+            return response()->json(['message' => 'Upload SPH & SPK berhasil']);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => 'Upload SPH & SPK gagal'], 500);
+        }
+    }
+
+    public function updateUrutan(Request $request, $id)
+    {
+        $pengujian = DB::table('tbl_uji_kalibrasi')
+            ->where('id_pengajuan', $id)
+            ->first();
+
+        $nextApproval = DB::table('tbl_approval')
+            ->where('id_jns_uji', $pengujian->id_jenis_pengujian)
+            ->where('urutan', $request->urutan + 1)
+            ->first();
+
+        try {
+            DB::beginTransaction();
+            DB::table('tbl_inbox')
+                ->where('id_pengajuan', $id)
+                ->where('urutan', $request->urutan)
+                ->update(['status' => 3, 'approval_by' => Auth::user()->id]);
+
+            DB::table('tbl_uji_kalibrasi')
+                ->where('id_pengajuan', $id)
+                ->update(['next_urutan' => $request->urutan + 1]);
+
+            DB::table('tbl_inbox')
+                ->insert([
+                    'id_pengajuan' => $id,
+                    'urutan' => $request->urutan + 1,
+                    'approval_by' => 0,
+                    'status' => 1,
+                    'role' => $nextApproval->role_id
+                ]);
+
+            DB::commit();
+            return response()->json(['message' => 'Update Urutan berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Update Urutan gagal'], 500);
+        }
+    }
+
+    public function insertVerificator(Request $request, $id)
+    {
+        try {
+            DB::beginTransaction();
+            $lead = explode('Þ', $request->ketuaVV);
+            $members = $request->anggotaVV ?? [];
+            $id_pengajuan = $request->id_pengajuan;
+
+            $body = [];
+            for ($i = 0; $i < count($members); $i++) {
+                $member = explode('Þ', $members[$i]);
+                $body[] = [
+                    'pengajuan_id' => $id_pengajuan,
+                    'grk_id' => $id,
+                    'user_id' => $member[0],
+                    'role' => 'anggota',
+                    'created_at' => Carbon::now()
+                ];
+            }
+
+            $body[] = [
+                'pengajuan_id' => $id_pengajuan,
+                'grk_id' => $id,
+                'user_id' => $lead[0],
+                'role' => 'ketua',
+                'created_at' => Carbon::now()
+            ];
+
+            DB::table('tbl_grk_vv')
+                ->insert($body);
+            DB::commit();
+            return response()->json(['message' => 'Insert Verifikator/Validator berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Insert Verifikator/Validator gagal'], 500);
+        }
+    }
+
+    public function updateApproval(Request $request, $id)
+    {
+        try {
+            DB::table('tbl_grk_vv')
+                ->where('grk_id', $id)
+                ->where('user_id', Auth::user()->id)
+                ->update([
+                    'is_approve' => $request->is_approve
+                ]);
+
+            return response()->json(['message' => 'Update Approval berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Update Approval gagal'], 500);
+        }
+    }
+
+    public function generateSuratTugas(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')
+            ->select(
+                'tbl_grk.*',
+                'tbl_uji_kalibrasi.no_berita_acara as no_order',
+                'tbl_jns_uji.jns_pengujian as jns_uji',
+                'tbl_pelanggan.alamat',
+                'tbl_satuankerja.alamat as alamat_satker',
+                DB::raw('CURDATE() as tanggal_generate')
+            )
+            ->leftJoin('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_grk.tbl_uji_kalibrasi_id')
+            ->leftJoin('tbl_approval', function ($join) {
+                $join->on('tbl_approval.id_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+                    ->on('tbl_approval.id_satker', 'tbl_uji_kalibrasi.id_satker')
+                    ->on('tbl_approval.urutan', 'tbl_uji_kalibrasi.next_urutan');
+            })
+            ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        $grk->tanggal_generate = Carbon::now()->locale('id')->format('d/m/Y');
+        $grk->tanggal = $request->tanggal;
+        $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
+        $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
+        $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+
+        $grk_team = DB::table('tbl_grk_vv')
+            ->select('users.name as nama', 'tbl_grk_vv.role as jabatan')
+            ->leftJoin('users', 'users.id', 'tbl_grk_vv.user_id')
+            ->where('grk_id', $id)
+            ->where('is_approve', 'approve')
+            ->orderBy('role', 'DESC')
+            ->get()
+            ->map(function ($item) {
+                $item->jabatan = $item->jabatan == 'ketua' ? 'Ketua Tim' : 'Anggota Tim';
+                return $item;
+            });
+
+        $no = 1;
+        foreach ($grk_team as &$value) {
+            $value->no = $no++;
+        }
+
+        $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_Surat Tugas_' . $grk->jns_uji . '.pdf';
+        $pdf = PDF::loadView('grk/template/surat-tugas', compact('grk', 'grk_team'));
+        $pdf->save(public_path('files/' . $filename));
+
+        // save file to database
+        try {
+            DB::beginTransaction();
+            DB::table('tbl_grk_document')
+                ->insert([
+                    'grk_id' => $id,
+                    'filename' => $filename,
+                    'ext' => 'pdf',
+                    'document_name' => 'surat_tugas',
+                    'section' => 'surat_tugas',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ]);
+
+            DB::table('tbl_grk')
+                ->where('id', $id)
+                ->update([
+                    'start_date_deskreview' => Carbon::createFromFormat('d/m/Y', $request->tanggal_mulai_mandays)->format('Y-m-d'),
+                    'end_date_deskreview' => Carbon::createFromFormat('d/m/Y', $request->tanggal_selesai_mandays)->format('Y-m-d'),
+                ]);
+
+            DB::commit();
+            return response()->json(['message' => 'Generate Surat Tugas berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Generate Surat Tugas gagal'], 500);
+        }
+    }
+
+    public function uploadReqPerbaikan(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dataFile = [];
+
+            $upload = $request->upload;
+            foreach ($upload as $key => $value) {
+                if ($request->hasFile('upload.' . $key . '.file')) {
+                    $file = $request->file('upload.' . $key . '.file');
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . 'GRK' . $value['filename'] . '.' . $ext;
+                    $file->move($destinationPath, $filename);
+                    $dataFile[] = [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => $ext,
+                        'section' => 'dokumen_request_perbaikan',
+                        'document_name' => $value['filename'],
+                        'keterangan' => $value['keterangan'],
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ];
+                }
+            }
+
+            DB::beginTransaction();
+            if (!empty($request->tgl_mulai_mandays)) {
+                DB::table('tbl_grk')
+                    ->where('id', $id)
+                    ->update([
+                        'start_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_mulai_mandays)->format('Y-m-d'),
+                        'end_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_selesai_mandays)->format('Y-m-d'),
+                    ]);
+            }
+
+            DB::table('tbl_grk_document')
+                ->insert($dataFile);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+
+        return redirect('grk/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function uploadPerbaikanUser(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dataFile = [];
+
+            $upload = $request->upload;
+            foreach ($upload as $key => $value) {
+                if ($request->hasFile('upload.' . $key . '.file')) {
+                    $file = $request->file('upload.' . $key . '.file');
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . 'GRK_perbaikan_user' . $value['filename'] . '.' . $ext;;
+                    $file->move($destinationPath, $filename);
+                    $dataFile[] = [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => $ext,
+                        'section' => 'dokumen_perbaikan',
+                        'document_name' => $value['filename'],
+                        'keterangan' => $value['keterangan'],
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ];
+                }
+            }
+
+            DB::beginTransaction();
+            if (!empty($request->tgl_mulai_mandays)) {
+                DB::table('tbl_grk')
+                    ->where('id', $id)
+                    ->update([
+                        'start_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_mulai_mandays)->format('Y-m-d'),
+                        'end_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_selesai_mandays)->format('Y-m-d'),
+                    ]);
+            }
+
+            DB::table('tbl_grk_document')
+                ->insert($dataFile);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+
+        return redirect('DataPengajuan12/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function insertPeninjau(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->insert([
+                    'pengajuan_id' => $grk->tbl_uji_kalibrasi_id,
+                    'grk_id' => $id,
+                    'user_id' => $request->peninjau,
+                    'role' => 'peninjau',
+                    'created_at' => Carbon::now()
+                ]);
+            DB::commit();
+            return response()->json(['message' => 'Insert Peninjau berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Insert Peninjau gagal'], 500);
+        }
+    }
+
+    public function removePeninjau($id)
+    {
+        $pengajuan = DB::table('tbl_grk_vv')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->where('id', $id)
+                ->delete();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $pengajuan->pengajuan_id);
+    }
+
+    public function setKetuaPeninjau($id)
+    {
+        $pengajuan = DB::table('tbl_grk_vv')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->where('id', $id)
+                ->update([
+                    'role' => 'ketua peninjau'
+                ]);
+
+            DB::table('tbl_grk_vv')
+                ->where('id', '!=',  $id)
+                ->where('grk_id', $pengajuan->grk_id)
+                ->where(function ($query) {
+                    $query->where('role', 'peninjau')
+                        ->orWhere('role', 'ketua peninjau');
+                })
+                ->update([
+                    'role' => 'peninjau'
+                ]);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $pengajuan->pengajuan_id);
+    }
+
+    public function generateSuratPeninjau(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')
+            ->select(
+                'tbl_grk.*',
+                'tbl_uji_kalibrasi.no_berita_acara as no_order',
+                'tbl_jns_uji.jns_pengujian as jns_uji',
+                'tbl_pelanggan.alamat',
+                'tbl_satuankerja.alamat as alamat_satker',
+                DB::raw('CURDATE() as tanggal_generate')
+            )
+            ->leftJoin('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_grk.tbl_uji_kalibrasi_id')
+            ->leftJoin('tbl_approval', function ($join) {
+                $join->on('tbl_approval.id_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+                    ->on('tbl_approval.id_satker', 'tbl_uji_kalibrasi.id_satker')
+                    ->on('tbl_approval.urutan', 'tbl_uji_kalibrasi.next_urutan');
+            })
+            ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        $grk->tanggal_generate = Carbon::now()->locale('id')->format('d/m/Y');
+        $grk->tanggal = $request->tanggal;
+        $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
+        $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
+        $grk->bulan = Carbon::parse($datetgl)->locale('id')->monthName;
+        $grk->year = Carbon::parse($datetgl)->locale('id')->year;
+        $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+
+        $grk->manajer_lembaga = Auth::user()->name;
+
+        $peninjaus = DB::table('tbl_grk_vv')
+            ->select('tbl_grk_vv.*', 'users.name')
+            ->leftJoin('users', 'tbl_grk_vv.user_id', '=', 'users.id')
+            ->where('grk_id', $grk->id)
+            ->where(function ($query) {
+                $query->where('tbl_grk_vv.role', 'peninjau')
+                    ->orWhere('tbl_grk_vv.role', 'ketua peninjau');
+            })
+            ->orderBy('tbl_grk_vv.role', 'asc')
+            ->get()
+            ->map(function ($item) {
+                $item->jabatan = Str::title($item->jabatan);
+                return $item;
+            });;
+
+        $no = 1;
+        foreach ($peninjaus as &$value) {
+            $value->no = $no++;
+        }
+
+        $ketua_peninjau = $peninjaus->where('role', 'ketua peninjau')->first()->name;
+
+        $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_Surat Tugas Tinjauan Mandiri_' . $grk->jns_uji . '.pdf';
+        $pdf = PDF::loadView('grk/template/surat-tugas-tinjauan-mandiri', compact('grk', 'peninjaus', 'ketua_peninjau'));
+        $pdf->save(public_path('files/' . $filename));
+
+        $documentPeninjauExsisting = DB::table('tbl_grk_document')->where('grk_id', $id)
+            ->where('section', 'surat_tugas_peninjau')
+            ->where('document_name', 'surat_tugas_peninjau')
+            ->first();
+
+        if (!empty($documentPeninjauExsisting)) {
+            if (file_exists(public_path('files/' . $documentPeninjauExsisting->filename))) {
+                unlink(public_path('files/' . $documentPeninjauExsisting->filename));
+            }
+        }
+
+        // save file to database
+        try {
+            DB::beginTransaction();
+            DB::table('tbl_grk_document')
+                ->updateOrInsert(
+                    [
+                        'grk_id' => $id,
+                        'section' => 'surat_tugas_peninjau',
+                        'document_name' => 'surat_tugas_peninjau'
+                    ],
+                    [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => 'pdf',
+                        'document_name' => 'surat_tugas_peninjau',
+                        'section' => 'surat_tugas_peninjau',
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ]
+                );
+
+            DB::commit();
+            return response()->json(['message' => 'Generate Surat Tugas Peninjau berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            if (file_exists(public_path('files/' . $filename))) {
+                unlink(public_path('files/' . $filename));
+            }
+            return response()->json(['message' => 'Generate Surat Tugas Peninjau gagal'], 500);
+        }
+    }
+
+    public function uploadTinjauanMandiriDokumen(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dataFile = [];
+
+            $upload = $request->upload;
+            foreach ($upload as $key => $value) {
+                if ($request->hasFile('upload.' . $key . '.file')) {
+                    $file = $request->file('upload.' . $key . '.file');
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . 'GRK' . $value['filename'] . '.' . $ext;
+                    $file->move($destinationPath, $filename);
+                    $dataFile[] = [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => $ext,
+                        'section' => 'dokumen_tinjauan_mandiri',
+                        'document_name' => $value['filename'],
+                        'keterangan' => $value['keterangan'],
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ];
+                }
+            }
+
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_document')
+                ->insert($dataFile);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+
+        return redirect('grk/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function removeDocument($id)
+    {
+        $document = DB::table('tbl_grk_document')->where('id', $id)->first();
+        $grk = DB::table('tbl_grk')->where('id', $document->grk_id)->first();
+        try {
+            DB::beginTransaction();
+            if (file_exists(public_path('files/' . $document->filename))) {
+                unlink(public_path('files/' . $document->filename));
+            }
+
+            DB::table('tbl_grk_document')
+                ->where('id', $id)
+                ->delete();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $grk->tbl_uji_kalibrasi_id);
+    }
+
+    public function generateBaPeninjau(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')
+            ->select(
+                'tbl_grk.*',
+                'tbl_uji_kalibrasi.no_berita_acara as no_order',
+                'tbl_jns_uji.jns_pengujian as jns_uji',
+                'tbl_pelanggan.alamat',
+                'tbl_satuankerja.alamat as alamat_satker',
+                DB::raw('CURDATE() as tanggal_generate')
+            )
+            ->leftJoin('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_grk.tbl_uji_kalibrasi_id')
+            ->leftJoin('tbl_approval', function ($join) {
+                $join->on('tbl_approval.id_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+                    ->on('tbl_approval.id_satker', 'tbl_uji_kalibrasi.id_satker')
+                    ->on('tbl_approval.urutan', 'tbl_uji_kalibrasi.next_urutan');
+            })
+            ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        $grk->tanggal_generate = Carbon::now()->locale('id')->format('d/m/Y');
+        $grk->menerbitkan_ba = $request->menerbitkan_ba;
+        $grk->ba_deskripsi = $request->ba_deskripsi;
+        $grk->tanggal = $request->tanggal;
+        $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
+        $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
+        $grk->bulan = Carbon::parse($datetgl)->locale('id')->monthName;
+        $grk->tahun = Carbon::parse($datetgl)->locale('id')->year;
+        $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+
+        $grk->manajer_lembaga = Auth::user()->name;
+
+        $peninjaus = DB::table('tbl_grk_vv')
+            ->select('tbl_grk_vv.*', 'users.name')
+            ->leftJoin('users', 'tbl_grk_vv.user_id', '=', 'users.id')
+            ->where('grk_id', $grk->id)
+            ->where(function ($query) {
+                $query->where('tbl_grk_vv.role', 'peninjau')
+                    ->orWhere('tbl_grk_vv.role', 'ketua peninjau');
+            })
+            ->orderBy('tbl_grk_vv.role', 'asc')
+            ->get()
+            ->map(function ($item) {
+                $item->jabatan = Str::title($item->role);
+                return $item;
+            });;
+
+        $no = 1;
+        foreach ($peninjaus as &$value) {
+            $value->no = $no++;
+        }
+
+        $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_BA Tinjauan Mandiri_' . $grk->jns_uji . '.pdf';
+        $pdf = PDF::loadView('grk/template/ba-peninjau-mandiri', compact('grk', 'peninjaus'));
+        $pdf->save(public_path('files/' . $filename));
+
+        $documentPeninjauExsisting = DB::table('tbl_grk_document')->where('grk_id', $id)
+            ->where('section', 'ba_peninjauan_mandiri')
+            ->where('document_name', 'ba_peninjauan_mandiri')
+            ->first();
+
+        if (!empty($documentPeninjauExsisting)) {
+            if (file_exists(public_path('files/' . $documentPeninjauExsisting->filename))) {
+                unlink(public_path('files/' . $documentPeninjauExsisting->filename));
+            }
+        }
+
+        // save file to database
+        try {
+            DB::beginTransaction();
+            DB::table('tbl_grk_document')
+                ->updateOrInsert(
+                    [
+                        'grk_id' => $id,
+                        'section' => 'ba_peninjauan_mandiri',
+                        'document_name' => 'ba_peninjauan_mandiri'
+                    ],
+                    [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => 'pdf',
+                        'document_name' => 'ba_peninjauan_mandiri',
+                        'section' => 'ba_peninjauan_mandiri',
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ]
+                );
+
+            DB::commit();
+            return response()->json(['message' => 'Generate BA Peninjau berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            if (file_exists(public_path('files/' . $filename))) {
+                unlink(public_path('files/' . $filename));
+            }
+            return response()->json(['message' => 'Generate BA Peninjau gagal'], 500);
+        }
+    }
+
+    public function uploadPernyatanVV(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dataFile = [];
+
+            $upload = $request->upload;
+            foreach ($upload as $key => $value) {
+                if ($request->hasFile('upload.' . $key . '.file')) {
+                    $file = $request->file('upload.' . $key . '.file');
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . 'GRK' . 'dokumen pernyataan verifikasi_validasi' . '.' . $ext;
+                    $file->move($destinationPath, $filename);
+                    $dataFile[] = [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => $ext,
+                        'section' => 'dokumen_pernyataan_vv',
+                        'document_name' => 'dokumen pernyataan verifikasi validasi',
+                        'keterangan' => null,
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ];
+                }
+            }
+
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_document')
+                ->insert($dataFile);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+
+        return redirect('grk/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function uploadLaporanVV(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+        try {
+            // $destinationPath = 'public/files';
+            $destinationPath = 'files';
+            $dataFile = [];
+
+            $upload = $request->upload;
+            foreach ($upload as $key => $value) {
+                if ($request->hasFile('upload.' . $key . '.file')) {
+                    $file = $request->file('upload.' . $key . '.file');
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . 'GRK' . 'dokumen laporan verifikasi_validasi' . '.' . $ext;
+                    $file->move($destinationPath, $filename);
+                    $dataFile[] = [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => $ext,
+                        'section' => 'dokumen_pernyataan_vv_signed',
+                        'document_name' => 'dokumen laporan verifikasi validasi',
+                        'keterangan' => null,
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ];
+                }
+            }
+
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_document')
+                ->insert($dataFile);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+
+        return redirect('grk/view/' . $pengajuan->id_pengajuan);
+    }
+}

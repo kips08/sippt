@@ -2039,27 +2039,27 @@
 
             });
 
-            $('#tgl_mulai').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'y-m-d',
-                //format:'Y/m/d',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_mulai').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'y-m-d',
+            //     //format:'Y/m/d',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
-            $('#tgl_berakhir').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'d-m-Y',
-                //format:'Y/m/d',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_berakhir').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'d-m-Y',
+            //     //format:'Y/m/d',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
             $('.tambahlab').click(function() {
                 $('#modallab').modal({

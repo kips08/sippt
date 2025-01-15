@@ -1559,17 +1559,6 @@
                             processData: false,
                             success: function(data) {
                                 // window.location = lk;
-                                const id = "{{ $pengajuan->id_pengajuan }}"
-                                const url = `{{ URL('/grk/verifikasi/${id}/update-urutan') }}`;
-                                $.ajax({
-                                    data: {
-                                        urutan: '{{ $pengajuan->next_urutan }}',
-                                        _token: "{{ csrf_token() }}"
-                                    },
-                                    url: url,
-                                    type: "POST",
-                                    success: function(data) {}
-                                })
                                 $('#upload_bayar').modal('hide');
                                 $("#id_text").html(data.message);
                                 $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {

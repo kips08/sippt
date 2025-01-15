@@ -1485,25 +1485,25 @@
 
             $(document).ready(function() {
                 var date_now = '<?php echo date('d/m/Y'); ?>';
-                $('#tgl_mulai').datetimepicker({
-                    dayOfWeekStart: 1,
-                    changeYear: false,
-                    timepicker: false,
-                    scrollInput: false,
-                    //format:'y-m-d',
-                    lang: 'en',
-                    minDate: date_now
-                });
+                // $('#tgl_mulai').datetimepicker({
+                //     dayOfWeekStart: 1,
+                //     changeYear: false,
+                //     timepicker: false,
+                //     scrollInput: false,
+                //     //format:'y-m-d',
+                //     lang: 'en',
+                //     minDate: date_now
+                // });
 
-                $('#tgl_berakhir').datetimepicker({
-                    dayOfWeekStart: 1,
-                    changeYear: false,
-                    timepicker: false,
-                    scrollInput: false,
-                    //format:'d-m-Y',
-                    lang: 'en',
-                    minDate: date_now
-                });
+                // $('#tgl_berakhir').datetimepicker({
+                //     dayOfWeekStart: 1,
+                //     changeYear: false,
+                //     timepicker: false,
+                //     scrollInput: false,
+                //     //format:'d-m-Y',
+                //     lang: 'en',
+                //     minDate: date_now
+                // });
 
                 $('#btn_survey').click(function() {
                     //alert('isi survey');

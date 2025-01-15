@@ -503,7 +503,7 @@
                                                     <?php foreach ($files as $index => $item) : ?>
                                                     <div>
                                                         <label style="color:#3A3838; font-weight:500;">
-                                                            <a href="<?= URL::to('/public/files/' . $item->file) ?>"
+                                                            <a href="<?= URL::to('/files/' . $item->file) ?>"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i> <?= $item->file ?>
                                                             </a>
@@ -884,7 +884,7 @@
                                                                                     <td>{{ $document->label }}</td>
                                                                                     <td>{{ $document->keterangan }}</td>
                                                                                     <td>
-                                                                                        <a href="<?= URL::to('/public/files/' . $document->filename) ?>"
+                                                                                        <a href="<?= URL::to('/files/' . $document->filename) ?>"
                                                                                             target="blank">
                                                                                             <i class="fa fa-download"></i>
                                                                                             <?= $document->filename ?>
@@ -965,7 +965,7 @@
                                                                         class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ URL::to('/public/files/' . $perbaikan_document->filename) }}"
+                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
                                                                         target="blank">
                                                                         <i class="fa fa-download"></i>
                                                                         Download File
@@ -1007,7 +1007,7 @@
                                                                         class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ URL::to('/public/files/' . $perbaikan_document->filename) }}"
+                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
                                                                         target="blank">
                                                                         <i class="fa fa-download"></i>
                                                                         Download File
@@ -1221,7 +1221,7 @@
 
                                 @if ($isi_survey == 1 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                     <a class="btn btn-block btn-success"
-                                        href="<?= URL::to('/public/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
+                                        href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
                                         target="blank">
                                         <i class="fa fa-download"></i>
                                         Download Surat Pernyataan Verifikasi/Validasi
@@ -1230,7 +1230,7 @@
 
                                 @if ($isi_survey == 1 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
                                     <a class="btn btn-block btn-success"
-                                        href="<?= URL::to('/public/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
+                                        href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
                                         target="blank">
                                         <i class="fa fa-download"></i>
                                         Download Surat Laporan Verifikasi/Validasi
@@ -1297,7 +1297,7 @@
                                     }
                                     if ($file_billing) {
                                         $download = '';
-                                        $download = URL('public/BA/' . $file_billing);
+                                        $download = URL('BA/' . $file_billing);
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_billing . ' </a>';
                                         echo 'File :' . $link;
                                     } else {
@@ -1321,7 +1321,7 @@
                                         echo '<br>';
                                     }
                                     $download = '';
-                                    $download = URL('public/BB/' . $bukti_bayar2);
+                                    $download = URL('BB/' . $bukti_bayar2);
                                     $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $bukti_bayar2 . ' </a>';
                                     //$no_billing
                                     $ntpn = !is_null($pengajuan->ntpn) && !empty($pengajuan->ntpn) ? $pengajuan->ntpn : '-';
@@ -1666,7 +1666,7 @@
                     }
                     $("#yes_app").attr("disabled", true);
                     $("#output").html(
-                        '<div style="padding:10px"><img src="<?php echo URL('public/assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+                        '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
                     );
                     var url = "{{ URL('pengajuan4/upd_status') }}";
                     $.ajax({

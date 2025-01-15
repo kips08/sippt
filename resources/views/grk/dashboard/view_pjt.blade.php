@@ -444,7 +444,7 @@
                                                     <?php foreach ($files as $index => $item) : ?>
                                                     <div>
                                                         <label style="color:#3A3838; font-weight:500;">
-                                                            <a href="<?= URL::to('/public/files/' . $item->file) ?>"
+                                                            <a href="<?= URL::to('/files/' . $item->file) ?>"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i> <?= $item->file ?>
                                                             </a>
@@ -819,7 +819,7 @@
                                                                                     <td>{{ $document->label }}</td>
                                                                                     <td>{{ $document->keterangan }}</td>
                                                                                     <td>
-                                                                                        <a href="<?= URL::to('/public/files/' . $document->filename) ?>"
+                                                                                        <a href="<?= URL::to('/files/' . $document->filename) ?>"
                                                                                             target="blank">
                                                                                             <i class="fa fa-download"></i>
                                                                                             <?= $document->filename ?>
@@ -947,7 +947,7 @@
                                                                             $kriteriaNo = $h->id_param != $paramGrop ? $i : '';
                                                                     
                                                                             if (!is_null($h->file_surat_tugas)) {
-                                                                                $suratTugas_path = URL::to('/') . '/public/surat_tugas/' . $h->file_surat_tugas;
+                                                                                $suratTugas_path = URL::to('/') . '/surat_tugas/' . $h->file_surat_tugas;
                                                                                 $suratTugas = '<div class="mt-1"><a href="' . $suratTugas_path . '" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-download"></i> Surat Tugas</a></div>';
                                                                             }
                                                                     
@@ -987,13 +987,13 @@
                                                 <td width="100%" colspan="3">
                                                     @if ($pengajuan->next_urutan >= 12 && !is_null($hasil_jasa_lainnya_exist))
                                                         @if (!is_null($hasil_jasa_lainnya_exist->file_draft_hasil_konsultasi))
-                                                            <a href="{{ URL::to('/') }}/public/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_draft_hasil_konsultasi }}"
+                                                            <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_draft_hasil_konsultasi }}"
                                                                 target="_blank" class="btn btn-default">
                                                                 <i class="fa fa-download"></i> Draft Hasil Jasa Lainnya
                                                             </a>
                                                         @endif
                                                         @if (!is_null($hasil_jasa_lainnya_exist->file_berita_acara))
-                                                            <a href="{{ URL::to('/') }}/public/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_berita_acara }}"
+                                                            <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_berita_acara }}"
                                                                 target="_blank" class="btn btn-default">
                                                                 <i class="fa fa-download"></i> Berita Acara Jasa Lainnya
                                                             </a>
@@ -1002,7 +1002,7 @@
 
                                                     @if ($pengajuan->next_urutan >= 16 && !is_null($hasil_jasa_lainnya_exist->file_final_hasil_konsultasi))
                                                         @if (!is_null($hasil_jasa_lainnya_exist->file_final_hasil_konsultasi))
-                                                            <a href="{{ URL::to('/') }}/public/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_final_hasil_konsultasi }}"
+                                                            <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_final_hasil_konsultasi }}"
                                                                 target="_blank" class="btn btn-default">
                                                                 <i class="fa fa-download"></i> Laporan Akhir Jasa Lainnya
                                                             </a>
@@ -1102,7 +1102,7 @@
                                                         {{ $dokumen_spk_sph->document_name == 'dokumen_sph' ? 'SPH' : 'SPK' }}
                                                     </td>
                                                     <td width="20%">
-                                                        <a href="{{ URL::to('/public/files/' . $dokumen_spk_sph->filename) }}"
+                                                        <a href="{{ URL::to('/files/' . $dokumen_spk_sph->filename) }}"
                                                             target="_blank">
                                                             <i class="fa fa-download"></i>
                                                             {{ $dokumen_spk_sph->filename }}
@@ -1408,9 +1408,9 @@
                 </div>
             </div>
         </div>
-        <link href="{{ url('public/assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet"
+        <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet"
             type="text/css" />
-        <script src="{{ url('public/assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
+        <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
         <script>
             $('.file-input').on('change', function() {
                 const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/jpg',
@@ -1466,7 +1466,7 @@
 
             $('.show-file').on('click', function() {
                 const selectedFile = $(this).attr('id');
-                const filePath = `/public/files/${selectedFile}`;
+                const filePath = `/files/${selectedFile}`;
 
                 if (selectedFile.endsWith('.jpg') || selectedFile.endsWith('.jpeg') || selectedFile.endsWith('.png') ||
                     selectedFile.endsWith('.gif') || selectedFile.endsWith('.pdf')) {
@@ -1938,7 +1938,7 @@
                     }
                     $("#yes_app").attr("disabled", true);
                     $("#output").html(
-                        '<div style="padding:10px"><img src="<?php echo URL('public/assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+                        '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
                     );
 
                     var url = "{{ URL('pengajuan/upd_status') }}";

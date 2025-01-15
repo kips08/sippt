@@ -773,7 +773,7 @@
                                                                                     <td>{{ $document->label }}</td>
                                                                                     <td>{{ $document->keterangan }}</td>
                                                                                     <td>
-                                                                                        <a href="<?= URL::to('/public/files/' . $document->filename) ?>"
+                                                                                        <a href="<?= URL::to('/files/' . $document->filename) ?>"
                                                                                             target="blank">
                                                                                             <i class="fa fa-download"></i>
                                                                                             <?= $document->filename ?>
@@ -827,7 +827,7 @@
                                                                     class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
                                                             </td>
                                                             <td>
-                                                                <a href="{{ URL::to('/public/files/' . $perbaikan_document->filename) }}"
+                                                                <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
                                                                     target="blank">
                                                                     <i class="fa fa-download"></i>
                                                                     Download File
@@ -870,7 +870,7 @@
                                                                         class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ URL::to('/public/files/' . $perbaikan_document->filename) }}"
+                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
                                                                         target="blank">
                                                                         <i class="fa fa-download"></i>
                                                                         Download File
@@ -1053,7 +1053,7 @@
                                             <tr>
                                                 <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
                                                 <td width="20%">
-                                                    <a href="<?= URL::to('/public/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
+                                                    <a href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
                                                         target="blank">
                                                         <i class="fa fa-download"></i>
                                                         <?= $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename ?>
@@ -1201,8 +1201,8 @@
 
     </div>
     </div>
-    <link href="{{ url('public/assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
-    <script src="{{ url('public/assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
+    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+    <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
     <script>
         $(document).ready(function() {
             $('.upload-laporan-vv').on('click', function() {
@@ -1387,7 +1387,7 @@
             }
             $("#yes_app").attr("disabled", true);
             $("#output").html(
-                '<div style="padding:10px"><img src="<?php echo URL('public/assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+                '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
             );
             var url = "{{ URL('pengajuan/upd_status') }}";
 

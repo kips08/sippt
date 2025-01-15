@@ -507,7 +507,7 @@
                                                         <?php foreach ($files as $index => $item) : ?>
                                                         <div>
                                                             <label style="color:#3A3838; font-weight:500;">
-                                                                <a href="<?= URL::to('/public/files/' . $item->file) ?>"
+                                                                <a href="<?= URL::to('/files/' . $item->file) ?>"
                                                                     target="blank">
                                                                     <i class="fa fa-download"></i> <?= $item->file ?>
                                                                 </a>
@@ -922,7 +922,7 @@
                                                                                     <td>{{ $document->label }}</td>
                                                                                     <td>{{ $document->keterangan }}</td>
                                                                                     <td>
-                                                                                        <a href="<?= URL::to('/public/files/' . $document->filename) ?>"
+                                                                                        <a href="<?= URL::to('/files/' . $document->filename) ?>"
                                                                                             target="blank">
                                                                                             <i class="fa fa-download"></i>
                                                                                             <?= $document->filename ?>
@@ -961,7 +961,7 @@
                                                         </td>
                                                     @elseif($pengajuan->next_urutan >= 10 && isset($pengajuan->grk_document['surat_tugas']))
                                                         <td align="right">
-                                                            <a href="{{ URL::to('/public/files/' . $pengajuan->grk_document['surat_tugas'][0]->filename) }}"
+                                                            <a href="{{ URL::to('/files/' . $pengajuan->grk_document['surat_tugas'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 Download Surat Tugas
@@ -1031,7 +1031,7 @@
                                                             </button>
                                                         @endif
                                                         @if ($pengajuan->next_urutan >= 14 && isset($pengajuan->grk_document['surat_tugas_peninjau']))
-                                                            <a href="{{ URL::to('/public/files/' . $pengajuan->grk_document['surat_tugas_peninjau'][0]->filename) }}"
+                                                            <a href="{{ URL::to('/files/' . $pengajuan->grk_document['surat_tugas_peninjau'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 Download Surat Tugas Peninjau Mandiri
@@ -1251,7 +1251,7 @@
                                                     Dokumen Tinjauan Mandiri
                                                     <br>
                                                     @if ($pengajuan->next_urutan >= 15 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
-                                                        <a href="{{ URL::to('/public/files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
+                                                        <a href="{{ URL::to('/files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
                                                             target="blank">
                                                             <i class="fa fa-download"></i>
                                                             Download Berita Acara Peninjauan Mandiri
@@ -1287,7 +1287,7 @@
                                                     <tr>
                                                         <td
                                                             colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 2 : 1 }}">
-                                                            <a href="<?= URL::to('/public/files/' . $document->filename) ?>"
+                                                            <a href="<?= URL::to('/files/' . $document->filename) ?>"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 <?= $document->filename ?>
@@ -1414,7 +1414,7 @@
                                                 <tr>
                                                     <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
                                                     <td width="20%">
-                                                        <a href="<?= URL::to('/public/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
+                                                        <a href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
                                                             target="blank">
                                                             <i class="fa fa-download"></i>
                                                             <?= $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename ?>
@@ -1428,7 +1428,7 @@
                                                 <tr>
                                                     <td width="40%">Dokumen Laporan verifikasi/validasi</td>
                                                     <td width="20%">
-                                                        <a href="<?= URL::to('/public/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
+                                                        <a href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
                                                             target="blank">
                                                             <i class="fa fa-download"></i>
                                                             <?= $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename ?>
@@ -1872,8 +1872,8 @@
         <!-- /.modal-dialog -->
     </div>
 
-    <link href="{{ url('public/assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
-    <script src="{{ url('public/assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
+    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+    <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
     <script>
         $(document).ready(function() {
             var date_now = '<?php echo date('d/m/Y'); ?>';
@@ -2157,7 +2157,7 @@
                 var url = "{{ URL('pengajuan/inputhasil/update2') }}";
                 $("#no_app").attr("disabled", true);
                 $("#output2").html(
-                    '<div style="padding:10px"><img src="<?php echo URL('public/assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+                    '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
                 );
                 $.ajax({
                     data: {
@@ -2320,7 +2320,7 @@
                 }
                 $("#yes_app").attr("disabled", true);
                 $("#output").html(
-                    '<div style="padding:10px"><img src="<?php echo URL('public/assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+                    '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
                 );
 
                 $.ajax({

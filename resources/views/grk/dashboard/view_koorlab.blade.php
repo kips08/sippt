@@ -1948,25 +1948,25 @@
                 }
             });
 
-            $('#tgl_mulai').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'y-m-d',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_mulai').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'y-m-d',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
-            $('#tgl_berakhir').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'d-m-Y',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_berakhir').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'d-m-Y',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
             $('.btn-generate-surat-tugas').click(function() {
                 $('#modal_surat_tugas').modal('show');

@@ -172,7 +172,7 @@ Route::post('/parameteruji6/del', 'ParameterUjiController@delSelectedParam');
 Route::post('/parameteruji6/submit', 'ParameterUjiController@submitPengajuan');
 Route::post('/ParameterUji6/update', 'ParameterUjiController@updateHasilUji');
 
-//rekayasa
+//rekayasa -> teknologi proses dan mesin
 Route::get('/parameteruji7/{id}', 'ParameterUjiController@chooseParam8');
 Route::get('/parameteruji7edit/{id}', 'ParameterUjiController@chooseParam8');
 Route::post('/parameteruji7/store', 'ParameterUjiController@storeSelectedParam');

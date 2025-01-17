@@ -59,7 +59,9 @@
                                                             class="form-control" value="{{ Session::get('_KDPEL') }}"
                                                             disabled>
                                                         {{ $pelanggan->kode_pelanggan }}
-                                                        <input type="hidden" name="type" id="type" class="form-control" value="{{ $pelanggan->type }}"  required="">
+                                                        <input type="hidden" name="type" id="type"
+                                                            class="form-control" value="{{ $pelanggan->type }}"
+                                                            required="">
                                                     </td>
                                                 </tr>
 
@@ -346,7 +348,7 @@
 
                                             <tr style="vertical-align: middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Baristand Tempat Sertifikasi</label>
+                                                    <label>Baristand Tempat Verifikasi</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label>:</label></td>
                                                 <td>
@@ -920,7 +922,7 @@
                                                                     value="N2O">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi3">
-                                                                    N<sub>2<sub>O
+                                                                    N<sub>2</sub>O
                                                                 </label>
                                                             </div>
                                                         </div>
@@ -1013,9 +1015,9 @@
                                                         class="label text-danger form-text pull-right tingkat_transfer_data_error"></span>
                                                     <div class="form-group">
                                                         <div class="form-line">
-                                                            <input type="text" name="tingkat_transfer_data"
+                                                            <input type="tel" name="tingkat_transfer_data"
                                                                 id="tingkat_transfer_data" class="form-control"
-                                                                placeholder="Tingkat Transfer Data" required="">
+                                                                placeholder="Tingkat Transfer Data" required="" maxlength="2">
 
                                                         </div>
                                                     </div>
@@ -1044,15 +1046,19 @@
                                                             <input class="form-check-input" type="radio"
                                                                 name="materialitas" id="materialitas2" value="lainya">
 
+
                                                             <div class="form-inline mr-2">
-                                                                <input type="text" name="materialitas_lain"
+                                                                <label class="form-check-label" for="materialitas2">
+                                                                    ≤
+                                                                </label>
+                                                                <input type="number" name="materialitas_lain"
                                                                     id="materialitas_lain" class="form-control"
-                                                                    placeholder="Kirteria">
+                                                                    placeholder="Kriteria">
+                                                                <label class="form-check-label" for="materialitas2">
+                                                                    % (jika ditetapkan oleh program)
+                                                                </label>
                                                             </div>
 
-                                                            <label class="form-check-label" for="materialitas2">
-                                                                % (jika ditetapkan oleh program)
-                                                            </label>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -1430,8 +1436,8 @@
                                                                     <div class="form-line">
                                                                         <input type="number"
                                                                             name="kategori_emisi[6][jumlah]"
-                                                                            id="kategori_2_2_jumlah"
-                                                                            class="form-control" disabled>
+                                                                            id="kategori_2_2_jumlah" class="form-control"
+                                                                            disabled>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -2341,7 +2347,8 @@
                                                     <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenOrganisasi[file]"
-                                                            class="form-control-file file-input dokumen-organisasi" disabled></td>
+                                                            class="form-control-file file-input dokumen-organisasi"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -2401,7 +2408,8 @@
                                                     <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenProsedur[file]"
-                                                            class="form-control-file file-input dokumen-prosedur" disabled></td>
+                                                            class="form-control-file file-input dokumen-prosedur"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -2422,7 +2430,8 @@
                                                     <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenTinjauan[file]"
-                                                            class="form-control-file file-input dokumen-tinjauan" disabled></td>
+                                                            class="form-control-file file-input dokumen-tinjauan"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -2443,7 +2452,8 @@
                                                     <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenInstruksi[file]"
-                                                            class="form-control-file file-input dokumen-instruksi" disabled></td>
+                                                            class="form-control-file file-input dokumen-instruksi"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -2567,8 +2577,7 @@
     </div><!-- .card -->
 
 
-    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
 
     <script>

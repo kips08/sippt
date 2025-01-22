@@ -1151,7 +1151,8 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[0][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[0][emisi]"
                                                                             id="kategori_1_1_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1173,10 +1174,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[0][justifikasi]"
                                                                             id="kategori_1_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1191,15 +1192,14 @@
                                                                         value="1_2">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="1_2" value=""
-                                                                        id="defaultCheck1"> 1.2
-                                                                    Pembakaran
-                                                                    bergerak
+                                                                        id="defaultCheck1"> 1.2 Pembakaran bergerak
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[1][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[1][emisi]"
                                                                             id="kategori_1_2_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1222,10 +1222,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[1][justifikasi]"
                                                                             id="kategori_1_2_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1240,15 +1240,14 @@
                                                                         value="1_3">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="1_3" value=""
-                                                                        id="defaultCheck1"> 1.3
-                                                                    Proses
-                                                                    industri
+                                                                        id="defaultCheck1"> 1.3 Proses Industri
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[2][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[2][emisi]"
                                                                             id="kategori_1_3_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1271,10 +1270,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[2][justifikasi]"
                                                                             id="kategori_1_3_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1289,14 +1288,14 @@
                                                                         value="1_5">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="1_4" value=""
-                                                                        id="defaultCheck1"> 1.4
-                                                                    Fugitive
+                                                                        id="defaultCheck1"> 1.4 Fugitive
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[3][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[3][emisi]"
                                                                             id="kategori_1_4_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1319,10 +1318,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[3][justifikasi]"
                                                                             id="kategori_1_4_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1337,15 +1336,14 @@
                                                                         value="1_5">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="1_5" value=""
-                                                                        id="defaultCheck1"> 1.5
-                                                                    Penggunaan
-                                                                    lahan
+                                                                        id="defaultCheck1"> 1.5 Penggunaan lahan
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[4][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[4][emisi]"
                                                                             id="kategori_1_5_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1368,10 +1366,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[4][justifikasi]"
                                                                             id="kategori_1_5_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1379,8 +1377,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="category-header">
-                                                            <td colspan="4">Kategori 2 Emisi GRK tidak langsung dari
-                                                                energi yang diimpor</td>
+                                                            <td colspan="4">Kategori 2 Emisi GRK tidak langsung dari energi yang diimpor</td>
                                                         </tr>
                                                         <tr>
                                                             <td>
@@ -1390,16 +1387,14 @@
                                                                         value="2_1">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="2_1" value=""
-                                                                        id="defaultCheck1"> 2.1
-                                                                    Penggunaan
-                                                                    listrik dan
-                                                                    energi yang diimpor (seperti dari PLN, dll)
+                                                                        id="defaultCheck1"> 2.1 Penggunaan listrik dan energi yang diimpor (seperti dari PLN, dll)
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[5][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[5][emisi]"
                                                                             id="kategori_2_1_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1422,10 +1417,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[5][justifikasi]"
                                                                             id="kategori_2_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1440,14 +1435,14 @@
                                                                         value="2_2">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="2_2" value=""
-                                                                        id="defaultCheck1"> 2.2
-                                                                    Penggunaan energi yang diimpor selain listrik
+                                                                        id="defaultCheck1"> 2.2 Penggunaan energi yang diimpor selain listrik
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[6][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[6][emisi]"
                                                                             id="kategori_2_2_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1470,10 +1465,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[6][justifikasi]"
                                                                             id="kategori_2_2_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1481,8 +1476,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="category-header">
-                                                            <td colspan="4">Kategori 3 Emisi GRK tidak langsung dari
-                                                                transportasi</td>
+                                                            <td colspan="4">Kategori 3 Emisi GRK tidak langsung dari transportasi</td>
                                                         </tr>
                                                         <tr>
                                                             <td>
@@ -1492,15 +1486,14 @@
                                                                         value="3_1">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="3_1" value=""
-                                                                        id="defaultCheck1"> 3.1
-                                                                    Transportasi dan distribusi
-                                                                    di hulu
+                                                                        id="defaultCheck1"> 3.1 Transportasi dan distribusi di hulu
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[7][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[7][emisi]"
                                                                             id="kategori_3_1_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1523,10 +1516,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[7][justifikasi]"
                                                                             id="kategori_3_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1541,15 +1534,14 @@
                                                                         value="3_2">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="3_2" value=""
-                                                                        id="defaultCheck1"> 3.2
-                                                                    Transportasi dan distribusi
-                                                                    di hilir
+                                                                        id="defaultCheck1"> 3.2 Transportasi dan distribusi di hilir
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[8][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[8][emisi]"
                                                                             id="kategori_3_2_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1572,10 +1564,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[8][justifikasi]"
                                                                             id="kategori_3_2_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1590,15 +1582,14 @@
                                                                         value="3_3">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="3_3" value=""
-                                                                        id="defaultCheck1"> 3.3
-                                                                    Transportasi perjalanan
-                                                                    karyawan
+                                                                        id="defaultCheck1"> 3.3 Transportasi perjalanan karyawan
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr" name="kategori_emisi[9][emisi]"
+                                                                        <input type="text"
+                                                                            name="kategori_emisi[9][emisi]"
                                                                             id="kategori_3_3_emisi" class="form-control"
                                                                             disabled>
                                                                         <span class="error-feedback"></span>
@@ -1621,10 +1612,10 @@
                                                             <td>
                                                                 <div class="form-group">
                                                                     <div class="form-line">
-                                                                        <input type=textr"
+                                                                        <input type="text"
                                                                             name="kategori_emisi[9][justifikasi]"
                                                                             id="kategori_3_3_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1639,9 +1630,7 @@
                                                                         value="3_4">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="3_4" value=""
-                                                                        id="defaultCheck1"> 3.4
-                                                                    Transportasi klien dan
-                                                                    pengunjung
+                                                                        id="defaultCheck1"> 3.4 Transportasi klien dan pengunjung
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1674,7 +1663,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[10][justifikasi]"
                                                                             id="kategori_3_4_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1689,9 +1678,7 @@
                                                                         value="3_5">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="3_5" value=""
-                                                                        id="defaultCheck1"> 3.5
-                                                                    Transportasi perjalanan
-                                                                    bisnis
+                                                                        id="defaultCheck1"> 3.5 Transportasi perjalanan bisnis
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1724,7 +1711,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[11][justifikasi]"
                                                                             id="kategori_3_5_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1732,9 +1719,9 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="category-header">
-                                                            <td colspan="4">Kategori 4 Emisi GRK tidak langsung
-                                                                dari
-                                                                produk yang digunakan oleh organisasi</td>
+                                                            <td colspan="4">
+                                                                Kategori 4 Emisi GRK tidak langsung dari produk yang digunakan oleh organisasi
+                                                            </td>
                                                         </tr>
                                                         <tr>
                                                             <td>
@@ -1744,9 +1731,7 @@
                                                                         value="4_1">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="4_1" value=""
-                                                                        id="defaultCheck1"> 4.1
-                                                                    Pengadaan
-                                                                    barang produksi
+                                                                        id="defaultCheck1"> 4.1 Pengadaan barang produksi
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1779,7 +1764,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[12][justifikasi]"
                                                                             id="kategori_4_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1794,8 +1779,7 @@
                                                                         value="4_2">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="4_2" value=""
-                                                                        id="defaultCheck1"> 4.2
-                                                                    Pengadaan barang modal
+                                                                        id="defaultCheck1"> 4.2 Pengadaan barang modal
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1828,7 +1812,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[13][justifikasi]"
                                                                             id="kategori_4_2_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1843,8 +1827,7 @@
                                                                         value="4_3">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="4_3" value=""
-                                                                        id="defaultCheck1"> 4.3
-                                                                    Pemusnahan limbah padat dan cair
+                                                                        id="defaultCheck1"> 4.3 Pemusnahan limbah padat dan cair
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1877,7 +1860,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[14][justifikasi]"
                                                                             id="kategori_4_3_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1892,8 +1875,7 @@
                                                                         value="4_4">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="4_4" value=""
-                                                                        id="defaultCheck1"> 4.4
-                                                                    Penggunaan aset-aset
+                                                                        id="defaultCheck1"> 4.4 Penggunaan aset-aset
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1926,7 +1908,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[15][justifikasi]"
                                                                             id="kategori_4_4_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1941,8 +1923,7 @@
                                                                         value="4_5">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="4_5" value=""
-                                                                        id="defaultCheck1"> 4.5
-                                                                    Penggunaan jasa lainnya
+                                                                        id="defaultCheck1"> 4.5 Penggunaan jasa lainnya
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -1975,7 +1956,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[16][justifikasi]"
                                                                             id="kategori_4_5_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -1984,8 +1965,7 @@
                                                         </tr>
                                                         <tr class="category-header">
                                                             <td colspan="4">
-                                                                Kategori 5 Emisi GRK tidak langsung yang terkait dengan
-                                                                penggunaan produk organisasi
+                                                                Kategori 5 Emisi GRK tidak langsung yang terkait dengan penggunaan produk organisasi
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -1996,8 +1976,7 @@
                                                                         value="5_1">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="5_1" value=""
-                                                                        id="defaultCheck1"> 5.1
-                                                                    Penggunaan produk
+                                                                        id="defaultCheck1"> 5.1 Penggunaan produk
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -2030,7 +2009,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[17][justifikasi]"
                                                                             id="kategori_5_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -2046,8 +2025,7 @@
                                                                         value="5_2">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="5_2" value=""
-                                                                        id="defaultCheck1"> 5.2 Aset
-                                                                    sewaan
+                                                                        id="defaultCheck1"> 5.2 Aset sewaan
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -2080,7 +2058,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[18][justifikasi]"
                                                                             id="kategori_5_2_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -2096,8 +2074,7 @@
                                                                         value="5_3">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="5_3" value=""
-                                                                        id="defaultCheck1"> 5.3
-                                                                    Produk fase masa akhir
+                                                                        id="defaultCheck1"> 5.3 Produk fase masa akhir
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -2130,7 +2107,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[19][justifikasi]"
                                                                             id="kategori_5_3_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -2146,8 +2123,7 @@
                                                                         value="5_4">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="5_4" value=""
-                                                                        id="defaultCheck1"> 5.4
-                                                                    Investasi perusahaan
+                                                                        id="defaultCheck1"> 5.4 Investasi perusahaan
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -2180,7 +2156,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[20][justifikasi]"
                                                                             id="kategori_5_4_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -2200,8 +2176,7 @@
                                                                         value="6_1">
                                                                     <input class="form-check-input kategori-emisi"
                                                                         type="checkbox" id="6_1" value=""
-                                                                        id="defaultCheck1"> 6.1
-                                                                    Lainnya.....
+                                                                        id="defaultCheck1"> 6.1 Lainnya.....
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -2234,7 +2209,7 @@
                                                                         <input type="text"
                                                                             name="kategori_emisi[21][justifikasi]"
                                                                             id="kategori_6_1_justifikasi"
-                                                                            class="form-control" disabled>
+                                                                            class="form-control" required>
                                                                         <span class="error-feedback"></span>
 
                                                                     </div>
@@ -3170,22 +3145,22 @@
                     const formId = $(this).attr('id');
                     $(`#kategori_${formId}_emisi`).removeAttr('disabled')
                     $(`#kategori_${formId}_jumlah`).removeAttr('disabled')
-                    $(`#kategori_${formId}_justifikasi`).removeAttr('disabled')
+                    $(`#kategori_${formId}_justifikasi`).removeAttr('required')
                     $(`#kategori_${formId}_emisi`).prop('required', true)
                     $(`#kategori_${formId}_jumlah`).prop('required', true)
-                    $(`#kategori_${formId}_justifikasi`).prop('required', true)
+                    $(`#kategori_${formId}_justifikasi`).attr('disabled', true)
+                    $(`#kategori_${formId}_justifikasi`).val(null)
 
                 } else {
                     const formId = $(this).attr('id');
                     $(`#kategori_${formId}_emisi`).removeProp('required')
                     $(`#kategori_${formId}_jumlah`).removeProp('required')
-                    $(`#kategori_${formId}_justifikasi`).removeProp('required')
+                    $(`#kategori_${formId}_justifikasi`).removeAttr('disabled')
                     $(`#kategori_${formId}_emisi`).attr('disabled', true)
                     $(`#kategori_${formId}_jumlah`).attr('disabled', true)
-                    $(`#kategori_${formId}_justifikasi`).attr('disabled', true)
+                    $(`#kategori_${formId}_justifikasi`).prop('required', true)
                     $(`#kategori_${formId}_emisi`).val(null)
                     $(`#kategori_${formId}_jumlah`).val(null)
-                    $(`#kategori_${formId}_justifikasi`).val(null)
                 }
 
             })

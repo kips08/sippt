@@ -233,6 +233,14 @@ class VerifikasiGrkController extends Controller
                 if (isset($value['emisi'])) {
                     $value['grk_id'] = $grkId;
                     $value['created_at'] = Carbon::now();
+                    $value['justifikasi'] = null;
+                    $emisi[] = $value;
+                } else {
+                    $value['grk_id'] = $grkId;
+                    $value['created_at'] = Carbon::now();
+                    $value['emisi'] = '-';
+                    $value['jumlah'] = '-';
+                    $value['justifikasi'] = $value['justifikasi'];
                     $emisi[] = $value;
                 }
             }

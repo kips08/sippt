@@ -1017,6 +1017,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');
 	Route::get('/grk/validasi', 'VerifikasiGrkController@indexValidasi');
 	Route::post('/grk/validasi', 'VerifikasiGrkController@storeValidasi');
+	Route::get('grk/verifikasi/{id}/export', 'VerifikasiGrkController@exportVerifikasiForm');
 	
 	Route::post('/grk/upd-status', 'GrkController@upd_status');
 	Route::get('grk/view/{id}', 'GrkController@view');

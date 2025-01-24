@@ -52,14 +52,6 @@
             vertical-align: top;
         }
 
-        .section table td:first-child {
-            width: 30%;
-        }
-
-        .section table td:nth-child(2) {
-            width: 5%;
-        }
-
         .section table td input[type="text"] {
             width: 100%;
             padding: 5px;
@@ -80,9 +72,9 @@
 <body>
     <div class="container">
         <div class="header">
-            <img alt="Logo Lembaga Validasi Verifikasi BBKBP" height="100"
+            {{-- <img alt="Logo Lembaga Validasi Verifikasi BBKBP" height="100"
                 src="https://storage.googleapis.com/a1aa/image/RYG3uSJfUDVOXyO5LtbKdpGbhit6KcYKRPyxfWAj1hiWw3HUA.jpg"
-                width="100" />
+                width="100" /> --}}
             <h1>
                 FORMULIR PERMOHONAN VERIFIKASI GAS RUMAH KACA
             </h1>
@@ -363,8 +355,10 @@
                                         <tr>
                                             <td style="border: 1px solid black; width: 30%;">{{ $emisi->kategori }}
                                             </td>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->emisi }}</td>
-                                            <td style="border: 1px solid black; width: 10%;">{{ $emisi->jumlah }}</td>
+                                            <td style="border: 1px solid black; width: 30%; text-align: center;">
+                                                {{ $emisi->emisi }}</td>
+                                            <td style="border: 1px solid black; width: 10%; text-align: center;">
+                                                {{ $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%;">{{ $emisi->justifikasi }}
                                             </td>
                                         </tr>
@@ -372,8 +366,10 @@
                                         <tr>
                                             <td style="border: 1px solid black; width: 30%;">{{ $emisi->kategori }}
                                             </td>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->emisi }}</td>
-                                            <td style="border: 1px solid black; width: 10%;">{{ $emisi->jumlah }}</td>
+                                            <td style="border: 1px solid black; width: 30%; text-align: center;">
+                                                {{ $emisi->emisi }}</td>
+                                            <td style="border: 1px solid black; width: 10%; text-align: center;">
+                                                {{ $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%;">{{ $emisi->justifikasi }}
                                             </td>
                                         </tr>
@@ -405,10 +401,10 @@
                         <td style="border-bottom: 1px solid black;">Tidak Ada</td>
                     </tr>
                     <tr style="margin-bottom: 20px;">
-                        <td style="border-bottom: 1px solid black;"></td>
+                        <td style="border-bottom: 1px solid black;"><br></td>
                     </tr>
                     <tr style="margin-bottom: 20px;">
-                        <td style="border-bottom: 1px solid black;"></td>
+                        <td style="border-bottom: 1px solid black;"><br></td>
                     </tr>
                 @endif
                 <tr>
@@ -417,19 +413,88 @@
                 </tr>
                 @if (!empty($verifikasi->pihak_eksternal))
                     <tr>
-                        <td style="border-bottom: 1px solid black;">{{ $verifikasi->Pihak Eksternal }}</td>
+                        <td style="border-bottom: 1px solid black;">{{ $verifikasi->pihak_eksternal }}</td>
                     </tr>
                 @else
                     <tr style="margin-bottom: 20px;">
                         <td style="border-bottom: 1px solid black;">Tidak Ada</td>
                     </tr>
                     <tr style="margin-bottom: 20px;">
-                        <td style="border-bottom: 1px solid black;"></td>
+                        <td style="border-bottom: 1px solid black;"><br></td>
                     </tr>
                     <tr style="margin-bottom: 20px;">
-                        <td style="border-bottom: 1px solid black;"></td>
+                        <td style="border-bottom: 1px solid black;"><br></td>
                     </tr>
                 @endif
+            </table>
+        </div>
+        <div class="section">
+            <h2>
+                IV. INFORMASI KETERSEDIAAN DOKUMEN
+            </h2>
+            <table>
+                <tr>
+                    <td style="text-align: center; border: 1px solid black; align-content: center; width: 10%"
+                        rowspan="2">
+                        No
+                    </td>
+                    <td style="text-align: center; border: 1px solid black; align-content: center" rowspan="2">
+                        Dokumen
+                    </td>
+                    <td style="text-align: center; border: 1px solid black; align-content: center" colspan="2">
+                        Ketersediaan
+                    </td>
+                    <td style="text-align: center; border: 1px solid black; align-content: center" rowspan="2">
+                        Keterangan (Judul dokumen, revisi, nomor dokumen, dll)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; border: 1px solid black; align-content: center;">
+                        Ada
+                    </td>
+                    <td style="text-align: center; border: 1px solid black; align-content: center;">
+                        Tidak Ada
+                    </td>
+                </tr>
+                @if (!empty($verifikasi->documents))
+                    @foreach ($verifikasi->documents['ketersediaan'] as $document)
+                        <tr>
+                            <td style="border: 1px solid black; align-content: center; text-align: center;">
+                                {{ $loop->iteration }}.</td>
+                            <td style="border: 1px solid black; align-content: center">{{ $document->label }}</td>
+                            <td style="border: 1px solid black; align-content: center; text-align: center;">
+                                <input type="checkbox" {{ !empty($document->filename) ? 'checked' : '' }} disabled />
+                            </td>
+                            <td style="border: 1px solid black; align-content: center; text-align: center;">
+                                <input type="checkbox" {{ empty($document->filename) ? 'checked' : '' }} disabled />
+                            </td>
+                            <td style="border: 1px solid black; align-content: center">{{ $document->keterangan }}</td>
+                        </tr>
+                    @endforeach
+                @endif
+            </table>
+
+            <p>
+                Kami yang bertanda tangan di bawah ini menyatakan bahwa semua data dan informasi dalam formulir
+                permohonan ini telah dimuat secara lengkap dan bertanggung jawab penuh atas kebenaran data dan informasi
+                yang diberikan.
+            </p>
+        </div>
+        <div class="footer">
+            <table>
+                <tr>
+                    <td style="width: 75%"></td>
+                    <td>
+                        _______, {{$verifikasi->tanggal_pengajuan}}
+                        <br>
+                        <p style="text-align: center">Pemohon</p>
+                        <p style="text-align: center">{{$verifikasi->nama_pelanggan}}</p>
+                        <br>
+                        <br>
+                        <br>
+                        <p style="text-align: center">...............................</p>
+                    </td>
+                </tr>
             </table>
         </div>
 </body>

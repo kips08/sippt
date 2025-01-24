@@ -328,7 +328,17 @@
                             <form name="frm_cat" id="frm_cat" method="post" class="form-horizontal"
                                 enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
                                 <tr class="header_kolom">
-                                    <th style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
+                                    <th style="vertical-align: middle; text-align:center">
+                                        <div class="d-flex">
+                                            <p>RINGKASAN ORDER</p>
+                                            <a class="btn btn-block btn-success"
+                                                href="<?= URL::to('grk/verifikasi/'. $pengajuan->grk->id .'/export') ?>"
+                                                target="blank">
+                                                <i class="fa fa-download"></i>
+                                                Export Form
+                                            </a>
+                                        </div>
+                                    </th>
                                 </tr>
                                 <tr>
                                     <td>

@@ -1600,9 +1600,36 @@ class VerifikasiGrkController extends Controller
             '6_1' => '6.1 Lainnya.....',
         ];
 
+        $DOCUMENT_NAME = [
+            'dokumen_organisasi' => 'Struktur organisasi manajemen mutu data-informasi GRK',
+            'dokumen_probis' => 'Proses bisnis perusahaan',
+            'dokumen_qc' => 'Prosedur manajemen mutu data informasi GRK (QA/QC)',
+            'dokumen_prosedur' => 'Prosedur pengelolaan rekaman',
+            'dokumen_tinjauan' => 'Prosedur tinjauan dan perhitungan ulang tahun dasar',
+            'dokumen_instruksi' => 'Instruksi Kerja/Prosedur/Kriteria/Proses pengecualian emisi tidak langsung (Kategori 3, 4, dan 5)',
+        ];
+
+        $grk_documents = DB::table('tbl_grk_document')
+            ->select('tbl_grk_document.*', 'users.name as uploaded_by')
+            ->leftJoin('users', 'users.id', 'tbl_grk_document.user_id')
+            ->where('grk_id', $id)
+            ->where('section', 'ketersediaan')
+            ->get()
+            ->map(function ($item) use ($DOCUMENT_NAME) {
+                $item->label = $DOCUMENT_NAME[$item->document_name];
+                return $item;
+            })
+            ->groupBy('section');
+
         $verifikasi = DB::table('tbl_grk')
             ->where('id', $id)
             ->firstOrFail();
+
+        $tbl_uji = DB::table('tbl_uji_kalibrasi')
+            ->select('tbl_pelanggan.nama_pelanggan')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->where('id_pengajuan', $verifikasi->tbl_uji_kalibrasi_id)
+            ->first();
 
         $emisi = DB::table('tbl_grk_emisi')
             ->where('grk_id', $id)
@@ -1613,8 +1640,13 @@ class VerifikasiGrkController extends Controller
             });
 
         $jns_emisi = explode(', ', $verifikasi->bt_jns_emisi);
+        $tgl_pengujian =  Carbon::parse($verifikasi->tanggal_pengajuan)->locale('id');
         $verifikasi->bt_jns_emisi = $jns_emisi;
         $verifikasi->emisi = $emisi;
-        return view('grk/template/export-form-verifikasi', compact('verifikasi'));
+        $verifikasi->documents = $grk_documents;
+        $verifikasi->tanggal_pengajuan = $tgl_pengujian->day . ' ' . $tgl_pengujian->monthName . ' ' . $tgl_pengujian->year;
+        $verifikasi->nama_pelanggan = $tbl_uji->nama_pelanggan;
+        $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
+        return $pdf->stream();
     }
 }

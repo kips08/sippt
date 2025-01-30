@@ -795,8 +795,7 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="25%" align="right" class="form-control-label">
-                                                        <label>Jenis
-                                                            GRK</label>
+                                                        <label>Jenis Layanan VV GRK</label>
                                                     </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td class="form-control-label">

@@ -376,7 +376,7 @@
                                 <th style="vertical-align: middle; text-align:center">
                                     <div class="d-flex justify-content-between">
                                         <p>RINGKASAN ORDER</p>
-                                        <a class="btn btn-block btn-success"
+                                        <a class="btn btn-success"
                                             href="<?= URL::to('grk/verifikasi/'. $pengajuan->grk->id .'/export') ?>"
                                             target="blank">
                                             <i class="fa fa-download"></i>
@@ -502,8 +502,7 @@
                                         </tr>
 
                                         <tr style="vertical-align:middle;">
-                                            <td width="25%" align="right" class="form-control-label"><label>Jenis
-                                                    GRK</label> </td>
+                                            <td width="25%" align="right" class="form-control-label"><label>Jenis Layanan VV GRK</label></td>
                                             <td width="2%" class="form-control-label"><label> :</label></td>
                                             <td class="form-control-label">
                                                 <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>

@@ -1626,7 +1626,7 @@ class VerifikasiGrkController extends Controller
             ->firstOrFail();
 
         $tbl_uji = DB::table('tbl_uji_kalibrasi')
-            ->select('tbl_pelanggan.nama_pelanggan')
+            ->select('tbl_pelanggan.nama_pelanggan', 'tbl_pelanggan.alamat as alamat_pelanggan')
             ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
             ->where('id_pengajuan', $verifikasi->tbl_uji_kalibrasi_id)
             ->first();
@@ -1646,6 +1646,7 @@ class VerifikasiGrkController extends Controller
         $verifikasi->documents = $grk_documents;
         $verifikasi->tanggal_pengajuan = $tgl_pengujian->day . ' ' . $tgl_pengujian->monthName . ' ' . $tgl_pengujian->year;
         $verifikasi->nama_pelanggan = $tbl_uji->nama_pelanggan;
+        $verifikasi->alamat_pelanggan = $tbl_uji->alamat_pelanggan;
         $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
         return $pdf->stream();
     }

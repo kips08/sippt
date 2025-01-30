@@ -6,6 +6,20 @@
     </title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
     <style>
+        @page {
+            margin-top: 50px;
+        }
+
+        #header {
+            position: fixed;
+            top: -50px;
+            left: 0px;
+            right: 0px;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -92,7 +106,7 @@
                         :
                     </td>
                     <td>
-                        {{ $verifikasi->nama_pemilik }}
+                        {{ $verifikasi->nama_pelanggan }}
                     </td>
                 </tr>
                 <tr>
@@ -103,7 +117,7 @@
                         :
                     </td>
                     <td>
-                        <input type="text" />
+                        {{ $verifikasi->alamat_pelanggan }}
                     </td>
                 </tr>
                 <tr>
@@ -322,19 +336,19 @@
                         </p>
 
                         <table style="border: 1px solid black;">
-                            <thead>
+                            <thead id="header">
                                 <tr>
-                                    <th style="border: 1px solid black;">Kategori dan Sub Kategori</th>
-                                    <th style="border: 1px solid black;">Sumber Emisi/Serapan</th>
-                                    <th style="border: 1px solid black;">Jumlah Emisi/Serapan*(ton CO<sub>2</sub>e)</th>
-                                    <th style="border: 1px solid black;">Justifikasi</th>
+                                    <th style="border: 1px solid black; font-size: 10px;">Kategori dan Sub Kategori</th>
+                                    <th style="border: 1px solid black; font-size: 10px;">Sumber Emisi/Serapan</th>
+                                    <th style="border: 1px solid black; font-size: 10px;">Jumlah Emisi/Serapan*(ton CO<sub>2</sub>e)</th>
+                                    <th style="border: 1px solid black; font-size: 10px;">Justifikasi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($verifikasi->emisi as $emisi)
                                     @if (in_array($emisi->code, ['1_1', '2_1', '3_1', '4_1', '5_1', '6_1']))
                                         <tr>
-                                            <td colspan="4" style="border: 1px solid black; ">
+                                            <td colspan="4" style="border: 1px solid black; font-size: 10px;">
                                                 @if ($emisi->code == '1_1')
                                                     <b>Kategori 1 Emisi dan Serapan GRK langsung</b>
                                                 @elseif ($emisi->code == '2_1')
@@ -353,24 +367,24 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->kategori }}
+                                            <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->kategori }}
                                             </td>
-                                            <td style="border: 1px solid black; width: 30%; text-align: center;">
+                                            <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
-                                            <td style="border: 1px solid black; width: 10%; text-align: center;">
+                                            <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->jumlah }}</td>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->justifikasi }}
+                                            <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>
                                     @else
                                         <tr>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->kategori }}
+                                            <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->kategori }}
                                             </td>
-                                            <td style="border: 1px solid black; width: 30%; text-align: center;">
+                                            <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
-                                            <td style="border: 1px solid black; width: 10%; text-align: center;">
+                                            <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->jumlah }}</td>
-                                            <td style="border: 1px solid black; width: 30%;">{{ $emisi->justifikasi }}
+                                            <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>
                                     @endif
@@ -480,22 +494,15 @@
                 yang diberikan.
             </p>
         </div>
-        <div class="footer">
-            <table>
-                <tr>
-                    <td style="width: 75%"></td>
-                    <td>
-                        _______, {{$verifikasi->tanggal_pengajuan}}
-                        <br>
-                        <p style="text-align: center">Pemohon</p>
-                        <p style="text-align: center">{{$verifikasi->nama_pelanggan}}</p>
-                        <br>
-                        <br>
-                        <br>
-                        <p style="text-align: center">...............................</p>
-                    </td>
-                </tr>
-            </table>
+        <div style="float: right;">
+            _______, {{ $verifikasi->tanggal_pengajuan }}
+            <br>
+            <p style="text-align: center">Pemohon</p>
+            <p style="text-align: center">{{ $verifikasi->nama_pelanggan }}</p>
+            <br>
+            <br>
+            <br>
+            <p style="text-align: center">...............................</p>
         </div>
 </body>
 

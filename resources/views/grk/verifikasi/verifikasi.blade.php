@@ -952,7 +952,7 @@
                                                             <div class="form-inline">
                                                                 <input class="form-check-input" type="checkbox"
                                                                     name="bt_jns_emisi[]" id="bt_jns_emisi4"
-                                                                    value="HFCs">
+                                                                    value="HFCS">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi4">
                                                                     HFC<sub>s<sub>
@@ -961,7 +961,7 @@
                                                             <div class="form-inline">
                                                                 <input class="form-check-input" type="checkbox"
                                                                     name="bt_jns_emisi[]" id="bt_jns_emisi5"
-                                                                    value="PFCs">
+                                                                    value="PFCS">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi5">
                                                                     PFC<sub>s<sub>

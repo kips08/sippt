@@ -479,7 +479,7 @@
                             if ($next_approver->count() > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
@@ -635,7 +635,17 @@
 
 
                                     <tr class="header_kolom">
-                                        <th style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
+                                        <th style="vertical-align: middle; text-align:center">
+                                            <div class="d-flex">
+                                                <p>RINGKASAN ORDER</p>
+                                                <a class="btn btn-block btn-success"
+                                                    href="<?= URL::to('grk/verifikasi/'. $pengajuan->grk->id .'/export') ?>"
+                                                    target="blank">
+                                                    <i class="fa fa-download"></i>
+                                                    Export Form
+                                                </a>
+                                            </div>
+                                        </th>
                                     </tr>
                                     <tr>
 

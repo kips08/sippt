@@ -301,7 +301,7 @@
 
                             <tr class="header_kolom">
                                 <th style="vertical-align: middle; text-align:center">
-                                    <div class="d-flex">
+                                    <div class="d-flex justify-content-between">
                                         <p>RINGKASAN ORDER</p>
                                         <a class="btn btn-block btn-success"
                                             href="<?= URL::to('grk/verifikasi/'. $pengajuan->grk->id .'/export') ?>"
@@ -560,7 +560,7 @@
                                                                             :</label></td>
                                                                     <td class="form-control-label">
                                                                         <label
-                                                                            style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->periode ?? '-' }}</label>
+                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
                                                                     </td>
                                                                 </tr>
                                                                 <tr style="vertical-align:middle;">

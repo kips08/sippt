@@ -189,7 +189,7 @@ class GrkController extends Controller
         $stat = $next_approver2->first();
 
         if ($pengajuan->kode_uji == 18) {
-            if ($obj->urutan == 6 || $obj->urutan == 12 || $obj->urutan == 19) {
+            if ($obj->urutan == 6 || $obj->urutan == 13 || $obj->urutan == 20) {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)
@@ -322,7 +322,6 @@ class GrkController extends Controller
             ->where('id_uji', $id_pengajuan)
             ->first();
         // END ## Hasil Konsultasi  
-
         //untuk blade 
         if (Session::get('_AKSES') == 'analis') {
 

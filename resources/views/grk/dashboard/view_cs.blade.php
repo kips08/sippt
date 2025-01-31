@@ -1638,17 +1638,6 @@
                                                         </td>
                                                     </tr>
                                                     <tr>
-                                                        <td width="40%">SPK</td>
-                                                        <td width="20%"><input type="file"
-                                                                accept="application/pdf,image/*" name="dokumenSPK"
-                                                                class="form-control-file file-input dokumen-spk"
-                                                                id="dokumen-spk" required>
-                                                            <div class="invalid-feedback" style="color: red;">Harap isi
-                                                                file SPK
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
                                                         <td></td>
                                                         <td><button type="button"
                                                                 class="btn btn-primary upload-sph">Upload</button></td>

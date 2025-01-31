@@ -153,7 +153,7 @@
                                     $hidden = '';
                                     $checked = '';
                                     if ($next_approver->count() > 1) {
-                                        if ($pengajuan->next_urutan == 10) {
+                                        if ($pengajuan->next_urutan == 12) {
                                             $approversGrk = collect($pengajuan->grk_approval)
                                                 ->pluck('user_id')
                                                 ->toArray();
@@ -164,7 +164,7 @@
                                                 $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                                 echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                             }
-                                        } elseif ($pengajuan->next_urutan == 14) {
+                                        } elseif ($pengajuan->next_urutan == 15) {
                                             $approverPeninjau = collect($pengajuan->grk_peninjau)
                                                 ->pluck('user_id')
                                                 ->toArray();
@@ -175,8 +175,8 @@
                                                 $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                                 echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                             }
-                                        } elseif ($pengajuan->next_urutan == 15) {
-                                            $lastApproval = collect($history)->where('urutan', 14)->first();
+                                        } elseif ($pengajuan->next_urutan == 17) {
+                                            $lastApproval = collect($history)->where('urutan', 15)->first();
                                             foreach ($next_approver as $key => $n) {
                                                 $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
                                                 if ($lastApproval->name == $n->name) {
@@ -184,7 +184,7 @@
                                                     echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $name . '</label><br>';
                                                 }
                                             }
-                                        } elseif ($pengajuan->next_urutan == 16) {
+                                        } elseif ($pengajuan->next_urutan == 18) {
                                             $approversGrk = collect($pengajuan->grk_approval)
                                                 ->where('role', 'ketua')
                                                 ->pluck('user_id')
@@ -985,20 +985,20 @@
                                             </tr>
 
                                             <!-- Tim Jasa Lainnya -->
-                                            @if ($pengajuan->next_urutan >= 9)
+                                            @if ($pengajuan->next_urutan >= 11)
                                                 <tr style="background-color:#ddd!important">
-                                                    <td colspan="{{ $pengajuan->next_urutan >= 10 ? 2 : 3 }}"
+                                                    <td colspan="{{ $pengajuan->next_urutan >= 11 ? 2 : 3 }}"
                                                         align="left" class="form-control-label">
                                                         Team Verifikasi/Validasi
                                                     </td>
-                                                    @if ($pengajuan->next_urutan == 10 && !isset($pengajuan->grk_document['surat_tugas']))
+                                                    @if ($pengajuan->next_urutan == 12 && !isset($pengajuan->grk_document['surat_tugas']))
                                                         <td align="right">
                                                             <button type="button"
                                                                 class="btn btn-danger btn-generate-surat-tugas">
                                                                 Generate Surat Tugas
                                                             </button>
                                                         </td>
-                                                    @elseif($pengajuan->next_urutan >= 10 && isset($pengajuan->grk_document['surat_tugas']))
+                                                    @elseif($pengajuan->next_urutan >= 12 && isset($pengajuan->grk_document['surat_tugas']))
                                                         <td align="right">
                                                             <a href="{{ URL::to('/files/' . $pengajuan->grk_document['surat_tugas'][0]->filename) }}"
                                                                 target="blank">
@@ -1054,14 +1054,14 @@
                                             <!-- END ## Tim Jasa Lainnya -->
 
                                             <!-- Hasil Jasa Lainnya -->
-                                            @if ($pengajuan->next_urutan >= 14)
+                                            @if ($pengajuan->next_urutan >= 16)
                                                 <tr style="background-color:#ddd!important">
                                                     <td colspan="{{ $pengajuan->next_urutan >= 10 ? 2 : 3 }}"
                                                         align="left" class="form-control-label">
                                                         Team Peninjau Mandiri
                                                     </td>
                                                     <td align="right">
-                                                        @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                             <button type="button"
                                                                 class="btn btn-sm btn-danger btn-generate-surat-tugas-peninjau">
                                                                 Generate
@@ -1069,7 +1069,7 @@
                                                                 Surat Tugas
                                                             </button>
                                                         @endif
-                                                        @if ($pengajuan->next_urutan >= 14 && isset($pengajuan->grk_document['surat_tugas_peninjau']))
+                                                        @if ($pengajuan->next_urutan >= 16 && isset($pengajuan->grk_document['surat_tugas_peninjau']))
                                                             <a href="{{ URL::to('/files/' . $pengajuan->grk_document['surat_tugas_peninjau'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
@@ -1080,7 +1080,7 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="100%" colspan="3">
-                                                        @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                             <div class="row">
                                                                 <div class="col-10">
                                                                     <div class="form-label">Tim Peninjau Mandiri</div>
@@ -1157,7 +1157,7 @@
                                                                             <th>
                                                                                 Posisi
                                                                             </th>
-                                                                            @if ($pengajuan->next_urutan == 14)
+                                                                            @if ($pengajuan->next_urutan == 16)
                                                                                 <th>
                                                                                     Action
                                                                                 </th>
@@ -1173,7 +1173,7 @@
                                                                                 <td>
                                                                                     {{ Str::title($peninjau->role) }}
                                                                                 </td>
-                                                                                @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                                                @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                                                     <td>
                                                                                         <a href="{{ URL('grk/verifikasi/' . $peninjau->id . '/remove-peninjau') }}"
                                                                                             class="btn btn-sm btn-danger remove-peninjau">
@@ -1268,6 +1268,7 @@
                                 </tr>
                             </form>
 
+                            @if($pengajuan->next_urutan >= 17)
                             <tr>
                                 <td>
                                     <table class="table table-bordered mt-3">
@@ -1289,7 +1290,7 @@
                                                     scope="col">
                                                     Dokumen Tinjauan Mandiri
                                                     <br>
-                                                    @if ($pengajuan->next_urutan >= 15 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
+                                                    @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
                                                         <a href="{{ URL::to('/files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
                                                             target="blank">
                                                             <i class="fa fa-download"></i>
@@ -1298,7 +1299,7 @@
                                                     @endif
                                                 </th>
                                                 <th scope="col" colspan="2">
-                                                    @if ($pengajuan->next_urutan == 15 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
+                                                    @if ($pengajuan->next_urutan == 17 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
                                                         <button type="button"
                                                             class="btn btn-sm btn-danger generate-ba-tinjauan">
                                                             Gernerate Berita
@@ -1339,7 +1340,7 @@
                                                             {{ $document->uploaded_by ?? '-' }}
                                                         </td>
                                                         <td>
-                                                            @if ($pengajuan->next_urutan == 15 && Auth::user()->id == $document->user_id)
+                                                            @if ($pengajuan->next_urutan == 17 && Auth::user()->id == $document->user_id)
                                                                 <a href="{{ URL('grk/verifikasi/' . $document->id . '/remove-document') }}"
                                                                     class="btn btn-sm btn-danger remove-peninjau">
                                                                     <i class="fa fa-trash"></i>
@@ -1353,9 +1354,10 @@
                                     </table>
                                 </td>
                             </tr>
+                            @endif
 
                             <tr>
-                                @if ($pengajuan->next_urutan == 15 && $inbox->status < 3)
+                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3)
                                     <td>
                                         <form method="post" id="form-upload-tinjauan-mandiri"
                                             action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-tinjauan-mandiri') }}"
@@ -1411,6 +1413,7 @@
                                 @endif
                             </tr>
 
+                            @if ($pengajuan->next_urutan >= 18)
                             <tr>
                                 <td>
                                     <table class="table table-bordered">
@@ -1420,7 +1423,7 @@
                                                 <th scope="col"></th>
                                             </tr>
                                         </thead>
-                                        @if ($pengajuan->next_urutan == 16 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                        @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
                                             <tbody class="needs-validation">
                                                 <form method="post" id="form-upload-pernyatan-vv"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-pernyataan-vv') }}"
@@ -1448,7 +1451,7 @@
                                                 </form>
                                             </tbody>
                                         @endif
-                                        @if ($pengajuan->next_urutan >= 16 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                        @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
                                             <tbody>
                                                 <tr>
                                                     <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
@@ -1462,7 +1465,7 @@
                                                 </tr>
                                             </tbody>
                                         @endif
-                                        @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                        @if ($pengajuan->next_urutan >= 19 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                             <tbody>
                                                 <tr>
                                                     <td width="40%">Dokumen Laporan verifikasi/validasi</td>
@@ -1479,11 +1482,12 @@
                                     </table>
                                 </td>
                             </tr>
+                            @endif
 
                             <tr>
                                 <td>
                                     @if (!empty($role_urutan))
-                                        @if ($pengajuan->next_urutan == 15)
+                                        @if ($pengajuan->next_urutan == 17)
                                             <?php
                                             $peninjauIds = collect($pengajuan->grk_peninjau)
                                                 ->where('role', 'peninjau')

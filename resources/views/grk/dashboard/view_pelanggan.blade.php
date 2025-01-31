@@ -248,7 +248,7 @@
                             <?php
                             $hidden = '';
                             $checked = '';
-                            $checked = $pengajuan->next_urutan == 12 ? 'checked disabled' : '';
+                            $checked = $pengajuan->next_urutan == 14 ? 'checked disabled' : '';
                             if (count($next_approver) > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
@@ -954,7 +954,7 @@
                             </tr>
                         </form>
                         <!-- Tim Jasa Lainnya -->
-                        @if ($pengajuan->next_urutan >= 9)
+                        @if ($pengajuan->next_urutan >= 11)
                             <tr style="background-color:#ddd!important">
                                 <td colspan="3" align="left" class="form-control-label">
                                     Dokumen Perbaikan
@@ -1068,7 +1068,7 @@
                                                 </tbody>
                                             </table>
 
-                                            @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan == 14 && $inbox->status < 3)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-perbaikan') }}"
                                                     enctype="multipart/form-data">

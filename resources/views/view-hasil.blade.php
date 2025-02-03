@@ -17,7 +17,11 @@
    </div>
    <div class="form-group">
      <label>Persyaratan/Baku Mutu</label>
-     <input type="text" class="form-control" id="standart" name="standart" value="{{$layanan->standart}}" autocomplete="on">
+     <textarea style="height: 110px;" class="form-control" id="standart" name="standart" rows="1" cols="10">
+     {{$layanan->standart}}
+     </textarea> 
+     <!-- <input type="text" class="form-control" id="standart" name="standart" value="{{$layanan->standart}}" autocomplete="on"> -->
+
      <span class="input-group-btn">
      <button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="standart">Simbol</button>
     </span>

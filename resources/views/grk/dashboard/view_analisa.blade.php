@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Jasa Lainnya')
-@section('judul_utama', 'Jasa Lainnya')
-@section('judul_sub', 'Jasa Lainnya')
+@section('title', 'GRK')
+@section('judul_utama', 'GRK')
+@section('judul_sub', 'GRK')
 
 @section('isi')
     <style>
@@ -693,10 +693,13 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                        <td>{{ $emisi->label }}</td>
-                                                                                        <td>{{ $emisi->emisi }}</td>
-                                                                                        <td>{{ $emisi->jumlah }}</td>
-                                                                                        <td>{{ $emisi->justifikasi }}</td>
+                                                                                        <tr>
+                                                                                            <td>{{ $emisi->label }}</td>
+                                                                                            <td>{{ $emisi->emisi }}</td>
+                                                                                            <td>{{ $emisi->jumlah }}</td>
+                                                                                            <td>{{ $emisi->justifikasi }}
+                                                                                            </td>
+                                                                                        </tr>
                                                                                     @endforeach
                                                                                 </tbody>
                                                                             </table>
@@ -893,7 +896,7 @@
                                             </tbody>
                                         </table>
 
-                                        @if ($pengajuan->next_urutan >= 13)
+                                        @if ($pengajuan->next_urutan >= 14)
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
@@ -938,7 +941,7 @@
                                         @endif
 
 
-                                        @if ($pengajuan->next_urutan == 11 && $inbox->status < 3)
+                                        @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
                                             <form method="post" id="form-upload-perbaikan"
                                                 action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
                                                 enctype="multipart/form-data">
@@ -1069,14 +1072,15 @@
                                             <th scope="col"></th>
                                         </tr>
                                     </thead>
-                                    @if ($pengajuan->next_urutan == 17 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                         <tbody class="needs-validation">
                                             <form method="post" id="form-upload-laporan-vv"
                                                 action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-laporan-vv') }}"
                                                 enctype="multipart/form-data">
                                                 @csrf
                                                 <tr>
-                                                    <td width="40%">Dokumen Laporan verifikasi/validasi (sudah di TTD tim VV + Majaer puncak)</td>
+                                                    <td width="40%">Dokumen Laporan verifikasi/validasi (sudah di TTD
+                                                        tim VV + Majaer puncak)</td>
                                                     <td width="20%">
                                                         <input type="file" accept="application/pdf,image/*"
                                                             name="upload[0][file]"
@@ -1097,7 +1101,7 @@
                                             </form>
                                         </tbody>
                                     @endif
-                                    @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                         <tbody>
                                             <tr>
                                                 <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
@@ -1456,7 +1460,7 @@
                 url: url,
                 type: "POST",
                 success: function(response) {
-                    if ('{{ $pengajuan->next_urutan }}' == 9) {
+                    if ('{{ $pengajuan->next_urutan }}' == 10) {
                         let id_approve = '{{ $pengajuan->grk->id }}'
                         let url_approve = `{{ URL('/grk/verifikasi/${id_approve}/update-approval') }}`;
                         $.ajax({
@@ -1515,7 +1519,7 @@
                 url: url,
                 type: "POST",
                 success: function(response) {
-                    if ('{{ $pengajuan->next_urutan }}' == 9) {
+                    if ('{{ $pengajuan->next_urutan }}' == 10) {
                         let id_approve = '{{ $pengajuan->grk->id }}'
                         let url_approve = `{{ URL('/grk/verifikasi/${id_approve}/update-approval') }}`;
                         $.ajax({

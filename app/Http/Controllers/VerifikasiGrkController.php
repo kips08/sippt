@@ -71,7 +71,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -482,7 +482,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -636,8 +636,8 @@ class VerifikasiGrkController extends Controller
                 'pihak_eksternal' => $request->pihak_eksternal ?? null,
                 'materialitas' => !empty($request->materialitas) ? $request->materialitas : (!empty($request->materialitas_lain) ? $request->materialitas_lain : null),
                 'jumlah_emisi_serapan' => $request->jumlah_emisi_serapan ?? null,
-                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null, 
-                'sumber_grk' => $request->sumber_grk ?? null, 
+                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null,
+                'sumber_grk' => $request->sumber_grk ?? null,
                 'tanggal_pengajuan' => Carbon::now(),
                 'created_at' => Carbon::now(),
             ]);
@@ -838,7 +838,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPH)) {
                 $file = $request->file('dokumenSPH');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [
@@ -857,7 +857,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPK)) {
                 $file = $request->file('dokumenSPK');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [
@@ -1649,5 +1649,51 @@ class VerifikasiGrkController extends Controller
         $verifikasi->alamat_pelanggan = $tbl_uji->alamat_pelanggan;
         $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
         return $pdf->stream();
+    }
+
+    public function uploadDocument($id, Request $request)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        try {
+            DB::beginTransaction();
+            $destinationPath = 'files';
+            $documents = $request->documents ?? [];
+
+            foreach ($documents as $key => $value) {
+                $body = [
+                    'grk_id' => $id,
+                    'filename' => null,
+                    'ext' => null,
+                    'keterangan' => $value['keterangan'] ?? null,
+                ];
+
+                if ($request->hasFile('documents.' . $key . '.file')) {
+                    if (file_exists(public_path('files/' . $value['filename']))) {
+                        unlink(public_path('files/' . $value['filename']));
+                    }
+
+                    $file = $request->file('documents.' . $key . '.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $body['ext'] = explode('/', $file->getMimeType())[1];
+                    $body['filename'] = time() . $nama_file;
+                    $file->move($destinationPath, $body['filename']);
+                }
+
+                DB::table('tbl_grk_document')
+                    ->where('grk_id', $id)
+                    ->where('id', $value['id'])
+                    ->update($body);
+            }
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return $th->getMessage();
+        }
+
+        return response()->json(['message' => 'Upload Dokumen berhasil']);
     }
 }

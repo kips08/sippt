@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'GRK')
-@section('judul_utama', 'GRK')
-@section('judul_sub', 'GRK')
+@section('title', 'Jasa Lainnya')
+@section('judul_utama', 'Jasa Lainnya')
+@section('judul_sub', 'Jasa Lainnya')
 @section('isi')
 
     <style>
@@ -736,13 +736,10 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                        <tr>
-                                                                                            <td>{{ $emisi->label }}</td>
-                                                                                            <td>{{ $emisi->emisi }}</td>
-                                                                                            <td>{{ $emisi->jumlah }}</td>
-                                                                                            <td>{{ $emisi->justifikasi }}
-                                                                                            </td>
-                                                                                        </tr>
+                                                                                        <td>{{ $emisi->label }}</td>
+                                                                                        <td>{{ $emisi->emisi }}</td>
+                                                                                        <td>{{ $emisi->jumlah }}</td>
+                                                                                        <td>{{ $emisi->justifikasi }}</td>
                                                                                     @endforeach
                                                                                 </tbody>
                                                                             </table>
@@ -1146,7 +1143,7 @@
                                     </thead>
                                     <tbody class="needs-validation">
                                         @if (isset($pengajuan->grk_document['dokumen_sph_spk']))
-                                            @foreach ($pengajuan->grk_document['dokumen_sph_spk'] as $dokumen_spk_sph)
+                                            @foreach($pengajuan->grk_document['dokumen_sph_spk'] as $dokumen_spk_sph)
                                                 <tr>
                                                     <td width="40%" id="{{ $dokumen_spk_sph->document_name }}">
                                                         {{ $dokumen_spk_sph->document_name == 'dokumen_sph' ? 'SPH' : 'SPK' }}

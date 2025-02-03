@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'GRK')
-@section('judul_utama', 'GRK')
-@section('judul_sub', 'GRK')
+@section('title', 'Jasa Lainnya')
+@section('judul_utama', 'Jasa Lainnya')
+@section('judul_sub', 'Jasa Lainnya')
 @section('isi')
 
     <style>
@@ -799,8 +799,7 @@
                                                     </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td class="form-control-label">
-                                                        <label
-                                                            style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
+                                                        <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
                                                     </td>
                                                 </tr>
 
@@ -1153,16 +1152,14 @@
                                                                                         </thead>
                                                                                         <tbody>
                                                                                             @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                                <tr>
-                                                                                                    <td>{{ $emisi->label }}
-                                                                                                    </td>
-                                                                                                    <td>{{ $emisi->emisi }}
-                                                                                                    </td>
-                                                                                                    <td>{{ $emisi->jumlah }}
-                                                                                                    </td>
-                                                                                                    <td>{{ $emisi->justifikasi }}
-                                                                                                    </td>
-                                                                                                </tr>
+                                                                                                <td>{{ $emisi->label }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->emisi }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->jumlah }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->justifikasi }}
+                                                                                                </td>
                                                                                             @endforeach
                                                                                         </tbody>
                                                                                     </table>
@@ -2078,27 +2075,27 @@
 
             });
 
-            // $('#tgl_mulai').datetimepicker({
-            //     dayOfWeekStart: 1,
-            //     changeYear: false,
-            //     timepicker: false,
-            //     scrollInput: false,
-            //     //format:'y-m-d',
-            //     //format:'Y/m/d',
-            //     lang: 'en',
-            //     minDate: date_now
-            // });
+            $('#tgl_mulai').datetimepicker({
+                dayOfWeekStart: 1,
+                changeYear: false,
+                timepicker: false,
+                scrollInput: false,
+                //format:'y-m-d',
+                //format:'Y/m/d',
+                lang: 'en',
+                minDate: date_now
+            });
 
-            // $('#tgl_berakhir').datetimepicker({
-            //     dayOfWeekStart: 1,
-            //     changeYear: false,
-            //     timepicker: false,
-            //     scrollInput: false,
-            //     //format:'d-m-Y',
-            //     //format:'Y/m/d',
-            //     lang: 'en',
-            //     minDate: date_now
-            // });
+            $('#tgl_berakhir').datetimepicker({
+                dayOfWeekStart: 1,
+                changeYear: false,
+                timepicker: false,
+                scrollInput: false,
+                //format:'d-m-Y',
+                //format:'Y/m/d',
+                lang: 'en',
+                minDate: date_now
+            });
 
             $('.tambahlab').click(function() {
                 $('#modallab').modal({

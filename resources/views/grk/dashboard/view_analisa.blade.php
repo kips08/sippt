@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'GRK')
-@section('judul_utama', 'GRK')
-@section('judul_sub', 'GRK')
+@section('title', 'Jasa Lainnya')
+@section('judul_utama', 'Jasa Lainnya')
+@section('judul_sub', 'Jasa Lainnya')
 
 @section('isi')
     <style>
@@ -693,13 +693,10 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                        <tr>
-                                                                                            <td>{{ $emisi->label }}</td>
-                                                                                            <td>{{ $emisi->emisi }}</td>
-                                                                                            <td>{{ $emisi->jumlah }}</td>
-                                                                                            <td>{{ $emisi->justifikasi }}
-                                                                                            </td>
-                                                                                        </tr>
+                                                                                        <td>{{ $emisi->label }}</td>
+                                                                                        <td>{{ $emisi->emisi }}</td>
+                                                                                        <td>{{ $emisi->jumlah }}</td>
+                                                                                        <td>{{ $emisi->justifikasi }}</td>
                                                                                     @endforeach
                                                                                 </tbody>
                                                                             </table>
@@ -1079,8 +1076,7 @@
                                                 enctype="multipart/form-data">
                                                 @csrf
                                                 <tr>
-                                                    <td width="40%">Dokumen Laporan verifikasi/validasi (sudah di TTD
-                                                        tim VV + Majaer puncak)</td>
+                                                    <td width="40%">Dokumen Laporan verifikasi/validasi (sudah di TTD tim VV + Majaer puncak)</td>
                                                     <td width="20%">
                                                         <input type="file" accept="application/pdf,image/*"
                                                             name="upload[0][file]"

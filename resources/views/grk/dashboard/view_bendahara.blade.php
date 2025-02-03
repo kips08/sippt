@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'GRK')
-@section('judul_utama', 'GRK')
-@section('judul_sub', 'GRK')
+@section('title', 'JASA LAINNYA')
+@section('judul_utama', 'JASA LAINNYA')
+@section('judul_sub', 'JASA LAINNYA')
 @section('isi')
 
     <style>
@@ -169,6 +169,9 @@
 
         <!-- /.modal-dialog -->
     </div>
+
+
+
 
     <div class="modal fade" role="dialog" id="uploadfrm">
         <div class="modal-dialog" style="width:450px">

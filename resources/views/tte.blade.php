@@ -269,6 +269,56 @@
 									$tgl = isset($n->tgl_tte)?date('d-m-Y h:i:s',strtotime($n->tgl_tte)):'';
 									$file = URL('LHU/ori/'.$n->lhu_original);
 									$file_tte = URL('LHU/sign/'.$n->lhu_tte);
+
+									// $filePath = base_path('LHU/sign/'.$n->lhu_tte);
+									// $headers = get_headers($filePath, 1);
+									
+									// if (strpos($headers[0], '200') !== false) {
+									// 	$filesize = $headers["Content-Length"];									
+									// 	if ($filesize < 1048576) {
+									// 		$rowColor = 'style="vertical-align: middle;background-color: yellow;"';
+									// 	} else {
+									// 		$rowColor = 'style="vertical-align: middle;"';
+									// 	}
+																				
+									// } else {
+									// 	// Jika file tidak ada, set warna default atau beri pesan kesalahan
+									// 	$fileSize = 0;
+									// 	$rowColor = 'style="vertical-align: middle;background-color: red;"';
+									// }								
+
+									// $ch = curl_init($filePath);
+									// curl_setopt($ch, CURLOPT_NOBODY, true);  // Hanya mendapatkan header
+									// curl_setopt($ch, CURLOPT_HEADER, true);
+									// curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+									// curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);  // Jika URL redirect
+
+									// $data = curl_exec($ch);
+									// $filesize = curl_getinfo($ch, CURLINFO_CONTENT_LENGTH_DOWNLOAD);  // Mendapatkan ukuran file
+									// $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+									// curl_close($ch);
+
+									// if ($httpCode == 200) {
+									// 	if ($filesize < 1048576) {
+									// 		$rowColor = 'style="vertical-align: middle;background-color: yellow;"';
+									// 	} else {
+									// 		$rowColor = 'style="vertical-align: middle;"';
+									// 	}
+									// } else {
+									// 	$rowColor = 'style="vertical-align: middle;background-color: red;"';
+									// }
+
+									
+
+									$filePath = base_path('LHU/sign/'.$n->lhu_tte);
+									if (file_exists($filePath)) {
+										$fileSize = 1;
+										$rowColor = 'style="vertical-align: middle;"';
+									} else {
+										$fileSize = 0;
+										$rowColor = 'style="vertical-align: middle;background-color: red;"';
+									}
+
 																	
 									echo '<tr>';
 									echo '<td class="td-toggle-details pos-rel">
@@ -284,21 +334,32 @@
 									echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>'; //<img src="'.$n->ttd.'" alt="">
 									echo '<td style="vertical-align: middle;"><a href="' . $file . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
 									if($n->status_tte_kanan > 0 && $n->status_tte_kiri > 0){
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}elseif($n->status_tte_kanan > 0){
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}elseif($n->status_tte_kiri > 0) {
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}else{
 										echo '<td style="vertical-align: middle;"></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">
-											<a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModal(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModal(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
 										echo '</tr>';
 									}
 								}
@@ -310,7 +371,6 @@
 			</div>
 
 			<h1>TTE ADENDUM</h1>
-
 			<div class="table-responsive">
 				<table id="example89" class="table table-bordered table-striped" style="width: 100%;">
 					<thead>
@@ -342,6 +402,18 @@
 									$file = URL('LHU/ori/'.$n->lhu_original);
 									$file_tte = URL('LHU/sign/'.$n->lhu_tte);
 
+									$filePath = URL('LHU/sign/'.$n->lhu_tte);
+
+									if (file_exists($filePath)) {
+										$fileSize = filesize($filePath); // Hanya jika file ada
+										$isFileSmall = $fileSize < 1 * 1024 * 1024; // Cek apakah ukuran file di bawah 1MB
+										$rowColor = $isFileSmall ? 'style="vertical-align: middle;background-color: yellow;"' : 'style="vertical-align: middle;"';
+									} else {
+										// Jika file tidak ada, set warna default atau beri pesan kesalahan
+										$fileSize = 0;
+										$rowColor = 'style="vertical-align: middle;background-color: red;"';
+									}
+
 									echo '<tr>';
 									echo '<td class="td-toggle-details pos-rel">
 											<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
@@ -356,21 +428,32 @@
 									echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>'; //<img src="'.$n->ttd.'" alt="">
 									echo '<td style="vertical-align: middle;"><a href="' . $file . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
 									if($n->status_tte_kanan > 0 && $n->status_tte_kiri > 0){
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}elseif($n->status_tte_kanan > 0){
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}elseif($n->status_tte_kiri > 0) {
-										echo '<td style="vertical-align: middle;"><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->kode_sample . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
 										echo '</tr>';
 									}else{
 										echo '<td style="vertical-align: middle;"></td>'; //<img src="'.$n->ttd.'" alt="">
-										echo '<td align="center" style="vertical-align: middle;">
-											<a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
 										echo '</tr>';
 									}
 								}
@@ -660,9 +743,30 @@ $('.yes_save').click(function(){
 					$("#success-alert").alert('close');
 					location.reload();
 				});
+			}else if(response == 'nik'){
+				$('#frm_user').modal('hide');
+				$("#id_text").html('<b>Gagal,</b> Akun Tidak Terdaftar');
+				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+					$("#success-alert").alert('close');
+					location.reload();
+				});
 			}else if(response == 'file'){
 				$('#frm_user').modal('hide');
 				$("#id_text").html('<b>Gagal,</b> File Bermasalah');
+				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+					$("#success-alert").alert('close');
+					location.reload();
+				});
+			}else if(response == 'error'){
+				$('#frm_user').modal('hide');
+				$("#id_text").html('<b>Gagal,</b> Error');
+				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
+					$("#success-alert").alert('close');
+					location.reload();
+				});
+			}else if(response == 'server'){
+				$('#frm_user').modal('hide');
+				$("#id_text").html('<b>Gagal,</b> Server BSRE Bermasalah');
 				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
 					$("#success-alert").alert('close');
 					location.reload();

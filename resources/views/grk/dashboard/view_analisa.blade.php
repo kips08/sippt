@@ -893,7 +893,7 @@
                                             </tbody>
                                         </table>
 
-                                        @if ($pengajuan->next_urutan >= 13)
+                                        @if ($pengajuan->next_urutan >= 14)
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
@@ -938,7 +938,7 @@
                                         @endif
 
 
-                                        @if ($pengajuan->next_urutan == 11 && $inbox->status < 3)
+                                        @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
                                             <form method="post" id="form-upload-perbaikan"
                                                 action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
                                                 enctype="multipart/form-data">
@@ -1069,7 +1069,7 @@
                                             <th scope="col"></th>
                                         </tr>
                                     </thead>
-                                    @if ($pengajuan->next_urutan == 17 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                         <tbody class="needs-validation">
                                             <form method="post" id="form-upload-laporan-vv"
                                                 action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-laporan-vv') }}"
@@ -1097,7 +1097,7 @@
                                             </form>
                                         </tbody>
                                     @endif
-                                    @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                         <tbody>
                                             <tr>
                                                 <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
@@ -1456,7 +1456,7 @@
                 url: url,
                 type: "POST",
                 success: function(response) {
-                    if ('{{ $pengajuan->next_urutan }}' == 9) {
+                    if ('{{ $pengajuan->next_urutan }}' == 10) {
                         let id_approve = '{{ $pengajuan->grk->id }}'
                         let url_approve = `{{ URL('/grk/verifikasi/${id_approve}/update-approval') }}`;
                         $.ajax({
@@ -1515,7 +1515,7 @@
                 url: url,
                 type: "POST",
                 success: function(response) {
-                    if ('{{ $pengajuan->next_urutan }}' == 9) {
+                    if ('{{ $pengajuan->next_urutan }}' == 10) {
                         let id_approve = '{{ $pengajuan->grk->id }}'
                         let url_approve = `{{ URL('/grk/verifikasi/${id_approve}/update-approval') }}`;
                         $.ajax({

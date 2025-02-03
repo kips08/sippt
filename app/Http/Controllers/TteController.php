@@ -136,6 +136,39 @@ class TteController extends Controller
 			return 'file';
 		}
 
+		// $ch = curl_init();
+		// curl_setopt_array($ch, array(
+		// 	CURLOPT_URL => $api_url,
+		// 	CURLOPT_CUSTOMREQUEST => 'OPTIONS',
+		// 	CURLOPT_RETURNTRANSFER => true,
+		// 	CURLOPT_HEADER => true,
+		// 	CURLOPT_NOBODY => true,
+		// 	CURLOPT_VERBOSE => true,
+		// ));
+		// $r = curl_exec($ch);
+
+		// // echo PHP_EOL.'Response Headers:'.PHP_EOL;
+		// // print_r($r);
+		// curl_close($ch);
+
+		$cek_url = env('CEK_TTE_URL');
+		$socket = fsockopen($cek_url, 80, $errno, $errstr);
+		if ($socket === false) {
+			$data_tte = [
+				'tgl_order' => $sample->tgl_order,
+				'no_order' => $sample->no_berita_acara,
+				'kode_sample' => $sample->kode_sample,
+				'kode_lhu' => $sample->kode_lhu,
+				'nama_bahan' => $sample->nama_bahan,
+				'ket_sample' => $sample->ket_sample,
+				'status' => 'Gagal',
+				'deskripsi' => $errno.' : '.$errstr,
+				'id_satker' => $sample->sample_satker,
+				'created_by' => $user_id
+			];
+			$save_tte = DB::table('tbl_tte')->insert($data_tte);
+			return 'server';
+		}
 		// if($data = @file_get_contents($logo) !== false){
 		// 	$logo_name = basename($logo);
 		// 	$logo_data = file_get_contents($logo);
@@ -218,41 +251,12 @@ class TteController extends Controller
 		));
 
 		$response = curl_exec($curl); 
+		$http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 		$body = json_decode($response,true);
 
-		if ($body == null && $response == null) {
-			$data_tte = [
-				'tgl_order' => $sample->tgl_order,
-				'no_order' => $sample->no_berita_acara,
-				'kode_sample' => $sample->kode_sample,
-				'kode_lhu' => $sample->kode_lhu,
-				'nama_bahan' => $sample->nama_bahan,
-				'ket_sample' => $sample->ket_sample,
-				'status' => 'Gagal',
-				'deskripsi' => 'Jaringan Atau Server Bermasalah',
-				'id_satker' => $sample->sample_satker,
-				'created_by' => $user_id
-			];
-			$save_tte = DB::table('tbl_tte')->insert($data_tte);
-			return 'taken';
-		}elseif(isset($body['status_code']) && $body['status_code'] == 2031){
-			$data_tte = [
-				'tgl_order' => $sample->tgl_order,
-				'no_order' => $sample->no_berita_acara,
-				'kode_sample' => $sample->kode_sample,
-				'kode_lhu' => $sample->kode_lhu,
-				'nama_bahan' => $sample->nama_bahan,
-				'ket_sample' => $sample->ket_sample,
-				'status' => 'Gagal',
-				'deskripsi' => 'Passphrase Salah',
-				'id_satker' => $sample->sample_satker,
-				'created_by' => $user_id
-			];
-			$save_tte = DB::table('tbl_tte')->insert($data_tte);
-			return 'pass';
-		}else{
+		if ($http_code >= 200 && $http_code < 300) {
 			file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $response);
-
+	
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -285,6 +289,68 @@ class TteController extends Controller
 			}
 
 			return $save;
+		}else{
+			if ($body == null && $response == null) {
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Jaringan Atau Server Bermasalah',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'taken';
+			}elseif(isset($body['status_code']) && $body['status_code'] == 2031){
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Passphrase Salah',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'pass';
+			}elseif(isset($body['status_code']) && $body['status_code'] == 2011){
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Akun Tidak Ditemukan',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'nik';
+			}else{
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Error',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'error';
+			}
 		}
 		
 
@@ -395,6 +461,39 @@ class TteController extends Controller
 			return 'file';
 		}
 
+		// $ch = curl_init();
+		// curl_setopt_array($ch, array(
+		// 	CURLOPT_URL => $api_url,
+		// 	CURLOPT_CUSTOMREQUEST => 'OPTIONS',
+		// 	CURLOPT_RETURNTRANSFER => true,
+		// 	CURLOPT_HEADER => true,
+		// 	CURLOPT_NOBODY => true,
+		// 	CURLOPT_VERBOSE => true,
+		// ));
+		// $r = curl_exec($ch);
+
+		// // echo PHP_EOL.'Response Headers:'.PHP_EOL;
+		// // print_r($r);
+		// curl_close($ch);
+
+		$cek_url = env('CEK_TTE_URL');
+		$socket = fsockopen($cek_url, 80, $errno, $errstr);
+		if ($socket === false) {
+			$data_tte = [
+				'tgl_order' => $sample->tgl_order,
+				'no_order' => $sample->no_berita_acara,
+				'kode_sample' => $sample->kode_sample,
+				'kode_lhu' => $sample->kode_lhu,
+				'nama_bahan' => $sample->nama_bahan,
+				'ket_sample' => $sample->ket_sample,
+				'status' => 'Gagal',
+				'deskripsi' => $errno.' : '.$errstr,
+				'id_satker' => $sample->sample_satker,
+				'created_by' => $user_id
+			];
+			$save_tte = DB::table('tbl_tte')->insert($data_tte);
+			return 'server';
+		}
 		// if($data = @file_get_contents($logo) !== false){
 		// 	$logo_name = basename($logo);
 		// 	$logo_data = file_get_contents($logo);
@@ -477,41 +576,12 @@ class TteController extends Controller
 		));
 
 		$response = curl_exec($curl); 
+		$http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 		$body = json_decode($response,true);
 
-		if ($body == null && $response == null) {
-			$data_tte = [
-				'tgl_order' => $sample->tgl_order,
-				'no_order' => $sample->no_berita_acara,
-				'kode_sample' => $sample->kode_sample,
-				'kode_lhu' => $sample->kode_lhu,
-				'nama_bahan' => $sample->nama_bahan,
-				'ket_sample' => $sample->ket_sample,
-				'status' => 'Gagal',
-				'deskripsi' => 'Jaringan Atau Server Bermasalah',
-				'id_satker' => $sample->sample_satker,
-				'created_by' => $user_id
-			];
-			$save_tte = DB::table('tbl_tte')->insert($data_tte);
-			return 'taken';
-		}elseif(isset($body['status_code']) && $body['status_code'] == 2031){
-			$data_tte = [
-				'tgl_order' => $sample->tgl_order,
-				'no_order' => $sample->no_berita_acara,
-				'kode_sample' => $sample->kode_sample,
-				'kode_lhu' => $sample->kode_lhu,
-				'nama_bahan' => $sample->nama_bahan,
-				'ket_sample' => $sample->ket_sample,
-				'status' => 'Gagal',
-				'deskripsi' => 'Passphrase Salah',
-				'id_satker' => $sample->sample_satker,
-				'created_by' => $user_id
-			];
-			$save_tte = DB::table('tbl_tte')->insert($data_tte);
-			return 'pass';
-		}else{
+		if ($http_code >= 200 && $http_code < 300) {
 			file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $response);
-
+	
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -528,15 +598,15 @@ class TteController extends Controller
 			];
 
 			if($sample->lhu_tte_user_kanan != null && $sample->lhu_tte_user_kiri != null){
-				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}elseif($sample->lhu_tte_user_kanan != null){
-				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}elseif($sample->lhu_tte_user_kiri != null) {
-				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}else{
@@ -544,6 +614,68 @@ class TteController extends Controller
 			}
 
 			return $save;
+		}else{
+			if ($body == null && $response == null) {
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Jaringan Atau Server Bermasalah',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'taken';
+			}elseif(isset($body['status_code']) && $body['status_code'] == 2031){
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Passphrase Salah',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'pass';
+			}elseif(isset($body['status_code']) && $body['status_code'] == 2011){
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Akun Tidak Ditemukan',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'nik';
+			}else{
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Error',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'error';
+			}
 		}
 		
 

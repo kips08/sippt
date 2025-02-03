@@ -1776,8 +1776,8 @@ echo '</tr>';
 						<div class="form-group">
 							<label><br>Pilih Kode Sample</label><span class="label label-danger pull-right sample_uji_error"></span>
 							<select name="kodesample" id="kodesample" class="form-control">
-								@if(!empty($sample))
-								@foreach($sample as $l2)
+								@if(!empty($sample_adendum))
+								@foreach($sample_adendum as $l2)
 								<option id="{{$l2->id_sample}}" value="{{$l2->id_sample}}">{{$l2->kode_sample}} | {{$l2->ket_sample}}</option>
 								@endforeach
 								@endif

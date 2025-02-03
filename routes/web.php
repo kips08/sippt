@@ -987,6 +987,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/DataPengajuan/adendum/{id}', 'DataPengajuanController@adendum');
 	Route::post('/adendum-lhu/delete/{id}', 'DataPengajuanController@adendum_delete');
 	Route::post('/adendum-lhu/sample/delete/{id}', 'DataPengajuanController@adendum_sample_delete');
+	Route::post('/adendum/upload_ba_adendum', 'DataPengajuanController@upload_ba_adendum');
 
 	Route::get("/lhu", "DepanController@lhu");
 
@@ -1013,6 +1014,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi/{id}/verificator', 'VerifikasiGrkController@insertVerificator');
 	Route::post('/grk/verifikasi/{id}/upload-sph-spk', 'VerifikasiGrkController@uploadSPKSPH');
 	Route::post('/grk/verifikasi/{id}/update-urutan', 'VerifikasiGrkController@updateUrutan');
+	Route::post('/grk/verifikasi/{id}/upload-documents', 'VerifikasiGrkController@uploadDocument');
 	Route::get('/grk/verifikasi/{id}/export', 'VerifikasiGrkController@exportVerifikasiForm');
 	Route::get('/grk/verifikasi', 'VerifikasiGrkController@index');
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');

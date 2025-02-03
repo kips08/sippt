@@ -675,7 +675,13 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 								@endif
 							
 							
-				  		@else
+				  		@elseif($type_bayar == "06")
+							<div class="box-footer" style="height:30px; float:right;">
+								<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+							</div>
+						@else
+
 
 							@if($sbayar == 1)
 								<div class="box-footer" style="height:30px; float:right;">

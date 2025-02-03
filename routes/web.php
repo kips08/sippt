@@ -1013,6 +1013,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi/{id}/verificator', 'VerifikasiGrkController@insertVerificator');
 	Route::post('/grk/verifikasi/{id}/upload-sph-spk', 'VerifikasiGrkController@uploadSPKSPH');
 	Route::post('/grk/verifikasi/{id}/update-urutan', 'VerifikasiGrkController@updateUrutan');
+	Route::post('/grk/verifikasi/{id}/upload-documents', 'VerifikasiGrkController@uploadDocument');
 	Route::get('/grk/verifikasi/{id}/export', 'VerifikasiGrkController@exportVerifikasiForm');
 	Route::get('/grk/verifikasi', 'VerifikasiGrkController@index');
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');

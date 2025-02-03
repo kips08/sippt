@@ -479,7 +479,7 @@
                             if ($next_approver->count() > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
@@ -562,22 +562,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-            							select LENGTH(max(substr(no_berita_acara,15)))  
-            							from `tbl_uji_kalibrasi` 
-            							where `id_satker` = 4 
-            							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-            							and `no_berita_acara` is not null limit 1) = 6 
-            					then
-            						substr(no_berita_acara,15) 
-            					else 
-            						case when 
-            							(LENGTH(substr(no_berita_acara,17))) = 6
-            						then
-            							substr(no_berita_acara,17)
-            						ELSE 
-            							0
-            						end
-            					end) as no_berita_acara",
+                                        							select LENGTH(max(substr(no_berita_acara,15)))  
+                                        							from `tbl_uji_kalibrasi` 
+                                        							where `id_satker` = 4 
+                                        							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+                                        							and `no_berita_acara` is not null limit 1) = 6 
+                                        					then
+                                        						substr(no_berita_acara,15) 
+                                        					else 
+                                        						case when 
+                                        							(LENGTH(substr(no_berita_acara,17))) = 6
+                                        						then
+                                        							substr(no_berita_acara,17)
+                                        						ELSE 
+                                        							0
+                                        						end
+                                        					end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -635,7 +635,17 @@
 
 
                                     <tr class="header_kolom">
-                                        <th style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
+                                        <th style="vertical-align: middle; text-align:center">
+                                            <div class="d-flex justify-content-between">
+                                                <p>RINGKASAN ORDER</p>
+                                                <a class="btn btn-success"
+                                                    href="<?= URL::to('grk/verifikasi/' . $pengajuan->grk->id . '/export') ?>"
+                                                    target="blank">
+                                                    <i class="fa fa-download"></i>
+                                                    Export Form
+                                                </a>
+                                            </div>
+                                        </th>
                                     </tr>
                                     <tr>
 
@@ -784,8 +794,9 @@
                                                 </tr>
 
                                                 <tr style="vertical-align:middle;">
-                                                    <td width="25%" align="right" class="form-control-label"><label>Jenis
-                                                            GRK</label> </td>
+                                                    <td width="25%" align="right" class="form-control-label">
+                                                        <label>Jenis Layanan VV GRK</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td class="form-control-label">
                                                         <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
@@ -828,7 +839,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td colspan="3" class="form-control-label">
-                                                        <div class="accordion" id="accordionExample">
+                                                        <div class="accordion" id="informasi-organisasi">
                                                             <div class="card">
                                                                 <div class="card-header" id="headingOne">
                                                                     <h2 class="mb-0">
@@ -844,9 +855,9 @@
 
                                                                 <div id="collapseOne" class="collapse show"
                                                                     aria-labelledby="headingOne"
-                                                                    data-parent="#accordionExample">
+                                                                    data-parent="#informasi-organisasi">
                                                                     <table
-                                                                        class="table table-bordered table-reponsive table-putih-parent">
+                                                                        class="table table-reponsive table-putih-parent">
                                                                         <tr style="vertical-align:middle;">
                                                                             <td width="25%" align="right"
                                                                                 class="form-control-label"><label>Nama
@@ -935,7 +946,7 @@
                                                                             </td>
                                                                             <td class="form-control-label">
                                                                                 <label
-                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->periode ?? '-' }}</label>
+                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
                                                                             </td>
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
@@ -954,6 +965,8 @@
                                                                     </table>
                                                                 </div>
                                                             </div>
+                                                        </div>
+                                                        <div class="accordion" id="informasi-lingkup">
                                                             <div class="card">
                                                                 <div class="card-header" id="headingTwo">
                                                                     <h2 class="mb-0">
@@ -969,10 +982,10 @@
                                                                 </div>
                                                                 <div id="collapseTwo" class="collapse show"
                                                                     aria-labelledby="headingTwo"
-                                                                    data-parent="#accordionExample">
+                                                                    data-parent="#informasi-lingkup">
                                                                     <div class="card-body">
                                                                         <table
-                                                                            class="table table-bordered table-reponsive table-putih-parent">
+                                                                            class="table table-reponsive table-putih-parent">
                                                                             <tr style="vertical-align:middle;">
                                                                                 <td width="25%" align="right"
                                                                                     class="form-control-label">
@@ -1003,8 +1016,16 @@
                                                                                         :</label>
                                                                                 </td>
                                                                                 <td class="form-control-label">
-                                                                                    <label
-                                                                                        style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->bt_pelaporan ?? '-' }}</label>
+                                                                                    <?php
+                                                                                    $bt_pelaporan = !empty($pengajuan->grk->bt_pelaporan) ? explode(',', $pengajuan->grk->bt_pelaporan) : [];
+                                                                                    ?>
+                                                                                    <ul>
+                                                                                        @foreach ($bt_pelaporan as $bt)
+                                                                                            <li>
+                                                                                                {{ $bt }}
+                                                                                            </li>
+                                                                                        @endforeach
+                                                                                    </ul>
                                                                                 </td>
                                                                             </tr>
                                                                             <tr style="vertical-align:middle;">
@@ -1107,7 +1128,7 @@
                                                                                         style="color:#3A3838; font-weight:500;">Sumber
                                                                                         Emisi GRK</label>
                                                                                     <table id="example88"
-                                                                                        class="table table-bordered table-striped">
+                                                                                        class="table table-striped">
                                                                                         <thead>
                                                                                             <tr>
                                                                                                 <th
@@ -1148,6 +1169,8 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
+                                                        </div>
+                                                        <div class="accordion" id="informasi-tambahan">
                                                             <div class="card">
                                                                 <div class="card-header" id="headingThree">
                                                                     <h2 class="mb-0">
@@ -1163,12 +1186,12 @@
                                                                 </div>
                                                                 <div id="collapseThree" class="collapse show"
                                                                     aria-labelledby="headingThree"
-                                                                    data-parent="#accordionExample">
+                                                                    data-parent="#informasi-tambahan">
                                                                     <div class="card-body">
                                                                         <table
                                                                             class="table table-bordered table-reponsive table-putih-parent">
                                                                             <tr style="vertical-align:middle;">
-                                                                                <td width="25%" align="right"
+                                                                                <td width="50%"
                                                                                     class="form-control-label">
                                                                                     <label>Apakah
                                                                                         perusahaan telah mempekerjakan
@@ -1184,12 +1207,32 @@
                                                                                         :</label>
                                                                                 </td>
                                                                                 <td class="form-control-label">
-                                                                                    <label
-                                                                                        style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->konsultan_nama . $pengajuan->grk->konsultan_institusi }}</label>
+                                                                                    @if (!empty($pengajuan->grk->konsultan_nama) || !empty($pengajuan->grk->konsultan_institusi))
+                                                                                        <div class="row">
+                                                                                            <div class="col-3">Konsultan
+                                                                                            </div>
+                                                                                            <div class="col-1">:</div>
+                                                                                            <div class="col">
+                                                                                                {{ $pengajuan->grk->konsultan_nama }}
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="row">
+                                                                                            <div class="col-3">Institusi
+                                                                                            </div>
+                                                                                            <div class="col-1">:</div>
+                                                                                            <div class="col">
+                                                                                                {{ $pengajuan->grk->konsultan_institusi }}
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    @else
+                                                                                        <label
+                                                                                            style="color:#3A3838; font-weight:500;">Tidak
+                                                                                            Ada</label>
+                                                                                    @endif
                                                                                 </td>
                                                                             </tr>
                                                                             <tr style="vertical-align:middle;">
-                                                                                <td width="25%" align="right"
+                                                                                <td width="50%"
                                                                                     class="form-control-label">
                                                                                     <label>Apakah
                                                                                         perusahaan menyampaikan informasi
@@ -1202,14 +1245,22 @@
                                                                                         :</label>
                                                                                 </td>
                                                                                 <td class="form-control-label">
-                                                                                    <label
-                                                                                        style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                                    @if (!empty($pengajuan->grk->pihak_eksternal))
+                                                                                        <label
+                                                                                            style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                                    @else
+                                                                                        <label
+                                                                                            style="color:#3A3838; font-weight:500;">Tidak
+                                                                                            Ada</label>
+                                                                                    @endif
                                                                                 </td>
                                                                             </tr>
                                                                         </table>
                                                                     </div>
                                                                 </div>
                                                             </div>
+                                                        </div>
+                                                        <div class="accordion" id="informasi-dokumen">
                                                             <div class="card">
                                                                 <div class="card-header" id="headingFour">
                                                                     <h2 class="mb-0">
@@ -1225,10 +1276,9 @@
                                                                 </div>
                                                                 <div id="collapseFour" class="collapse show"
                                                                     aria-labelledby="headingFour"
-                                                                    data-parent="#accordionExample">
+                                                                    data-parent="#informasi-dokumen">
                                                                     <div class="card-body">
-                                                                        <table id="example88"
-                                                                            class="table table-bordered table-striped">
+                                                                        <table id="example88" class="table table-striped">
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th style="text-align:center;">
@@ -1247,12 +1297,14 @@
                                                                                             <td>{{ $document->keterangan }}
                                                                                             </td>
                                                                                             <td>
-                                                                                                <a href="<?= URL::to('/files/' . $document->filename) ?>"
-                                                                                                    target="blank">
-                                                                                                    <i
-                                                                                                        class="fa fa-download"></i>
-                                                                                                    <?= $document->filename ?>
-                                                                                                </a>
+                                                                                                @if (!empty($document->filename))
+                                                                                                    <a href="<?= URL::to('/files/' . $document->filename) ?>"
+                                                                                                        target="blank">
+                                                                                                        <i
+                                                                                                            class="fa fa-download"></i>
+                                                                                                        <?= $document->filename ?>
+                                                                                                    </a>
+                                                                                                @endif
                                                                                             </td>
                                                                                         </tr>
                                                                                     @endforeach
@@ -1497,18 +1549,18 @@
                                                                     
                                                                             if (is_null($h->kode_lhu) && $oto->lhu == 1) {
                                                                                 echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<button type="button" id=' .
                                                                                     $info .
                                                                                     ' class="btn btn-success pull-left x_lhu"><i class="fa fa-file-text"></i> Generate LHU</button>
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										</td>';
                                                                             } else {
                                                                                 echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										 <button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										 <button type="button" id=' .
                                                                                     $kode .
                                                                                     ' class="btn btn-success pull-left printlhu2"><i class="fa fa-file-text"></i> Cetak LHU</button>
-                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										   </td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										   </td>';
                                                                             }
                                                                     
                                                                             echo '</tr>';
@@ -1627,19 +1679,19 @@
                                         $date_point = '';
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                        											<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                											<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                        
-                                                                                                                        											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                											</li>';
                                         }
                                         if ($status == 2) {
                                             echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                        											<span class="text">Rejected<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                											<span class="text">Rejected<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                        
-                                                                                                                        											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                											</li>';
                                         }
                                         foreach ($history as $ph) {
                                             $date_point = '';
@@ -1682,11 +1734,11 @@
                                         
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                        										<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                										<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                        
-                                                                                                                        										</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                										</li>';
                                         } else {
                                             foreach ($statuse as $ph1) {
                                                 $status_name = 'Menunggu Dari';

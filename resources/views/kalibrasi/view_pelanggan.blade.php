@@ -677,47 +677,52 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 		</form>
 		<tr>
 		<td>
-			@if($isi_survey == 0 && $survey == 1)
+		@if($isi_survey == 0 && $survey == 1)
 				@if($survey_balai->survey != null)
 					<a href="{{ $survey_balai->survey }}" target="_blank" class="btn btn-primary" rel="noopener noreferrer">Survey Balai</a>
 				@endif
-			<button type="button" class="btn btn-danger" id="btn_survey" style="margin-left:10px;">Isi Survey</button>
+				<button type="button" class="btn btn-danger" id="btn_survey" style="margin-left:10px;">Isi Survey</button>
 			@else
-			@if(!empty($role_urutan))
-			 @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
+				@if(!empty($role_urutan))
+			 		@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
 
-                  @if($pengajuan->type_bayar == "kontrak")
+					 	@if($pengajuan->type_bayar == "02")
 					
- 				   @if($next_urutan == 16)
-					<div class="box-footer" style="height:30px; float:right;">
-					<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
-					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Permohonan Selesai</button>
+							@if($next_urutan == 15)
+								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
+									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Permohonan Selesai</button>
 
-					</div>
-					@else
-					<div class="box-footer" style="height:30px; float:right;">
-					<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
-					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Persetujuan Kontrak</button>
+								</div>
+							@else
+								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
+									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Persetujuan Kontrak</button>
 
-					</div>
-					@endif
-				  @else
+								</div>
+							@endif
+				  		@elseif($type_bayar == "06")
+							<div class="box-footer" style="height:30px; float:right;">
+								<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+							</div>
+						@else
 
-					@if($sbayar == 1)
-					<div class="box-footer" style="height:30px; float:right;">
-					<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
-					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Sudah Membayar</button>
+							@if($sbayar == 1)
+								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
+									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Sudah Membayar</button>
 
-					</div>
-                    @elseif($next_urutan > 12)
-				@if($survey_balai->survey != null)
-					<a href="{{ $survey_balai->survey }}" target="_blank" class="btn btn-primary" rel="noopener noreferrer">Survey Balai</a>
-				@endif
-                      <div class="box-footer" style="height:30px; float:right;">
-					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Permohonan Selesai</button>
+								</div>
+							@elseif($next_urutan > 12)
+								@if($survey_balai->survey != null)
+									<a href="{{ $survey_balai->survey }}" target="_blank" class="btn btn-primary" rel="noopener noreferrer">Survey Balai</a>
+								@endif
+                      				<div class="box-footer" style="height:30px; float:right;">
+										<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Permohonan Selesai</button>
 
-					</div>
-					@elseif($next_urutan <= 2)
+									</div>
+							@elseif($next_urutan <= 2)
 								<div class="box-footer" style="height:30px; float:right;">
 									<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Cancel Order</button>
 									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Request Billing</button>
@@ -729,12 +734,12 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 								</div>
 							@endif
 
-                  @endif
+                  		@endif
 
 
-			@endif
+					@endif
 
-			@endif
+				@endif
 			@endif
 		
 		

@@ -1650,4 +1650,50 @@ class VerifikasiGrkController extends Controller
         $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
         return $pdf->stream();
     }
+
+    public function uploadDocument($id, Request $request)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        try {
+            DB::beginTransaction();
+            $destinationPath = 'files';
+            $documents = $request->documents ?? [];
+
+            foreach ($documents as $key => $value) {
+                $body = [
+                    'grk_id' => $id,
+                    'filename' => null,
+                    'ext' => null,
+                    'keterangan' => $value['keterangan'] ?? null,
+                ];
+
+                if ($request->hasFile('documents.' . $key . '.file')) {
+                    if (file_exists(public_path('files/' . $value['filename']))) {
+                        unlink(public_path('files/' . $value['filename']));
+                    }
+
+                    $file = $request->file('documents.' . $key . '.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $body['ext'] = explode('/', $file->getMimeType())[1];
+                    $body['filename'] = time() . $nama_file;
+                    $file->move($destinationPath, $body['filename']);
+                }
+
+                DB::table('tbl_grk_document')
+                    ->where('grk_id', $id)
+                    ->where('id', $value['id'])
+                    ->update($body);
+            }
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return $th->getMessage();
+        }
+
+        return response()->json(['message' => 'Upload Dokumen berhasil']);
+    }
 }

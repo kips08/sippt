@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Modelas\Kontrak;
+use App\Models\Kontrak;
 use Illuminate\Support\Facades\DB;
 use Auth;
 use App\Models\Pelanggan;

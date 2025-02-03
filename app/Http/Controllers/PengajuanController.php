@@ -580,9 +580,9 @@ class PengajuanController extends Controller
 				')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'II. JASA PELAYANAN TEKNIS PENGUJIAN' and kdlevel = 2) ")
-					->orWhereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'I. JASA PELAYANAN TEKNIS PENGUJIAN' and kdlevel = 2) ")
-					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'I. JASA PELAYANAN TEKNIS PENGUJIAN' and `kdlevel` = 4 end) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
+					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
+					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'I.JASAPELAYANANTEKNISPENGUJIAN' and `kdlevel` = 4 end) ");
 				})
 				->get();
 		}elseif ($modul == 'kalibrasi') {
@@ -597,9 +597,9 @@ class PengajuanController extends Controller
 				')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'III. JASA PELAYANAN TEKNIS KALIBRASI' and kdlevel = 2) ")
-					->orWhereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'II. JASA PELAYANAN TEKNIS KALIBRASI' and kdlevel = 2) ")
-					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'II. JASA PELAYANAN TEKNIS KALIBRASI' and `kdlevel` = 4 end) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 2) ")
+					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 2) ")
+					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'II.JASAPELAYANANTEKNISKALIBRASI' and `kdlevel` = 4 end) ");
 				})
 				->get();
 		}elseif ($modul == 'sertifikasi') {
@@ -607,7 +607,7 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'VII. JASA PELAYANAN TEKNIS SERTIFIKASI' and kdlevel = 2) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 2) ");
 				})
 				->get();
 		}elseif ($modul == 'pelatihan') {
@@ -615,8 +615,8 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'IV. JASA PELAYANAN PELATIHAN TEKNIS' and kdlevel = 2) ")
-					->orWhereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'III. JASA PELAYANAN PELATIHAN TEKNIS' and kdlevel = 2) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ")
+					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ");
 				})
 				->get();
 		}elseif ($modul == 'inspeksi') {
@@ -624,8 +624,8 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'V. JASA PELAYANAN INSPEKSI TEKNIS' and kdlevel = 2) ")
-					->orWhereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'IV. JASA PELAYANAN INSPEKSI TEKNIK' and kdlevel = 2) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'V.JASAPELAYANANINSPEKSITEKNIS' and kdlevel = 2) ")
+					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 2) ");
 				})
 				->get();
 		}elseif ($modul == 'teknologiproses') {
@@ -633,8 +633,8 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'VI. JASA PELAYANAN TEKNIS TEKNOLOGI PROSES DAN MESIN' and kdlevel = 2) ")
-					->orWhereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'V. JASA PELAYANAN TEKNIS TEKNOLOGI PROSES DAN MESIN' and kdlevel = 2) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VI.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ")
+					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ");
 				})
 				->get();
 		}elseif ($modul == 'konsultasi') {
@@ -642,24 +642,24 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kode_peraturan',$kode_peraturan)
 				->where(function ($query) {
-					$query->whereRaw(" (SUBSTRING_INDEX(ALIAS,'|',1) = 'VIII. JASA PELAYANAN TEKNIS KONSULTANSI' and kdlevel = 2) ");
+					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 2) ");
 				})
 				->get();
 		}elseif ($modul == 'lainnya') {
 			$data = DB::table('t_simponi')
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->whereRaw("( Case When kode_peraturan = 2021019 then kdlevel = 4 end or kdlevel = 2 )")
+				->whereRaw("( Case When kode_peraturan = 2021019 then kdlevel = 4 else kdlevel = 2 end)")
 				->where('kode_peraturan',$kode_peraturan)
 				// ->where(function ($query) {
-				// 	$query->whereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'VI. HASIL KEGIATAN PRAKTEK PENDIDIKAN VOKASI' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'I. JASA PELAYANAN TEKNIS PENGUJIAN' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'III. JASA PELAYANAN PELATIHAN TEKNIS' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'I. JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'IX. JASA PENGGUNAAN SARANA DAN PRASARANA SESUAI TUGAS DAN FUNGSI' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'X. DENDA ADMINISTRATIF SISTEM INFORMASI INDUSTRI NASIONAL' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'XI. JASA PELAYANAN YANG BERASAL DARI KERJASAMA DENGAN PIHAK LAIN' ")
-				// 		->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'XII. DENDA ADMINISTRATIF UNTUK PELANGGARAN' ");
+				// 	$query->whereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VI. HASIL KEGIATAN PRAKTEK PENDIDIKAN VOKASI' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN TEKNIS PENGUJIAN' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III. JASA PELAYANAN PELATIHAN TEKNIS' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'IX. JASA PENGGUNAAN SARANA DAN PRASARANA SESUAI TUGAS DAN FUNGSI' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'X. DENDA ADMINISTRATIF SISTEM INFORMASI INDUSTRI NASIONAL' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XI. JASA PELAYANAN YANG BERASAL DARI KERJASAMA DENGAN PIHAK LAIN' ")
+				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XII. DENDA ADMINISTRATIF UNTUK PELANGGARAN' ");
 				// })
 				->get();
 		}else{
@@ -690,7 +690,7 @@ class PengajuanController extends Controller
 				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
 				->where('kdlevel', 2)
 				->where('kode_peraturan',$simponi->kode_peraturan)
-				->whereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = '".$simponi->nmitem."' ")
+				->whereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = '".str_replace(" ", "", $simponi->nmitem)."' ")
 				->get();
 
 		$output = '<option value="" disabled selected>-Pilih Kategori-</option>';

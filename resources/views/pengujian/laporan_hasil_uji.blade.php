@@ -320,7 +320,7 @@
 					</table>
 				</div>
                 
-				<div style="position: fixed;bottom: 110px;">
+				<div style="position: fixed;bottom: 0px;">
 					<div style="position: relative;width: 100%;">
 						<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 						<br>
@@ -531,11 +531,11 @@
 									<tr>
 										<td>	
 											<?php if($jabatan_kiri != null){ ?>
-												<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+												<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 											<?php } ?>
 										</td>
 										<td>
-											<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+											<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 										</td>
 									</tr>
 									<tr>
@@ -563,7 +563,7 @@
 										</td>
 									</tr>   
 								</table>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -573,7 +573,7 @@
 									</div>
 								</div>
 						<?php }else{ ?>
-							<div style="position: fixed;bottom: 110px;">
+							<div style="position: fixed;bottom: 0px;">
 								<div style="position: relative;width: 100%;">
 									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 									<br>
@@ -786,11 +786,11 @@
 										<tr>
 											<td>	
 												<?php if($jabatan_kiri != null){ ?>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 												<?php } ?>
 											</td>
 											<td>
-												<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+												<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 											</td>
 										</tr>
 										<tr>
@@ -818,7 +818,7 @@
 											</td>
 										</tr>   
 									</table>
-									<div style="position: fixed;bottom: 110px;">
+									<div style="position: fixed;bottom: 0px;">
 										<div style="position: relative;width: 100%;">
 											<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 											<br>
@@ -828,7 +828,7 @@
 										</div>
 									</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1044,11 +1044,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -1076,7 +1076,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1086,7 +1086,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1302,11 +1302,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -1334,7 +1334,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1344,7 +1344,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1561,11 +1561,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -1593,7 +1593,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1603,7 +1603,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1819,11 +1819,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -1851,7 +1851,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1861,7 +1861,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2078,11 +2078,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -2110,7 +2110,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2120,7 +2120,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2336,11 +2336,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -2368,7 +2368,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2378,7 +2378,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2595,11 +2595,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -2627,7 +2627,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2637,7 +2637,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2853,11 +2853,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -2885,7 +2885,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2895,7 +2895,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3112,11 +3112,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -3144,7 +3144,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3154,7 +3154,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3370,11 +3370,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -3402,7 +3402,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3412,7 +3412,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3629,11 +3629,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -3661,7 +3661,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3671,7 +3671,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3887,11 +3887,11 @@
 											<tr>
 												<td>	
 													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 													<?php } ?>
 												</td>
 												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 												</td>
 											</tr>
 											<tr>
@@ -3919,7 +3919,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 110px;">
+										<div style="position: fixed;bottom: 0px;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3929,7 +3929,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 110px;">
+								<div style="position: fixed;bottom: 0px;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>

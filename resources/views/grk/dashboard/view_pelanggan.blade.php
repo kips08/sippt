@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Jasa Lainnya')
-@section('judul_utama', 'Jasa Lainnya')
-@section('judul_sub', 'Jasa Lainnya')
+@section('title', 'GRK')
+@section('judul_utama', 'GRK')
+@section('judul_sub', 'GRK')
 @section('isi')
 
     <style>
@@ -1604,17 +1604,6 @@
                             processData: false,
                             success: function(data) {
                                 // window.location = lk;
-                                const id = "{{ $pengajuan->id_pengajuan }}"
-                                const url = `{{ URL('/grk/verifikasi/${id}/update-urutan') }}`;
-                                $.ajax({
-                                    data: {
-                                        urutan: '{{ $pengajuan->next_urutan }}',
-                                        _token: "{{ csrf_token() }}"
-                                    },
-                                    url: url,
-                                    type: "POST",
-                                    success: function(data) {}
-                                })
                                 $('#upload_bayar').modal('hide');
                                 $("#id_text").html(data.message);
                                 $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {

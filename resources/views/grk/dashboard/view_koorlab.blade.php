@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Jasa Lainnya')
-@section('judul_utama', 'Jasa Lainnya')
-@section('judul_sub', 'Jasa Lainnya')
+@section('title', 'GRK')
+@section('judul_utama', 'GRK')
+@section('judul_sub', 'GRK')
 @section('isi')
 
     <style>
@@ -459,6 +459,7 @@
                                                 </tr>
                                             @endif
 
+
                                             <tr style="vertical-align:middle;">
                                                 <td width="25%" align="right" class="form-control-label">
                                                     <label>Tanggal
@@ -488,7 +489,8 @@
                                                 <td width="25%" align="right" class="form-control-label"><label>Jenis Layanan VV GRK</label></td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td class="form-control-label">
-                                                    <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
+                                                    <label
+                                                        style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
                                                 </td>
                                             </tr>
 
@@ -818,14 +820,16 @@
                                                                                     </thead>
                                                                                     <tbody>
                                                                                         @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                            <td>{{ $emisi->label }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->emisi }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->jumlah }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->justifikasi }}
-                                                                                            </td>
+                                                                                            <tr>
+                                                                                                <td>{{ $emisi->label }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->emisi }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->jumlah }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->justifikasi }}
+                                                                                                </td>
+                                                                                            </tr>
                                                                                         @endforeach
                                                                                     </tbody>
                                                                                 </table>

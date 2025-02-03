@@ -71,7 +71,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -482,7 +482,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -636,8 +636,8 @@ class VerifikasiGrkController extends Controller
                 'pihak_eksternal' => $request->pihak_eksternal ?? null,
                 'materialitas' => !empty($request->materialitas) ? $request->materialitas : (!empty($request->materialitas_lain) ? $request->materialitas_lain : null),
                 'jumlah_emisi_serapan' => $request->jumlah_emisi_serapan ?? null,
-                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null, 
-                'sumber_grk' => $request->sumber_grk ?? null, 
+                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null,
+                'sumber_grk' => $request->sumber_grk ?? null,
                 'tanggal_pengajuan' => Carbon::now(),
                 'created_at' => Carbon::now(),
             ]);
@@ -838,7 +838,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPH)) {
                 $file = $request->file('dokumenSPH');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [
@@ -857,7 +857,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPK)) {
                 $file = $request->file('dokumenSPK');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [

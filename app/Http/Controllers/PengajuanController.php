@@ -116,10 +116,10 @@ class PengajuanController extends Controller
         $akses = Session::get('_AKSES');
 		if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
 		{
-		$id_pelanggan = !empty($request->id_pelanggan) ? $request->id_pelanggan : 0;
+			$id_pelanggan = !empty($request->id_pelanggan) ? $request->id_pelanggan : 0;
 		}else
 		{
-		$id_pelanggan = Auth::user()->id;
+			$id_pelanggan = Auth::user()->id;
 		}
 		
 		//dd(Auth::user()->id);

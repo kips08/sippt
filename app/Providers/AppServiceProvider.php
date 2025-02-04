@@ -26,6 +26,5 @@ class AppServiceProvider extends ServiceProvider
             $pages = Pages::select('title', 'content')->where('code', 'BERANDA')->first();
             $view->with('pages', $pages);
         });
-        \URL::forceScheme(env('APP_URL_SCHEME', 'https'));
     }
 }

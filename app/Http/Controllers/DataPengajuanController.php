@@ -3209,7 +3209,7 @@ class DataPengajuanController extends Controller
 		";
 
 		// Eksekusi query SQL mentah
-		$kode_lhu = DB::select(DB::raw($sql));
+		$kode_lhu = DB::select($sql);
 
 		// $kode_lhu	= DB::table('tbl_uji_sample')
 		// 			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
@@ -3721,7 +3721,7 @@ class DataPengajuanController extends Controller
 		";
 
 		// Eksekusi query SQL mentah
-		$kode_lhu = DB::select(DB::raw($sql));
+		$kode_lhu = DB::select($sql);
 
 		// $kode_lhu	= DB::table('tbl_uji_sample')
 		// 			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))

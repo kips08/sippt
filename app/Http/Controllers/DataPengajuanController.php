@@ -3194,7 +3194,7 @@ class DataPengajuanController extends Controller
 				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
 				FROM tbl_uji_sample
 				WHERE sample_satker = '$satker'
-				AND substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y')
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
 				AND kode_lhu is not null
 			)
 			UNION
@@ -3202,7 +3202,7 @@ class DataPengajuanController extends Controller
 				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
 				FROM tbl_uji_sample_adendum 
 				WHERE sample_satker = '$satker'
-				AND substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y')
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
 				AND kode_lhu is not null
 			)
 		) AS combined_result
@@ -3706,7 +3706,7 @@ class DataPengajuanController extends Controller
 				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
 				FROM tbl_uji_sample
 				WHERE sample_satker = '$satker'
-				AND substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y')
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
 				AND kode_lhu is not null
 			)
 			UNION
@@ -3714,7 +3714,7 @@ class DataPengajuanController extends Controller
 				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
 				FROM tbl_uji_sample_adendum 
 				WHERE sample_satker = '$satker'
-				AND substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y')
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
 				AND kode_lhu is not null
 			)
 		) AS combined_result

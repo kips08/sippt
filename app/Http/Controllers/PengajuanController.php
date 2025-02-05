@@ -582,7 +582,7 @@ class PengajuanController extends Controller
 				->where(function ($query) {
 					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
 					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
-					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'I.JASAPELAYANANTEKNISPENGUJIAN' and `kdlevel` = 4 end) ");
+					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then REPLACE(ALIAS, ' ', '') REGEXP 'I.JASAPELAYANANTEKNISPENGUJIAN' and `kdlevel` = 4 end) ");
 				})
 				->get();
 		}elseif ($modul == 'kalibrasi') {
@@ -599,7 +599,7 @@ class PengajuanController extends Controller
 				->where(function ($query) {
 					$query->whereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 2) ")
 					->orWhereRaw(" (REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 2) ")
-					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then ALIAS REGEXP 'II.JASAPELAYANANTEKNISKALIBRASI' and `kdlevel` = 4 end) ");
+					->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then REPLACE(ALIAS, ' ', '') REGEXP 'II.JASAPELAYANANTEKNISKALIBRASI' and `kdlevel` = 4 end) ");
 				})
 				->get();
 		}elseif ($modul == 'sertifikasi') {

@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\NotificationMessage;
-use Auth;
-use Carbon\Carbon;
-use Dompdf\Options;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use PDF;
-use PhpOffice\PhpWord\TemplateProcessor;
-use Session;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
+use Auth;
+use PDF;
+use Session;
 
 class VerifikasiGrkController extends Controller
 {
@@ -980,6 +977,7 @@ class VerifikasiGrkController extends Controller
                 'tbl_uji_kalibrasi.no_berita_acara as no_order',
                 'tbl_jns_uji.jns_pengujian as jns_uji',
                 'tbl_pelanggan.alamat',
+                'tbl_kabupaten.nama_kabupaten',
                 'tbl_satuankerja.alamat as alamat_satker',
                 DB::raw('CURDATE() as tanggal_generate')
             )
@@ -991,6 +989,7 @@ class VerifikasiGrkController extends Controller
             })
             ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
             ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_kabupaten', 'tbl_kabupaten.ID', 'tbl_pelanggan.id_kabupaten')
             ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
             ->where('tbl_grk.id', $id)
             ->first();
@@ -1000,6 +999,7 @@ class VerifikasiGrkController extends Controller
         $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
         $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
         $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+        $grk->tempat = $grk->nama_kabupaten;
 
         $grk_team = DB::table('tbl_grk_vv')
             ->select('users.name as nama', 'tbl_grk_vv.role as jabatan')
@@ -1018,6 +1018,18 @@ class VerifikasiGrkController extends Controller
             $value->no = $no++;
         }
 
+        $documentSuratTugas = DB::table('tbl_grk_document')
+            ->where('grk_id', $id)
+            ->where('section', 'surat_tugas')
+            ->where('document_name', 'surat_tugas')
+            ->first();
+
+        if (!empty($documentSuratTugas)) {
+            if (file_exists(public_path('files/' . $documentSuratTugas->filename))) {
+                unlink(public_path('files/' . $documentSuratTugas->filename));
+            }
+        }
+
         $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_Surat Tugas_' . $grk->jns_uji . '.pdf';
         $pdf = PDF::loadView('grk/template/surat-tugas', compact('grk', 'grk_team'));
         $pdf->save(public_path('files/' . $filename));
@@ -1026,15 +1038,22 @@ class VerifikasiGrkController extends Controller
         try {
             DB::beginTransaction();
             DB::table('tbl_grk_document')
-                ->insert([
-                    'grk_id' => $id,
-                    'filename' => $filename,
-                    'ext' => 'pdf',
-                    'document_name' => 'surat_tugas',
-                    'section' => 'surat_tugas',
-                    'created_at' => date('Y-m-d H:i:s'),
-                    'user_id' => Auth::user()->id
-                ]);
+                ->updateOrInsert(
+                    [
+                        'grk_id' => $id,
+                        'section' => 'surat_tugas',
+                        'document_name' => 'surat_tugas'
+                    ],
+                    [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => 'pdf',
+                        'document_name' => 'surat_tugas',
+                        'section' => 'surat_tugas',
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ]
+                );
 
             DB::table('tbl_grk')
                 ->where('id', $id)
@@ -1151,6 +1170,57 @@ class VerifikasiGrkController extends Controller
         }
 
         return redirect('DataPengajuan12/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function insertVerifikator(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->insert([
+                    'pengajuan_id' => $grk->tbl_uji_kalibrasi_id,
+                    'grk_id' => $id,
+                    'user_id' => $request->peninjau,
+                    'role' => 'anggota',
+                    'created_at' => Carbon::now()
+                ]);
+            DB::commit();
+            return response()->json(['message' => 'Insert Verifikator berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Insert Verifikator gagal'], 500);
+        }
+    }
+
+    public function setKetuaVerifikator($id)
+    {
+        $pengajuan = DB::table('tbl_grk_vv')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->where('id', $id)
+                ->update([
+                    'role' => 'ketua'
+                ]);
+
+            DB::table('tbl_grk_vv')
+                ->where('id', '!=',  $id)
+                ->where('grk_id', $pengajuan->grk_id)
+                ->where(function ($query) {
+                    $query->where('role', 'anggota')
+                        ->orWhere('role', 'ketua');
+                })
+                ->update([
+                    'role' => 'anggota'
+                ]);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $pengajuan->pengajuan_id);
     }
 
     public function insertPeninjau(Request $request, $id)
@@ -1672,7 +1742,7 @@ class VerifikasiGrkController extends Controller
                 ];
 
                 if ($request->hasFile('documents.' . $key . '.file')) {
-                    if (file_exists(public_path('files/' . $value['filename']))) {
+                    if (!empty($value['filename']) && file_exists(public_path('files/' . $value['filename']))) {
                         unlink(public_path('files/' . $value['filename']));
                     }
 
@@ -1691,7 +1761,7 @@ class VerifikasiGrkController extends Controller
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollBack();
-            return $th->getMessage();
+            return response()->json(['message' => $th->getMessage()], 500);
         }
 
         return response()->json(['message' => 'Upload Dokumen berhasil']);

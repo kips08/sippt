@@ -152,8 +152,8 @@
                             if (count($next_approver) > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    if ($pengajuan->next_urutan == 9) {
-                                        $lastApproval = collect($history)->where('urutan', 8)->first();
+                                    if ($pengajuan->next_urutan == 11) {
+                                        $lastApproval = collect($history)->where('urutan', 10)->first();
                                         $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
                                         if ($lastApproval->name == $n->name) {
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $name . '</label><br>';
@@ -293,7 +293,7 @@
                                     <div class="d-flex justify-content-between">
                                         <p>RINGKASAN ORDER</p>
                                         <a class="btn btn-success"
-                                            href="<?= URL::to('grk/verifikasi/'. $pengajuan->grk->id .'/export') ?>"
+                                            href="<?= URL::to('grk/verifikasi/' . $pengajuan->grk->id . '/export') ?>"
                                             target="blank">
                                             <i class="fa fa-download"></i>
                                             Export Form
@@ -408,7 +408,8 @@
                                         </tr>
 
                                         <tr style="vertical-align:middle;">
-                                            <td width="25%" align="right" class="form-control-label"><label>Jenis Layanan VV GRK</label></td>
+                                            <td width="25%" align="right" class="form-control-label"><label>Jenis
+                                                    Layanan VV GRK</label></td>
                                             <td width="2%" class="form-control-label"><label> :</label></td>
                                             <td class="form-control-label">
                                                 <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
@@ -517,7 +518,7 @@
                                                                             :</label></td>
                                                                     <td class="form-control-label">
                                                                         <label
-                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
+                                                                            style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
                                                                     </td>
                                                                 </tr>
                                                                 <tr style="vertical-align:middle;">
@@ -854,61 +855,23 @@
                             </tr>
                         </form>
 
-                        <tr>
-                            <td>
-                                <div class="card mt-2">
-                                    <div class="card-body">
-                                        <table class="table table-bordered">
-                                            <thead>
-                                                <tr>
-                                                    <th colspan="4" scope="col">Dokumen Perbaikan</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody class="needs-validation">
-                                                @if (isset($pengajuan->grk_document['dokumen_request_perbaikan']))
-                                                    <?php
-                                                    $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])
-                                                        ->where('user_id', Auth::user()->id)
-                                                        ->values()
-                                                        ->all();
-                                                    ?>
-                                                    @foreach ($grkDocuments as $perbaikan_document)
-                                                        <tr>
-                                                            <td>
-                                                                <label
-                                                                    class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
-                                                            </td>
-                                                            <td>
-                                                                <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
-                                                                    target="blank">
-                                                                    <i class="fa fa-download"></i>
-                                                                    Download File
-                                                                </a>
-                                                            </td>
-                                                            <td>
-                                                                <label
-                                                                    class="form-label">{{ $perbaikan_document->keterangan }}</label>
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endif
-                                            </tbody>
-                                        </table>
-
-                                        @if ($pengajuan->next_urutan >= 14)
+                        @if ($pengajuan->next_urutan >= 13)
+                            <tr>
+                                <td>
+                                    <div class="card mt-2">
+                                        <div class="card-body">
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
-                                                        <th colspan="4" scope="col">Dokumen
-                                                            Perbaikan Oleh User</th>
+                                                        <th colspan="4" scope="col">Dokumen Perbaikan</th>
                                                     </tr>
                                                 </thead>
 
-                                                <tbody>
-                                                    @if (isset($pengajuan->grk_document['dokumen_perbaikan']))
+                                                <tbody class="needs-validation">
+                                                    @if (isset($pengajuan->grk_document['dokumen_request_perbaikan']))
                                                         <?php
-                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])
+                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])
+                                                            ->where('user_id', Auth::user()->id)
                                                             ->values()
                                                             ->all();
                                                         ?>
@@ -917,10 +880,6 @@
                                                                 <td>
                                                                     <label
                                                                         class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
-                                                                </td>
-                                                                <td>
-                                                                    <label
-                                                                        class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
                                                                     <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
@@ -938,131 +897,174 @@
                                                     @endif
                                                 </tbody>
                                             </table>
-                                        @endif
 
-
-                                        @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
-                                            <form method="post" id="form-upload-perbaikan"
-                                                action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
-                                                enctype="multipart/form-data">
-                                                @csrf
-                                                <?php
-                                                $grkLeadApproval = collect($pengajuan->grk_approval)
-                                                    ->where('role', 'ketua')
-                                                    ->where('user_id', Auth::user()->id)
-                                                    ->values()
-                                                    ->first();
-                                                ?>
-                                                @if (
-                                                    !empty($grkLeadApproval) &&
-                                                        $grkLeadApproval->is_approve == 'approve' &&
-                                                        empty($pengajuan->grk->start_date_revision))
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <label class="form-label">Tanggal Mulai Perbaikan</label>
-                                                            <input type="text" id="tgl_mulai_mandays"
-                                                                name="tgl_mulai_mandays" class="form-control">
-                                                        </div>
-                                                        <div class="col">
-                                                            <label>Tanggal Selesai Perbaikan</label>
-                                                            <input type="text" id="tgl_selesai_mandays"
-                                                                name="tgl_selesai_mandays" class="form-control">
-                                                        </div>
-                                                    </div>
-                                                    <script>
-                                                        $(document).ready(function() {
-                                                            $('#tgl_mulai_mandays').datetimepicker({
-                                                                format: 'd/m/Y',
-                                                                timepicker: false,
-                                                                scrollInput: false,
-                                                                lang: 'en',
-                                                                onShow: function(ct) {
-                                                                    this.setOptions({
-                                                                        minDate: 'today'
-                                                                    })
-                                                                }
-                                                            });
-
-                                                            $('#tgl_selesai_mandays').datetimepicker({
-                                                                format: 'd/m/Y',
-                                                                timepicker: false,
-                                                                scrollInput: false,
-                                                                lang: 'en',
-                                                                onShow: function(ct) {
-                                                                    this.setOptions({
-                                                                        minDate: $('#tgl_mulai_mandays').val() ? $('#tgl_mulai_mandays').val() :
-                                                                            false
-                                                                    })
-                                                                }
-                                                            });
-                                                        });
-                                                    </script>
-                                                @else
-                                                    <div class="row">
-                                                        <div class="col">
-                                                            <label class="form-label">Tanggal Mulai Perbaikan</label>
-                                                            <input type="text" id="tgl_mulai_mandays"
-                                                                value="{{ $pengajuan->grk->start_date_revision }}"
-                                                                class="form-control" readonly>
-                                                        </div>
-                                                        <div class="col">
-                                                            <label>Tanggal Selesai Perbaikan</label>
-                                                            <input type="text" id="tgl_selesai_mandays"
-                                                                value="{{ $pengajuan->grk->end_date_revision }}"
-                                                                class="form-control" readonly>
-                                                        </div>
-                                                    </div>
-                                                @endif
-                                                <table class="table table-bordered mt-3">
+                                            @if ($pengajuan->next_urutan >= 14)
+                                                <table class="table table-bordered">
                                                     <thead>
                                                         <tr>
-                                                            <th colspan="3" scope="col">Upload Dokumen Perbaikan
-                                                            </th>
-                                                            <th scope="col">
-                                                                <button type="button"
-                                                                    class="btn btn-success add-row float-right">
-                                                                    Add More
-                                                                </button>
-                                                            </th>
+                                                            <th colspan="4" scope="col">Dokumen
+                                                                Perbaikan Oleh User</th>
                                                         </tr>
                                                     </thead>
 
-                                                    <tbody class="needs-validation uploads-perbaikan">
-                                                        <tr>
-                                                            <td>
-                                                                <input type="text" name="upload[0][filename]"
-                                                                    class="form-control filename-input"
-                                                                    placeholder="Filename" required>
-                                                            </td>
-                                                            <td>
-                                                                <input type="file" accept="application/pdf"
-                                                                    name="upload[0][file]" class="form-control file-input"
-                                                                    required>
-                                                            </td>
-                                                            <td>
-                                                                <input name="upload[0][keterangan]"
-                                                                    class="form-control keterangan-input"
-                                                                    placeholder="Keterangan">
-                                                            </td>
-                                                            <td>
-                                                                @if ($loop->index > 0)
-                                                                    <button type="button"
-                                                                        class="btn btn-danger remove-row">Remove</button>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
+                                                    <tbody>
+                                                        @if (isset($pengajuan->grk_document['dokumen_perbaikan']))
+                                                            <?php
+                                                            $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])->values()->all();
+                                                            ?>
+                                                            @foreach ($grkDocuments as $perbaikan_document)
+                                                                <tr>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
+                                                                    </td>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
+                                                                            target="blank">
+                                                                            <i class="fa fa-download"></i>
+                                                                            Download File
+                                                                        </a>
+                                                                    </td>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ $perbaikan_document->keterangan }}</label>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
-                                                <div class="float-right">
-                                                    <button type="button"
-                                                        class="btn btn-primary upload-perbaikan">Upload</button>
-                                                </div>
-                                            </form>
-                                        @endif
+                                            @endif
+
+
+                                            @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
+                                                <form method="post" id="form-upload-perbaikan"
+                                                    action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
+                                                    enctype="multipart/form-data">
+                                                    @csrf
+                                                    <?php
+                                                    $grkLeadApproval = collect($pengajuan->grk_approval)
+                                                        ->where('role', 'ketua')
+                                                        ->where('user_id', Auth::user()->id)
+                                                        ->values()
+                                                        ->first();
+                                                    ?>
+                                                    @if (
+                                                        !empty($grkLeadApproval) &&
+                                                            $grkLeadApproval->is_approve == 'approve' &&
+                                                            empty($pengajuan->grk->start_date_revision))
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <label class="form-label">Tanggal Mulai Perbaikan</label>
+                                                                <input type="text" id="tgl_mulai_mandays"
+                                                                    name="tgl_mulai_mandays" class="form-control">
+                                                            </div>
+                                                            <div class="col">
+                                                                <label>Tanggal Selesai Perbaikan</label>
+                                                                <input type="text" id="tgl_selesai_mandays"
+                                                                    name="tgl_selesai_mandays" class="form-control">
+                                                            </div>
+                                                        </div>
+                                                        <script>
+                                                            $(document).ready(function() {
+                                                                $('#tgl_mulai_mandays').datetimepicker({
+                                                                    format: 'd/m/Y',
+                                                                    timepicker: false,
+                                                                    scrollInput: false,
+                                                                    lang: 'en',
+                                                                    onShow: function(ct) {
+                                                                        this.setOptions({
+                                                                            minDate: 'today'
+                                                                        })
+                                                                    }
+                                                                });
+
+                                                                $('#tgl_selesai_mandays').datetimepicker({
+                                                                    format: 'd/m/Y',
+                                                                    timepicker: false,
+                                                                    scrollInput: false,
+                                                                    lang: 'en',
+                                                                    onShow: function(ct) {
+                                                                        this.setOptions({
+                                                                            minDate: $('#tgl_mulai_mandays').val() ? $('#tgl_mulai_mandays').val() :
+                                                                                false
+                                                                        })
+                                                                    }
+                                                                });
+                                                            });
+                                                        </script>
+                                                    @else
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <label class="form-label">Tanggal Mulai Perbaikan</label>
+                                                                <input type="text" id="tgl_mulai_mandays"
+                                                                    value="{{ $pengajuan->grk->start_date_revision }}"
+                                                                    class="form-control" readonly>
+                                                            </div>
+                                                            <div class="col">
+                                                                <label>Tanggal Selesai Perbaikan</label>
+                                                                <input type="text" id="tgl_selesai_mandays"
+                                                                    value="{{ $pengajuan->grk->end_date_revision }}"
+                                                                    class="form-control" readonly>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    <table class="table table-bordered mt-3">
+                                                        <thead>
+                                                            <tr>
+                                                                <th colspan="3" scope="col">Upload Dokumen Perbaikan
+                                                                </th>
+                                                                <th scope="col">
+                                                                    <button type="button"
+                                                                        class="btn btn-success add-row float-right">
+                                                                        Add More
+                                                                    </button>
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody class="needs-validation uploads-perbaikan">
+                                                            <tr>
+                                                                <td>
+                                                                    <input type="text" name="upload[0][filename]"
+                                                                        class="form-control filename-input"
+                                                                        placeholder="Filename" required>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="file" accept="application/pdf"
+                                                                        name="upload[0][file]"
+                                                                        class="form-control file-input" required>
+                                                                </td>
+                                                                <td>
+                                                                    <input name="upload[0][keterangan]"
+                                                                        class="form-control keterangan-input"
+                                                                        placeholder="Keterangan">
+                                                                </td>
+                                                                <td>
+                                                                    @if ($loop->index > 0)
+                                                                        <button type="button"
+                                                                            class="btn btn-danger remove-row">Remove</button>
+                                                                    @endif
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <div class="float-right">
+                                                        <button type="button"
+                                                            class="btn btn-primary upload-perbaikan">Upload</button>
+                                                    </div>
+                                                </form>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        @endif
+
                         <tr>
                             <td>
                                 <table class="table table-bordered">
@@ -1159,17 +1161,17 @@
                                     $date_point = '';
                                     if ($status == 4) {
                                         echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    												<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        												<span class="text">Completed<br/>' .
                                             $updated_at .
                                             '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                     }
                                     if ($status == 2) {
                                         echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    												<span class="text">Rejected<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        												<span class="text">Rejected<br/>' .
                                             $updated_at .
                                             '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                     }
                                     foreach ($history as $ph) {
                                         $date_point = '';
@@ -1201,7 +1203,7 @@
                                                 '<br/>' .
                                                 $date_point .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </li>';
                                         }
                                     }
                                     ?>
@@ -1219,11 +1221,11 @@
                                                 <?php
                                                 if ($status == 4) {
                                                     echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                							<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                							<span class="text">Completed<br/>' .
                                                         $updated_at .
                                                         '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                							</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                							</li>';
                                                 } else {
                                                     foreach ($statuse as $ph1) {
                                                         $status_name = 'Menunggu Dari';
@@ -1233,8 +1235,8 @@
                                                             ' : ' .
                                                             $ph1->name .
                                                             '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </li>';
                                                     }
                                                 }
                                                 ?>
@@ -1460,7 +1462,7 @@
                 url: url,
                 type: "POST",
                 success: function(response) {
-                    if ('{{ $pengajuan->next_urutan }}' == 10) {
+                    if ('{{ $pengajuan->next_urutan }}' == 11) {
                         let id_approve = '{{ $pengajuan->grk->id }}'
                         let url_approve = `{{ URL('/grk/verifikasi/${id_approve}/update-approval') }}`;
                         $.ajax({

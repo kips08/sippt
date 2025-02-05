@@ -1542,6 +1542,8 @@ $('#upload2b').click(function(){
 			success:function(data)
 			{
 				tampung = JSON.parse(data);
+				console.log(data)
+				console.log(tampung)
 				if(tampung.status == 'success'){
 					window.location = lk;
 				}else{

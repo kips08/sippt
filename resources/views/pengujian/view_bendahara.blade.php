@@ -1541,17 +1541,7 @@ $('#upload2b').click(function(){
 			processData: false,
 			success:function(data)
 			{
-				tampung = JSON.parse(data);
-				console.log(data)
-				console.log(tampung)
-				if(tampung.status == 'success'){
-					window.location = lk;
-				}else{
-					alert('Gagal Generate');
-					$('.upload-image').text('Generate');
-					$('.upload-image').attr('disabled', false);
-				}
-				// window.location = lk;
+				window.location = lk;
 			},
 			error:function(XMLHttpRequest)
 			{

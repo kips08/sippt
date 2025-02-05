@@ -1736,7 +1736,7 @@ class VerifikasiGrkController extends Controller
             foreach ($documents as $key => $value) {
                 $body = [
                     'grk_id' => $id,
-                    'filename' => null,
+                    'filename' => $value['filename'] ?? null,
                     'ext' => null,
                     'keterangan' => $value['keterangan'] ?? null,
                 ];
@@ -1761,7 +1761,7 @@ class VerifikasiGrkController extends Controller
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return response()->json(['message' => 'Internal server error'], 500);
         }
 
         return response()->json(['message' => 'Upload Dokumen berhasil']);

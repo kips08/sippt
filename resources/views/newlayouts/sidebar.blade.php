@@ -1444,7 +1444,7 @@
                             </div>
                             <b class="sub-arrow"></b>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
                                 <i class="nav-icon fa fa-cog"></i>
                                 <span class="nav-text fadeable">
@@ -1465,7 +1465,7 @@
                                 </ul>
                             </div>
                             <b class="sub-arrow"></b>
-                        </li>
+                        </li> -->
                     @endif
                     <!-- END ## Added by sani -->
 
@@ -1731,7 +1731,8 @@
                         @endif
                         @if (Session::get('_LEVEL_NAME') == 'Admin' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
-                                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai')
+                                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium')
                             <li class="nav-item">
                                 <a href="{{ url('tte') }}" class="nav-link">
                                     <i class="nav-icon fa fa-tachometer-alt"></i>

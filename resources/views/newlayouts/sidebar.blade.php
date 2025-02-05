@@ -1444,7 +1444,7 @@
                             </div>
                             <b class="sub-arrow"></b>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
                                 <i class="nav-icon fa fa-cog"></i>
                                 <span class="nav-text fadeable">
@@ -1465,7 +1465,7 @@
                                 </ul>
                             </div>
                             <b class="sub-arrow"></b>
-                        </li>
+                        </li> -->
                     @endif
                     <!-- END ## Added by sani -->
 

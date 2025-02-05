@@ -67,6 +67,7 @@ class Pengajuan14Controller extends Controller
 		{
 
 			$pelanggan = DB::table('tbl_pelanggan')
+			->select('tbl_pelanggan.*','users.*','tbl_level.id as id_level')
 			->Join('users','users.email', '=', 'tbl_pelanggan.emails')
 			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
 			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")

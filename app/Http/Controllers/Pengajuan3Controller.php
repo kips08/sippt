@@ -64,6 +64,7 @@ class Pengajuan3Controller extends Controller
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
 		{
 			$pelanggan = DB::table('tbl_pelanggan')
+			->select('tbl_pelanggan.*','users.*','tbl_level.id as id_level')
 			->Join('users','users.email', '=', 'tbl_pelanggan.emails')
 			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
 			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
@@ -87,10 +88,10 @@ class Pengajuan3Controller extends Controller
         $akses = Session::get('_AKSES');
 		if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
 		{
-		$id_pelanggan = !empty($request->id_pelanggan) ? $request->id_pelanggan : 0;
+			$id_pelanggan = !empty($request->id_pelanggan) ? $request->id_pelanggan : 0;
 		}else
 		{
-		$id_pelanggan = 	Auth::user()->id;
+			$id_pelanggan = 	Auth::user()->id;
 		}
 
 		$id_kontak = !empty($request->kode_pelanggan) ? $request->kode_pelanggan : 0;

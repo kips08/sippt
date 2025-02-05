@@ -172,7 +172,7 @@ Route::post('/parameteruji6/del', 'ParameterUjiController@delSelectedParam');
 Route::post('/parameteruji6/submit', 'ParameterUjiController@submitPengajuan');
 Route::post('/ParameterUji6/update', 'ParameterUjiController@updateHasilUji');
 
-//rekayasa
+//rekayasa -> teknologi proses dan mesin
 Route::get('/parameteruji7/{id}', 'ParameterUjiController@chooseParam8');
 Route::get('/parameteruji7edit/{id}', 'ParameterUjiController@chooseParam8');
 Route::post('/parameteruji7/store', 'ParameterUjiController@storeSelectedParam');
@@ -987,6 +987,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/DataPengajuan/adendum/{id}', 'DataPengajuanController@adendum');
 	Route::post('/adendum-lhu/delete/{id}', 'DataPengajuanController@adendum_delete');
 	Route::post('/adendum-lhu/sample/delete/{id}', 'DataPengajuanController@adendum_sample_delete');
+	Route::post('/adendum/upload_ba_adendum', 'DataPengajuanController@upload_ba_adendum');
 
 	Route::get("/lhu", "DepanController@lhu");
 
@@ -1003,6 +1004,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi/{id}/upload-tinjauan-mandiri', 'VerifikasiGrkController@uploadTinjauanMandiriDokumen');
 	Route::post('/grk/verifikasi/{id}/insert-peninjau', 'VerifikasiGrkController@insertPeninjau');
 	Route::get('/grk/verifikasi/{id}/remove-peninjau', 'VerifikasiGrkController@removePeninjau');
+	Route::post('/grk/verifikasi/{id}/insert-verifikator', 'VerifikasiGrkController@insertVerifikator');
+	Route::get('/grk/verifikasi/{id}/set-ketua-verifikator', 'VerifikasiGrkController@setKetuaVerifikator');
 	Route::get('/grk/verifikasi/{id}/remove-document', 'VerifikasiGrkController@removeDocument');
 	Route::get('/grk/verifikasi/{id}/set-ketua-peninjau', 'VerifikasiGrkController@setKetuaPeninjau');
 	Route::post('/grk/verifikasi/{id}/upload-request-perbaikan', 'VerifikasiGrkController@uploadReqPerbaikan');
@@ -1013,6 +1016,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi/{id}/verificator', 'VerifikasiGrkController@insertVerificator');
 	Route::post('/grk/verifikasi/{id}/upload-sph-spk', 'VerifikasiGrkController@uploadSPKSPH');
 	Route::post('/grk/verifikasi/{id}/update-urutan', 'VerifikasiGrkController@updateUrutan');
+	Route::post('/grk/verifikasi/{id}/upload-documents', 'VerifikasiGrkController@uploadDocument');
+	Route::get('/grk/verifikasi/{id}/export', 'VerifikasiGrkController@exportVerifikasiForm');
 	Route::get('/grk/verifikasi', 'VerifikasiGrkController@index');
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');
 	Route::get('/grk/validasi', 'VerifikasiGrkController@indexValidasi');

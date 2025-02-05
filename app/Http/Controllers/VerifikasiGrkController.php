@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\NotificationMessage;
-use Auth;
-use Carbon\Carbon;
-use Dompdf\Options;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use PDF;
-use PhpOffice\PhpWord\TemplateProcessor;
-use Session;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
+use Auth;
+use PDF;
+use Session;
 
 class VerifikasiGrkController extends Controller
 {
@@ -71,7 +68,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -185,7 +182,7 @@ class VerifikasiGrkController extends Controller
             'next_role' => $next_role,
             'type' => $type,
             'acuan' => $acuan,
-            'periode' => $periode,
+            'periode' => Carbon::parse($request->periode_start)->format('d-m-Y'),
             'qty_pengujian' => $qty_pengujian,
             'type_bayar' => $type_bayar,
             'jml_approver' => $jml_approver,
@@ -210,13 +207,13 @@ class VerifikasiGrkController extends Controller
                 'nama_pimpinan' => $request->nama_pimpinan,
                 'jumlah_fasilitas' => $request->jumlah_fasilitas,
                 'kriteria' => $request->kriteria == 'lainnya' ? $request->kriteria_lainnya : $request->kriteria,
-                'periode' => $request->periode,
+                'periode' => Carbon::parse($request->periode_start)->format('d-m-Y') . ' - ' . Carbon::parse($request->periode_end)->format('d-m-Y'),
                 'jumlah_karyawan' => $request->jumlah_karyawan,
                 'deskripsi_aktivitas' => $request->deskripsi_aktivitas ?? null,
                 'bt_organisasi' => $request->bt_organisasi ?? null,
-                'bt_pelaporan' => $request->bt_pelaporan ?? null,
-                'bt_jns_invetarisasi' => $request->bt_jns_invetarisasi ?? null,
-                'bt_jns_emisi' => $request->bt_jns_emisi ?? null,
+                'bt_pelaporan' => isset($request->bt_pelaporan) ? implode(', ', $request->bt_pelaporan) : null,
+                'bt_jns_invetarisasi' => isset($request->bt_jns_invetarisasi) ? implode(', ', $request->bt_jns_invetarisasi) : null,
+                'bt_jns_emisi' => isset($request->bt_jns_emisi) ? implode(', ', $request->bt_jns_emisi) : null,
                 'metodologi_pengumpulan_data' => $request->metodologi_pengumpulan_data,
                 'tingkat_transfer_data' => $request->tingkat_transfer_data,
                 'tingkat_jaminan' => $request->tingkat_jaminan,
@@ -233,6 +230,14 @@ class VerifikasiGrkController extends Controller
                 if (isset($value['emisi'])) {
                     $value['grk_id'] = $grkId;
                     $value['created_at'] = Carbon::now();
+                    $value['justifikasi'] = null;
+                    $emisi[] = $value;
+                } else {
+                    $value['grk_id'] = $grkId;
+                    $value['created_at'] = Carbon::now();
+                    $value['emisi'] = '-';
+                    $value['jumlah'] = '-';
+                    $value['justifikasi'] = $value['justifikasi'];
                     $emisi[] = $value;
                 }
             }
@@ -243,11 +248,16 @@ class VerifikasiGrkController extends Controller
             $destinationPath = 'files';
             $dokumenOrganisasi = $request->dokumenOrganisasi ?? null;
             if (!empty($dokumenOrganisasi) && !empty($savedId)) {
-                $file = $request->file('dokumenOrganisasi.file');
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+                if ($request->hasFile('dokumenOrganisasi.file')) {
+                    $file = $request->file('dokumenOrganisasi.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -263,11 +273,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenProbis = $request->dokumenProbis ?? null;
             if (!empty($dokumenProbis) && !empty($savedId)) {
-                // $file = $dokumenProbis->file;
-                $file = $request->file('dokumenProbis.file');
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenProbis.file')) {
+                    $file = $request->file('dokumenProbis.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -283,11 +299,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenQc = $request->dokumenQc ?? null;
             if (!empty($dokumenQc) && !empty($savedId)) {
-                $file = $request->file('dokumenQc.file');
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenQc.file')) {
+                    $file = $request->file('dokumenQc.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -303,11 +325,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenProsedur = $request->dokumenProsedur ?? null;
             if (!empty($dokumenProsedur) && !empty($savedId)) {
-                $file = $dokumenProsedur->file;
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenProsedur.file')) {
+                    $file = $request->file('dokumenProsedur.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -321,13 +349,45 @@ class VerifikasiGrkController extends Controller
                 DB::table('tbl_grk_document')->insert($data_file);
             }
 
+            $dokumenTinjauan = $request->dokumenTinjauan ?? null;
+            if (!empty($dokumenTinjauan) && !empty($savedId)) {
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenTinjauan.file')) {
+                    $file = $request->file('dokumenTinjauan.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_tinjauan',
+                    'keterangan' => @$dokumenTinjauan['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
             $dokumenInstruksi = $request->dokumenInstruksi ?? null;
             if (!empty($dokumenInstruksi) && !empty($savedId)) {
-                $file = $dokumenInstruksi->file;
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenInstruksi.file')) {
+                    $file = $request->file('dokumenInstruksi.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -419,7 +479,7 @@ class VerifikasiGrkController extends Controller
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                 ->where('users.status', 1)
                 ->whereNull('tbl_pelanggan.deleted_at')
                 ->whereNull('users.deleted_at')
@@ -533,7 +593,7 @@ class VerifikasiGrkController extends Controller
             'next_role' => $next_role,
             'type' => $type,
             'acuan' => $acuan,
-            'periode' => $periode,
+            'periode' => Carbon::parse($request->periode_start)->format('d-m-Y'),
             'qty_pengujian' => $qty_pengujian,
             'type_bayar' => $type_bayar,
             'jml_approver' => $jml_approver,
@@ -558,13 +618,13 @@ class VerifikasiGrkController extends Controller
                 'nama_pimpinan' => $request->nama_pimpinan,
                 'jumlah_fasilitas' => $request->jumlah_fasilitas,
                 'kriteria' => $request->kriteria == 'lainnya' ? $request->kriteria_lainnya : $request->kriteria,
-                'periode' => $request->periode,
+                'periode' => Carbon::parse($request->periode_start)->format('d-m-Y') . ' - ' . Carbon::parse($request->periode_end)->format('d-m-Y'),
                 'jumlah_karyawan' => $request->jumlah_karyawan,
                 'deskripsi_aktivitas' => $request->deskripsi_aktivitas ?? null,
                 'bt_organisasi' => $request->bt_organisasi ?? null,
-                'bt_pelaporan' => $request->bt_pelaporan ?? null,
-                'bt_jns_invetarisasi' => $request->bt_jns_invetarisasi ?? null,
-                'bt_jns_emisi' => $request->bt_jns_emisi ?? null,
+                'bt_pelaporan' => isset($request->bt_pelaporan) ? implode(', ', $request->bt_pelaporan) : null,
+                'bt_jns_invetarisasi' => isset($request->bt_jns_invetarisasi) ? implode(', ', $request->bt_jns_invetarisasi) : null,
+                'bt_jns_emisi' => isset($request->bt_jns_emisi) ? implode(', ', $request->bt_jns_emisi) : null,
                 'metodologi_pengumpulan_data' => $request->metodologi_pengumpulan_data,
                 'tingkat_transfer_data' => $request->tingkat_transfer_data,
                 'tingkat_jaminan' => $request->tingkat_jaminan,
@@ -573,21 +633,27 @@ class VerifikasiGrkController extends Controller
                 'pihak_eksternal' => $request->pihak_eksternal ?? null,
                 'materialitas' => !empty($request->materialitas) ? $request->materialitas : (!empty($request->materialitas_lain) ? $request->materialitas_lain : null),
                 'jumlah_emisi_serapan' => $request->jumlah_emisi_serapan ?? null,
-                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null, 
-                'sumber_grk' => $request->sumber_grk ?? null, 
+                'jumlah_emisi_serapan_baseline' => $request->jumlah_emisi_serapan_baseline ?? null,
+                'sumber_grk' => $request->sumber_grk ?? null,
                 'tanggal_pengajuan' => Carbon::now(),
                 'created_at' => Carbon::now(),
             ]);
 
             // $destinationPath = 'public/files';
             $destinationPath = 'files';
+            $destinationPath = 'files';
             $dokumenOrganisasi = $request->dokumenOrganisasi ?? null;
             if (!empty($dokumenOrganisasi) && !empty($savedId)) {
-                $file = $request->file('dokumenOrganisasi.file');
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+                if ($request->hasFile('dokumenOrganisasi.file')) {
+                    $file = $request->file('dokumenOrganisasi.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -603,11 +669,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenProbis = $request->dokumenProbis ?? null;
             if (!empty($dokumenProbis) && !empty($savedId)) {
-                // $file = $dokumenProbis->file;
-                $file = $request->file('dokumenProbis.file');
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenProbis.file')) {
+                    $file = $request->file('dokumenProbis.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -623,11 +695,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenQc = $request->dokumenQc ?? null;
             if (!empty($dokumenQc) && !empty($savedId)) {
-                $file = $request->file('dokumenQc.file');
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenQc.file')) {
+                    $file = $request->file('dokumenQc.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -643,11 +721,17 @@ class VerifikasiGrkController extends Controller
 
             $dokumenProsedur = $request->dokumenProsedur ?? null;
             if (!empty($dokumenProsedur) && !empty($savedId)) {
-                $file = $dokumenProsedur->file;
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenProsedur.file')) {
+                    $file = $request->file('dokumenProsedur.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -661,13 +745,45 @@ class VerifikasiGrkController extends Controller
                 DB::table('tbl_grk_document')->insert($data_file);
             }
 
+            $dokumenTinjauan = $request->dokumenTinjauan ?? null;
+            if (!empty($dokumenTinjauan) && !empty($savedId)) {
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenTinjauan.file')) {
+                    $file = $request->file('dokumenTinjauan.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
+                $data_file = [
+                    'grk_id' => $grkId,
+                    'filename' => $filename,
+                    'ext' => $ext,
+                    'document_name' => 'dokumen_tinjauan',
+                    'keterangan' => @$dokumenTinjauan['keterangan'],
+                    'section' => 'ketersediaan',
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'user_id' => Auth::user()->id
+                ];
+                DB::table('tbl_grk_document')->insert($data_file);
+            }
+
             $dokumenInstruksi = $request->dokumenInstruksi ?? null;
             if (!empty($dokumenInstruksi) && !empty($savedId)) {
-                $file = $dokumenInstruksi->file;
-                $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . $nama_file;
-                $file->move($destinationPath, $filename);
+                $filename = null;
+                $ext = null;
+
+                if ($request->hasFile('dokumenInstruksi.file')) {
+                    $file = $request->file('dokumenInstruksi.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $ext = explode('/', $file->getMimeType())[1];
+                    $filename = time() . $nama_file;
+                    $file->move($destinationPath, $filename);
+                }
+
                 $data_file = [
                     'grk_id' => $grkId,
                     'filename' => $filename,
@@ -719,7 +835,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPH)) {
                 $file = $request->file('dokumenSPH');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [
@@ -738,7 +854,7 @@ class VerifikasiGrkController extends Controller
             if (!empty($dokumenSPK)) {
                 $file = $request->file('dokumenSPK');
                 $nama_file = $file->getClientOriginalName();
-                $ext = $file->getClientOriginalExtension();
+                $ext = explode('/', $file->getMimeType())[1];
                 $filename = time() . $nama_file;
                 $file->move($destinationPath, $filename);
                 $data_file = [
@@ -861,6 +977,7 @@ class VerifikasiGrkController extends Controller
                 'tbl_uji_kalibrasi.no_berita_acara as no_order',
                 'tbl_jns_uji.jns_pengujian as jns_uji',
                 'tbl_pelanggan.alamat',
+                'tbl_kabupaten.nama_kabupaten',
                 'tbl_satuankerja.alamat as alamat_satker',
                 DB::raw('CURDATE() as tanggal_generate')
             )
@@ -872,6 +989,7 @@ class VerifikasiGrkController extends Controller
             })
             ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
             ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_kabupaten', 'tbl_kabupaten.ID', 'tbl_pelanggan.id_kabupaten')
             ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
             ->where('tbl_grk.id', $id)
             ->first();
@@ -881,6 +999,7 @@ class VerifikasiGrkController extends Controller
         $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
         $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
         $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+        $grk->tempat = $grk->nama_kabupaten;
 
         $grk_team = DB::table('tbl_grk_vv')
             ->select('users.name as nama', 'tbl_grk_vv.role as jabatan')
@@ -899,6 +1018,18 @@ class VerifikasiGrkController extends Controller
             $value->no = $no++;
         }
 
+        $documentSuratTugas = DB::table('tbl_grk_document')
+            ->where('grk_id', $id)
+            ->where('section', 'surat_tugas')
+            ->where('document_name', 'surat_tugas')
+            ->first();
+
+        if (!empty($documentSuratTugas)) {
+            if (file_exists(public_path('files/' . $documentSuratTugas->filename))) {
+                unlink(public_path('files/' . $documentSuratTugas->filename));
+            }
+        }
+
         $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_Surat Tugas_' . $grk->jns_uji . '.pdf';
         $pdf = PDF::loadView('grk/template/surat-tugas', compact('grk', 'grk_team'));
         $pdf->save(public_path('files/' . $filename));
@@ -907,15 +1038,22 @@ class VerifikasiGrkController extends Controller
         try {
             DB::beginTransaction();
             DB::table('tbl_grk_document')
-                ->insert([
-                    'grk_id' => $id,
-                    'filename' => $filename,
-                    'ext' => 'pdf',
-                    'document_name' => 'surat_tugas',
-                    'section' => 'surat_tugas',
-                    'created_at' => date('Y-m-d H:i:s'),
-                    'user_id' => Auth::user()->id
-                ]);
+                ->updateOrInsert(
+                    [
+                        'grk_id' => $id,
+                        'section' => 'surat_tugas',
+                        'document_name' => 'surat_tugas'
+                    ],
+                    [
+                        'grk_id' => $id,
+                        'filename' => $filename,
+                        'ext' => 'pdf',
+                        'document_name' => 'surat_tugas',
+                        'section' => 'surat_tugas',
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'user_id' => Auth::user()->id
+                    ]
+                );
 
             DB::table('tbl_grk')
                 ->where('id', $id)
@@ -1032,6 +1170,57 @@ class VerifikasiGrkController extends Controller
         }
 
         return redirect('DataPengajuan12/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function insertVerifikator(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->insert([
+                    'pengajuan_id' => $grk->tbl_uji_kalibrasi_id,
+                    'grk_id' => $id,
+                    'user_id' => $request->peninjau,
+                    'role' => 'anggota',
+                    'created_at' => Carbon::now()
+                ]);
+            DB::commit();
+            return response()->json(['message' => 'Insert Verifikator berhasil']);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => 'Insert Verifikator gagal'], 500);
+        }
+    }
+
+    public function setKetuaVerifikator($id)
+    {
+        $pengajuan = DB::table('tbl_grk_vv')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->where('id', $id)
+                ->update([
+                    'role' => 'ketua'
+                ]);
+
+            DB::table('tbl_grk_vv')
+                ->where('id', '!=',  $id)
+                ->where('grk_id', $pengajuan->grk_id)
+                ->where(function ($query) {
+                    $query->where('role', 'anggota')
+                        ->orWhere('role', 'ketua');
+                })
+                ->update([
+                    'role' => 'anggota'
+                ]);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $pengajuan->pengajuan_id);
     }
 
     public function insertPeninjau(Request $request, $id)
@@ -1452,5 +1641,129 @@ class VerifikasiGrkController extends Controller
         }
 
         return redirect('grk/view/' . $pengajuan->id_pengajuan);
+    }
+
+    public function exportVerifikasiForm($id)
+    {
+        $KATEGORI_EMISI = [
+            '1_1' => '1.1 Pembakaran tidak bergerak',
+            '1_2' => '1.2 Pembakaran bergerak',
+            '1_3' => '1.3 Proses industri',
+            '1_4' => '1.4 Fugitive',
+            '1_5' => '1.5 Penggunaan lahan',
+            '2_1' => '2.1 Penggunaan listrik dan energi yang diimpor (seperti dari PLN, dll)',
+            '2_2' => '2.2 Penggunaan energi yang diimpor selain listrik',
+            '3_1' => '3.1 Transportasi dan distribusi di hulu',
+            '3_2' => '3.2 Transportasi dan distribusi di hilir',
+            '3_3' => '3.3 Transportasi perjalanan karyawan',
+            '3_4' => '3.4 Transportasi klien dan pengunjung',
+            '3_5' => '3.5 Transportasi perjalanan bisnis',
+            '4_1' => '4.1 Pengadaan barang produksi',
+            '4_2' => '4.2 Pengadaan barang modal',
+            '4_3' => '4.3 Pemusnahan limbah padat dan cair',
+            '4_4' => '4.4 Penggunaan aset-aset',
+            '4_5' => '4.5 Penggunaan jasa lainnya',
+            '5_1' => '5.1 Penggunaan produk',
+            '5_2' => '5.2 Aset sewaan',
+            '5_3' => '5.3 Produk fase masa akhir',
+            '5_4' => '5.4 Investasi perusahaan',
+            '6_1' => '6.1 Lainnya.....',
+        ];
+
+        $DOCUMENT_NAME = [
+            'dokumen_organisasi' => 'Struktur organisasi manajemen mutu data-informasi GRK',
+            'dokumen_probis' => 'Proses bisnis perusahaan',
+            'dokumen_qc' => 'Prosedur manajemen mutu data informasi GRK (QA/QC)',
+            'dokumen_prosedur' => 'Prosedur pengelolaan rekaman',
+            'dokumen_tinjauan' => 'Prosedur tinjauan dan perhitungan ulang tahun dasar',
+            'dokumen_instruksi' => 'Instruksi Kerja/Prosedur/Kriteria/Proses pengecualian emisi tidak langsung (Kategori 3, 4, dan 5)',
+        ];
+
+        $grk_documents = DB::table('tbl_grk_document')
+            ->select('tbl_grk_document.*', 'users.name as uploaded_by')
+            ->leftJoin('users', 'users.id', 'tbl_grk_document.user_id')
+            ->where('grk_id', $id)
+            ->where('section', 'ketersediaan')
+            ->get()
+            ->map(function ($item) use ($DOCUMENT_NAME) {
+                $item->label = $DOCUMENT_NAME[$item->document_name];
+                return $item;
+            })
+            ->groupBy('section');
+
+        $verifikasi = DB::table('tbl_grk')
+            ->where('id', $id)
+            ->firstOrFail();
+
+        $tbl_uji = DB::table('tbl_uji_kalibrasi')
+            ->select('tbl_pelanggan.nama_pelanggan', 'tbl_pelanggan.alamat as alamat_pelanggan')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->where('id_pengajuan', $verifikasi->tbl_uji_kalibrasi_id)
+            ->first();
+
+        $emisi = DB::table('tbl_grk_emisi')
+            ->where('grk_id', $id)
+            ->get()
+            ->map(function ($item) use ($KATEGORI_EMISI) {
+                $item->kategori = $KATEGORI_EMISI[$item->code];
+                return $item;
+            });
+
+        $jns_emisi = explode(', ', $verifikasi->bt_jns_emisi);
+        $tgl_pengujian =  Carbon::parse($verifikasi->tanggal_pengajuan)->locale('id');
+        $verifikasi->bt_jns_emisi = $jns_emisi;
+        $verifikasi->emisi = $emisi;
+        $verifikasi->documents = $grk_documents;
+        $verifikasi->tanggal_pengajuan = $tgl_pengujian->day . ' ' . $tgl_pengujian->monthName . ' ' . $tgl_pengujian->year;
+        $verifikasi->nama_pelanggan = $tbl_uji->nama_pelanggan;
+        $verifikasi->alamat_pelanggan = $tbl_uji->alamat_pelanggan;
+        $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
+        return $pdf->stream();
+    }
+
+    public function uploadDocument($id, Request $request)
+    {
+        $pengajuan = DB::table('tbl_uji_kalibrasi')
+            ->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', 'tbl_uji_kalibrasi.id_pengajuan')
+            ->where('tbl_grk.id', $id)
+            ->first();
+
+        try {
+            DB::beginTransaction();
+            $destinationPath = 'files';
+            $documents = $request->documents ?? [];
+
+            foreach ($documents as $key => $value) {
+                $body = [
+                    'grk_id' => $id,
+                    'filename' => null,
+                    'ext' => null,
+                    'keterangan' => $value['keterangan'] ?? null,
+                ];
+
+                if ($request->hasFile('documents.' . $key . '.file')) {
+                    if (!empty($value['filename']) && file_exists(public_path('files/' . $value['filename']))) {
+                        unlink(public_path('files/' . $value['filename']));
+                    }
+
+                    $file = $request->file('documents.' . $key . '.file');
+                    $nama_file = $file->getClientOriginalName();
+                    $body['ext'] = explode('/', $file->getMimeType())[1];
+                    $body['filename'] = time() . $nama_file;
+                    $file->move($destinationPath, $body['filename']);
+                }
+
+                DB::table('tbl_grk_document')
+                    ->where('grk_id', $id)
+                    ->where('id', $value['id'])
+                    ->update($body);
+            }
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+
+        return response()->json(['message' => 'Upload Dokumen berhasil']);
     }
 }

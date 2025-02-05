@@ -23,15 +23,7 @@
 
                 <button id="wizard-1-next" type="button"
                     class="mx-2px btn btn-outline-default btn-h-outline-primary btn-bgc-white btn-a-primary border-2 radius-1">
-                    <i class="fa fa-chevron-right"></i><ul class="submenu-inner">
-                        <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
-                            <a href="{{ url('/grk/validasi') }}" class="nav-link">
-                                <span class="nav-text">
-                                    <span>Validasi</span>
-                                </span>
-                            </a>
-                        </li>
-                    </ul>
+                    <i class="fa fa-chevron-right"></i>
                 </button>
 
                 <button id="wizard-1-finish" type="button"
@@ -67,7 +59,9 @@
                                                             class="form-control" value="{{ Session::get('_KDPEL') }}"
                                                             disabled>
                                                         {{ $pelanggan->kode_pelanggan }}
-                                                        <input type="hidden" name="type" id="type" class="form-control" value="{{ $pelanggan->type }}"  required="">
+                                                        <input type="hidden" name="type" id="type"
+                                                            class="form-control" value="{{ $pelanggan->type }}"
+                                                            required="">
                                                     </td>
                                                 </tr>
 
@@ -354,7 +348,7 @@
 
                                             <tr style="vertical-align: middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Baristand Tempat Sertifikasi</label>
+                                                    <label>Balai Verifikasi</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label>:</label></td>
                                                 <td>
@@ -668,8 +662,7 @@
                                                         class="label text-danger form-text pull-right bt_organisasi_error"></span>
                                                     <div class="form-group">
                                                         <div class="form-line">
-                                                            <textarea type="text" name="bt_organisasi"
-                                                                id="bt_organisasi" class="form-control" required></textarea>
+                                                            <textarea type="text" name="bt_organisasi" id="bt_organisasi" class="form-control" required></textarea>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -685,8 +678,8 @@
                                                         class="label text-danger form-text pull-right bt_jns_invetarisasi_error"></span>
                                                     <div class="form-group">
                                                         <div class="form-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                name="bt_jns_invetarisasi" id="bt_jns_invetarisasi1"
+                                                            <input class="form-check-input" type="checkbox"
+                                                                name="bt_jns_invetarisasi[]" id="bt_jns_invetarisasi1"
                                                                 value="Pengurangan Emisi GRK">
 
                                                             <label class="form-check-label" for="bt_jns_invetarisasi1">
@@ -695,8 +688,8 @@
                                                         </div>
 
                                                         <div class="form-inline">
-                                                            <input class="form-check-input" type="radio"
-                                                                name="bt_jns_invetarisasi" id="bt_jns_invetarisasi2"
+                                                            <input class="form-check-input" type="checkbox"
+                                                                name="bt_jns_invetarisasi[]" id="bt_jns_invetarisasi2"
                                                                 value="Peningkatan Serapan GRK">
 
                                                             <label class="form-check-label" for="bt_jns_invetarisasi2">
@@ -715,14 +708,36 @@
                                                 <td>
                                                     <span
                                                         class="label text-danger form-text pull-right periode_error"></span>
-                                                    <div class="form-group">
-                                                        <div class="form-line">
-                                                            <input type="text" name="periode" id="periode"
-                                                                class="form-control" placeholder="Periode Pelaporan"
-                                                                required="">
+                                                    <div class="d-flex justify-content-around">
+                                                        <input type="text" name="periode_start" id="periode_start"
+                                                            class="form-control mr-2" placeholder="Tgl Mulai"
+                                                            required="">
 
-                                                        </div>
+                                                        <input type="text" name="periode_end" id="periode_end"
+                                                            class="form-control ml-2" placeholder="Tgl Selesai"
+                                                            required="">
                                                     </div>
+
+                                                    <script>
+                                                        $(document).ready(function() {
+                                                            $('#periode_start').datetimepicker({
+                                                                format: 'd-m-Y',
+                                                                timepicker: false,
+                                                                scrollInput: false
+                                                            });
+
+                                                            $('#periode_end').datetimepicker({
+                                                                format: 'd-m-Y',
+                                                                timepicker: false,
+                                                                scrollInput: false,
+                                                                onShow: function(ct) {
+                                                                    this.setOptions({
+                                                                        minDate: $('#periode_start').val() ? $('#periode_start').val() : false
+                                                                    })
+                                                                }
+                                                            });
+                                                        });
+                                                    </script>
                                                 </td>
                                             </tr>
 
@@ -779,7 +794,7 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                            
+
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
                                                     <label>Sumber/Source,
@@ -794,8 +809,7 @@
                                                         class="label text-danger form-text pull-right sumber_grk_error"></span>
                                                     <div class="form-group">
                                                         <div class="form-line">
-                                                            <textarea class="form-control sumber_grk" name="sumber_grk" id=""
-                                                            rows="3"></textarea>
+                                                            <textarea class="form-control sumber_grk" name="sumber_grk" id="" rows="3"></textarea>
 
                                                         </div>
                                                     </div>
@@ -813,61 +827,61 @@
                                                     <div class="row">
                                                         <div class="col-6">
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi1"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi1"
                                                                     value="CO2">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi1">
-                                                                    CO<sub>2<sub>
+                                                                    CO<sub>2</sub>
                                                                 </label>
 
                                                             </div>
 
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi2"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi2"
                                                                     value="CH4">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi2">
-                                                                    CH<sub>4<sub>
+                                                                    CH<sub>4</sub>
                                                                 </label>
                                                             </div>
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi3"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi3"
                                                                     value="N2O">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi3">
-                                                                    N<sub>2<sub>O
+                                                                    N<sub>2</sub>O
                                                                 </label>
                                                             </div>
                                                         </div>
                                                         <div class="col-6">
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi4"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi4"
                                                                     value="HFCs">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi4">
-                                                                    HFC<sub>s<sub>
+                                                                    HFC<sub>s</sub>
                                                                 </label>
                                                             </div>
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi5"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi5"
                                                                     value="PFCs">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi5">
-                                                                    PFC<sub>s<sub>
+                                                                    PFC<sub>s</sub>
                                                                 </label>
                                                             </div>
                                                             <div class="form-inline">
-                                                                <input class="form-check-input" type="radio"
-                                                                    name="bt_jns_emisi" id="bt_jns_emisi6"
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="bt_jns_emisi[]" id="bt_jns_emisi6"
                                                                     value="SF6">
 
                                                                 <label class="form-check-label" for="bt_jns_emisi6">
-                                                                    SF<sub>6<sub>
+                                                                    SF<sub>6</sub>
                                                                 </label>
                                                             </div>
                                                         </div>
@@ -896,7 +910,8 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jumlah Emisi/Serapan GRK Baseline (kgCO<small>2eq</small>)</label>
+                                                    <label>Jumlah Emisi/Serapan GRK Baseline
+                                                        (kgCO<small>2eq</small>)</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -906,7 +921,8 @@
                                                         <div class="form-line">
                                                             <input type="number" name="jumlah_emisi_serapan_baseline"
                                                                 id="jumlah_emisi_serapan_baseline" class="form-control"
-                                                                placeholder="Jumlah emisi serapan baseline" required="">
+                                                                placeholder="Jumlah emisi serapan baseline"
+                                                                required="">
 
                                                         </div>
                                                     </div>
@@ -936,14 +952,19 @@
                                                                 name="materialitas" id="materialitas2" value="lainya">
 
                                                             <div class="form-inline mr-2">
-                                                                <input type="text" name="materialitas_lain"
+                                                                <label class="form-check-label">
+                                                                    ≤
+                                                                </label>
+
+                                                                <input type="number" name="materialitas_lain"
                                                                     id="materialitas_lain" class="form-control"
-                                                                    placeholder="Kirteria">
+                                                                    placeholder="Kriteria">
+
+                                                                <label class="form-check-label" for="materialitas2">
+                                                                    % (jika ditetapkan oleh program)
+                                                                </label>
                                                             </div>
 
-                                                            <label class="form-check-label" for="materialitas2">
-                                                                % (jika ditetapkan oleh program)
-                                                            </label>
                                                         </div>
                                                     </div>
                                                 </td>
@@ -971,17 +992,18 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="40%" align="right" class="form-control-label">
-                                                    <label>Apakah mempekerjakan konsultan dalam membantu mempersiapkan penyusunan proyek pengurangan emisi/peningkatan serapan GRK?</label>
+                                                    <label>Apakah mempekerjakan konsultan dalam membantu mempersiapkan
+                                                        penyusunan proyek pengurangan emisi/peningkatan serapan GRK?</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label "><label> :</label></td>
                                                 <td>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input mb-3" type="checkbox"
-                                                            id="isUseKonsultan">
-                                                        <label class="form-check-label mb-3"
-                                                            for="isUseKonsultan">Ya</label>
+                                                        <select id="isUseKonsultan" class="form-control">
+                                                            <option value="tidak" selected>Tidak</option>
+                                                            <option value="ya">Ya</option>
+                                                        </select>
                                                     </div>
-                                                    <div class="row konsultan_form d-none">
+                                                    <div class="row konsultan_form d-none mt-2">
                                                         <div class="col">
                                                             <div class="form-group">
                                                                 <label for="konsultan_nama">Nama Konsultan</label>
@@ -1007,22 +1029,23 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="40%" align="right" class="form-control-label">
-                                                    <label>Apakah pemilik proyek menyampaikan informasi terkait proyek GRK kepada pihak eksternal?</label>
+                                                    <label>Apakah pemilik proyek menyampaikan informasi terkait proyek GRK
+                                                        kepada pihak eksternal?</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
                                                     <span
                                                         class="label text-danger form-text pull-right konsultan_institusi_error"></span>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input mb-3" type="checkbox"
-                                                            id="isShareExternal">
-                                                        <label class="form-check-label mb-3"
-                                                            for="isShareExternal">Ya</label>
+                                                        <select id="isShareExternal" class="form-control">
+                                                            <option value="tidak" selected>Tidak</option>
+                                                            <option value="ya">Ya</option>
+                                                        </select>
                                                     </div>
-                                                    <div class="form-group pihak_eksternal_form d-none">
+                                                    <div class="form-group pihak_eksternal_form d-none mt-2">
                                                         <label for="pihak_eksternal">Pihak Eksternal</label>
-                                                        <input type="text" class="form-control"
-                                                            name="pihak_eksternal" id="pihak_eksternal">
+                                                        <input type="text" class="form-control" name="pihak_eksternal"
+                                                            id="pihak_eksternal">
                                                         <span
                                                             class="label text-danger form-text pull-right pihak_eksternal_error"></span>
                                                     </div>
@@ -1073,13 +1096,14 @@
                                                     <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenOrganisasi[file]"
-                                                            class="form-control-file file-input dokumen-organisasi" disabled></td>
+                                                            class="form-control-file file-input dokumen-organisasi"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-organisasi" name="dokumenOrganisasi[keterangan]" id=""
-                                                                rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-organisasi" name="dokumenOrganisasi[keterangan]" id="" rows="3"
+                                                                disabled></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -1131,9 +1155,9 @@
                                                     </td>
                                                     <td width="40%">Prosedur pengelolaan rekaman</td>
                                                     <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*"
-                                                            name="dokumenProsedur[file]"
-                                                            class="form-control-file file-input dokumen-prosedur" disabled></td>
+                                                            accept="application/pdf,image/*" name="dokumenProsedur[file]"
+                                                            class="form-control-file file-input dokumen-prosedur" disabled>
+                                                    </td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -1152,9 +1176,9 @@
                                                     <td width="40%">Prosedur tinjauan dan perhitungan ulang tahun dasar
                                                     </td>
                                                     <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*"
-                                                            name="dokumenTinjauan[file]"
-                                                            class="form-control-file file-input dokumen-tinjauan" disabled></td>
+                                                            accept="application/pdf,image/*" name="dokumenTinjauan[file]"
+                                                            class="form-control-file file-input dokumen-tinjauan" disabled>
+                                                    </td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -1173,9 +1197,9 @@
                                                     <td width="40%">Instruksi Kerja/Prosedur/Kriteria/Proses
                                                         pengecualian emisi tidak langsung (Kategori 3, 4, dan 5)</td>
                                                     <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*"
-                                                            name="dokumenInstruksi[file]"
-                                                            class="form-control-file file-input dokumen-instruksi" disabled></td>
+                                                            accept="application/pdf,image/*" name="dokumenInstruksi[file]"
+                                                            class="form-control-file file-input dokumen-instruksi"
+                                                            disabled></td>
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
@@ -1202,8 +1226,7 @@
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
-                                                    <span
-                                                        class="label text-danger form-text pull-right tos1_error"></span>
+                                                    <span class="label text-danger form-text pull-right tos1_error"></span>
                                                     <span id="error_tos1"
                                                         class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 error_tos1"></span>
 
@@ -1231,8 +1254,7 @@
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
-                                                    <span
-                                                        class="label text-danger form-text pull-right sisa_error"></span>
+                                                    <span class="label text-danger form-text pull-right sisa_error"></span>
                                                     <div class="radio-inline">
                                                         <label>
                                                             <input type="radio" name="sisa2" id="2"
@@ -1258,8 +1280,7 @@
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
-                                                    <span
-                                                        class="label text-danger form-text pull-right tos2_error"></span>
+                                                    <span class="label text-danger form-text pull-right tos2_error"></span>
                                                     <p id="error_tos2"
                                                         style="color: orange; display: none; font-weight: bold;"></p>
                                                     <div class="form-group">
@@ -1299,8 +1320,7 @@
     </div><!-- .card -->
 
 
-    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
 
     <script>
@@ -1758,7 +1778,7 @@
             })
 
             $('#isUseKonsultan').change(function() {
-                if ($(this).is(':checked')) {
+                if ($(this).val() == 'ya') {
                     isUsedKonsultan = true;
                     $('.konsultan_form').removeClass('d-none')
                 } else {
@@ -1768,7 +1788,7 @@
             })
 
             $('#isShareExternal').change(function() {
-                if ($(this).is(':checked')) {
+                if ($(this).val() == 'ya') {
                     isSharedExternal = true;
                     $('.pihak_eksternal_form').removeClass('d-none')
                 } else {

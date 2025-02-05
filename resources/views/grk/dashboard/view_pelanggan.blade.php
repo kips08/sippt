@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Jasa Lainnya')
-@section('judul_utama', 'Jasa Lainnya')
-@section('judul_sub', 'Jasa Lainnya')
+@section('title', 'GRK')
+@section('judul_utama', 'GRK')
+@section('judul_sub', 'GRK')
 @section('isi')
 
     <style>
@@ -248,7 +248,7 @@
                             <?php
                             $hidden = '';
                             $checked = '';
-                            $checked = $pengajuan->next_urutan == 12 ? 'checked disabled' : '';
+                            $checked = $pengajuan->next_urutan == 14 ? 'checked disabled' : '';
                             if (count($next_approver) > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
@@ -357,12 +357,20 @@
                         <form name="frm_cat" id="frm_cat" method="post" class="form-horizontal"
                             enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
 
-
                             <tr class="header_kolom">
-                                <th style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
+                                <th style="vertical-align: middle; text-align:center">
+                                    <div class="d-flex justify-content-between">
+                                        <p>RINGKASAN ORDER</p>
+                                        <a class="btn btn-success"
+                                            href="<?= URL::to('grk/verifikasi/' . $pengajuan->grk->id . '/export') ?>"
+                                            target="blank">
+                                            <i class="fa fa-download"></i>
+                                            Export Form
+                                        </a>
+                                    </div>
+                                </th>
                             </tr>
                             <tr>
-
                                 <td>
                                     <table class="table table-responsive table-putih">
                                         <tr style="vertical-align:middle;">
@@ -479,7 +487,7 @@
 
                                         <tr style="vertical-align:middle;">
                                             <td width="25%" align="right" class="form-control-label"><label>Jenis
-                                                    GRK</label> </td>
+                                                    Layanan VV GRK</label></td>
                                             <td width="2%" class="form-control-label"><label> :</label></td>
                                             <td class="form-control-label">
                                                 <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
@@ -503,7 +511,7 @@
                                                     <?php foreach ($files as $index => $item) : ?>
                                                     <div>
                                                         <label style="color:#3A3838; font-weight:500;">
-                                                            <a href="<?= URL::to('files/' . $item->file) ?>"
+                                                            <a href="<?= URL::to('/files/' . $item->file) ?>"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i> <?= $item->file ?>
                                                             </a>
@@ -517,7 +525,8 @@
                                         </tr>
                                         <tr>
                                             <td colspan="3" class="form-control-label">
-                                                <div class="accordion" id="accordionExample">
+                                                {{-- organisasi accordion --}}
+                                                <div class="accordion" id="informasi-organisasi">
                                                     <div class="card">
                                                         <div class="card-header" id="headingOne">
                                                             <h2 class="mb-0">
@@ -531,9 +540,9 @@
                                                         </div>
 
                                                         <div id="collapseOne" class="collapse show"
-                                                            aria-labelledby="headingOne" data-parent="#accordionExample">
-                                                            <table
-                                                                class="table table-bordered table-reponsive table-putih-parent">
+                                                            aria-labelledby="headingOne"
+                                                            data-parent="#informasi-organisasi">
+                                                            <table class="table table-reponsive table-putih-parent">
                                                                 <tr style="vertical-align:middle;">
                                                                     <td width="25%" align="right"
                                                                         class="form-control-label"><label>Nama
@@ -609,7 +618,7 @@
                                                                             :</label></td>
                                                                     <td class="form-control-label">
                                                                         <label
-                                                                            style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->periode ?? '-' }}</label>
+                                                                            style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
                                                                     </td>
                                                                 </tr>
                                                                 <tr style="vertical-align:middle;">
@@ -626,6 +635,10 @@
                                                             </table>
                                                         </div>
                                                     </div>
+                                                </div>
+
+                                                {{-- lingkup accordion --}}
+                                                <div class="accordion" id="informasi-lingkup">
                                                     <div class="card">
                                                         <div class="card-header" id="headingTwo">
                                                             <h2 class="mb-0">
@@ -638,10 +651,9 @@
                                                             </h2>
                                                         </div>
                                                         <div id="collapseTwo" class="collapse show"
-                                                            aria-labelledby="headingTwo" data-parent="#accordionExample">
+                                                            aria-labelledby="headingTwo" data-parent="#informasi-lingkup">
                                                             <div class="card-body">
-                                                                <table
-                                                                    class="table table-bordered table-reponsive table-putih-parent">
+                                                                <table class="table table-reponsive table-putih-parent">
                                                                     <tr style="vertical-align:middle;">
                                                                         <td width="25%" align="right"
                                                                             class="form-control-label"><label>Batasan
@@ -666,8 +678,16 @@
                                                                                 :</label>
                                                                         </td>
                                                                         <td class="form-control-label">
-                                                                            <label
-                                                                                style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->bt_pelaporan ?? '-' }}</label>
+                                                                            <?php
+                                                                            $bt_pelaporan = !empty($pengajuan->grk->bt_pelaporan) ? explode(',', $pengajuan->grk->bt_pelaporan) : [];
+                                                                            ?>
+                                                                            <ul>
+                                                                                @foreach ($bt_pelaporan as $bt)
+                                                                                    <li>
+                                                                                        {{ $bt }}
+                                                                                    </li>
+                                                                                @endforeach
+                                                                            </ul>
                                                                         </td>
                                                                     </tr>
                                                                     <tr style="vertical-align:middle;">
@@ -754,45 +774,48 @@
                                                                                 style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->tingkat_jaminan ?? '-' }}</label>
                                                                         </td>
                                                                     </tr>
-                                                                    @if (isset($pengajuan->grk_emisi))
-                                                                        <tr style="vertical-align:middle;">
-                                                                            <td colspan="3">
-                                                                                <label
-                                                                                    style="color:#3A3838; font-weight:500;">Sumber
-                                                                                    Emisi GRK</label>
-                                                                                <table id="example88"
-                                                                                    class="table table-bordered table-striped">
-                                                                                    <thead>
+                                                                    <tr style="vertical-align:middle;">
+                                                                        <td colspan="3">
+                                                                            <label
+                                                                                style="color:#3A3838; font-weight:500;">Sumber
+                                                                                Emisi GRK</label>
+                                                                            <table id="example88"
+                                                                                class="table table-striped">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th style="text-align:center;">
+                                                                                            Kategori dan Sub kategori</th>
+                                                                                        <th style="text-align:center;">
+                                                                                            Sumber Emisi/Serapan</th>
+                                                                                        <th style="text-align:center;">
+                                                                                            Jumlah Emisi/Serapan* (ton
+                                                                                            CO<small>2</small>e)</th>
+                                                                                        <th style="text-align:center;">
+                                                                                            Justifikasi</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    @foreach ($pengajuan->grk_emisi as $emisi)
                                                                                         <tr>
-                                                                                            <th style="text-align:center;">
-                                                                                                Kategori dan Sub kategori
-                                                                                            </th>
-                                                                                            <th style="text-align:center;">
-                                                                                                Sumber Emisi/Serapan</th>
-                                                                                            <th style="text-align:center;">
-                                                                                                Jumlah Emisi/Serapan* (ton
-                                                                                                CO<small>2</small>e)</th>
-                                                                                            <th style="text-align:center;">
-                                                                                                Justifikasi</th>
-                                                                                        </tr>
-                                                                                    </thead>
-                                                                                    <tbody>
-                                                                                        @foreach ($pengajuan->grk_emisi as $emisi)
                                                                                             <td>{{ $emisi->label }}</td>
                                                                                             <td>{{ $emisi->emisi }}</td>
                                                                                             <td>{{ $emisi->jumlah }}</td>
                                                                                             <td>{{ $emisi->justifikasi }}
                                                                                             </td>
-                                                                                        @endforeach
-                                                                                    </tbody>
-                                                                                </table>
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
+                                                                                        </tr>
+                                                                                    @endforeach
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
                                                                 </table>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </div>
+
+                                                {{-- tambahan accordion --}}
+                                                <div class="accordion" id="informasi-tambahan">
                                                     <div class="card">
                                                         <div class="card-header" id="headingThree">
                                                             <h2 class="mb-0">
@@ -806,13 +829,13 @@
                                                         </div>
                                                         <div id="collapseThree" class="collapse show"
                                                             aria-labelledby="headingThree"
-                                                            data-parent="#accordionExample">
+                                                            data-parent="#informasi-tambahan">
                                                             <div class="card-body">
                                                                 <table
                                                                     class="table table-bordered table-reponsive table-putih-parent">
                                                                     <tr style="vertical-align:middle;">
-                                                                        <td width="25%" align="right"
-                                                                            class="form-control-label"><label>Apakah
+                                                                        <td width="50%" class="form-control-label">
+                                                                            <label>Apakah
                                                                                 perusahaan telah mempekerjakan konsultan
                                                                                 dalam membantu mempersiapkan
                                                                                 inventarisasi dan pelaporan emisi GRK
@@ -823,13 +846,31 @@
                                                                                 :</label>
                                                                         </td>
                                                                         <td class="form-control-label">
-                                                                            <label
-                                                                                style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->konsultan_nama . $pengajuan->grk->konsultan_institusi }}</label>
+                                                                            @if (!empty($pengajuan->grk->konsultan_nama) || !empty($pengajuan->grk->konsultan_institusi))
+                                                                                <div class="row">
+                                                                                    <div class="col-3">Konsultan</div>
+                                                                                    <div class="col-1">:</div>
+                                                                                    <div class="col">
+                                                                                        {{ $pengajuan->grk->konsultan_nama }}
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="row">
+                                                                                    <div class="col-3">Institusi</div>
+                                                                                    <div class="col-1">:</div>
+                                                                                    <div class="col">
+                                                                                        {{ $pengajuan->grk->konsultan_institusi }}
+                                                                                    </div>
+                                                                                </div>
+                                                                            @else
+                                                                                <label
+                                                                                    style="color:#3A3838; font-weight:500;">Tidak
+                                                                                    Ada</label>
+                                                                            @endif
                                                                         </td>
                                                                     </tr>
                                                                     <tr style="vertical-align:middle;">
-                                                                        <td width="25%" align="right"
-                                                                            class="form-control-label"><label>Apakah
+                                                                        <td width="50%" class="form-control-label">
+                                                                            <label>Apakah
                                                                                 perusahaan menyampaikan informasi terkait
                                                                                 GRK kepada pihak eksternal?</label>
                                                                         </td>
@@ -838,14 +879,24 @@
                                                                                 :</label>
                                                                         </td>
                                                                         <td class="form-control-label">
-                                                                            <label
-                                                                                style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                            @if (!empty($pengajuan->grk->pihak_eksternal))
+                                                                                <label
+                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                            @else
+                                                                                <label
+                                                                                    style="color:#3A3838; font-weight:500;">Tidak
+                                                                                    Ada</label>
+                                                                            @endif
                                                                         </td>
                                                                     </tr>
                                                                 </table>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </div>
+
+                                                {{-- dokumen --}}
+                                                <div class="accordion" id="informasi-dokumen">
                                                     <div class="card">
                                                         <div class="card-header" id="headingFour">
                                                             <h2 class="mb-0">
@@ -858,13 +909,13 @@
                                                             </h2>
                                                         </div>
                                                         <div id="collapseFour" class="collapse show"
-                                                            aria-labelledby="headingFour" data-parent="#accordionExample">
+                                                            aria-labelledby="headingFour"
+                                                            data-parent="#informasi-dokumen">
                                                             <div class="card-body">
-                                                                <table id="example88"
-                                                                    class="table table-bordered table-striped">
+                                                                <table class="table table-striped">
                                                                     <thead>
                                                                         <tr>
-                                                                            <th style="text-align:center;">
+                                                                            <th style="text-align:center; width: 40%;">
                                                                                 Dokumen</th>
                                                                             <th style="text-align:center;">
                                                                                 Keterangan</th>
@@ -873,20 +924,52 @@
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        @if (isset($pengajuan->grk_document['ketersediaan']))
+                                                                        @if (!empty($pengajuan->grk_document['ketersediaan']))
                                                                             @foreach ($pengajuan->grk_document['ketersediaan'] as $document)
-                                                                                <td>{{ $document->label }}</td>
-                                                                                <td>{{ $document->keterangan }}</td>
-                                                                                <td>
-                                                                                    <a href="<?= URL::to('files/' . $document->filename) ?>"
-                                                                                        target="blank">
-                                                                                        <i class="fa fa-download"></i>
-                                                                                        <?= $document->filename ?>
-                                                                                    </a>
-                                                                                </td>
+                                                                                <tr>
+                                                                                    <td style="width: 40%;">
+                                                                                        {{ $document->label }}</td>
+                                                                                    <td>{{ $document->keterangan }}
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        @if (!empty($document->filename))
+                                                                                            <a href="<?= URL::to('/files/' . $document->filename) ?>"
+                                                                                                target="blank">
+                                                                                                <i class="fa fa-download"></i>
+                                                                                                Download File
+                                                                                            </a>
+                                                                                        @endif
+                                                                                        @if ($pengajuan->next_urutan == 5)
+                                                                                            <input type="hidden"
+                                                                                                name="documents[{{$loop->index}}][id]"
+                                                                                                value="{{ $document->id }}"
+                                                                                                class="file-input">
+                                                                                            <input type="hidden"
+                                                                                                name="documents[{{$loop->index}}][filename]"
+                                                                                                value="{{ $document->filename }}"
+                                                                                                class="file-input">
+                                                                                            <input type="file"
+                                                                                                accept="application/pdf,image/*"
+                                                                                                name="documents[{{$loop->index}}][file]"
+                                                                                                class="form-control-file file-input">
+                                                                                        @endif
+                                                                                    </td>
+                                                                                </tr>
                                                                             @endforeach
                                                                         @endif
                                                                     </tbody>
+                                                                    @if ($pengajuan->next_urutan == 5)
+                                                                        <tfoot>
+                                                                            <tr>
+                                                                                <td colspan="3">
+                                                                                    <button
+                                                                                        class="btn btn-primary float-right btn-input-ketersediaan">
+                                                                                        Upload
+                                                                                    </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tfoot>
+                                                                    @endif
                                                                 </table>
                                                             </div>
                                                         </div>
@@ -894,17 +977,47 @@
                                                 </div>
                                             </td>
                                         </tr>
-
-                                        <tr style="vertical-align:middle;">
-                                            <td width="100%" align="right" colspan="3" class="form-control-label">
-                                            </td>
-                                        </tr>
                                     </table>
                                 </td>
                             </tr>
                         </form>
-                        <!-- Tim Jasa Lainnya -->
-                        @if ($pengajuan->next_urutan >= 9)
+
+                        <!-- Dokumen SPH SPK -->
+                        @if (isset($pengajuan->grk_document['dokumen_sph_spk']))
+                            <tr>
+                                <td colspan="3">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:center;" colspan="2">
+                                                    Dokumen</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($pengajuan->grk_document['dokumen_sph_spk'] as $dokumen_spk_sph)
+                                                <tr>
+                                                    <td id="{{ $dokumen_spk_sph->document_name }}">
+                                                        Dokumen
+                                                        {{ $dokumen_spk_sph->document_name == 'dokumen_sph' ? 'SPH' : 'SPK' }}
+                                                    </td>
+                                                    <td>
+                                                        <a href="{{ URL::to('/files/' . $dokumen_spk_sph->filename) }}"
+                                                            target="_blank">
+                                                            <i class="fa fa-download"></i>
+                                                            {{ $dokumen_spk_sph->filename }}
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        @endif
+                        <!-- End Dokumen SPH SPK -->
+
+                        <!-- Perbaikan dari Verifkator -->
+                        @if ($pengajuan->next_urutan >= 11)
                             <tr style="background-color:#ddd!important">
                                 <td colspan="3" align="left" class="form-control-label">
                                     Dokumen Perbaikan
@@ -928,6 +1041,7 @@
                                     </div>
                                 </td>
                             </tr>
+
                             <tr style="vertical-align:middle;">
                                 <td colspan="3" align="right" class="form-control-label">
                                     <div class="card mt-2">
@@ -943,9 +1057,7 @@
                                                 <tbody class="needs-validation">
                                                     @if (isset($pengajuan->grk_document['dokumen_request_perbaikan']))
                                                         <?php
-                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])
-                                                            ->values()
-                                                            ->all();
+                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])->values()->all();
                                                         ?>
                                                         @foreach ($grkDocuments as $perbaikan_document)
                                                             <tr>
@@ -958,11 +1070,13 @@
                                                                         class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ URL::to('files/' . $perbaikan_document->filename) }}"
-                                                                        target="blank">
-                                                                        <i class="fa fa-download"></i>
-                                                                        Download File
-                                                                    </a>
+                                                                    @if (!empty($perbaikan_document->filename))
+                                                                        <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
+                                                                            target="blank">
+                                                                            <i class="fa fa-download"></i>
+                                                                            Download File
+                                                                        </a>
+                                                                    @endif
                                                                 </td>
                                                                 <td>
                                                                     <label
@@ -985,9 +1099,7 @@
                                                 <tbody>
                                                     @if (isset($pengajuan->grk_document['dokumen_perbaikan']))
                                                         <?php
-                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])
-                                                            ->values()
-                                                            ->all();
+                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])->values()->all();
                                                         ?>
                                                         @foreach ($grkDocuments as $perbaikan_document)
                                                             <tr>
@@ -1000,7 +1112,7 @@
                                                                         class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ URL::to('files/' . $perbaikan_document->filename) }}"
+                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
                                                                         target="blank">
                                                                         <i class="fa fa-download"></i>
                                                                         Download File
@@ -1016,7 +1128,7 @@
                                                 </tbody>
                                             </table>
 
-                                            @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan == 14 && $inbox->status < 3)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-perbaikan') }}"
                                                     enctype="multipart/form-data">
@@ -1073,7 +1185,7 @@
                                 </td>
                             </tr>
                         @endif
-                        <!-- END ## Tim Jasa Lainnya -->
+                        <!-- END ## Perbaikan dari Verifkator -->
 
                         <tr style="vertical-align:middle;">
                             <td width="100%" align="right" colspan="3" class="form-control-label">
@@ -1110,18 +1222,18 @@
                                             
                                                     if (is_null($h->kode_lhu) && $oto->lhu == 1) {
                                                         echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <button type="button" id=' .
                                                             $info .
                                                             ' class="btn btn-success pull-left x_lhu"><i class="fa fa-file-text"></i> Generate LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </td>';
                                                     } else {
                                                         echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     <button type="button" id=' .
                                                             $kode .
                                                             ' class="btn btn-success pull-left printlhu2"><i class="fa fa-file-text"></i> Cetak LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   </td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       </td>';
                                                     }
                                             
                                                     echo '</tr>';
@@ -1132,17 +1244,9 @@
                                         </tbody>
                                     </table>
                                 @endif
-
-
-                                {{-- <button type="button" class="btn btn-success" id="print"
-                                style="margin-left:10px; width: 175px;"><i class="fa fa-file-o"></i>
-                                Lihat Penawaran</button>
-                            <button class="btn btn-success" id="unduh_order_excel"
-                                style="margin-left: 10px;"><i class="fa fa-download"></i> Unduh
-                                Order</button> --}}
-
                             </td>
                         </tr>
+
                         <tr>
                             <td>
                                 @if (!empty($role_urutan))
@@ -1172,7 +1276,7 @@
 
 
         </div>
-        <!-- /.col-md-6 -->
+
         <div class="col-lg-3">
             <div class="card">
                 <div class="card-header">
@@ -1214,7 +1318,7 @@
 
                                 @if ($isi_survey == 1 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                     <a class="btn btn-block btn-success"
-                                        href="<?= URL::to('files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
+                                        href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
                                         target="blank">
                                         <i class="fa fa-download"></i>
                                         Download Surat Pernyataan Verifikasi/Validasi
@@ -1223,7 +1327,7 @@
 
                                 @if ($isi_survey == 1 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
                                     <a class="btn btn-block btn-success"
-                                        href="<?= URL::to('files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
+                                        href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
                                         target="blank">
                                         <i class="fa fa-download"></i>
                                         Download Surat Laporan Verifikasi/Validasi
@@ -1322,7 +1426,7 @@
                                     echo "<p>NTPN : $ntpn</p>";
                                     echo '<p>Bukti Bayar :' . $link . '</p>';
                                 } else {
-                                    if ($next_urutan == 6) {
+                                    if ($next_urutan == 7) {
                                         echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD BUKTI BAYAR </button>';
                                     } else {
                                         echo 'UPLOAD BUKTI BAYAR';
@@ -1334,9 +1438,6 @@
                     </table>
                 </div>
             </div>
-            <div>
-            </div>
-
 
             <div class="modal fade" role="dialog" id="confirm_del">
                 <div class="modal-dialog" style="width:400px">
@@ -1417,11 +1518,56 @@
                 </div>
                 <!-- /.modal-dialog -->
             </div>
-            <script>
-                $(document).ready(function() {
-                    $('.add-row').click(function() {
-                        var nextIndex = $('.uploads-perbaikan tr').length;
-                        var newRow = `
+        </div>
+
+    </div>
+
+    <script>
+        $('.btn-input-ketersediaan').click(function() {
+            $('.btn-input-ketersediaan').attr('disabled', true);
+            $('.btn-input-ketersediaan').html(
+                '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Uploading...'
+            );
+
+            var formData = new FormData();
+            formData.append('_token', '{{ csrf_token() }}');
+            $('.file-input').each(function() {
+                if($(this)[0].type == 'file') {
+                    formData.append($(this).attr('name'), $(this)[0].files[0]);
+                } else {
+                    formData.append($(this).attr('name'), $(this).val());
+                }
+            });
+
+            const grkId = "{{ $pengajuan->grk->id }}";
+            $.ajax({
+                url: `{{ URL('grk/verifikasi/${grkId}/upload-documents') }}`,
+                method: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        $('.btn-input-ketersediaan').attr('disabled', false);
+                        $('.btn-input-ketersediaan').html('Upload');
+                        alert(response.message);
+                        location.reload();
+                    }
+                },
+                error: function(xhr) {
+                    $('.btn-input-ketersediaan').attr('disabled', false);
+                    $('.btn-input-ketersediaan').html('Upload');
+                    // alert('An error occurred while uploading the files.');
+                    alert(xhr);
+                }
+            });
+        });
+
+        $('.add-row').click(function() {
+            var nextIndex = $('.uploads-perbaikan tr').length;
+            var newRow = `
                 <tr>
                     <td>
                         <input type="text" name="upload[${nextIndex}][filename]" class="form-control filename-input" placeholder="Filename" required>
@@ -1436,310 +1582,303 @@
                         <button type="button" class="btn btn-danger remove-row">Remove</button>
                     </td>
                 </tr>`;
-                        $('.uploads-perbaikan').append(newRow);
-                    });
+            $('.uploads-perbaikan').append(newRow);
+        });
 
-                    $(document).on('click', '.remove-row', function() {
-                        if ($('.uploads-perbaikan tr').length > 1) {
-                            $(this).closest('tr').remove();
-                            $('.uploads-perbaikan tr').each(function(index) {
-                                $(this).find('.filename-input').attr('name', `upload[${index}][filename]`);
-                                $(this).find('.file-upload').attr('name', `upload[${index}][file]`);
-                                $(this).find('.keterangan-input').attr('name',
-                                    `upload[${index}][keterangan]`);
-                            });
-                        }
-                    });
+        $(document).on('click', '.remove-row', function() {
+            if ($('.uploads-perbaikan tr').length > 1) {
+                $(this).closest('tr').remove();
+                $('.uploads-perbaikan tr').each(function(index) {
+                    $(this).find('.filename-input').attr('name', `upload[${index}][filename]`);
+                    $(this).find('.file-upload').attr('name', `upload[${index}][file]`);
+                    $(this).find('.keterangan-input').attr('name',
+                        `upload[${index}][keterangan]`);
+                });
+            }
+        });
 
-                    $('.upload-perbaikan').click(function() {
-                        var isValid = true;
-                        $('.filename-input').each(function() {
-                            if ($(this).val() === '') {
-                                isValid = false;
-                                $(this).addClass('is-invalid');
-                            } else {
-                                $(this).removeClass('is-invalid');
-                            }
+        $('.upload-perbaikan').click(function() {
+            var isValid = true;
+            $('.filename-input').each(function() {
+                if ($(this).val() === '') {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            $('.file-upload').each(function() {
+                if ($(this).val() === '') {
+                    isValid = false;
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+            if (isValid) {
+                $('#form-upload-perbaikan').submit();
+            }
+        });
+
+        $('#btn_survey').click(function() {
+            ///alert('isi survey');
+            var id_pengajuan = "{{ $id_pengajuan }}";
+            var url = "{{ URL('isisurvey') }}/3/" + id_pengajuan;
+            window.location.href = url;
+        });
+
+        $('#bayar').click(function() {
+            $('#confirm_bayar').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#confirm_bayar').modal('show');
+
+            $('.bayar').click(function() {
+                var url = "{{ URL('pengajuan/upd_bayar') }}";
+                var id_pengajuan = "{{ $id_pengajuan }}";
+                var lunas = 1;
+                $.ajax({
+                    data: {
+                        id_pengajuan: id_pengajuan,
+                        lunas: lunas,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    url: url,
+                    type: "POST",
+                    success: function(response) {
+                        $('#confirm_bayar').modal('hide');
+                        var status = 'diterima';
+
+                        $("#id_text").html('<b>Success,</b> Pembayaran untuk pengajuan no ' +
+                            id_pengajuan + ' telah ' + status);
+                        $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                            $("#success-alert").alert('close');
+                            location.reload();
                         });
+                    },
+                    error: function(XMLHttpRequest) {
+                        console.log(XMLHttpRequest);
+                    }
+                });
+            });
 
-                        $('.file-upload').each(function() {
-                            if ($(this).val() === '') {
-                                isValid = false;
-                                $(this).addClass('is-invalid');
-                            } else {
-                                $(this).removeClass('is-invalid');
-                            }
+        });
+
+        $('#upload2').click(function() {
+
+            $('#upload_bayar').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#upload_bayar').modal('show');
+            $('#upload_form').on('submit', function(event) {
+                event.preventDefault();
+                $('.upload-image').text('Loading...');
+                var id_pengajuan = "{{ $id_pengajuan }}";
+                var lk = "{{ URL('DataPengajuan12/view') }}/" + id_pengajuan;
+                // var file = $('#gambar2').val();	 
+                // if(file == '')
+                // {
+                // alert('File Tidak Boleh Kosong');
+                // return false  
+                // }
+                var dt = $("#upload_form").serialize();
+                var formData = new FormData();
+                formData.append('id_pengajuan', id_pengajuan);
+                formData.append('gambar', document.querySelector('#gambar').files[0]);
+                $.ajax({
+                    url: "{{ route('Upload.store3') }}",
+                    method: "POST",
+                    data: new FormData(this),
+                    dataType: 'JSON',
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function(data) {
+                        // window.location = lk;
+                        $('#upload_bayar').modal('hide');
+                        $("#id_text").html(data.message);
+                        $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                            $("#success-alert").alert('close');
+                            location.reload();
                         });
-                        if (isValid) {
-                            $('#form-upload-perbaikan').submit();
-                        }
-                    });
-                });
+                    }
+                })
+            });
 
-                $('#btn_survey').click(function() {
-                    ///alert('isi survey');
+        });
+
+        $('#upload').click(function() {
+            var id_pengajuan = "{{ $id_pengajuan }}";
+            $('#no_berita_acara').val(id_pengajuan);
+            $('#uploadfrm').modal('show');
+        });
+
+        $('.del_sample').click(function() {
+            alert('Delete kode Sample');
+            return false;
+
+        });
+
+        $('#print').click(function() {
+            var akses = "{{ $akses }}";
+            var id_pengajuan = "{{ $id_pengajuan }}";
+            var form = '';
+            var url = "{{ URL('form/penerimaan') }}/" + id_pengajuan;
+            //var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;
+            window.open(url, '_blank');
+        });
+
+        $('#printlhu').click(function() {
+            $('#confirm_printlhu').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#confirm_printlhu').modal('show');
+            $('.printlhu').click(function() {
+                var opsi = $('input[name="opsiLayanan"]:checked').val();
+                var kodesample = $('#kodesample').val();
+
+                if (opsi == 2) {
                     var id_pengajuan = "{{ $id_pengajuan }}";
-                    var url = "{{ URL('isisurvey') }}/3/" + id_pengajuan;
-                    window.location.href = url;
-                });
-                $('#bayar').click(function() {
-                    $('#confirm_bayar').modal({
-                        backdrop: 'static',
-                        keyboard: false
-                    });
-                    $('#confirm_bayar').modal('show');
-
-                    $('.bayar').click(function() {
-                        var url = "{{ URL('pengajuan/upd_bayar') }}";
-                        var id_pengajuan = "{{ $id_pengajuan }}";
-                        var lunas = 1;
-                        $.ajax({
-                            data: {
-                                id_pengajuan: id_pengajuan,
-                                lunas: lunas,
-                                _token: "{{ csrf_token() }}"
-                            },
-                            url: url,
-                            type: "POST",
-                            success: function(response) {
-                                $('#confirm_bayar').modal('hide');
-                                var status = 'diterima';
-
-                                $("#id_text").html('<b>Success,</b> Pembayaran untuk pengajuan no ' +
-                                    id_pengajuan + ' telah ' + status);
-                                $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                                    $("#success-alert").alert('close');
-                                    location.reload();
-                                });
-                            },
-                            error: function(XMLHttpRequest) {
-                                console.log(XMLHttpRequest);
-                            }
-                        });
-                    });
-
-                });
-
-                $('#upload2').click(function() {
-
-                    $('#upload_bayar').modal({
-                        backdrop: 'static',
-                        keyboard: false
-                    });
-                    $('#upload_bayar').modal('show');
-                    $('#upload_form').on('submit', function(event) {
-                        event.preventDefault();
-                        $('.upload-image').text('Loading...');
-                        var id_pengajuan = "{{ $id_pengajuan }}";
-                        var lk = "{{ URL('DataPengajuan12/view') }}/" + id_pengajuan;
-                        // var file = $('#gambar2').val();	 
-                        // if(file == '')
-                        // {
-                        // alert('File Tidak Boleh Kosong');
-                        // return false  
-                        // }
-                        var dt = $("#upload_form").serialize();
-                        var formData = new FormData();
-                        formData.append('id_pengajuan', id_pengajuan);
-                        formData.append('gambar', document.querySelector('#gambar').files[0]);
-                        $.ajax({
-                            url: "{{ route('Upload.store3') }}",
-                            method: "POST",
-                            data: new FormData(this),
-                            dataType: 'JSON',
-                            contentType: false,
-                            cache: false,
-                            processData: false,
-                            success: function(data) {
-                                // window.location = lk;
-                                const id = "{{ $pengajuan->id_pengajuan }}"
-                                const url = `{{ URL('/grk/verifikasi/${id}/update-urutan') }}`;
-                                $.ajax({
-                                    data: {
-                                        urutan: '{{ $pengajuan->next_urutan }}',
-                                        _token: "{{ csrf_token() }}"
-                                    },
-                                    url: url,
-                                    type: "POST",
-                                    success: function(data) {}
-                                })
-                                $('#upload_bayar').modal('hide');
-                                $("#id_text").html(data.message);
-                                $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                                    $("#success-alert").alert('close');
-                                    location.reload();
-                                });
-                            }
-                        })
-                    });
-
-                });
-
-                $('#upload').click(function() {
-                    var id_pengajuan = "{{ $id_pengajuan }}";
-                    $('#no_berita_acara').val(id_pengajuan);
-                    $('#uploadfrm').modal('show');
-                });
-
-                $('.del_sample').click(function() {
-                    alert('Delete kode Sample');
-                    return false;
-
-                });
-
-                $('#print').click(function() {
-                    var akses = "{{ $akses }}";
-                    var id_pengajuan = "{{ $id_pengajuan }}";
-                    var form = '';
-                    var url = "{{ URL('form/penerimaan') }}/" + id_pengajuan;
-                    //var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;
+                    var url = "{{ URL('frm/hasil_uji2') }}/" + id_pengajuan + "/" + kodesample;
                     window.open(url, '_blank');
+                } else {
+                    var id_pengajuan = "{{ $id_pengajuan }}";
+                    var url = "{{ URL('form/hasil_uji') }}/" + id_pengajuan;
+                    window.open(url, '_blank');
+
+                }
+            });
+
+        });
+
+        $("#success-alert").hide();
+
+        $('.btn_appr').click(function() {
+            //alert('01');
+            var urutan = "{{ $next_urutan }}";
+            var type_bayar = "{{ $type_bayar }}";
+            var bukti_bayar = "{{ $bukti_bayar }}";
+            //alert(bukti_bayar);
+            if (urutan > 6 && urutan < 15 && bukti_bayar == 0) {
+                alert('Upload Bukti bayar dahulu');
+                return false;
+            } else {
+                $('#confirm_appr').modal({
+                    backdrop: 'static',
+                    keyboard: false
                 });
+                $('.next_approver_error').text('');
+                $("#confirm_appr").modal('show');
+                //alert(file_lhu);
+            }
+        });
 
-                $('#printlhu').click(function() {
-                    $('#confirm_printlhu').modal({
-                        backdrop: 'static',
-                        keyboard: false
+        $('.btn_rej').click(function() {
+            $('#confirm_rej').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $("#confirm_rej").modal('show');
+        });
+
+        $('.yes_app').click(function() {
+            var id = "{{ $id_pengajuan }}";
+            var nilai = 3;
+            var urutan = "{{ $next_urutan }}";
+            var role = "{{ $next_role }}";
+            var id_jenis_pengujian = "{{ $id_jenis_pengujian }}";
+            var jml_approver = "{{ $jml_approver }}";
+            var note = $('#note').val();
+
+            var approver = [];
+            var id_satker = "{{ $id_satker }}";
+            var ada = {{ $jml_next }};
+            $.each($("input[name='approver[]']:checked"), function() {
+                approver.push($(this).val());
+            });
+            $('.next_approver_error').text('');
+
+            if (approver.length == 0 && ada > 0) {
+                $('.next_approver_error').text('Tidak ada approver yang dipilih');
+                return false;
+            }
+            $("#yes_app").attr("disabled", true);
+            $("#output").html(
+                '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
+            );
+            var url = "{{ URL('pengajuan4/upd_status') }}";
+            $.ajax({
+                data: {
+                    id: id,
+                    nilai: nilai,
+                    urutan: urutan,
+                    role: role,
+                    note: note,
+                    id_jenis_pengujian: id_jenis_pengujian,
+                    approver: approver,
+                    id_satker: id_satker,
+                    jml_approver: jml_approver,
+                    _token: "{{ csrf_token() }}"
+                },
+                url: url,
+                type: "POST",
+                success: function(response) {
+                    $('#confirm_appr').modal('hide');
+                    var status = 'approved';
+
+                    $("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
+                    $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                        $("#success-alert").alert('close');
+                        location.reload();
+                        $("#yes_app").attr("disabled", false);
                     });
-                    $('#confirm_printlhu').modal('show');
-                    $('.printlhu').click(function() {
-                        var opsi = $('input[name="opsiLayanan"]:checked').val();
-                        var kodesample = $('#kodesample').val();
+                },
+                error: function(XMLHttpRequest) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        });
 
-                        if (opsi == 2) {
-                            var id_pengajuan = "{{ $id_pengajuan }}";
-                            var url = "{{ URL('frm/hasil_uji2') }}/" + id_pengajuan + "/" + kodesample;
-                            window.open(url, '_blank');
-                        } else {
-                            var id_pengajuan = "{{ $id_pengajuan }}";
-                            var url = "{{ URL('form/hasil_uji') }}/" + id_pengajuan;
-                            window.open(url, '_blank');
+        $('.yes_rej').click(function() {
+            var id = "{{ $id_pengajuan }}";
+            var nilai = 2;
+            var urutan = "{{ $next_urutan }}";
+            var role = "{{ $next_role }}";
+            var id_jenis_pengujian = "{{ $id_jenis_pengujian }}";
+            var note = $('#notes').val();
+            $("#yes_rej").attr("disabled", true);
+            var url = "{{ URL('pengajuan4/upd_status') }}";
+            $.ajax({
+                data: {
+                    id: id,
+                    nilai: nilai,
+                    urutan: urutan,
+                    role: role,
+                    note: note,
+                    id_jenis_pengujian: id_jenis_pengujian,
+                    _token: "{{ csrf_token() }}"
+                },
+                url: url,
+                type: "POST",
+                success: function(response) {
+                    $('#confirm_rej').modal('hide');
+                    var status = 'rejected';
 
-                        }
+                    $("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
+                    $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                        $("#success-alert").alert('close');
+                        location.reload();
+                        $("#yes_rej").attr("disabled", false);
                     });
-
-                });
-                $("#success-alert").hide();
-                $('.btn_appr').click(function() {
-                    //alert('01');
-                    var urutan = <?php echo $next_urutan; ?>;
-                    var type_bayar = <?php echo $type_bayar; ?>;
-                    var bukti_bayar = <?php echo $bukti_bayar; ?>;
-                    //alert(bukti_bayar);
-                    if (urutan > 3 && urutan < 15 && bukti_bayar == 0) {
-                        alert('Upload Bukti bayar dahulu');
-                        return false;
-                    } else {
-                        $('#confirm_appr').modal({
-                            backdrop: 'static',
-                            keyboard: false
-                        });
-                        $('.next_approver_error').text('');
-                        $("#confirm_appr").modal('show');
-                        //alert(file_lhu);
-                    }
-                });
-
-                $('.btn_rej').click(function() {
-                    $('#confirm_rej').modal({
-                        backdrop: 'static',
-                        keyboard: false
-                    });
-                    $("#confirm_rej").modal('show');
-                });
-                $('.yes_app').click(function() {
-                    var id = <?php echo $id_pengajuan; ?>;
-                    var nilai = 3;
-                    var urutan = <?php echo $next_urutan; ?>;
-                    var role = <?php echo $next_role; ?>;
-                    var id_jenis_pengujian = <?php echo $id_jenis_pengujian; ?>;
-                    var jml_approver = <?php echo $jml_approver; ?>;
-                    var note = $('#note').val();
-
-                    var approver = [];
-                    var id_satker = <?php echo $id_satker; ?>;
-                    var ada = {{ $jml_next }};
-                    $.each($("input[name='approver[]']:checked"), function() {
-                        approver.push($(this).val());
-                    });
-                    $('.next_approver_error').text('');
-
-                    if (approver.length == 0 && ada > 0) {
-                        $('.next_approver_error').text('Tidak ada approver yang dipilih');
-                        return false;
-                    }
-                    $("#yes_app").attr("disabled", true);
-                    $("#output").html(
-                        '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
-                    );
-                    var url = "{{ URL('pengajuan4/upd_status') }}";
-                    $.ajax({
-                        data: {
-                            id: id,
-                            nilai: nilai,
-                            urutan: urutan,
-                            role: role,
-                            note: note,
-                            id_jenis_pengujian: id_jenis_pengujian,
-                            approver: approver,
-                            id_satker: id_satker,
-                            jml_approver: jml_approver,
-                            _token: "{{ csrf_token() }}"
-                        },
-                        url: url,
-                        type: "POST",
-                        success: function(response) {
-                            $('#confirm_appr').modal('hide');
-                            var status = 'approved';
-
-                            $("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
-                            $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                                $("#success-alert").alert('close');
-                                location.reload();
-                                $("#yes_app").attr("disabled", false);
-                            });
-                        },
-                        error: function(XMLHttpRequest) {
-                            console.log(XMLHttpRequest);
-                        }
-                    });
-                });
-                $('.yes_rej').click(function() {
-                    var id = <?php echo $id_pengajuan; ?>;
-                    var nilai = 2;
-                    var urutan = <?php echo $next_urutan; ?>;
-                    var role = <?php echo $next_role; ?>;
-                    var id_jenis_pengujian = <?php echo $id_jenis_pengujian; ?>;
-                    var note = $('#notes').val();
-                    $("#yes_rej").attr("disabled", true);
-                    var url = "{{ URL('pengajuan4/upd_status') }}";
-                    $.ajax({
-                        data: {
-                            id: id,
-                            nilai: nilai,
-                            urutan: urutan,
-                            role: role,
-                            note: note,
-                            id_jenis_pengujian: id_jenis_pengujian,
-                            _token: "{{ csrf_token() }}"
-                        },
-                        url: url,
-                        type: "POST",
-                        success: function(response) {
-                            $('#confirm_rej').modal('hide');
-                            var status = 'rejected';
-
-                            $("#id_text").html('<b>Success,</b> Pengajuan telah di ' + status);
-                            $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                                $("#success-alert").alert('close');
-                                location.reload();
-                                $("#yes_rej").attr("disabled", false);
-                            });
-                        },
-                        error: function(XMLHttpRequest) {
-                            console.log(XMLHttpRequest);
-                        }
-                    });
-                });
-            </script>
-        @endsection
+                },
+                error: function(XMLHttpRequest) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        });
+    </script>
+@endsection

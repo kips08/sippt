@@ -714,13 +714,13 @@ $cek_simponi3 = $cekbayar3->count;
 								}
 								if ($ph->status == 2) {
 									echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-									$status_name = "Rejected by " . $ph->name;
+									$status_name = "Rejected by " . $ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : ' . $notes;
 								}
 								if ($ph->status == 3) {
 									echo '<li style="background:#d2d6de; font-size:12px;">';
-									$status_name = "Approved by " . $ph->name;
+									$status_name = "Approved by " . $ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : ' . $notes;
 								}
@@ -760,7 +760,7 @@ $cek_simponi3 = $cekbayar3->count;
 									if ($ph1->urutan == 1) {
 										$statuse = "Customer Service ";
 									} else {
-										$statuse = $ph1->name;
+										$statuse = $ph1->name." - $ph1->nama_level";
 									}
 									echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
 									echo	'<span class="text">' . $status_name . ' : ' . $statuse . '</span>

@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Jasa Lainnya')
-@section('judul_utama', 'Jasa Lainnya')
-@section('judul_sub', 'Jasa Lainnya')
+@section('title', 'GRK')
+@section('judul_utama', 'GRK')
+@section('judul_sub', 'GRK')
 @section('isi')
 
     <style>
@@ -124,96 +124,75 @@
                     <div class="row">
                         <label></label><span class="label label-danger pull-right next_approver_error"></span>
                     </div>
-                    @if ($pengajuan->next_urutan == 8)
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="form-label">Ketua Verifikator/Validator</div>
-                                <div class="form-control-label">
-                                    <?php
-                                    $hidden = '';
-                                    $checked = '';
-                                    foreach ($next_approver as $key => $n) {
-                                        $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                        echo '<input type="radio" name="ketuaVV" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="form-ketua"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                    }
-                                    ?>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="form-label">Anggota Verifikator/Validator</div>
-                                <div class="form-control-label form-anggota">
-                                </div>
-                            </div>
-                        </div>
-                    @else
-                        <div class="row">
-                            <div class="col">
-                                <div class="form-control-label">
-                                    <?php
-                                    $hidden = '';
-                                    $checked = '';
-                                    if ($next_approver->count() > 1) {
-                                        if ($pengajuan->next_urutan == 10) {
-                                            $approversGrk = collect($pengajuan->grk_approval)
-                                                ->pluck('user_id')
-                                                ->toArray();
-                                            $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
-                                                return in_array($item->id_user, $approversGrk);
-                                            });
-                                            foreach ($nextApprover as $key => $n) {
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-control-label">
+                                <?php
+                                $hidden = '';
+                                $checked = '';
+                                if ($next_approver->count() > 1) {
+                                    if ($pengajuan->next_urutan == 10) {
+                                        $approver = collect($pengajuan->grk_approval)->pluck('user_id')->toArray();
+                                        $nextApprover = collect($next_approver)->filter(function ($item) use ($approver) {
+                                            return in_array($item->id_user, $approver);
+                                        });
+                                        foreach ($nextApprover as $key => $n) {
+                                            $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                        }
+                                    } elseif ($pengajuan->next_urutan == 12) {
+                                        $approversGrk = collect($pengajuan->grk_approval)->pluck('user_id')->toArray();
+                                        $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
+                                            return in_array($item->id_user, $approversGrk);
+                                        });
+                                        foreach ($nextApprover as $key => $n) {
+                                            $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                        }
+                                    } elseif ($pengajuan->next_urutan == 15) {
+                                        $approverPeninjau = collect($pengajuan->grk_peninjau)->pluck('user_id')->toArray();
+                                        $nextApprover = collect($next_approver)->filter(function ($item) use ($approverPeninjau) {
+                                            return in_array($item->id_user, $approverPeninjau);
+                                        });
+                                        foreach ($nextApprover as $key => $n) {
+                                            $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                        }
+                                    } elseif ($pengajuan->next_urutan == 17) {
+                                        $lastApproval = collect($history)->where('urutan', 15)->first();
+                                        foreach ($next_approver as $key => $n) {
+                                            $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
+                                            if ($lastApproval->name == $n->name) {
                                                 $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            }
-                                        } elseif ($pengajuan->next_urutan == 14) {
-                                            $approverPeninjau = collect($pengajuan->grk_peninjau)
-                                                ->pluck('user_id')
-                                                ->toArray();
-                                            $nextApprover = collect($next_approver)->filter(function ($item) use ($approverPeninjau) {
-                                                return in_array($item->id_user, $approverPeninjau);
-                                            });
-                                            foreach ($nextApprover as $key => $n) {
-                                                $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            }
-                                        } elseif ($pengajuan->next_urutan == 15) {
-                                            $lastApproval = collect($history)->where('urutan', 14)->first();
-                                            foreach ($next_approver as $key => $n) {
-                                                $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
-                                                if ($lastApproval->name == $n->name) {
-                                                    $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $name . '</label><br>';
-                                                }
-                                            }
-                                        } elseif ($pengajuan->next_urutan == 16) {
-                                            $approversGrk = collect($pengajuan->grk_approval)
-                                                ->where('role', 'ketua')
-                                                ->pluck('user_id')
-                                                ->toArray();
-                                            $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
-                                                return in_array($item->id_user, $approversGrk);
-                                            });
-                                            foreach ($nextApprover as $key => $n) {
-                                                $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            }
-                                        } else {
-                                            foreach ($next_approver as $key => $n) {
-                                                $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $name . '</label><br>';
                                             }
                                         }
-                                    } elseif ($next_approver->count() == 1) {
+                                    } elseif ($pengajuan->next_urutan == 18) {
+                                        $approversGrk = collect($pengajuan->grk_approval)->where('role', 'ketua')->pluck('user_id')->toArray();
+                                        $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
+                                            return in_array($item->id_user, $approversGrk);
+                                        });
+                                        foreach ($nextApprover as $key => $n) {
+                                            $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                        }
+                                    } else {
                                         foreach ($next_approver as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
                                     }
-                                    
-                                    ?>
-                                </div>
+                                } elseif ($next_approver->count() == 1) {
+                                    foreach ($next_approver as $key => $n) {
+                                        $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
+                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    }
+                                }
+                                
+                                ?>
                             </div>
                         </div>
-                    @endif
+                    </div>
                     <!-- </form>		 -->
 
                 </div>
@@ -328,7 +307,17 @@
                             <form name="frm_cat" id="frm_cat" method="post" class="form-horizontal"
                                 enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
                                 <tr class="header_kolom">
-                                    <th style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
+                                    <th style="vertical-align: middle; text-align:center">
+                                        <div class="d-flex justify-content-between">
+                                            <p>RINGKASAN ORDER</p>
+                                            <a class="btn btn-success"
+                                                href="<?= URL::to('grk/verifikasi/' . $pengajuan->grk->id . '/export') ?>"
+                                                target="blank">
+                                                <i class="fa fa-download"></i>
+                                                Export Form
+                                            </a>
+                                        </div>
+                                    </th>
                                 </tr>
                                 <tr>
                                     <td>
@@ -449,6 +438,7 @@
                                                 </tr>
                                             @endif
 
+
                                             <tr style="vertical-align:middle;">
                                                 <td width="25%" align="right" class="form-control-label">
                                                     <label>Tanggal
@@ -476,10 +466,11 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="25%" align="right" class="form-control-label"><label>Jenis
-                                                        GRK</label> </td>
+                                                        Layanan VV GRK</label></td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td class="form-control-label">
-                                                    <label style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
+                                                    <label
+                                                        style="color:#3A3838; font-weight:500;"><?php echo Str::title($pengajuan->grk->submission_type); ?></label>
                                                 </td>
                                             </tr>
 
@@ -505,7 +496,7 @@
                                                         <?php foreach ($files as $index => $item) : ?>
                                                         <div>
                                                             <label style="color:#3A3838; font-weight:500;">
-                                                                <a href="<?= URL::to('files/' . $item->file) ?>"
+                                                                <a href="<?= URL::to('/files/' . $item->file) ?>"
                                                                     target="blank">
                                                                     <i class="fa fa-download"></i> <?= $item->file ?>
                                                                 </a>
@@ -519,7 +510,7 @@
                                             </tr>
                                             <tr>
                                                 <td colspan="3" class="form-control-label">
-                                                    <div class="accordion" id="accordionExample">
+                                                    <div class="accordion" id="informasi-organisasi">
                                                         <div class="card">
                                                             <div class="card-header" id="headingOne">
                                                                 <h2 class="mb-0">
@@ -534,9 +525,8 @@
 
                                                             <div id="collapseOne" class="collapse show"
                                                                 aria-labelledby="headingOne"
-                                                                data-parent="#accordionExample">
-                                                                <table
-                                                                    class="table table-bordered table-reponsive table-putih-parent">
+                                                                data-parent="#informasi-organisasi">
+                                                                <table class="table table-reponsive table-putih-parent">
                                                                     <tr style="vertical-align:middle;">
                                                                         <td width="25%" align="right"
                                                                             class="form-control-label"><label>Nama
@@ -625,7 +615,7 @@
                                                                         </td>
                                                                         <td class="form-control-label">
                                                                             <label
-                                                                                style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->periode ?? '-' }}</label>
+                                                                                style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->jumlah_karyawan ?? '-' }}</label>
                                                                         </td>
                                                                     </tr>
                                                                     <tr style="vertical-align:middle;">
@@ -644,6 +634,8 @@
                                                                 </table>
                                                             </div>
                                                         </div>
+                                                    </div>
+                                                    <div class="accordion" id="informasi-lingkup">
                                                         <div class="card">
                                                             <div class="card-header" id="headingTwo">
                                                                 <h2 class="mb-0">
@@ -658,14 +650,13 @@
                                                             </div>
                                                             <div id="collapseTwo" class="collapse show"
                                                                 aria-labelledby="headingTwo"
-                                                                data-parent="#accordionExample">
+                                                                data-parent="#informasi-lingkup">
                                                                 <div class="card-body">
                                                                     <table
-                                                                        class="table table-bordered table-reponsive table-putih-parent">
+                                                                        class="table table-reponsive table-putih-parent">
                                                                         <tr style="vertical-align:middle;">
                                                                             <td width="25%" align="right"
-                                                                                class="form-control-label">
-                                                                                <label>Batasan
+                                                                                class="form-control-label"><label>Batasan
                                                                                     Organisasi (organizational
                                                                                     boundary)</label>
                                                                             </td>
@@ -680,18 +671,24 @@
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
                                                                             <td width="25%" align="right"
-                                                                                class="form-control-label">
-                                                                                <label>Batasan
-                                                                                    Pelaporan (reporting
-                                                                                    boundary)</label>
+                                                                                class="form-control-label"><label>Batasan
+                                                                                    Pelaporan (reporting boundary)</label>
                                                                             </td>
                                                                             <td width="2%" class="form-control-label">
                                                                                 <label>
                                                                                     :</label>
                                                                             </td>
                                                                             <td class="form-control-label">
-                                                                                <label
-                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->bt_pelaporan ?? '-' }}</label>
+                                                                                <?php
+                                                                                $bt_pelaporan = !empty($pengajuan->grk->bt_pelaporan) ? explode(',', $pengajuan->grk->bt_pelaporan) : [];
+                                                                                ?>
+                                                                                <ul>
+                                                                                    @foreach ($bt_pelaporan as $bt)
+                                                                                        <li>
+                                                                                            {{ $bt }}
+                                                                                        </li>
+                                                                                    @endforeach
+                                                                                </ul>
                                                                             </td>
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
@@ -739,8 +736,7 @@
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
                                                                             <td width="25%" align="right"
-                                                                                class="form-control-label">
-                                                                                <label>Tingkat
+                                                                                class="form-control-label"><label>Tingkat
                                                                                     Transfer Data</label>
                                                                             </td>
                                                                             <td width="2%" class="form-control-label">
@@ -769,8 +765,7 @@
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
                                                                             <td width="25%" align="right"
-                                                                                class="form-control-label">
-                                                                                <label>Tingkat
+                                                                                class="form-control-label"><label>Tingkat
                                                                                     Jaminan (level of assurance)</label>
                                                                             </td>
                                                                             <td width="2%" class="form-control-label">
@@ -788,34 +783,33 @@
                                                                                     style="color:#3A3838; font-weight:500;">Sumber
                                                                                     Emisi GRK</label>
                                                                                 <table id="example88"
-                                                                                    class="table table-bordered table-striped">
+                                                                                    class="table table-striped">
                                                                                     <thead>
                                                                                         <tr>
                                                                                             <th style="text-align:center;">
-                                                                                                Kategori dan Sub
-                                                                                                kategori</th>
-                                                                                            <th style="text-align:center;">
-                                                                                                Sumber Emisi/Serapan
+                                                                                                Kategori dan Sub kategori
                                                                                             </th>
                                                                                             <th style="text-align:center;">
-                                                                                                Jumlah Emisi/Serapan*
-                                                                                                (ton
-                                                                                                CO<small>2</small>e)
-                                                                                            </th>
+                                                                                                Sumber Emisi/Serapan</th>
+                                                                                            <th style="text-align:center;">
+                                                                                                Jumlah Emisi/Serapan* (ton
+                                                                                                CO<small>2</small>e)</th>
                                                                                             <th style="text-align:center;">
                                                                                                 Justifikasi</th>
                                                                                         </tr>
                                                                                     </thead>
                                                                                     <tbody>
                                                                                         @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                            <td>{{ $emisi->label }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->emisi }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->jumlah }}
-                                                                                            </td>
-                                                                                            <td>{{ $emisi->justifikasi }}
-                                                                                            </td>
+                                                                                            <tr>
+                                                                                                <td>{{ $emisi->label }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->emisi }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->jumlah }}
+                                                                                                </td>
+                                                                                                <td>{{ $emisi->justifikasi }}
+                                                                                                </td>
+                                                                                            </tr>
                                                                                         @endforeach
                                                                                     </tbody>
                                                                                 </table>
@@ -825,6 +819,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                    </div>
+                                                    <div class="accordion" id="informasi-tambahan">
                                                         <div class="card">
                                                             <div class="card-header" id="headingThree">
                                                                 <h2 class="mb-0">
@@ -839,19 +835,16 @@
                                                             </div>
                                                             <div id="collapseThree" class="collapse show"
                                                                 aria-labelledby="headingThree"
-                                                                data-parent="#accordionExample">
+                                                                data-parent="#informasi-tambahan">
                                                                 <div class="card-body">
                                                                     <table
                                                                         class="table table-bordered table-reponsive table-putih-parent">
                                                                         <tr style="vertical-align:middle;">
-                                                                            <td width="25%" align="right"
-                                                                                class="form-control-label">
+                                                                            <td width="50%" class="form-control-label">
                                                                                 <label>Apakah
-                                                                                    perusahaan telah mempekerjakan
-                                                                                    konsultan
+                                                                                    perusahaan telah mempekerjakan konsultan
                                                                                     dalam membantu mempersiapkan
-                                                                                    inventarisasi dan pelaporan emisi
-                                                                                    GRK
+                                                                                    inventarisasi dan pelaporan emisi GRK
                                                                                     perusahaan?</label>
                                                                             </td>
                                                                             <td width="2%" class="form-control-label">
@@ -859,13 +852,30 @@
                                                                                     :</label>
                                                                             </td>
                                                                             <td class="form-control-label">
-                                                                                <label
-                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->konsultan_nama . $pengajuan->grk->konsultan_institusi }}</label>
+                                                                                @if (!empty($pengajuan->grk->konsultan_nama) || !empty($pengajuan->grk->konsultan_institusi))
+                                                                                    <div class="row">
+                                                                                        <div class="col-3">Konsultan</div>
+                                                                                        <div class="col-1">:</div>
+                                                                                        <div class="col">
+                                                                                            {{ $pengajuan->grk->konsultan_nama }}
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="row">
+                                                                                        <div class="col-3">Institusi</div>
+                                                                                        <div class="col-1">:</div>
+                                                                                        <div class="col">
+                                                                                            {{ $pengajuan->grk->konsultan_institusi }}
+                                                                                        </div>
+                                                                                    </div>
+                                                                                @else
+                                                                                    <label
+                                                                                        style="color:#3A3838; font-weight:500;">Tidak
+                                                                                        Ada</label>
+                                                                                @endif
                                                                             </td>
                                                                         </tr>
                                                                         <tr style="vertical-align:middle;">
-                                                                            <td width="25%" align="right"
-                                                                                class="form-control-label">
+                                                                            <td width="50%" class="form-control-label">
                                                                                 <label>Apakah
                                                                                     perusahaan menyampaikan informasi
                                                                                     terkait
@@ -876,14 +886,22 @@
                                                                                     :</label>
                                                                             </td>
                                                                             <td class="form-control-label">
-                                                                                <label
-                                                                                    style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                                @if (!empty($pengajuan->grk->pihak_eksternal))
+                                                                                    <label
+                                                                                        style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->pihak_eksternal }}</label>
+                                                                                @else
+                                                                                    <label
+                                                                                        style="color:#3A3838; font-weight:500;">Tidak
+                                                                                        Ada</label>
+                                                                                @endif
                                                                             </td>
                                                                         </tr>
                                                                     </table>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                    </div>
+                                                    <div class="accordion" id="informasi-dokumen">
                                                         <div class="card">
                                                             <div class="card-header" id="headingFour">
                                                                 <h2 class="mb-0">
@@ -898,10 +916,9 @@
                                                             </div>
                                                             <div id="collapseFour" class="collapse show"
                                                                 aria-labelledby="headingFour"
-                                                                data-parent="#accordionExample">
+                                                                data-parent="#informasi-dokumen">
                                                                 <div class="card-body">
-                                                                    <table id="example88"
-                                                                        class="table table-bordered table-striped">
+                                                                    <table id="example88" class="table table-striped">
                                                                         <thead>
                                                                             <tr>
                                                                                 <th style="text-align:center;">
@@ -913,17 +930,25 @@
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
-                                                                            @foreach ($pengajuan->grk_document['ketersediaan'] as $document)
-                                                                                <td>{{ $document->label }}</td>
-                                                                                <td>{{ $document->keterangan }}</td>
-                                                                                <td>
-                                                                                    <a href="<?= URL::to('files/' . $document->filename) ?>"
-                                                                                        target="blank">
-                                                                                        <i class="fa fa-download"></i>
-                                                                                        <?= $document->filename ?>
-                                                                                    </a>
-                                                                                </td>
-                                                                            @endforeach
+                                                                            @if (!empty($pengajuan->grk_document['ketersediaan']))
+                                                                                @foreach ($pengajuan->grk_document['ketersediaan'] as $document)
+                                                                                    <tr>
+                                                                                        <td>{{ $document->label }}</td>
+                                                                                        <td>{{ $document->keterangan }}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            @if (!empty($document->filename))
+                                                                                                <a href="<?= URL::to('/files/' . $document->filename) ?>"
+                                                                                                    target="blank">
+                                                                                                    <i
+                                                                                                        class="fa fa-download"></i>
+                                                                                                    <?= $document->filename ?>
+                                                                                                </a>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @endforeach
+                                                                            @endif
                                                                         </tbody>
                                                                     </table>
                                                                 </div>
@@ -940,28 +965,27 @@
                                             </tr>
 
                                             <!-- Tim Jasa Lainnya -->
-                                            @if ($pengajuan->next_urutan >= 9)
+                                            @if ($pengajuan->next_urutan >= 11)
                                                 <tr style="background-color:#ddd!important">
-                                                    <td colspan="{{ $pengajuan->next_urutan >= 10 ? 2 : 3 }}"
+                                                    <td colspan="{{ $pengajuan->next_urutan >= 11 ? 2 : 3 }}"
                                                         align="left" class="form-control-label">
                                                         Team Verifikasi/Validasi
                                                     </td>
-                                                    @if ($pengajuan->next_urutan == 10 && !isset($pengajuan->grk_document['surat_tugas']))
-                                                        <td align="right">
+                                                    <td align="right">
+                                                        @if ($pengajuan->next_urutan == 12)
                                                             <button type="button"
                                                                 class="btn btn-danger btn-generate-surat-tugas">
                                                                 Generate Surat Tugas
                                                             </button>
-                                                        </td>
-                                                    @elseif($pengajuan->next_urutan >= 10 && isset($pengajuan->grk_document['surat_tugas']))
-                                                        <td align="right">
+                                                        @endif
+                                                        @if ($pengajuan->next_urutan >= 12 && file_exists('files/' . $pengajuan->grk_document['surat_tugas'][0]->filename))
                                                             <a href="{{ URL::to('files/' . $pengajuan->grk_document['surat_tugas'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 Download Surat Tugas
                                                             </a>
-                                                        </td>
-                                                    @endif
+                                                        @endif
+                                                    </td>
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td colspan="3" align="right" class="form-control-label">
@@ -1008,15 +1032,148 @@
                                             @endif
                                             <!-- END ## Tim Jasa Lainnya -->
 
+                                            @if ($pengajuan->next_urutan == 10)
+                                                <tr style="vertical-align:middle;">
+                                                    <td width="100%" colspan="3">
+                                                        {{-- insert tim verifikator/validator --}}
+                                                        <div class="row">
+                                                            <div class="col-10">
+                                                                <div class="form-label">Tim Verifikasi/Validasi</div>
+                                                                <?php
+                                                                $selectedVerifikator = collect($pengajuan->grk_approval)
+                                                                    ->pluck(['user_id'])
+                                                                    ->values()
+                                                                    ->toArray();
+                                                                $avail_approvers = collect($next_approver)
+                                                                    ->filter(function ($item) use ($selectedVerifikator) {
+                                                                        return !in_array($item->id_user, $selectedVerifikator);
+                                                                    })
+                                                                    ->all();
+                                                                
+                                                                $leadPeninjau = collect($pengajuan->grk_approval)->where('role', 'ketua')->first();
+                                                                ?>
+
+                                                                <select name="verifikator" id="ketua_tim"
+                                                                    class="form-control">
+                                                                    <option value="">Pilih Tim</option>
+                                                                    @foreach ($avail_approvers as $approver)
+                                                                        <option value="{{ $approver->id }}">
+                                                                            {{ $approver->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                            <div class="col align-self-center">
+                                                                <button class="btn btn-success mt-3 add-verifikator">
+                                                                    <i class="fa fa-plus"></i>
+                                                                </button>
+                                                                <script>
+                                                                    $(document).ready(function() {
+                                                                        $('.add-verifikator').click(function(e) {
+                                                                            e.preventDefault();
+                                                                            $('.add-verifikator').attr('disabled', true);
+                                                                            $('.add-verifikator').html(
+                                                                                '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
+                                                                            );
+                                                                            let verifikator = $('#ketua_tim').val();
+                                                                            if (verifikator === '') {
+                                                                                alert('Pilih Tim Verifikasi/Validasi terlebih dahulu');
+                                                                                return;
+                                                                            }
+
+                                                                            const grk_id = `{{ $pengajuan->grk->id }}`
+                                                                            $.ajax({
+                                                                                url: `{{ URL('grk/verifikasi/${grk_id}/insert-verifikator') }}`,
+                                                                                type: 'POST',
+                                                                                data: {
+                                                                                    id_pengajuan: '{{ $pengajuan->grk->id }}',
+                                                                                    peninjau: verifikator,
+                                                                                    _token: "{{ csrf_token() }}"
+                                                                                },
+                                                                                success: function(response) {
+                                                                                    location.reload();
+                                                                                },
+                                                                                error: function(xhr) {
+                                                                                    console.log(xhr.responseText);
+                                                                                    alert('Terjadi kesalahan, silahkan coba lagi');
+                                                                                }
+                                                                            });
+                                                                        });
+                                                                    });
+                                                                </script>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-12 mt-3">
+                                                                <table class="table table-bordered table-striped">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>
+                                                                                Nama
+                                                                            </th>
+                                                                            <th>
+                                                                                Posisi
+                                                                            </th>
+                                                                            @if ($pengajuan->next_urutan == 10)
+                                                                                <th>
+                                                                                    Action
+                                                                                </th>
+                                                                            @endif
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        @foreach ($pengajuan->grk_approval as $approval)
+                                                                            <tr>
+                                                                                <td>
+                                                                                    {{ $approval->name }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    {{ Str::title($approval->role) }}
+                                                                                </td>
+                                                                                @if ($pengajuan->next_urutan == 10)
+                                                                                    <td>
+                                                                                        <a href="{{ URL('grk/verifikasi/' . $approval->id . '/remove-peninjau') }}"
+                                                                                            class="btn btn-sm btn-danger remove-peninjau">
+                                                                                            <i class="fa fa-minus"></i>
+                                                                                        </a>
+                                                                                        @if ($leadPeninjau->id != $approval->id)
+                                                                                            <a href="{{ URL('grk/verifikasi/' . $approval->id . '/set-ketua-verifikator') }}"
+                                                                                                class="btn btn-sm btn-info remove-peninjau">
+                                                                                                Set Ketua
+                                                                                            </a>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                    <script>
+                                                                                        $(document).ready(function() {
+                                                                                            $('.remove-peninjau').click(function(e) {
+                                                                                                $('.remove-peninjau').attr('disabled', true);
+                                                                                                $('.remove-peninjau').html(
+                                                                                                    '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
+                                                                                                );
+                                                                                            });
+                                                                                        });
+                                                                                    </script>
+                                                                                @endif
+                                                                            </tr>
+                                                                        @endforeach
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+                                            @endif
+
                                             <!-- Hasil Jasa Lainnya -->
-                                            @if ($pengajuan->next_urutan >= 14)
+                                            @if ($pengajuan->next_urutan >= 16)
                                                 <tr style="background-color:#ddd!important">
                                                     <td colspan="{{ $pengajuan->next_urutan >= 10 ? 2 : 3 }}"
                                                         align="left" class="form-control-label">
                                                         Team Peninjau Mandiri
                                                     </td>
                                                     <td align="right">
-                                                        @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                             <button type="button"
                                                                 class="btn btn-sm btn-danger btn-generate-surat-tugas-peninjau">
                                                                 Generate
@@ -1024,8 +1181,8 @@
                                                                 Surat Tugas
                                                             </button>
                                                         @endif
-                                                        @if ($pengajuan->next_urutan >= 14 && isset($pengajuan->grk_document['surat_tugas_peninjau']))
-                                                            <a href="{{ URL::to('files/' . $pengajuan->grk_document['surat_tugas_peninjau'][0]->filename) }}"
+                                                        @if ($pengajuan->next_urutan >= 16 && isset($pengajuan->grk_document['surat_tugas_peninjau']))
+                                                            <a href="{{ URL::to('/files/' . $pengajuan->grk_document['surat_tugas_peninjau'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 Download Surat Tugas Peninjau Mandiri
@@ -1035,7 +1192,7 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="100%" colspan="3">
-                                                        @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                             <div class="row">
                                                                 <div class="col-10">
                                                                     <div class="form-label">Tim Peninjau Mandiri</div>
@@ -1050,9 +1207,7 @@
                                                                         })
                                                                         ->all();
                                                                     
-                                                                    $leadPeninjau = collect($pengajuan->grk_peninjau)
-                                                                        ->where('role', 'ketua peninjau')
-                                                                        ->first();
+                                                                    $leadPeninjau = collect($pengajuan->grk_peninjau)->where('role', 'ketua peninjau')->first();
                                                                     ?>
                                                                     <select name="peninjau" id="ketua_tim"
                                                                         class="form-control">
@@ -1112,7 +1267,7 @@
                                                                             <th>
                                                                                 Posisi
                                                                             </th>
-                                                                            @if ($pengajuan->next_urutan == 14)
+                                                                            @if ($pengajuan->next_urutan == 16)
                                                                                 <th>
                                                                                     Action
                                                                                 </th>
@@ -1128,7 +1283,7 @@
                                                                                 <td>
                                                                                     {{ Str::title($peninjau->role) }}
                                                                                 </td>
-                                                                                @if ($pengajuan->next_urutan == 14 && Auth::user()->id == $inbox->approval_by)
+                                                                                @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
                                                                                     <td>
                                                                                         <a href="{{ URL('grk/verifikasi/' . $peninjau->id . '/remove-peninjau') }}"
                                                                                             class="btn btn-sm btn-danger remove-peninjau">
@@ -1152,302 +1307,230 @@
                                                 </tr>
                                             @endif
                                             <!-- END ## Hasil Jasa Lainnya -->
-
-                                            <tr style="vertical-align:middle;">
-                                                <td width="100%" align="right" colspan="3"
-                                                    class="form-control-label">
-                                                    @if ($oto->lhu == 1)
-                                                        <table id="example88" class="table table-bordered table-striped">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th style="text-align:center; width:4%">No.</th>
-                                                                    <th style="text-align:center; width:33%">Kode LHU
-                                                                    </th>
-                                                                    <th style="text-align:center; width:27%">Jenis
-                                                                        Inkubasi
-                                                                    </th>
-                                                                    <th style="text-align:center; width:27%">Keterangan
-                                                                        Produk
-                                                                    </th>
-
-                                                                    <th style="text-align:center; width:20%">Action
-                                                                    </th>
-
-
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                <?php
-                                                                
-                                                                $i = 1;
-                                                                if (!empty($sample)) {
-                                                                    foreach ($sample as $h) {
-                                                                        $tgl = date('d-M-y H:i', strtotime($h->created_at));
-                                                                        $info = $h->id_sample . 'Þ' . $h->kode_lhu;
-                                                                        $kode = $h->id_sample;
-                                                                        echo '<tr>';
-                                                                        echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                        echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
-                                                                        echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
-                                                                        echo '<td style="vertical-align: middle;">' . $h->ket_sample . '</td>';
-                                                                
-                                                                        if (is_null($h->kode_lhu) && $oto->lhu == 1) {
-                                                                            echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					<button type="button" id=' .
-                                                                                $info .
-                                                                                ' class="btn btn-success pull-left x_lhu"><i class="fa fa-file-text"></i> Generate LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					</td>';
-                                                                        } else {
-                                                                            echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					 <button type="button" id=' .
-                                                                                $kode .
-                                                                                ' class="btn btn-success pull-left printlhu2"><i class="fa fa-file-text"></i> Cetak LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					   </td>';
-                                                                        }
-                                                                
-                                                                        echo '</tr>';
-                                                                    }
-                                                                }
-                                                                
-                                                                ?>
-                                                            </tbody>
-                                                        </table>
-                                                    @endif
-
-                                                </td>
-                                            </tr>
                                         </table>
                                     </td>
                                 </tr>
                             </form>
 
-                            <tr>
-                                <td>
-                                    <table class="table table-bordered mt-3">
-                                        <?php
-                                        $peninjauIds = collect($pengajuan->grk_peninjau)
-                                            ->where('role', 'peninjau')
-                                            ->pluck('user_id')
-                                            ->toArray();
-                                        
-                                        $ketuaPeninjau = collect($pengajuan->grk_peninjau)
-                                            ->where('role', 'ketua peninjau')
-                                            ->first();
-                                        
-                                        $peninjauNoApprove = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('urutan', $next_urutan)->whereIn('approval_by', $peninjauIds)->where('status', 1)->count();
-                                        ?>
-                                        <thead>
-                                            <tr>
-                                                <th colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 3 : 5 }}"
-                                                    scope="col">
-                                                    Dokumen Tinjauan Mandiri
-                                                    <br>
-                                                    @if ($pengajuan->next_urutan >= 15 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
-                                                        <a href="{{ URL::to('files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
-                                                            target="blank">
-                                                            <i class="fa fa-download"></i>
-                                                            Download Berita Acara Peninjauan Mandiri
-                                                        </a>
-                                                    @endif
-                                                </th>
-                                                <th scope="col" colspan="2">
-                                                    @if ($pengajuan->next_urutan == 15 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
-                                                        <button type="button"
-                                                            class="btn btn-sm btn-danger generate-ba-tinjauan">
-                                                            Gernerate Berita
-                                                            Acara Tinjauan Mandiri</button>
-                                                    @endif
-                                                </th>
-                                            </tr>
-                                            <tr>
-                                                <th colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 2 : 1 }}"
-                                                    scope="col"> File
-                                                </th>
-                                                <th scope="col"> Keterangan
-                                                </th>
-                                                <th scope="col"> Diupload Oleh
-                                                </th>
-                                                <th>
-                                                    Action
-                                                </th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-                                            @if ($pengajuan->grk_document['dokumen_tinjauan_mandiri'])
-                                                @foreach ($pengajuan->grk_document['dokumen_tinjauan_mandiri'] as $document)
-                                                    <tr>
-                                                        <td
-                                                            colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 2 : 1 }}">
-                                                            <a href="<?= URL::to('files/' . $document->filename) ?>"
+                            @if ($pengajuan->next_urutan >= 17)
+                                <tr>
+                                    <td>
+                                        <table class="table table-bordered mt-3">
+                                            <?php
+                                            $peninjauIds = collect($pengajuan->grk_peninjau)->where('role', 'peninjau')->pluck('user_id')->toArray();
+                                            
+                                            $ketuaPeninjau = collect($pengajuan->grk_peninjau)->where('role', 'ketua peninjau')->first();
+                                            
+                                            $peninjauNoApprove = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('urutan', $next_urutan)->whereIn('approval_by', $peninjauIds)->where('status', 1)->count();
+                                            ?>
+                                            <thead>
+                                                <tr>
+                                                    <th colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 3 : 5 }}"
+                                                        scope="col">
+                                                        Dokumen Tinjauan Mandiri
+                                                        <br>
+                                                        @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
+                                                            <a href="{{ URL::to('/files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
-                                                                <?= $document->filename ?>
+                                                                Download Berita Acara Peninjauan Mandiri
                                                             </a>
-                                                        </td>
-                                                        <td>
-                                                            {{ $document->keterangan ?? '-' }}
-                                                        </td>
-                                                        <td>
-                                                            {{ $document->uploaded_by ?? '-' }}
-                                                        </td>
-                                                        <td>
-                                                            @if ($pengajuan->next_urutan == 15 && Auth::user()->id == $document->user_id)
-                                                                <a href="{{ URL('grk/verifikasi/' . $document->id . '/remove-document') }}"
-                                                                    class="btn btn-sm btn-danger remove-peninjau">
-                                                                    <i class="fa fa-trash"></i>
-                                                                </a>
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            @endif
-                                        </tbody>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                @if ($pengajuan->next_urutan == 15 && $inbox->status < 3)
-                                    <td>
-                                        <form method="post" id="form-upload-tinjauan-mandiri"
-                                            action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-tinjauan-mandiri') }}"
-                                            enctype="multipart/form-data">
-                                            @csrf
-                                            <table class="table table-bordered mt-3">
-                                                <thead>
-                                                    <tr>
-                                                        <th colspan="3" scope="col">Upload Dokumen Tinjauan
-                                                            Mandiri
-                                                        </th>
-                                                        <th scope="col">
+                                                        @endif
+                                                    </th>
+                                                    <th scope="col" colspan="2">
+                                                        @if ($pengajuan->next_urutan == 17 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
                                                             <button type="button"
-                                                                class="btn btn-success add-row float-right">
-                                                                Add More
-                                                            </button>
-                                                        </th>
-                                                    </tr>
-                                                </thead>
+                                                                class="btn btn-sm btn-danger generate-ba-tinjauan">
+                                                                Gernerate Berita
+                                                                Acara Tinjauan Mandiri</button>
+                                                        @endif
+                                                    </th>
+                                                </tr>
+                                                <tr>
+                                                    <th colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 2 : 1 }}"
+                                                        scope="col"> File
+                                                    </th>
+                                                    <th scope="col"> Keterangan
+                                                    </th>
+                                                    <th scope="col"> Diupload Oleh
+                                                    </th>
+                                                    <th>
+                                                        Action
+                                                    </th>
+                                                </tr>
+                                            </thead>
 
-                                                <tbody class="needs-validation uploads-tinjauan-mandiri">
-                                                    <tr>
-                                                        <td>
-                                                            <input type="text" name="upload[0][filename]"
-                                                                class="form-control filename-input" placeholder="Filename"
-                                                                required>
-                                                        </td>
-                                                        <td>
-                                                            <input type="file" accept="application/pdf"
-                                                                name="upload[0][file]" class="form-control file-input"
-                                                                required>
-                                                        </td>
-                                                        <td>
-                                                            <input name="upload[0][keterangan]"
-                                                                class="form-control keterangan-input"
-                                                                placeholder="Keterangan">
-                                                        </td>
-                                                        <td>
-                                                            @if ($loop->index > 0)
-                                                                <button type="button"
-                                                                    class="btn btn-danger remove-row">Remove</button>
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                            <div class="float-right">
-                                                <button type="button"
-                                                    class="btn btn-primary upload-tinjauan">Upload</button>
-                                            </div>
-                                        </form>
+                                            <tbody>
+                                                @if ($pengajuan->grk_document['dokumen_tinjauan_mandiri'])
+                                                    @foreach ($pengajuan->grk_document['dokumen_tinjauan_mandiri'] as $document)
+                                                        <tr>
+                                                            <td
+                                                                colspan="{{ $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0 ? 2 : 1 }}">
+                                                                <a href="<?= URL::to('/files/' . $document->filename) ?>"
+                                                                    target="blank">
+                                                                    <i class="fa fa-download"></i>
+                                                                    <?= $document->filename ?>
+                                                                </a>
+                                                            </td>
+                                                            <td>
+                                                                {{ $document->keterangan ?? '-' }}
+                                                            </td>
+                                                            <td>
+                                                                {{ $document->uploaded_by ?? '-' }}
+                                                            </td>
+                                                            <td>
+                                                                @if ($pengajuan->next_urutan == 17 && Auth::user()->id == $document->user_id)
+                                                                    <a href="{{ URL('grk/verifikasi/' . $document->id . '/remove-document') }}"
+                                                                        class="btn btn-sm btn-danger remove-peninjau">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </a>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endif
+                                            </tbody>
+                                        </table>
                                     </td>
-                                @endif
-                            </tr>
+                                </tr>
 
-                            <tr>
-                                <td>
-                                    <table class="table table-bordered">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">Dokumen</th>
-                                                <th scope="col"></th>
-                                            </tr>
-                                        </thead>
-                                        @if ($pengajuan->next_urutan == 16 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
-                                            <tbody class="needs-validation">
-                                                <form method="post" id="form-upload-pernyatan-vv"
-                                                    action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-pernyataan-vv') }}"
-                                                    enctype="multipart/form-data">
-                                                    @csrf
+                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3)
+                                    <tr>
+                                        <td>
+                                            <form method="post" id="form-upload-tinjauan-mandiri"
+                                                action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-tinjauan-mandiri') }}"
+                                                enctype="multipart/form-data">
+                                                @csrf
+                                                <table class="table table-bordered mt-3">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="3" scope="col">Upload Dokumen Tinjauan
+                                                                Mandiri
+                                                            </th>
+                                                            <th scope="col">
+                                                                <button type="button"
+                                                                    class="btn btn-success add-row float-right">
+                                                                    Add More
+                                                                </button>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody class="needs-validation uploads-tinjauan-mandiri">
+                                                        <tr>
+                                                            <td>
+                                                                <input type="text" name="upload[0][filename]"
+                                                                    class="form-control filename-input"
+                                                                    placeholder="Filename" required>
+                                                            </td>
+                                                            <td>
+                                                                <input type="file" accept="application/pdf"
+                                                                    name="upload[0][file]" class="form-control file-input"
+                                                                    required>
+                                                            </td>
+                                                            <td>
+                                                                <input name="upload[0][keterangan]"
+                                                                    class="form-control keterangan-input"
+                                                                    placeholder="Keterangan">
+                                                            </td>
+                                                            <td>
+                                                                @if ($loop->index > 0)
+                                                                    <button type="button"
+                                                                        class="btn btn-danger remove-row">Remove</button>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="float-right">
+                                                    <button type="button"
+                                                        class="btn btn-primary upload-tinjauan">Upload</button>
+                                                </div>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endif
+                            @endif
+
+                            @if ($pengajuan->next_urutan >= 18)
+                                <tr>
+                                    <td>
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Dokumen</th>
+                                                    <th scope="col"></th>
+                                                </tr>
+                                            </thead>
+                                            @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                                <tbody class="needs-validation">
+                                                    <form method="post" id="form-upload-pernyatan-vv"
+                                                        action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-pernyataan-vv') }}"
+                                                        enctype="multipart/form-data">
+                                                        @csrf
+                                                        <tr>
+                                                            <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
+                                                            <td width="20%">
+                                                                <input type="file" accept="application/pdf,image/*"
+                                                                    name="upload[0][file]"
+                                                                    class="form-control-file file-input dokumen-pernyataan"
+                                                                    id="dokumen-pernyataan" required>
+                                                                <div class="invalid-feedback" style="color: red;">
+                                                                    Harap isi file upload pernyataan verifikasi/validasi
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td>
+                                                                <button type="button"
+                                                                    class="btn btn-primary upload-pernyataan-vv">Upload</button>
+                                                            </td>
+                                                        </tr>
+                                                    </form>
+                                                </tbody>
+                                            @endif
+                                            @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                                <tbody>
                                                     <tr>
                                                         <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
                                                         <td width="20%">
-                                                            <input type="file" accept="application/pdf,image/*"
-                                                                name="upload[0][file]"
-                                                                class="form-control-file file-input dokumen-pernyataan"
-                                                                id="dokumen-pernyataan" required>
-                                                            <div class="invalid-feedback" style="color: red;">
-                                                                Harap isi file upload pernyataan verifikasi/validasi
-                                                            </div>
+                                                            <a href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
+                                                                target="blank">
+                                                                <i class="fa fa-download"></i>
+                                                                <?= $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename ?>
+                                                            </a>
                                                         </td>
                                                     </tr>
+                                                </tbody>
+                                            @endif
+                                            @if ($pengajuan->next_urutan >= 19 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                                <tbody>
                                                     <tr>
-                                                        <td></td>
-                                                        <td>
-                                                            <button type="button"
-                                                                class="btn btn-primary upload-pernyataan-vv">Upload</button>
+                                                        <td width="40%">Dokumen Laporan verifikasi/validasi</td>
+                                                        <td width="20%">
+                                                            <a href="<?= URL::to('/files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
+                                                                target="blank">
+                                                                <i class="fa fa-download"></i>
+                                                                <?= $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename ?>
+                                                            </a>
                                                         </td>
                                                     </tr>
-                                                </form>
-                                            </tbody>
-                                        @endif
-                                        @if ($pengajuan->next_urutan >= 16 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
-                                            <tbody>
-                                                <tr>
-                                                    <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
-                                                    <td width="20%">
-                                                        <a href="<?= URL::to('files/' . $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename) ?>"
-                                                            target="blank">
-                                                            <i class="fa fa-download"></i>
-                                                            <?= $pengajuan->grk_document['dokumen_pernyataan_vv'][0]->filename ?>
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        @endif
-                                        @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
-                                            <tbody>
-                                                <tr>
-                                                    <td width="40%">Dokumen Laporan verifikasi/validasi</td>
-                                                    <td width="20%">
-                                                        <a href="<?= URL::to('files/' . $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename) ?>"
-                                                            target="blank">
-                                                            <i class="fa fa-download"></i>
-                                                            <?= $pengajuan->grk_document['dokumen_pernyataan_vv_signed'][0]->filename ?>
-                                                        </a>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        @endif
-                                    </table>
-                                </td>
-                            </tr>
+                                                </tbody>
+                                            @endif
+                                        </table>
+                                    </td>
+                                </tr>
+                            @endif
 
                             <tr>
                                 <td>
                                     @if (!empty($role_urutan))
-                                        @if ($pengajuan->next_urutan == 15)
+                                        @if ($pengajuan->next_urutan == 17)
                                             <?php
-                                            $peninjauIds = collect($pengajuan->grk_peninjau)
-                                                ->where('role', 'peninjau')
-                                                ->pluck('user_id')
-                                                ->toArray();
+                                            $peninjauIds = collect($pengajuan->grk_peninjau)->where('role', 'peninjau')->pluck('user_id')->toArray();
                                             
-                                            $ketuaPeninjau = collect($pengajuan->grk_peninjau)
-                                                ->where('role', 'ketua peninjau')
-                                                ->first();
+                                            $ketuaPeninjau = collect($pengajuan->grk_peninjau)->where('role', 'ketua peninjau')->first();
                                             
                                             $peninjauNoApprove = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('urutan', $next_urutan)->whereIn('approval_by', $peninjauIds)->where('status', 1)->count();
                                             ?>
@@ -1518,17 +1601,17 @@
                                             $date_point = '';
                                             if ($status == 4) {
                                                 echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																<span class="text">Completed<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        															</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    															</li>';
                                             }
                                             if ($status == 2) {
                                                 echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																<span class="text">Rejected<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    																<span class="text">Rejected<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        															</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    															</li>';
                                             }
                                             foreach ($history as $ph) {
                                                 $date_point = '';
@@ -1569,10 +1652,10 @@
                                             <?php
                                             if ($status == 4) {
                                                 echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											 <span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    											 <span class="text">Completed<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											 </li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    											 </li>';
                                             } else {
                                                 foreach ($statuse as $ph1) {
                                                     $status_name = 'Menunggu Dari';
@@ -1942,25 +2025,25 @@
                 }
             });
 
-            $('#tgl_mulai').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'y-m-d',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_mulai').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'y-m-d',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
-            $('#tgl_berakhir').datetimepicker({
-                dayOfWeekStart: 1,
-                changeYear: false,
-                timepicker: false,
-                scrollInput: false,
-                //format:'d-m-Y',
-                lang: 'en',
-                minDate: date_now
-            });
+            // $('#tgl_berakhir').datetimepicker({
+            //     dayOfWeekStart: 1,
+            //     changeYear: false,
+            //     timepicker: false,
+            //     scrollInput: false,
+            //     //format:'d-m-Y',
+            //     lang: 'en',
+            //     minDate: date_now
+            // });
 
             $('.btn-generate-surat-tugas').click(function() {
                 $('#modal_surat_tugas').modal('show');
@@ -2225,7 +2308,7 @@
 
             $("#success-alert").hide();
             $('.btn_appr').click(function() {
-                if ('{{ $pengajuan->next_urutan }}' == 10 && !
+                if ('{{ $pengajuan->next_urutan }}' == 12 && !
                     '{{ $pengajuan->grk_document['surat_tugas'] }}') {
                     alert('Silahkan generate surat tugas terlebih dahulu');
                     return false;

@@ -43,7 +43,7 @@
 <!-- <script src="https://cdn.tiny.cloud/1/rynubcohir9v36kz4d2yz844mgeupgrulipqmvvre9zviopw/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script> -->
 <!-- Style Custom -->
 
-<script src="{{url('js/jquery.number.js')}}"></script>
+<script src="{{asset('js/jquery.number.js')}}"></script>
 
 <style>
 

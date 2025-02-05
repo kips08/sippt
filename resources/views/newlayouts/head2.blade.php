@@ -30,10 +30,10 @@
 <script src="{{asset('theme2021/node_modules/jquery/dist/jquery.js')}}"></script>
 <script src="{{asset('js/jquerys.min.js')}}"></script>
 <script src="{{asset('js/jquery-ui.js')}}"></script>
-<link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
-<script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
+<link href="{{asset('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
+<script src="{{asset('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <script src="{{asset('plugins/select2/js/select2.min.js')}}" defer></script>
-<link href="{{url('css/select2.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('css/select2.min.css')}}" rel="stylesheet" type="text/css" />
 
 
 <!--Source From Old Template-->
@@ -56,7 +56,7 @@
 
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/node_modules/chosen-js/chosen.css')}}">
 
-<script src="{{url('js/jquery.number.js')}}"></script>
+<script src="{{asset('js/jquery.number.js')}}"></script>
 
 
 

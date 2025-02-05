@@ -3950,7 +3950,8 @@ class DataPengajuanController extends Controller
 						$qrCodeFilename = 'qrcode/img-' . $item->id . time() . '.png';
 						$qrCodeStringText = URL::to('certificate?ref=' . md5($item->id));
                         // $qrCodeStringText = URL::to('tracking/' . base64_encode($item->id));
-						$qrCodeBin = DNS2D::getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
+						$qrCodeBin = new DNS2D();
+                        $qrCodeBin = $qrCodeBin->getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
 						Storage::disk('local')->put($qrCodeFilename, base64_decode($qrCodeBin));
 						$templateQrCode = base_path() . '/storage/app/' . $qrCodeFilename;
 

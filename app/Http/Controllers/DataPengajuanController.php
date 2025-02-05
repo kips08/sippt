@@ -4032,7 +4032,7 @@ class DataPengajuanController extends Controller
 		$filename='';
 		if($request->hasFile('file')){
 			$uploadedFile = $request->file('file');
-			$destinationPath = 'public/LHU';
+			$destinationPath = 'LHU';
 			$nama_file = $uploadedFile->getClientOriginalName();
 			$ext = $uploadedFile->getClientOriginalExtension();
 			$filename = time().'BA-adendum'.$id_pengajuan.'.'.$ext;

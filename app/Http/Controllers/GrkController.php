@@ -189,7 +189,7 @@ class GrkController extends Controller
         $stat = $next_approver2->first();
 
         if ($pengajuan->kode_uji == 18) {
-            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 13 || $obj->urutan == 20) {
+            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 14 || $obj->urutan == 20) {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)

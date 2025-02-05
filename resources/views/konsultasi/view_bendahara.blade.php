@@ -1309,7 +1309,14 @@ $('#upload2b').click(function(){
 			processData: false,
 			success:function(data)
 			{
-				window.location = lk;
+				tampung = JSON.parse(data);
+				if(tampung.status == 'success'){
+					window.location = lk;
+				}else{
+					alert('Gagal Generate');
+					$('.upload-image').text('Generate');
+					$('.upload-image').attr('disabled', false);
+				}
 			},
 			error:function(XMLHttpRequest)
 			{

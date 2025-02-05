@@ -1533,7 +1533,7 @@
             formData.append('_token', '{{ csrf_token() }}');
             $('.file-input').each(function() {
                 if($(this)[0].type == 'file') {
-                    formData.append($(this).attr('name'), $(this)[0].files[0]);
+                    formData.append($(this).attr('name'), $(this)[0].files[0] ?? null);
                 } else {
                     formData.append($(this).attr('name'), $(this).val());
                 }

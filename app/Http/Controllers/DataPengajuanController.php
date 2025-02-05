@@ -680,7 +680,9 @@ class DataPengajuanController extends Controller
 			'status'		=> $status,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
+
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if ($status == 3) {
@@ -2240,7 +2242,8 @@ class DataPengajuanController extends Controller
 			'status'		=> $nilai,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if($status == 3){
@@ -2614,7 +2617,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> 'adendum reject',
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				} else{
@@ -2627,7 +2631,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> $notes,
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				}
@@ -2651,7 +2656,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> 'adendum',
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				} else{
@@ -2664,7 +2670,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> $notes,
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				}

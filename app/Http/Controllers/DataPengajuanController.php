@@ -850,9 +850,17 @@ class DataPengajuanController extends Controller
 				///dd($parameter_uji);
 
 				$history = DB::table('tbl_history_pengajuan')
-				->select('tbl_history_pengajuan.*','tbl_level.nama_level','users.name')
+				->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
 				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-				->leftJoin('tbl_level', 'tbl_level.id', '=', 'users.level')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
 				->where('id_pengajuan', $id_pengajuan)
 				->orderBy('tbl_history_pengajuan.id')
 				->get();
@@ -1493,12 +1501,20 @@ class DataPengajuanController extends Controller
 			->get();
 
 		$history = DB::table('tbl_history_pengajuan')
-			->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-			->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-			->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
-			->where('id_pengajuan', $id_pengajuan)
-			->orderBy('tbl_history_pengajuan.id')
-			->get();
+			->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
+				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+				->where('id_pengajuan', $id_pengajuan)
+				->orderBy('tbl_history_pengajuan.id')
+				->get();
 
 		$select = array('tbl_jadwalkomite.*', 'users.*', 'tbl_uji_parameter.kriteria_uji as kriteria_uji', 'tbl_uji_sample.*');
 		$pic_ppc = DB::table('tbl_jadwalkomite')->select($select)

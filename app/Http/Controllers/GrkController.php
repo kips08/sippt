@@ -825,7 +825,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 15)) {
+                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -964,7 +964,7 @@ class GrkController extends Controller
         } else if ((Session::get('_AKSES') == 'koorlab') && ($status == 3 || $status == 4)) {
 
             #update inbox untuk approve
-            if ($current_urutan == 15) {
+            if ($current_urutan == 17) {
                 $inbox_upd = DB::table('tbl_inbox')
                     ->where('id_pengajuan', $id_pengajuan)
                     ->where('approval_by', Auth::user()->id)
@@ -984,7 +984,7 @@ class GrkController extends Controller
 
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 15)) {
+            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
 
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
                     if ($diff > 0) {

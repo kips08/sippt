@@ -149,7 +149,7 @@
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 15) {
+                                    } elseif ($pengajuan->next_urutan == 16) {
                                         $approverPeninjau = collect($pengajuan->grk_peninjau)->pluck('user_id')->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approverPeninjau) {
                                             return in_array($item->id_user, $approverPeninjau);
@@ -158,7 +158,7 @@
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 16) {
+                                    } elseif ($pengajuan->next_urutan == 17) {
                                         $lastApproval = collect($history)->where('urutan', 15)->first();
                                         foreach ($next_approver as $key => $n) {
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;

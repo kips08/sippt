@@ -158,7 +158,7 @@
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 17) {
+                                    } elseif ($pengajuan->next_urutan == 16) {
                                         $lastApproval = collect($history)->where('urutan', 15)->first();
                                         foreach ($next_approver as $key => $n) {
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
@@ -1788,6 +1788,11 @@
                                     });
                                 });
                             </script>
+
+                            <div class="form-group mt-2">
+                                <label>Nomor Surat</label>
+                                <input type="text" placeholder="nomor surat" name="nomor_surat" class="form-control">
+                            </div>
 
                             <table>
                                 <tr>

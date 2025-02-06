@@ -25,47 +25,48 @@ class LabController extends Controller
 		if(Session::get('_LAB') > 0){
 			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
 			{
-			$kondisi = ['tbl_laboratorium.deleted_at' => null, 'tbl_laboratorium.id_satker' => $satker];
-			$kondisi2 = ['deleted_at' => null, 'id_satker' => $satker];
-			$select = array('tbl_laboratorium.*', 'tbl_satuankerja.*', 'users.*');
-			$lab = DB::table('tbl_laboratorium')->select($select)
-			->where('tbl_laboratorium.deleted_at', null)
-			->where($kondisi)
-			//->Orwhere('tbl_laboratorium.id_satker', $satker)
-			->leftJoin('tbl_satuankerja', 'tbl_laboratorium.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->leftJoin('users', 'tbl_laboratorium.id_koorlab', '=', 'users.id')
-			->get();
-            $koorlab = DB::table('users')
-            ->select(['users.*'])
-			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
-			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
-			->whereRaw("
-				(SUBSTRING(nama_level,1,8) = 'Penyelia' OR SUBSTRING(nama_level,1,30) = 'Manajer/Pengelola Laboratorium')
-			")
-			->where('tbl_level.id_satker', $satker)
-			->get();
-            //return $koorlab;
-			$satker = DB::table('tbl_satuankerja')->where($kondisi2 )->get();
+				$kondisi = ['tbl_laboratorium.deleted_at' => null, 'tbl_laboratorium.id_satker' => $satker];
+				$kondisi2 = ['deleted_at' => null, 'id_satker' => $satker];
+				$select = array('tbl_laboratorium.*', 'tbl_satuankerja.*', 'users.*');
+				$lab = DB::table('tbl_laboratorium')->select($select)
+				->where('tbl_laboratorium.deleted_at', null)
+				->where($kondisi)
+				//->Orwhere('tbl_laboratorium.id_satker', $satker)
+				->leftJoin('tbl_satuankerja', 'tbl_laboratorium.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->leftJoin('users', 'tbl_laboratorium.id_koorlab', '=', 'users.id')
+				->get();
+				$koorlab = DB::table('users')
+				->select('users.*','tbl_level.nama_level')
+				->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+				->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
+				->whereRaw("
+					(SUBSTRING(nama_level,1,8) = 'Penyelia' OR SUBSTRING(nama_level,1,30) = 'Manajer/Pengelola Laboratorium')
+				")
+				->where('tbl_level.id_satker', $satker)
+				->get();
+				//return $koorlab;
+				$satker = DB::table('tbl_satuankerja')->where($kondisi2 )->get();
 
 		    }
 			else
 			{
-			$koorlab = DB::table('users')
-			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
-			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
-			->whereRaw("
-				(SUBSTRING(nama_level,1,8) = 'Penyelia' OR SUBSTRING(nama_level,1,30) = 'Manajer/Pengelola Laboratorium')
-			")->get();
-			$select = array('tbl_laboratorium.*', 'tbl_satuankerja.*', 'users.*');
-			$lab = DB::table('tbl_laboratorium')->select($select)
-			->where('tbl_laboratorium.deleted_at', null)
-			->leftJoin('tbl_satuankerja', 'tbl_laboratorium.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->join('users', 'tbl_laboratorium.id_koorlab', '=', 'users.id')
-			->get();
+				$koorlab = DB::table('users')
+				->select('users.*','tbl_level.nama_level')
+				->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+				->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
+				->whereRaw("
+					(SUBSTRING(nama_level,1,8) = 'Penyelia' OR SUBSTRING(nama_level,1,30) = 'Manajer/Pengelola Laboratorium')
+				")->get();
+				$select = array('tbl_laboratorium.*', 'tbl_satuankerja.*', 'users.*');
+				$lab = DB::table('tbl_laboratorium')->select($select)
+				->where('tbl_laboratorium.deleted_at', null)
+				->leftJoin('tbl_satuankerja', 'tbl_laboratorium.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->join('users', 'tbl_laboratorium.id_koorlab', '=', 'users.id')
+				->get();
 
 
-			$satker = DB::table('tbl_satuankerja')->where('deleted_at',null)->get();
-			//dd($lab);
+				$satker = DB::table('tbl_satuankerja')->where('deleted_at',null)->get();
+				//dd($lab);
 
 			}
 

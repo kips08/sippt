@@ -1655,7 +1655,9 @@
                   --}}
                         @endif
 
-                        @if (Session::get('_USERS') > 0 || Session::get('_LEVEL') > 0)
+                        
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
 
                             <li class="nav-item">
                                 <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -1668,7 +1670,7 @@
 
                                 <div class="hideable submenu collapse">
                                     <ul class="submenu-inner">
-                                        @if (Session::get('_LEVEL') > 0)
+                                        @if (Session::get('_LEVEL_NAME') == 'Admin')
                                             <li class="nav-item {{ Request::is('level*') ? 'active' : '' }}">
                                                 <a href="{{ url('/level') }}" class="nav-link">
                                                     <span class="nav-text">
@@ -1708,9 +1710,6 @@
                                 <b class="sub-arrow"></b>
                             </li>
 
-                        @endif
-
-                        @if (Session::get('_LEVEL_NAME') == 'Admin')
                         @endif
 
 

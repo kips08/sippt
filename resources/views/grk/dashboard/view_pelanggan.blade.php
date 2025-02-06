@@ -1017,7 +1017,7 @@
                         <!-- End Dokumen SPH SPK -->
 
                         <!-- Perbaikan dari Verifkator -->
-                        @if ($pengajuan->next_urutan >= 11)
+                        @if ($pengajuan->next_urutan >= 13)
                             <tr style="background-color:#ddd!important">
                                 <td colspan="3" align="left" class="form-control-label">
                                     Dokumen Perbaikan
@@ -1256,7 +1256,7 @@
                                                 style="margin-left:390px;"><i
                                                     class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
                                             <button type="button" class="btn btn-success btn_appr"><i
-                                                    class="fa fa-check"></i> Approve</button>
+                                                    class="fa fa-check"></i> {{$pengajuan->next_urutan != 14 ? 'Approve' : 'Submit'}}</button>
                                         </div>
                                     @else
                                         <div class="box-footer" style="height:30px; float:right;">
@@ -1264,7 +1264,7 @@
                                                 style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i>
                                                 Reject</button>
                                             <button type="button" class="btn btn-success btn_appr"><i
-                                                    class="fa fa-check"></i> Approve</button>
+                                                    class="fa fa-check"></i> {{$pengajuan->next_urutan != 14 ? 'Approve' : 'Submit'}}</button>
                                         </div>
                                     @endif
                                 @endif

@@ -16,7 +16,7 @@ class VerifikasiGrkController extends Controller
     public function __construct()
     {
         // $this->middleware('auth');
-    }
+}
 
     public function index()
     {
@@ -1000,6 +1000,7 @@ class VerifikasiGrkController extends Controller
         $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
         $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
         $grk->tempat = $grk->nama_kabupaten;
+        $grk->no_order = $request->nomor_surat;
 
         $grk_team = DB::table('tbl_grk_vv')
             ->select('users.name as nama', 'tbl_grk_vv.role as jabatan')
@@ -1169,7 +1170,7 @@ class VerifikasiGrkController extends Controller
             DB::rollBack();
         }
 
-        return redirect('DataPengajuan12/view/' . $pengajuan->id_pengajuan);
+        return redirect('grk/view/' . $pengajuan->id_pengajuan);
     }
 
     public function insertVerifikator(Request $request, $id)

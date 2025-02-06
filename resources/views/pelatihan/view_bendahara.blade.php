@@ -807,12 +807,12 @@ $cek_simponi3 = $cekbayar3->count;
 					<td style='text-align:center;vertical-align:left'>
 						<div style='text-align:center;vertical-align:left'>
 							@if (Session::get('_WFTERIMA') > 0 )
-							<button type="button" class="btn btn-success pull-left" id="print" style="margin-left:10px;">Print Form</button>
+							<!-- <button type="button" class="btn btn-success pull-left" id="print" style="margin-left:10px;">Print Form</button> -->
 							@endif
 
 
 							@if (Session::get('_WLHU') > 0 && $oto->lhu == 1)
-							<button type="button" class="btn btn-success pull-left" id="printlhu" style="margin-left:10px;">Print Hasil</button>
+							<!-- <button type="button" class="btn btn-success pull-left" id="printlhu" style="margin-left:10px;">Print Hasil</button> -->
 							@endif
 						</div>
 					</td>
@@ -827,7 +827,7 @@ $cek_simponi3 = $cekbayar3->count;
 						<button type="button" class="btn btn-success pull-left" id="status" style="margin-left:1px;" disabled>KONTRAKTUAL</button>
 						@else
 						@if($lunas == 0)
-						@if (Session::get('_WBAYAR') > 0 && $oto->bayar == 1)
+						@if ($oto->bayar == 1)
 						@if($bukti_bayar)
 						<button type="button" class="btn btn-danger pull-left" id="bayar">TERIMA BAYAR</button>
 						@else

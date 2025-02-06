@@ -102,7 +102,7 @@
                             <option value="" disabled selected>--Pilih Penyelia--</option>
 		                  	@if(!empty($koorlab))
 		                  		@foreach($koorlab as $k)
-		                  			<option value="{{$k->id}}">{{$k->name}}</option>
+		                  			<option value="{{$k->id}}">{{$k->name}} - {{$k->nama_level}}</option>
 		                  		@endforeach
 		                  	@endif
 		            </select>

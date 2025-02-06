@@ -18,9 +18,9 @@
         <select class="form-control" id="user_id" name="user_id" style="width: 100%;">                     
             @foreach($UserList as $item)
                 @if($item->id == $data->user_id)
-                <option value="{{$data->user_id}}" selected>{{$data->fullname}}</option>
+                <option value="{{$data->user_id}}" selected>{{ $item->username }} | {{$data->fullname}}</option>
                 @else
-                <option value="{{$item->id}}">{{$item->name}}</option>           
+                <option value="{{$item->id}}">{{ $item->username }} | {{$item->name}}</option>           
                 @endif
             @endforeach          
         </select>

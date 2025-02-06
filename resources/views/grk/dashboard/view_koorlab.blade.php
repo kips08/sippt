@@ -2320,7 +2320,7 @@
                     alert('Silahkan generate surat tugas terlebih dahulu');
                     return false;
                 }
-                if ('{{ $pengajuan->next_urutan }}' == 15 &&
+                if ('{{ $pengajuan->next_urutan }}' == 17 &&
                     '{{ $ketuaPeninjau->user_id }}' == '{{ Auth::user()->id }}' &&
                     !'{{ $pengajuan->grk_document['ba_peninjauan_mandiri'] }}') {
                     alert('Silahkan generate surat tugas terlebih dahulu');

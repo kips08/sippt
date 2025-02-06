@@ -159,7 +159,7 @@
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
                                     } elseif ($pengajuan->next_urutan == 17) {
-                                        $lastApproval = collect($history)->where('urutan', 15)->first();
+                                        $lastApproval = collect($history)->where('urutan', 16)->first();
                                         foreach ($next_approver as $key => $n) {
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
                                             if ($lastApproval->name == $n->name) {

@@ -941,7 +941,7 @@
                                             @endif
 
 
-                                            @if ($pengajuan->next_urutan == 12 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan == 13 && $inbox->status < 3)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
                                                     enctype="multipart/form-data">

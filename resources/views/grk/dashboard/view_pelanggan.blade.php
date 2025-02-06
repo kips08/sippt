@@ -799,7 +799,7 @@
                                                                                         <tr>
                                                                                             <td>{{ $emisi->label }}</td>
                                                                                             <td>{{ $emisi->emisi }}</td>
-                                                                                            <td>{{ $emisi->jumlah }}</td>
+                                                                                            <td>{{ empty($emisi->jumlah) ?  '-' : $emisi->jumlah }}</td>
                                                                                             <td>{{ $emisi->justifikasi }}
                                                                                             </td>
                                                                                         </tr>

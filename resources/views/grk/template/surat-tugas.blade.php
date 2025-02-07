@@ -82,7 +82,7 @@
     </div>
     <div class="content">
         <p>
-            (Jabatan) memberikan tugas kepada :
+            Manajer Lembaga memberikan tugas kepada :
         </p>
         <div class="table-container">
             <table>
@@ -180,7 +180,7 @@
                 </td>
                 <td style="border: none;">
                     <p>
-                        (Jabatan)
+                        Manajer Lembaga
                     </p>
                     <br>
                     <br>
@@ -192,12 +192,6 @@
                 </td>
             </tr>
         </table>
-    </div>
-    <div class="footer-note">
-        <p>
-            F/LVV/VV/01
-            &amp;
-        </p>
     </div>
 </body>
 

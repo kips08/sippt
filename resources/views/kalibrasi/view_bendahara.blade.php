@@ -653,10 +653,17 @@ $cek_simponi3 = $cekbayar3->count;
 						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve Kontrak</button>
 					</div>
 				@elseif($type_bayar == "06")
-					<div class="box-footer" style="height:30px; float:right;">
-						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
-						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-					</div>
+					@if($oto->bayar == 1)
+						<div class="box-footer" style="height:30px; float:right;">
+							<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Lanjut Pengujian</button>
+						</div>
+					@else
+						<div class="box-footer" style="height:30px; float:right;">
+							<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+						</div>
+					@endif
 				@else
 					@if($oto->bayar == 1)
 						@if($lunas != 0)

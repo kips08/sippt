@@ -714,40 +714,54 @@
                                                                                 style="color:#3A3838; font-weight:500;">{{ $pengajuan->grk->tingkat_jaminan ?? '-' }}</label>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr style="vertical-align:middle;">
-                                                                        <td colspan="3">
-                                                                            <label
-                                                                                style="color:#3A3838; font-weight:500;">Sumber
-                                                                                Emisi GRK</label>
-                                                                            <table id="example88"
-                                                                                class="table table-striped">
-                                                                                <thead>
-                                                                                    <tr>
-                                                                                        <th style="text-align:center;">
-                                                                                            Kategori dan Sub kategori</th>
-                                                                                        <th style="text-align:center;">
-                                                                                            Sumber Emisi/Serapan</th>
-                                                                                        <th style="text-align:center;">
-                                                                                            Jumlah Emisi/Serapan* (ton
-                                                                                            CO<small>2</small>e)</th>
-                                                                                        <th style="text-align:center;">
-                                                                                            Justifikasi</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody>
-                                                                                    @foreach ($pengajuan->grk_emisi as $emisi)
-                                                                                        <tr>
-                                                                                            <td>{{ $emisi->label }}</td>
-                                                                                            <td>{{ $emisi->emisi }}</td>
-                                                                                            <td>{{ empty($emisi->jumlah) ?  '-' : $emisi->jumlah }}</td>
-                                                                                            <td>{{ $emisi->justifikasi }}
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                    @endforeach
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </td>
-                                                                    </tr>
+                                                                    @if (count($pengajuan->grk_emisi) > 0)
+                                                                            <tr style="vertical-align:middle;">
+                                                                                <td colspan="3">
+                                                                                    <label
+                                                                                        style="color:#3A3838; font-weight:500;">Sumber
+                                                                                        Emisi GRK</label>
+                                                                                    <table id="example88"
+                                                                                        class="table table-striped">
+                                                                                        <thead>
+                                                                                            <tr>
+                                                                                                <th
+                                                                                                    style="text-align:center;">
+                                                                                                    Kategori dan Sub
+                                                                                                    kategori
+                                                                                                </th>
+                                                                                                <th
+                                                                                                    style="text-align:center;">
+                                                                                                    Sumber Emisi/Serapan
+                                                                                                </th>
+                                                                                                <th
+                                                                                                    style="text-align:center;">
+                                                                                                    Jumlah Emisi/Serapan*
+                                                                                                    (ton
+                                                                                                    CO<small>2</small>e)
+                                                                                                </th>
+                                                                                                <th
+                                                                                                    style="text-align:center;">
+                                                                                                    Justifikasi</th>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                            @foreach ($pengajuan->grk_emisi as $emisi)
+                                                                                                <tr>
+                                                                                                    <td>{{ $emisi->label }}
+                                                                                                    </td>
+                                                                                                    <td>{{ $emisi->emisi }}
+                                                                                                    </td>
+                                                                                                    <td>{{ empty($emisi->jumlah) ? '-' : $emisi->jumlah }}
+                                                                                                    </td>
+                                                                                                    <td>{{ $emisi->justifikasi }}
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            @endforeach
+                                                                                        </tbody>
+                                                                                    </table>
+                                                                                </td>
+                                                                            </tr>
+                                                                        @endif
                                                                 </table>
                                                             </div>
                                                         </div>

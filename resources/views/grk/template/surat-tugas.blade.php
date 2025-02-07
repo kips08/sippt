@@ -148,9 +148,10 @@
         </p>
     </div>
     <div class="footer">
-        <table>
+        <table style="width: 100%;">
             <tr style="border: none;">
-                <td style="width: 50%; border: none;"></td>
+                <td style="width: 50%; border: none;">
+                </td>
                 <td style="border: none;">
                     <p>
                         Dikeluarkan di : {{ $grk->alamat_satker }}
@@ -160,8 +161,6 @@
                     </p>
                 </td>
             </tr>
-        </table>
-        <table style="width: 100%;">
             <tr style="border: none;" width="100%">
                 <td style="border: none;">
                     <p>

@@ -161,14 +161,14 @@ $('.btn_save').click(function(){
 				kode = '11';
 			}else if(response == '15'){ //rancang bangun
 				kode = '11';
-			}else if(response == '18'){ //rancang bangun
+			}else if(response == '118'){ //rancang bangun
 				kode = '18';
 			}else{
 				kode = '';
 			}
 			
 			var ur = '/DataPengajuan'+kode+'/view'+'/'+id_pengajuan;
-			if(kode == 18){
+			if(kode == '18'){
 				ur = `/grk/view/${id_pengajuan}`
 			}
 			var redir = "<?php echo url('/'); ?>"+ur;

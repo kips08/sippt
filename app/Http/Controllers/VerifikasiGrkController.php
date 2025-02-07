@@ -997,7 +997,7 @@ class VerifikasiGrkController extends Controller
         $grk->tanggal = $request->tanggal;
         $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
         $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
-        $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+        $grk->tanggal = Carbon::parse($datetgl)->locale('id')->day . ' ' . Carbon::parse($datetgl)->locale('id')->monthName . ' ' . Carbon::parse($datetgl)->locale('id')->year;
         $grk->tempat = $grk->nama_kabupaten;
         $grk->no_order = $request->nomor_surat;
 

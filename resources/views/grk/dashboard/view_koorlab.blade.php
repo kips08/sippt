@@ -1798,7 +1798,7 @@
 
                             <div class="form-group mt-2">
                                 <label>Nomor Surat</label>
-                                <input type="text" placeholder="nomor surat" name="nomor_surat" class="form-control">
+                                <input type="text" id="nomor_surat_surat_tugas" placeholder="nomor surat" name="nomor_surat" class="form-control">
                             </div>
 
                             <table>
@@ -2076,6 +2076,7 @@
                 var tanggal_surat_tugas = $('#tanggal_surat_tugas').val();
                 var tanggal_mulai_mandays = $('#tgl_mulai_mandays').val();
                 var tanggal_selesai_mandays = $('#tgl_selesai_mandays').val();
+                var nomor_surat = $('#nomor_surat_surat_tugas').val();
                 var url = `{{ URL('grk/verifikasi/${id}/generate-surat-tugas') }}`;
                 $.ajax({
                     url: url,
@@ -2084,6 +2085,7 @@
                         tanggal: tanggal_surat_tugas,
                         tanggal_mulai_mandays: tanggal_mulai_mandays,
                         tanggal_selesai_mandays: tanggal_selesai_mandays,
+                        nomor_surat: nomor_surat,
                         _token: "{{ csrf_token() }}"
                     },
                     success: function(response) {

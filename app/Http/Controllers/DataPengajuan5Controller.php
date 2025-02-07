@@ -1900,7 +1900,7 @@ class DataPengajuan5Controller extends Controller
 			$qrCodeBin = new DNS2D();
             $qrCodeBin = $qrCodeBin->getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
             Storage::disk('local')->put($qrCodeFilename, base64_decode($qrCodeBin));
-            $templateQrCode = base_path() . '/storage/app/' . $qrCodeFilename;
+            $templateQrCode = base_path() . '/storage/app/private/' . $qrCodeFilename;
 
             $templateProcessor->setImageValue('qrcode', $templateQrCode);
 

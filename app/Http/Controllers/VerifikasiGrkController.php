@@ -16,7 +16,7 @@ class VerifikasiGrkController extends Controller
     public function __construct()
     {
         // $this->middleware('auth');
-}
+    }
 
     public function index()
     {
@@ -640,7 +640,6 @@ class VerifikasiGrkController extends Controller
             ]);
 
             // $destinationPath = 'public/files';
-            $destinationPath = 'files';
             $destinationPath = 'files';
             $dokumenOrganisasi = $request->dokumenOrganisasi ?? null;
             if (!empty($dokumenOrganisasi) && !empty($savedId)) {

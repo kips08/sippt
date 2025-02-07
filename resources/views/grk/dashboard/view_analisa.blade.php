@@ -863,7 +863,7 @@
                                             <table class="table table-bordered">
                                                 <thead>
                                                     <tr>
-                                                        <th colspan="4" scope="col">Dokumen Perbaikan</th>
+                                                        <th colspan="4" scope="col">Dokumen Hasil Temuan Tim Verikasi/Validasi</th>
                                                     </tr>
                                                 </thead>
 
@@ -1016,7 +1016,7 @@
                                                     <table class="table table-bordered mt-3">
                                                         <thead>
                                                             <tr>
-                                                                <th colspan="3" scope="col">Upload Dokumen Perbaikan
+                                                                <th colspan="3" scope="col">Upload Dokumen Hasil Temuan Tim Verikasi/Validasi
                                                                 </th>
                                                                 <th scope="col">
                                                                     <button type="button"

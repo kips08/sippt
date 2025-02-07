@@ -1396,7 +1396,7 @@
                                     </td>
                                 </tr>
 
-                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3)
+                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3 && Auth::user()->id == $inbox->approval_by)
                                     <tr>
                                         <td>
                                             <form method="post" id="form-upload-tinjauan-mandiri"
@@ -1464,7 +1464,7 @@
                                                     <th scope="col"></th>
                                                 </tr>
                                             </thead>
-                                            @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                            @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv']) && Auth::user()->id == $inbox->approval_by)
                                                 <tbody class="needs-validation">
                                                     <form method="post" id="form-upload-pernyatan-vv"
                                                         action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-pernyataan-vv') }}"
@@ -1533,7 +1533,6 @@
                                             $peninjauIds = collect($pengajuan->grk_peninjau)->where('role', 'peninjau')->pluck('user_id')->toArray();
                                             
                                             $ketuaPeninjau = collect($pengajuan->grk_peninjau)->where('role', 'ketua peninjau')->first();
-                                            
                                             $peninjauNoApprove = DB::table('tbl_inbox')
                                             ->where('id_pengajuan', $id_pengajuan)->where('urutan', $next_urutan)->whereIn('approval_by', $peninjauIds)->where('status', 1)->count();
                                             
@@ -2332,6 +2331,12 @@
                     '{{ $ketuaPeninjau->user_id }}' == '{{ Auth::user()->id }}' &&
                     !'{{ $pengajuan->grk_document['ba_peninjauan_mandiri'] }}') {
                     alert('Silahkan generate surat tugas terlebih dahulu');
+                    return false;
+                }
+                if ('{{ $pengajuan->next_urutan }}' == 18 &&
+                    '{{ $inbox->approval_by }}' == '{{ Auth::user()->id }}' &&
+                    !'{{ $pengajuan->grk_document['dokumen_pernyataan_vv'] }}') {
+                    alert('Silahkan Upload Dokumen pernyataan verifikasi/validasi terlebih dahulu');
                     return false;
                 }
                 var urutan = <?php echo $next_urutan; ?>;

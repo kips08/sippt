@@ -1074,7 +1074,7 @@
                                             <th scope="col"></th>
                                         </tr>
                                     </thead>
-                                    @if ($pengajuan->next_urutan == 18 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan == 19 && !isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']) && Auth::user()->id == $inbox->approval_by)
                                         <tbody class="needs-validation">
                                             <form method="post" id="form-upload-laporan-vv"
                                                 action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-laporan-vv') }}"
@@ -1103,7 +1103,7 @@
                                             </form>
                                         </tbody>
                                     @endif
-                                    @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                    @if ($pengajuan->next_urutan >= 19 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']) && Auth::user()->id == $inbox->approval_by)
                                         <tbody>
                                             <tr>
                                                 <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
@@ -1415,6 +1415,12 @@
 
 
         $('.btn_appr').click(function() {
+            if ('{{ $pengajuan->next_urutan }}' == 19 &&
+                    '{{ $inbox->approval_by }}' == '{{ Auth::user()->id }}' &&
+                    !'{{ $pengajuan->grk_document['dokumen_pernyataan_vv_signed'] }}') {
+                    alert('Silahkan Upload Dokumen Laporan verifikasi/validasi (sudah di TTD tim VV + Majaer puncak) terlebih dahulu');
+                    return false;
+                }
             $('#confirm_appr').modal({
                 backdrop: 'static',
                 keyboard: false

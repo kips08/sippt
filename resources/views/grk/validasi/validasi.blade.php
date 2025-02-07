@@ -1070,6 +1070,11 @@
                                                     </label>
                                                 </td>
                                             </tr>
+                                            <tr>
+                                                <td>
+                                                    <p class="font-weight-light">Dokumen Dapat di upload setelah kajian permohonan</p>
+                                                </td>
+                                            </tr>
                                         </table>
                                     </div>
 
@@ -1077,134 +1082,141 @@
                                         <table class="table table-bordered">
                                             <thead>
                                                 <tr>
-                                                    <th scope="col">#</th>
-                                                    <th scope="col">Dokumen</th>
-                                                    <th scope="col"></th>
-                                                    <th scope="col"></th>
+                                                    <th scope="col" colspan="2">Dokumen</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenOrganisasi">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Struktur organisasi manajemen mutu data-informasi
                                                         GRK</td>
-                                                    <td width="20%"><input type="file" id=""
+                                                    {{-- <td width="20%">
+                                                        <input type="file" id=""
                                                             accept="application/pdf,image/*"
                                                             name="dokumenOrganisasi[file]"
                                                             class="form-control-file file-input dokumen-organisasi"
-                                                            disabled></td>
+                                                            disabled>
+                                                        </td> --}}
                                                     <p id="errorMessage" style="color: red;"></p>
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-organisasi" name="dokumenOrganisasi[keterangan]" id="" rows="3"
-                                                                disabled></textarea>
+                                                            <textarea class="form-control dokumen-organisasi" name="dokumenOrganisasi[keterangan]" id=""
+                                                                rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenProbis">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Proses bisnis perusahaan</td>
-                                                    <td width="20%"><input type="file" id=""
+                                                    {{-- <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*" name="dokumenProbis[file]"
-                                                            class="form-control-file dokumen-probis" disabled></td>
-                                                    <p id="errorMessage" style="col file-inputor: red;"></p>
+                                                            class="form-control-file dokumen-probis" disabled>
+                                                            <p id="errorMessage" style="col file-inputor: red;"></p>
+                                                        </td> --}}
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-probis" name="dokumenProbis[keterangan]" rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-probis" name="dokumenProbis[keterangan]" rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenQc">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Prosedur manajemen mutu data-informasi GRK (QA/QC)
                                                     </td>
-                                                    <td width="20%"><input type="file" id=""
+                                                    {{-- <td width="20%"><input type="file" id=""
                                                             accept="application/pdf,image/*" name="dokumenQc[file]"
-                                                            class="form-control-file dokumen-qc" disabled></td>
-                                                    <p id="errorMessage" style="col file-inputor: red;"></p>
+                                                            class="form-control-file dokumen-qc" disabled>
+                                                            <p id="errorMessage" style="col file-inputor: red;"></p>
+                                                        </td> --}}
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-qc" name="dokumenQc[keterangan]" rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-qc" name="dokumenQc[keterangan]" rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenProsedur">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Prosedur pengelolaan rekaman</td>
-                                                    <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*" name="dokumenProsedur[file]"
-                                                            class="form-control-file file-input dokumen-prosedur" disabled>
-                                                    </td>
-                                                    <p id="errorMessage" style="color: red;"></p>
+                                                    {{-- <td width="20%"><input type="file" id=""
+                                                            accept="application/pdf,image/*"
+                                                            name="dokumenProsedur[file]"
+                                                            class="form-control-file file-input dokumen-prosedur"
+                                                            disabled>
+                                                            <p id="errorMessage" style="color: red;"></p>
+                                                        </td> --}}
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-prosedur" name="dokumenProsedur[keterangan]" rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-prosedur" name="dokumenProsedur[keterangan]" rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenTinjauan">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Prosedur tinjauan dan perhitungan ulang tahun dasar
                                                     </td>
-                                                    <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*" name="dokumenTinjauan[file]"
-                                                            class="form-control-file file-input dokumen-tinjauan" disabled>
-                                                    </td>
-                                                    <p id="errorMessage" style="color: red;"></p>
+                                                    {{-- <td width="20%"><input type="file" id=""
+                                                            accept="application/pdf,image/*"
+                                                            name="dokumenTinjauan[file]"
+                                                            class="form-control-file file-input dokumen-tinjauan"
+                                                            disabled>
+                                                            <p id="errorMessage" style="color: red;"></p>
+                                                        </td> --}}
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-tinjauan" name="dokumenTinjauan[keterangan]" rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-tinjauan" name="dokumenTinjauan[keterangan]" rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input mb-3" type="checkbox"
                                                                 id="chkDokumenInstruksi">
                                                         </div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td width="40%">Instruksi Kerja/Prosedur/Kriteria/Proses
                                                         pengecualian emisi tidak langsung (Kategori 3, 4, dan 5)</td>
-                                                    <td width="20%"><input type="file" id=""
-                                                            accept="application/pdf,image/*" name="dokumenInstruksi[file]"
+                                                    {{-- <td width="20%"><input type="file" id=""
+                                                            accept="application/pdf,image/*"
+                                                            name="dokumenInstruksi[file]"
                                                             class="form-control-file file-input dokumen-instruksi"
-                                                            disabled></td>
-                                                    <p id="errorMessage" style="color: red;"></p>
+                                                            disabled>
+                                                            <p id="errorMessage" style="color: red;"></p>
+                                                        </td> --}}
                                                     <td>
                                                         <div class="form-group">
                                                             <label for="exampleFormControlTextarea1">Keterangan</label>
-                                                            <textarea class="form-control dokumen-instruksi" name="dokumenInstruksi[keterangan]" rows="3" disabled></textarea>
+                                                            <textarea class="form-control dokumen-instruksi" name="dokumenInstruksi[keterangan]" rows="3"></textarea>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -1797,71 +1809,71 @@
                 }
             })
 
-            $('#chkDokumenOrganisasi').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-organisasi').prop('required')
-                    $('.dokumen-organisasi').removeAttr('disabled')
-                } else {
-                    $('.dokumen-organisasi').attr('disabled', true)
-                    $('.dokumen-organisasi').val(null)
-                    $('.dokumen-organisasi').removeProp('required')
-                }
-            })
+            // $('#chkDokumenOrganisasi').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-organisasi').prop('required')
+            //         $('.dokumen-organisasi').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-organisasi').attr('disabled', true)
+            //         $('.dokumen-organisasi').val(null)
+            //         $('.dokumen-organisasi').removeProp('required')
+            //     }
+            // })
 
-            $('#chkDokumenProbis').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-probis').prop('required')
-                    $('.dokumen-probis').removeAttr('disabled')
-                } else {
-                    $('.dokumen-probis').attr('disabled', true)
-                    $('.dokumen-probis').removeProp('required')
-                    $('.dokumen-probis').val(null)
-                }
-            })
+            // $('#chkDokumenProbis').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-probis').prop('required')
+            //         $('.dokumen-probis').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-probis').attr('disabled', true)
+            //         $('.dokumen-probis').removeProp('required')
+            //         $('.dokumen-probis').val(null)
+            //     }
+            // })
 
-            $('#chkDokumenQc').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-qc').prop('required')
-                    $('.dokumen-qc').removeAttr('disabled')
-                } else {
-                    $('.dokumen-qc').attr('disabled', true)
-                    $('.dokumen-qc').removeProp('required')
-                    $('.dokumen-qc').val(null)
-                }
-            })
+            // $('#chkDokumenQc').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-qc').prop('required')
+            //         $('.dokumen-qc').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-qc').attr('disabled', true)
+            //         $('.dokumen-qc').removeProp('required')
+            //         $('.dokumen-qc').val(null)
+            //     }
+            // })
 
-            $('#chkDokumenProsedur').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-prosedur').prop('required')
-                    $('.dokumen-prosedur').removeAttr('disabled')
-                } else {
-                    $('.dokumen-prosedur').attr('disabled', true)
-                    $('.dokumen-prosedur').removeProp('required')
-                    $('.dokumen-prosedur').val(null)
-                }
-            })
+            // $('#chkDokumenProsedur').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-prosedur').prop('required')
+            //         $('.dokumen-prosedur').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-prosedur').attr('disabled', true)
+            //         $('.dokumen-prosedur').removeProp('required')
+            //         $('.dokumen-prosedur').val(null)
+            //     }
+            // })
 
-            $('#chkDokumenTinjauan').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-tinjauan').prop('required')
-                    $('.dokumen-tinjauan').removeAttr('disabled')
-                } else {
-                    $('.dokumen-tinjauan').attr('disabled', true)
-                    $('.dokumen-tinjauan').removeProp('required')
-                    $('.dokumen-tinjauan').val(null)
-                }
-            })
+            // $('#chkDokumenTinjauan').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-tinjauan').prop('required')
+            //         $('.dokumen-tinjauan').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-tinjauan').attr('disabled', true)
+            //         $('.dokumen-tinjauan').removeProp('required')
+            //         $('.dokumen-tinjauan').val(null)
+            //     }
+            // })
 
-            $('#chkDokumenInstruksi').change(function() {
-                if ($(this).is(':checked')) {
-                    $('.dokumen-instruksi').prop('required')
-                    $('.dokumen-instruksi').removeAttr('disabled')
-                } else {
-                    $('.dokumen-instruksi').attr('disabled', true)
-                    $('.dokumen-instruksi').removeProp('required')
-                    $('.dokumen-instruksi').val(null)
-                }
-            })
+            // $('#chkDokumenInstruksi').change(function() {
+            //     if ($(this).is(':checked')) {
+            //         $('.dokumen-instruksi').prop('required')
+            //         $('.dokumen-instruksi').removeAttr('disabled')
+            //     } else {
+            //         $('.dokumen-instruksi').attr('disabled', true)
+            //         $('.dokumen-instruksi').removeProp('required')
+            //         $('.dokumen-instruksi').val(null)
+            //     }
+            // })
 
             $('#kriteria1').change(function() {
                 if ($(this).is(':checked')) {

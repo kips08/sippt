@@ -1281,15 +1281,16 @@ class ParameterUjiController extends Controller
 			//reject
 			$data2 = array('status' => 1);
 			$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('id_pengajuan', $id_pengajuan)->update($data2);
-		} else {
-			$data = array('status' => 3);
-			$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('id_pengajuan', $id_pengajuan)->update($data);
-		}
+		} 
+		// else {
+		// 	$data = array('status' => 3);
+		// 	$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('id_pengajuan', $id_pengajuan)->update($data);
+		// }
 
 
-		$data = array('st' => $st);
+		$data_3 = array('st' => $st);
 
-		$save = DB::table('tbl_jadwalkomite')->where('id_tr', $id)->update($data);
+		$save = DB::table('tbl_jadwalkomite')->where('id_tr', $id)->update($data_3);
 
 		echo $save;
 	}

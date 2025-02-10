@@ -120,7 +120,7 @@
             <tr>
                 <td style="width: 40%; border: none;">Kegiatan</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ Str::title($grk->submission_type) }}</td>
+                <td style="border: none;">{{ Str::title($grk->submission_type) }} - {{$grk->kriteria}}</td>
             </tr>
             <tr>
                 <td style="width: 40%; border: none;">Tempat</td>

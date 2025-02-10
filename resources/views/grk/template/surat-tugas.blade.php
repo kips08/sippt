@@ -157,7 +157,7 @@
                         Dikeluarkan di : {{ $grk->alamat_satker }}
                     </p>
                     <p>
-                        Pada tanggal : {{ $grk->tanggal_generate }}
+                        Pada tanggal : {{ $grk->tanggal }}
                     </p>
                 </td>
             </tr>

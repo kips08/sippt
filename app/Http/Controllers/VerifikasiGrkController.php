@@ -838,7 +838,7 @@ class VerifikasiGrkController extends Controller
                     ->where('document_name', 'dokumen_sph')
                     ->first();
 
-                if (file_exists(public_path('files/' . $sph_dodcument->filename))) {
+                if (!empty($sph_dodcument) && file_exists(public_path('files/' . $sph_dodcument->filename))) {
                     unlink(public_path('files/' . $sph_dodcument->filename));
                 }
 
@@ -876,7 +876,7 @@ class VerifikasiGrkController extends Controller
                     ->where('document_name', 'dokumen_spk')
                     ->first();
 
-                if (file_exists(public_path('files/' . $spk_document->filename))) {
+                if (!empty($spk_document) && file_exists(public_path('files/' . $spk_document->filename))) {
                     unlink(public_path('files/' . $spk_document->filename));
                 }
                 $file = $request->file('dokumenSPK');

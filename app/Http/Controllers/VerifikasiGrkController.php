@@ -832,6 +832,16 @@ class VerifikasiGrkController extends Controller
 
             $dokumenSPH = $request->dokumenSPH;
             if (!empty($dokumenSPH)) {
+                $sph_dodcument = DB::table('tbl_grk_document')
+                    ->select('id', 'filename')
+                    ->where('grk_id', $id)
+                    ->where('document_name', 'dokumen_sph')
+                    ->first();
+
+                if (file_exists(public_path('files/' . $sph_dodcument->filename))) {
+                    unlink(public_path('files/' . $sph_dodcument->filename));
+                }
+
                 $file = $request->file('dokumenSPH');
                 $nama_file = $file->getClientOriginalName();
                 $ext = explode('/', $file->getMimeType())[1];
@@ -846,11 +856,29 @@ class VerifikasiGrkController extends Controller
                     'created_at' => date('Y-m-d H:i:s'),
                     'user_id' => Auth::user()->id
                 ];
-                DB::table('tbl_grk_document')->insert($data_file);
+
+                DB::table('tbl_grk_document')
+                    ->updateOrInsert(
+                        [
+                            'grk_id' => $id,
+                            'section' => 'dokumen_sph_spk',
+                            'document_name' => 'dokumen_sph'
+                        ],
+                        $data_file
+                    );
             }
 
             $dokumenSPK = $request->dokumenSPK;
             if (!empty($dokumenSPK)) {
+                $spk_document = DB::table('tbl_grk_document')
+                    ->select('id', 'filename')
+                    ->where('grk_id', $id)
+                    ->where('document_name', 'dokumen_spk')
+                    ->first();
+
+                if (file_exists(public_path('files/' . $spk_document->filename))) {
+                    unlink(public_path('files/' . $spk_document->filename));
+                }
                 $file = $request->file('dokumenSPK');
                 $nama_file = $file->getClientOriginalName();
                 $ext = explode('/', $file->getMimeType())[1];
@@ -865,7 +893,15 @@ class VerifikasiGrkController extends Controller
                     'created_at' => date('Y-m-d H:i:s'),
                     'user_id' => Auth::user()->id
                 ];
-                DB::table('tbl_grk_document')->insert($data_file);
+                DB::table('tbl_grk_document')
+                    ->updateOrInsert(
+                        [
+                            'grk_id' => $id,
+                            'section' => 'dokumen_sph_spk',
+                            'document_name' => 'dokumen_spk'
+                        ],
+                        $data_file
+                    );
             }
 
             return response()->json(['message' => 'Upload SPH & SPK berhasil']);
@@ -1002,7 +1038,7 @@ class VerifikasiGrkController extends Controller
         $grk->tanggal = Carbon::parse($datetgl)->locale('id')->day . ' ' . Carbon::parse($datetgl)->locale('id')->monthName . ' ' . Carbon::parse($datetgl)->locale('id')->year;
         $grk->tempat = $grk->nama_kabupaten ?? $grk->alamat;
         $grk->no_order = $request->nomor_surat;
-        if(!empty($grk->nama_kabupaten_satker)){
+        if (!empty($grk->nama_kabupaten_satker)) {
             $grk->alamat_satker = $grk->nama_kabupaten_satker;
         }
 

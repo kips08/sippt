@@ -996,7 +996,7 @@
                                                             <i class="fa fa-download"></i>
                                                             {{ $dokumen_spk_sph->filename }}
                                                         </a>
-                                                        @if ($pengajuan->next_urutan == 4 && $document_spk_sph->document_name == 'document_sph')
+                                                        @if ($pengajuan->next_urutan == 4 && $dokumen_spk_sph->document_name == 'dokumen_sph')
                                                             <input type="file" accept="application/pdf,image/*"
                                                                 name="dokumenSPH"
                                                                 class="form-control-file file-input dokumen-sph"
@@ -1005,7 +1005,7 @@
                                                                 file
                                                                 SPH
                                                             </div>
-                                                        @elseif ($pengajuan->next_urutan == 9 && $document_spk_sph->document_name == 'document_spk')
+                                                        @elseif ($pengajuan->next_urutan == 9 && $dokumen_spk_sph->document_name == 'dokumen_spk')
                                                             <input type="file" accept="application/pdf,image/*"
                                                                 name="dokumenSPK"
                                                                 class="form-control-file file-input dokumen-spk"

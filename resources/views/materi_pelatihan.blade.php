@@ -193,7 +193,7 @@
 		e.preventDefault();
 		var ref = $(this).attr("data-ref");
 
-		swal({
+		new swal({
 			title: "Confirm",
 			text: "Anda akan menghapus data, lanjutkan?",
 			type: "warning",
@@ -226,11 +226,11 @@
 						if (response.status) {
 							$(".materi-list_dok_existing_item-" + ref).remove();
 						} else {
-							swal("Oops!", response.data, "error");
+							new swal("Oops!", response.data, "error");
 						};
 					},
 					error: function() {
-						swal("Oops!", "Terjadi kesalahan ketika menghapus data.", "error");
+						new swal("Oops!", "Terjadi kesalahan ketika menghapus data.", "error");
 					}
 				});
 			};
@@ -262,16 +262,16 @@
 			success: function(response) {
 				if (response.status) {
 					$("#materi-form-modal").modal("hide");
-					swal("Success", response.data, "success");
-					setTimeout(function() {
+					new swal("Success", response.data, "success");
+					// setTimeout(function() {
 						location.reload();
-					}, 1500);
+					// }, 1500);
 				} else {
-					swal("Oops!", response.data, "error");
+					new swal("Oops!", response.data, "error");
 				};
 			},
 			error: function(XMLHttpRequest) {
-				swal("Oops!", "Terjadi kesalahan ketika menyimpan data.", "error");
+				new swal("Oops!", "Terjadi kesalahan ketika menyimpan data.", "error");
 			}
 		});
 	});
@@ -371,7 +371,7 @@
 				};
 			},
 			error: function() {
-				swal("Oops!", "Terjadi kesalahan ketika mengambil data dokumen.", "error");
+				new swal("Oops!", "Terjadi kesalahan ketika mengambil data dokumen.", "error");
 			}
 		});
 	};

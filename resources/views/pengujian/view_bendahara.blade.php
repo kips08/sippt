@@ -1548,6 +1548,9 @@ $('#upload2b').click(function(){
 			processData: false,
 			success:function(data)
 			{
+				if(data.status == 'error'){
+					alert('Gagal Generate');
+				}
 				window.location = lk;
 			},
 			error:function(XMLHttpRequest)

@@ -832,6 +832,16 @@ class VerifikasiGrkController extends Controller
 
             $dokumenSPH = $request->dokumenSPH;
             if (!empty($dokumenSPH)) {
+                $sph_dodcument = DB::table('tbl_grk_document')
+                    ->select('id', 'filename')
+                    ->where('grk_id', $id)
+                    ->where('document_name', 'dokumen_sph')
+                    ->first();
+
+                if (!empty($sph_dodcument) && file_exists(public_path('files/' . $sph_dodcument->filename))) {
+                    unlink(public_path('files/' . $sph_dodcument->filename));
+                }
+
                 $file = $request->file('dokumenSPH');
                 $nama_file = $file->getClientOriginalName();
                 $ext = explode('/', $file->getMimeType())[1];
@@ -846,11 +856,29 @@ class VerifikasiGrkController extends Controller
                     'created_at' => date('Y-m-d H:i:s'),
                     'user_id' => Auth::user()->id
                 ];
-                DB::table('tbl_grk_document')->insert($data_file);
+
+                DB::table('tbl_grk_document')
+                    ->updateOrInsert(
+                        [
+                            'grk_id' => $id,
+                            'section' => 'dokumen_sph_spk',
+                            'document_name' => 'dokumen_sph'
+                        ],
+                        $data_file
+                    );
             }
 
             $dokumenSPK = $request->dokumenSPK;
             if (!empty($dokumenSPK)) {
+                $spk_document = DB::table('tbl_grk_document')
+                    ->select('id', 'filename')
+                    ->where('grk_id', $id)
+                    ->where('document_name', 'dokumen_spk')
+                    ->first();
+
+                if (!empty($spk_document) && file_exists(public_path('files/' . $spk_document->filename))) {
+                    unlink(public_path('files/' . $spk_document->filename));
+                }
                 $file = $request->file('dokumenSPK');
                 $nama_file = $file->getClientOriginalName();
                 $ext = explode('/', $file->getMimeType())[1];
@@ -865,7 +893,15 @@ class VerifikasiGrkController extends Controller
                     'created_at' => date('Y-m-d H:i:s'),
                     'user_id' => Auth::user()->id
                 ];
-                DB::table('tbl_grk_document')->insert($data_file);
+                DB::table('tbl_grk_document')
+                    ->updateOrInsert(
+                        [
+                            'grk_id' => $id,
+                            'section' => 'dokumen_sph_spk',
+                            'document_name' => 'dokumen_spk'
+                        ],
+                        $data_file
+                    );
             }
 
             return response()->json(['message' => 'Upload SPH & SPK berhasil']);
@@ -1002,7 +1038,7 @@ class VerifikasiGrkController extends Controller
         $grk->tanggal = Carbon::parse($datetgl)->locale('id')->day . ' ' . Carbon::parse($datetgl)->locale('id')->monthName . ' ' . Carbon::parse($datetgl)->locale('id')->year;
         $grk->tempat = $grk->nama_kabupaten ?? $grk->alamat;
         $grk->no_order = $request->nomor_surat;
-        if(!empty($grk->nama_kabupaten_satker)){
+        if (!empty($grk->nama_kabupaten_satker)) {
             $grk->alamat_satker = $grk->nama_kabupaten_satker;
         }
 
@@ -1302,9 +1338,12 @@ class VerifikasiGrkController extends Controller
                 'tbl_grk.*',
                 'tbl_uji_kalibrasi.no_berita_acara as no_order',
                 'tbl_jns_uji.jns_pengujian as jns_uji',
+                'tbl_pelanggan.nama_pelanggan as nama_perusahaan',
                 'tbl_pelanggan.alamat',
+                'tbl_kabupaten.nama_kabupaten as nama_kabupaten',
                 'tbl_satuankerja.alamat as alamat_satker',
-                DB::raw('CURDATE() as tanggal_generate')
+                DB::raw('CURDATE() as tanggal_generate'),
+                'kabupaten_satker.nama_kabupaten as nama_kabupaten_satker'
             )
             ->leftJoin('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_grk.tbl_uji_kalibrasi_id')
             ->leftJoin('tbl_approval', function ($join) {
@@ -1315,16 +1354,18 @@ class VerifikasiGrkController extends Controller
             ->leftJoin('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', 'tbl_uji_kalibrasi.id_jenis_pengujian')
             ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
             ->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', 'tbl_uji_kalibrasi.id_satker')
+            ->leftJoin('tbl_kabupaten', 'tbl_kabupaten.id', 'tbl_pelanggan.id_kabupaten')
+            ->leftJoin('tbl_kabupaten as kabupaten_satker', 'kabupaten_satker.id', 'tbl_satuankerja.id_kabupaten')
             ->where('tbl_grk.id', $id)
             ->first();
 
-        $grk->tanggal_generate = Carbon::now()->locale('id')->format('d/m/Y');
-        $grk->tanggal = $request->tanggal;
-        $datetgl = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('Y-m-d');
-        $grk->hari = Carbon::parse($datetgl)->locale('id')->dayName;
-        $grk->bulan = Carbon::parse($datetgl)->locale('id')->monthName;
-        $grk->year = Carbon::parse($datetgl)->locale('id')->year;
-        $grk->tanggal = Carbon::createFromFormat('d/m/Y', $grk->tanggal)->locale('id')->format('d/m/Y');
+        $grk->tanggal_generate = $this->fomartDateHuman(Carbon::now()->format('d/m/Y'));
+        $grk->tanggal_mulai = $this->fomartDateHuman($request->tanggal_mulai);
+        $grk->tanggal_selesai = $this->fomartDateHuman($request->tanggal_selesai);
+        $grk->no_order = $request->nomor_surat;
+        if (!empty($grk->nama_kabupaten_satker)) {
+            $grk->alamat_satker = $grk->nama_kabupaten_satker;
+        }
 
         $grk->manajer_lembaga = Auth::user()->name;
 
@@ -1350,7 +1391,7 @@ class VerifikasiGrkController extends Controller
 
         $ketua_peninjau = $peninjaus->where('role', 'ketua peninjau')->first()->name;
 
-        $filename = strtotime(Carbon::now()) . '_' . $grk->no_order . '_Surat Tugas Tinjauan Mandiri_' . $grk->jns_uji . '.pdf';
+        $filename = strtotime(Carbon::now()) . '_Surat Tugas Tinjauan Mandiri_' . $grk->jns_uji . '.pdf';
         $pdf = PDF::loadView('grk/template/surat-tugas-tinjauan-mandiri', compact('grk', 'peninjaus', 'ketua_peninjau'));
         $pdf->save(public_path('files/' . $filename));
 
@@ -1770,5 +1811,12 @@ class VerifikasiGrkController extends Controller
         }
 
         return response()->json(['message' => 'Upload Dokumen berhasil']);
+    }
+
+    private function fomartDateHuman($date)
+    {
+        $data = Carbon::createFromFormat('d/m/Y', $date)->locale('id');
+
+        return $data->day . ' ' . $data->monthName . ' ' . $data->year;
     }
 }

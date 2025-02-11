@@ -76,7 +76,7 @@
         </div>
         <div class="content">
             <p>
-                Nomor : {{ $grk->no_order }} / LVV-BBKKP / {{ $grk->bulan }}/ {{ $grk->year }}
+                Nomor : {{ $grk->no_order }}
             </p>
             <p>
                 Lampiran : -
@@ -100,17 +100,22 @@
                 keputusan penerbitan pernyataan atas klaim dari:
             </p>
             <p style="text-align: center; margin-top: 20px; margin-bottom: 20px">
-                (Responsible Party/Project Proponent)
+                {{ $grk->nama_perusahaan}}
             </p>
             <p>
                 Demikian, atas perhatian Bapak/Ibu kami sampaikan terima kasih.
             </p>
             <table>
                 <tr>
-                    <td style="width: 50%"></td>
+                    <td style="width: 50%">
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+                    </td>
                     <td style="width: 50%">
                         <p>
-                            {{ $grk->alamat_satker }},{{ $grk->tanggal_generate }}
+                            {{ Str::title($grk->alamat_satker) }},{{ $grk->tanggal_generate }}
                         </p>
                         <p style="text-align: center">
                             Manajer Lembaga
@@ -124,20 +129,20 @@
                         </p>
                     </td>
                 </tr>
-            </table>
-        </div>
-        <div class="footer">
-            <p>
-                Berdasarkan surat tugas dari {{ $grk->manajer_lembaga }}, akan dilakukan tinjauan mandiri oleh Peninjau
-                Mandiri
-                pada tanggal {{ $grk->tanggal_generate }}
-            </p>
-            <table>
+                <tr>
+                    <td colspan="2">
+                        <p>
+                            Berdasarkan surat tugas dari {{ $grk->manajer_lembaga }}, akan dilakukan tinjauan mandiri oleh Peninjau
+                            Mandiri
+                            pada tanggal {{ $grk->tanggal_mulai }} sd {{$grk->tanggal_selesai}}
+                        </p>
+                    </td>
+                </tr>
                 <tr>
                     <td style="width: 50%"></td>
                     <td style="width: 50%">
                         <p>
-                            {{ $grk->alamat_satker }}, {{ $grk->tanggal_generate }}
+                            {{ Str::title($grk->alamat_satker) }}, {{ $grk->tanggal_generate }}
                         </p>
                         <p style="text-align: center">
                             Ketua Peninjau Mandiri

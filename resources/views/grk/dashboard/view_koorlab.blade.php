@@ -1484,7 +1484,7 @@
                                                 $pengajuan->next_urutan == 18 &&
                                                     !isset($pengajuan->grk_document['dokumen_pernyataan_vv']) &&
                                                     Auth::user()->id == $inbox->approval_by)
-                                                <tbody class="needs-validation">
+                                                <tbody class="needs-validation-upload-pernyataan-vv">
                                                     <form method="post" id="form-upload-pernyatan-vv"
                                                         action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-pernyataan-vv') }}"
                                                         enctype="multipart/form-data">
@@ -2026,7 +2026,8 @@
 
             $('.upload-pernyataan-vv').on('click', function() {
                 let isValid = true;
-                $('.needs-validation input[required]').each(function() {
+                $('.needs-validation-upload-pernyataan-vv input[required]').each(function() {
+                    console.log($(this))
                     if (!$(this).val().trim()) {
                         isValid = false;
                         $(this).addClass('is-invalid')

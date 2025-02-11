@@ -130,11 +130,14 @@ class UsersController extends Controller
 		$namaFile = "Laporan List Pelanggan.xlsx";
 		$user = User::find(Auth::user()->id); 
 		$data = DB::table('users')
-					->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker")
+					->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker, users.status")
 					->join('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
 					->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where('users.deleted_at', null)->get();
+					->where('users.deleted_at', null)
+					->where('tbl_satuankerja.id_satker', $kode_satker)
+					->get();
+
 		$file = Excel::download(new LaporanPelanggan($user->name, $data), $namaFile);
 
 		return $file;

@@ -979,102 +979,102 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																		<?php
 																			$i = 1;
 																			if (!empty($pic_ppc)) {
-																			foreach ($pic_ppc as $h) {
-																			//$info2 = $h->id_param;
-																			$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;								
-																			if (
-																			$h->tipe == 1
-																			) {
-																			$st = "Insitu";
-																			} else {
-																			$st = "Laboratorium";
-																			}
-																			if ($h->akreditasi == 1) {
-																				$sts = "akreditasi";
-																			} else {
-																			$sts = "Tidak Terakreditasi";
-																			}	
-																			
-																			if ($h->subkon == 1) {
-																				$sts2 = "subkon";
-																			} else {
-																			$sts2 = "Tidak Tersubkon";
-																			}		
-																				//$param2 = explode('->', $h->kriteria_uji);
-																			// $param2 = explode('->', $h->kriteria_uji);
-																			if($pengajuan->tarif_baru == 'tidak'){
-																				$param2 = explode('->', $h->kriteria_uji);
-																			}else{
-											
-																				$param2 = explode('|', $h->kriteria_uji);
-																			}
-																			$jml = count($param2);
-																			if($jml == 3){
-																			$param = $param2[1].'->'.$param2[2];
-																			}elseif($jml == 2)
-																			{
-																			$param = $param2[0].'->'.$param2[1];	
-																			}
-																			else{
-																				$param = $param2[2].'->'.$param2[3];
-																			}											
-																			echo '<tr>';
-																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-																			echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '</div></td>';
-																			echo '<td style="vertical-align: middle;">';
-																				
-																			echo ''.$param .'';
-																			if ($h->akreditasi == 0) {
-																				echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-danger btn_akreditasi_analis">'.$sts.'</button>';
-																				}else{
-																				echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-success btn_akreditasi2_analis">'.$sts.'</button>';
-																			}
-																			
-																			if ($h->subkon == 0) {
-																				echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-danger btn_subkon_analis">'.$sts2.'</button>';
-																				}else{
-																				echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-success btn_subkon2_analis">'.$sts2.'</button>';
-																			}
-
-																			echo '<br>'.$h->catatan_analis.'<button type="button" id="'.$h->id_tr.'" class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>';
-																			echo '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->name . '<br>
-																			</td>';
-																			echo '<td style="vertical-align: middle;">' . $st . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
-																			echo '<td style="vertical-align: middle;">';
-																			echo '<input type="hidden" id="ya_id" value="">';
-
-																			if ($h->st == 1) {
-																			echo '
-																			<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
-																			<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
-																			} else {
-																				
-																			if ($h->st == 2 || $h->st == 4) {
-																					$stat = "Approve";
-																					echo $stat;
-																					if($oto->hasiluji_app == 1){
-																					echo '
-																					<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>';
-																					}
-																					} else if ($h->st == 3 || $h->st == 5) {
-																					$stat = "Reject";
-																					echo $stat;
-																					if($oto->hasiluji_app == 1){
-																					echo '<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>';
-																					}
+																				foreach ($pic_ppc as $h) {
+																					//$info2 = $h->id_param;
+																					$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;								
+																					if (
+																					$h->tipe == 1
+																					) {
+																					$st = "Insitu";
 																					} else {
-																					$stat = "Menunggu Analis";
-																					echo $stat;
+																					$st = "Laboratorium";
 																					}
+																					if ($h->akreditasi == 1) {
+																						$sts = "akreditasi";
+																					} else {
+																					$sts = "Tidak Terakreditasi";
+																					}	
+																					
+																					if ($h->subkon == 1) {
+																						$sts2 = "subkon";
+																					} else {
+																					$sts2 = "Tidak Tersubkon";
+																					}		
+																						//$param2 = explode('->', $h->kriteria_uji);
+																					// $param2 = explode('->', $h->kriteria_uji);
+																					if($pengajuan->tarif_baru == 'tidak'){
+																						$param2 = explode('->', $h->kriteria_uji);
+																					}else{
+													
+																						$param2 = explode('|', $h->kriteria_uji);
+																					}
+																					$jml = count($param2);
+																					if($jml == 3){
+																					$param = $param2[1].'->'.$param2[2];
+																					}elseif($jml == 2)
+																					{
+																					$param = $param2[0].'->'.$param2[1];	
+																					}
+																					else{
+																						$param = $param2[2].'->'.$param2[3];
+																					}											
+																					echo '<tr>';
+																					echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+																					echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '</div></td>';
+																					echo '<td style="vertical-align: middle;">';
+																						
+																					echo ''.$param .'';
+																					if ($h->akreditasi == 0) {
+																						echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-danger btn_akreditasi_analis">'.$sts.'</button>';
+																						}else{
+																						echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-success btn_akreditasi2_analis">'.$sts.'</button>';
+																					}
+																					
+																					if ($h->subkon == 0) {
+																						echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-danger btn_subkon_analis">'.$sts2.'</button>';
+																						}else{
+																						echo '<br><button type="button" id="'.$h->id_tr.'" class="btn btn-success btn_subkon2_analis">'.$sts2.'</button>';
+																					}
+
+																					echo '<br>'.$h->catatan_analis.'<button type="button" id="'.$h->id_tr.'" class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>';
+																					echo '</td>';
+																					echo '<td style="vertical-align: middle;">' . $h->name . '<br>
+																					</td>';
+																					echo '<td style="vertical-align: middle;">' . $st . '</td>';
+																					echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
+																					echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
+																					echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
+																					echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
+																					echo '<td style="vertical-align: middle;">';
+																					echo '<input type="hidden" id="ya_id" value="">';
+
+																					if ($h->st == 1) {
+																					echo '
+																					<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
+																					<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
+																					} else {
+																						
+																						if ($h->st == 2 || $h->st == 4) {
+																							$stat = "Approve";
+																							echo $stat;
+																							if($oto->hasiluji_app == 1){
+																								echo '
+																								<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>';
+																							}
+																						} else if ($h->st == 3 || $h->st == 5) {
+																							$stat = "Reject";
+																							echo $stat;
+																							if($oto->hasiluji_app == 1){
+																								echo '<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>';
+																							}
+																						} else {
+																							$stat = "Menunggu Analis";
+																							echo $stat;
+																						}
 																					}
 																					echo '</tr>';
-																					}
-																					}
+																				}
+																			}
 																		?>
 																	</tbody>
 																</table>
@@ -1209,7 +1209,6 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)->get();
 											$parameter_cek = DB::table('tbl_uji_parameter')->select('tbl_uji_parameter.id')
-																->Join('tbl_jadwalkomite', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 																->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
 																->whereNull('tbl_uji_parameter.deleted_at')
@@ -1220,6 +1219,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();
+
 											if($oto->huji == 1){
 												if(count($analis_cek) == count($terima_cek)){
 										?>	
@@ -1236,7 +1236,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										<?php
 												}
 											}else{
-												if(count($parameter_cek) == count($analis_cek) || count($analis_cek) == count($terima_cek)){
+												if(count($parameter_cek) == count($analis_cek)){
 										?>
 													<div class="box-footer" style="height:30px; float:right;">
 														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
@@ -1299,13 +1299,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 												}
 												if ($ph->status == 2) {
 													echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-													$status_name = "Rejected by " . $ph->name;
+													$status_name = "Rejected by " . $ph->name." - $ph->nama_level";
 													$notes = !empty($ph->notes) ? $ph->notes : '-';
 													$notes = '<br/>Note : ' . $notes;
 												}
 												if ($ph->status == 3) {
 													echo '<li style="background:#d2d6de; font-size:12px;">';
-													$status_name = "Approved by " . $ph->name;
+													$status_name = "Approved by " . $ph->name." - $ph->nama_level";
 													$notes = !empty($ph->notes) ? $ph->notes : '-';
 													$notes = '<br/>Note : ' . $notes;
 												}
@@ -1337,7 +1337,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 													if ($ph1->urutan == 1) {
 														$statuse = "Customer Service ";
 													} else {
-														$statuse = $ph1->name;
+														$statuse = $ph1->name." - $ph1->nama_level";
 													}
 													echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
 													echo	'<span class="text">' . $status_name . ' : ' . $statuse . '</span></li>';

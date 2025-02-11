@@ -2115,10 +2115,20 @@
             // });
 
             $('.btn-generate-surat-tugas').click(function() {
+                if ('{{ $pengajuan->next_urutan }}' == 10 &&
+                    '{{ empty($leadPeninjau) }}') {
+                    alert('Silahkan pilih salah satu ketua terlebih dahulu');
+                    return false;
+                }
                 $('#modal_surat_tugas').modal('show');
             });
 
             $('.btn-generate-surat-tugas-peninjau').click(function() {
+                if ('{{ $pengajuan->next_urutan }}' == 16 &&
+                    '{{ empty($leadPeninjau) }}') {
+                    alert('Silahkan pilih salah satu ketua terlebih dahulu');
+                    return false;
+                }
                 $('#modal_surat_tugas_peninjau').modal('show');
             });
 

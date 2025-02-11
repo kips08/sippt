@@ -1541,7 +1541,7 @@ class VerifikasiGrkController extends Controller
         $grk->bulan = Carbon::parse($datetgl)->locale('id')->monthName;
         $grk->tahun = Carbon::parse($datetgl)->locale('id')->year;
         $grk->tanggal = $this->fomartDateHuman($grk->tanggal);
-        if(!empty($grk->nama_kabupaten_satker)){
+        if (!empty($grk->nama_kabupaten_satker)) {
             $grk->alamat_satker = $grk->nama_kabupaten_satker;
         }
 
@@ -1774,7 +1774,15 @@ class VerifikasiGrkController extends Controller
         $verifikasi->tanggal_pengajuan = $tgl_pengujian->day . ' ' . $tgl_pengujian->monthName . ' ' . $tgl_pengujian->year;
         $verifikasi->nama_pelanggan = $tbl_uji->nama_pelanggan;
         $verifikasi->alamat_pelanggan = $tbl_uji->alamat_pelanggan;
-        $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
+        $periode = explode(' - ', $verifikasi->periode);
+        $verifikasi->periode = $this->fomartDateHuman(Carbon::createFromFormat('d-m-Y', $periode[0])->format('d/m/Y')) .
+            ' s/d ' . $this->fomartDateHuman(Carbon::createFromFormat('d-m-Y', $periode[1])->format('d/m/Y'));
+
+        if($verifikasi->submission_type == 'verifikasi'){
+            $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
+        } else {
+            $pdf = PDF::loadView('grk/template/export-form-validasi', compact('verifikasi'));
+        }
         return $pdf->stream();
     }
 

@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title', 'Verifikasi GRK')
-@section('judul_utama', 'Verifikasi GRK')
+@section('title', 'Validasi GRK')
+@section('judul_utama', 'Validasi GRK')
 @section('isi')
     <?php $level = Session::get('_LEVEL_NAME'); ?>
 

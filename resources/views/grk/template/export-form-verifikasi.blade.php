@@ -372,7 +372,7 @@
                                             <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
                                             <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
-                                                {{ $emisi->jumlah }}</td>
+                                                {{ empty($emisi->jumlah) ? '-' : $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>
@@ -383,7 +383,7 @@
                                             <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
                                             <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
-                                                {{ $emisi->jumlah }}</td>
+                                                {{ empty($emisi->jumlah) ? '-' : $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>

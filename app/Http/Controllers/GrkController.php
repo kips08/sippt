@@ -20,7 +20,8 @@ class GrkController extends Controller
             ->select($select)
             ->where('id_pengajuan', $id_pengajuan)
             ->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
-            ->leftJoin('tbl_jenis_pelanggan', 'tbl_uji_kalibrasi.type', '=', 'tbl_jenis_pelanggan.kode_jp')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_jenis_pelanggan', 'tbl_pelanggan.type', '=', 'tbl_jenis_pelanggan.kode_jp')
             ->first();
 
         $jenis_aju = !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;

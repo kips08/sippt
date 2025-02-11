@@ -2381,10 +2381,15 @@
             });
 
             $("#success-alert").hide();
-            $('.btn_appr').click(function() {
+            $('.btn_appr').click(function() {                
                 if ('{{ $pengajuan->next_urutan }}' == 12 && !
                     '{{ $pengajuan->grk_document['surat_tugas'] }}') {
                     alert('Silahkan generate surat tugas terlebih dahulu');
+                    return false;
+                }
+                if ('{{ $pengajuan->next_urutan }}' == 16 &&
+                    '{{ empty($leadPeninjau) }}') {
+                    alert('Silahkan pilih salah satu ketua terlebih dahulu');
                     return false;
                 }
                 if ('{{ $pengajuan->next_urutan }}' == 17 &&

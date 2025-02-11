@@ -183,6 +183,7 @@ class VerifikasiGrkController extends Controller
             'type' => $type,
             'acuan' => $acuan,
             'periode' => Carbon::parse($request->periode_start)->format('d-m-Y'),
+            'materialitas' => !empty($request->materialitas) ? $request->materialitas : (!empty($request->materialitas_lain) ? $request->materialitas_lain : null),
             'qty_pengujian' => $qty_pengujian,
             'type_bayar' => $type_bayar,
             'jml_approver' => $jml_approver,

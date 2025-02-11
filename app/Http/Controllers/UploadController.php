@@ -359,8 +359,8 @@ class UploadController extends Controller
 		$statusCode = $response->getStatusCode();
 		$hasil = $response->getBody();
 		$array  = json_decode($hasil); 
-		dd($statusCode, $array);
-		// if ($http_code >= 200 && $http_code < 300) {
+		// dd($statusCode, $array);
+		if ($statusCode >= 200 && $statusCode < 300) {
 			$dev = '{"method": "billingcode_v4","data": '.json_encode($req_data).'}';
 			$kode = $array->code; 
 			if($array->response->code == '00'){	
@@ -373,9 +373,9 @@ class UploadController extends Controller
 			}else{
 				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 			}		
-		// }else{
-		// 	return response()->json(['error'=>'masalah data kirim simponi']);
-		// }
+		}else{
+			return response()->json(['error'=>'masalah data kirim simponi']);
+		}
 		
 		//dd(is_null($request->file('gambar')));
 		if (is_null($request->file('gambar'))) {		

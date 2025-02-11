@@ -374,7 +374,7 @@ class UploadController extends Controller
 				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 			}		
 		}else{
-			return response()->json(['error'=>'masalah data kirim simponi']);
+			return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 		}
 		
 		//dd(is_null($request->file('gambar')));

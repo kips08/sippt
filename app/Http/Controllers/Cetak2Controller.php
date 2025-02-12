@@ -396,107 +396,58 @@ class Cetak2Controller extends Controller
         }	
 	}
 	
-	public function gabunganGENT2($form_type,$id,$temp){
-		// Buat PDF dari HTML menggunakan dompdf
+	public function gabunganGENT2($form_type, $id, $temp)
+	{
+		// Mengatur waktu eksekusi agar tidak timeout
 		set_time_limit(0);
-		$dompdfPath = $this->GENT2($form_type,$id,$temp);
-				
+
+		// Buat PDF dari HTML menggunakan dompdf
+		$dompdfPath = $this->GENT2($form_type, $id, $temp);
 		if (!file_exists($dompdfPath)) {
 			return response()->json(['error' => 'File not found.']);
 		}
 
-		$tampung_temp = explode("&",$temp);
-		$temp_ttd_kiri = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
-		$user_kiri = $temp_ttd_kiri->user_id;
-		$temp_ttd_kanan = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
-		$user_kanan = $temp_ttd_kanan->user_id;
-				
-		$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
-		$kode = str_replace("/","_",$sample->kode_lhu);
-		if($sample->kode_lhu == null){
-			$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
-		}else{					
-			$filename = 'LHU_'.$kode.'.pdf';					
-		}
-		$file_uji = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample',$sample->kode_sample)->get();
+		// Ambil data sample dari database
+		$sample = DB::table('tbl_uji_sample')->where('id_sample', $id)->first();
+		$kode = str_replace("/", "_", $sample->kode_lhu);
+		
+		// Tentukan nama file untuk hasil gabungan
+		$filename = $sample->kode_lhu == null ? 'LHU_merged_' . $sample->kode_sample . '.pdf' : 'LHU_merged_' . $kode . '.pdf';
 
+		// Ambil file PDF dari tabel tbl_file_hasilkalibrasi
+		$file_uji = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample', $sample->kode_sample)->get();
+
+		// Array untuk menyimpan path file PDF
 		$pdf_files = [];
-		$pdf_files[] = $dompdfPath;
+		$pdf_files[] = $dompdfPath; // Tambahkan file PDF yang dihasilkan dari DOMPDF
+
+		// Tambahkan file PDF dari database ke array
 		foreach ($file_uji as $value) {
-			$existingPdfPath = public_path('UJI/'.$value->file_name);
+			$existingPdfPath = public_path('UJI/' . $value->file_name);
 			if (file_exists($existingPdfPath)) {
 				$pdf_files[] = $existingPdfPath;
+			} else {
+				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
 			}
 		}
 
-		// Inisialisasi FPDI
-		$pdf = new Fpdi();
-		
-		// Tambahkan halaman dari file PDF yang dibuat oleh dompdf
-
-		// $dompdfPageCount = $pdf->setSourceFile($dompdfPath);
-		// for ($i = 1; $i <= $dompdfPageCount; $i++) {
-		// 	$templateId = $pdf->importPage($i);
-		// 	$size = $pdf->getTemplateSize($templateId);
-		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
-		// 	$pdf->useTemplate($templateId);
-		// }
-	
-		// Proses setiap file PDF
-		foreach ($pdf_files as $file) {
-			// Pastikan file ada
-			if (!file_exists($file)) {
-				return response()->json(['error' => "File not found: $file"]);
-			}
-	
-			// Ambil halaman dari setiap file PDF
-			$pageCount = $pdf->setSourceFile($file);
-	
-			// Tambahkan setiap halaman dari file PDF ke dokumen gabungan
-			for ($i = 1; $i <= $pageCount; $i++) {
-				$templateId = $pdf->importPage($i);
-				$size = $pdf->getTemplateSize($templateId);
-				$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
-				$pdf->useTemplate($templateId);
+		// Menggabungkan file PDF
+		$fpdi = new Fpdi();
+		foreach ($pdf_files as $pdf_file) {
+			$pageCount = $fpdi->setSourceFile($pdf_file);
+			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+				$templateId = $fpdi->importPage($pageNo);
+				$fpdi->addPage();
+				$fpdi->useTemplate($templateId);
 			}
 		}
-		// Tambahkan halaman dari file PDF lain
-		// $existingPdfPageCount = $pdf->setSourceFile($existingPdfPath);
-		// for ($i = 1; $i <= $existingPdfPageCount; $i++) {
-		// 	$templateId = $pdf->importPage($i);
-		// 	$size = $pdf->getTemplateSize($templateId);
-		// 	$pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
-		// 	$pdf->useTemplate($templateId);
-		// }
-	
-		// Simpan PDF yang sudah digabungkan
 
-		if($tampung_temp[0] == 't1'){
-			if($sample->jml_print_elektro == 0){
-				//salinan elektronik
-				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan));
-				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu'=>'TTE'));
+		// Output hasil gabungan ke browser untuk diunduh
+		$outputPath = public_path('UJI/' . $filename);
+		$fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
 
-				$outputPath = public_path('LHU/ori/'.$filename);
-				$pdf->Output($outputPath, 'F');
-				unlink($dompdfPath);
-			}else{
-				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1));
-				$outputPath = public_path('UJI/merged-'.$filename);
-				$pdf->Output($outputPath, 'F');
-				unlink($dompdfPath);
-			}
-		}else
-		{
-			//asli cap basah
-			DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1));
-			$outputPath = public_path('UJI/merged-'.$filename);
-			$pdf->Output($outputPath, 'F');
-			unlink($dompdfPath);
-		}
-		// return $pdf->download('merged-output.pdf');
-		// Unduh file PDF yang telah digabungkan
-		return response()->download($outputPath);
+		// Mengirim file untuk diunduh
+		return response()->download($outputPath)->deleteFileAfterSend(true);
 	}
 	public function gabunganGENT($form_type, $id, $temp)
 	{

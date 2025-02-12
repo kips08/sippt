@@ -112,6 +112,7 @@ class Cetak2Controller extends Controller
     }
 	public function GENT2($form_type,$id,$temp){
 		//dd('asli');
+		set_time_limit(0);
 	    $pengajuan  = DB::table('tbl_uji_sample')
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 		->where('tbl_uji_sample.id_sample', $id)
@@ -281,6 +282,7 @@ class Cetak2Controller extends Controller
 	}	
 	public function GENT($form_type,$id,$temp){
 		
+		set_time_limit(0);
 		//dd('SALINAN');	   
 	    $pengajuan  = DB::table('tbl_uji_sample')
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
@@ -395,6 +397,7 @@ class Cetak2Controller extends Controller
 	
 	public function gabunganGENT2($form_type,$id,$temp){
 		// Buat PDF dari HTML menggunakan dompdf
+		set_time_limit(0);
 		$dompdfPath = $this->GENT2($form_type,$id,$temp);
 				
 		if (!file_exists($dompdfPath)) {
@@ -496,6 +499,7 @@ class Cetak2Controller extends Controller
 	}
 	public function gabunganGENT($form_type,$id,$temp){
 		// Buat PDF dari HTML menggunakan dompdf
+		set_time_limit(0);
 		$dompdfPath = $this->GENT($form_type,$id,$temp);
 		if (!file_exists($dompdfPath)) {
 			return response()->json(['error' => 'File not found.']);

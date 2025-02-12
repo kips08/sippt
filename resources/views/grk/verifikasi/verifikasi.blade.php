@@ -2334,7 +2334,8 @@
                                             </tr>
                                             <tr>
                                                 <td>
-                                                    <p class="font-weight-light">Dokumen Dapat di upload setelah kajian permohonan</p>
+                                                    <p class="font-weight-light">Dokumen Dapat di upload setelah kajian
+                                                        permohonan</p>
                                                 </td>
                                             </tr>
                                         </table>
@@ -3141,6 +3142,14 @@
             //     }
             // })
 
+            $('#tel_kontak').on('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+
+            $('#tingkat_transfer_data').on('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+
             $('#kriteria1').change(function() {
                 if ($(this).is(':checked')) {
                     $('.kriteria_lain').addClass('d-none')
@@ -3165,23 +3174,27 @@
                 if ($(this).is(':checked')) {
                     const formId = $(this).attr('id');
                     $(`#kategori_${formId}_emisi`).removeAttr('disabled')
-                    $(`#kategori_${formId}_jumlah`).removeAttr('disabled')
-                    $(`#kategori_${formId}_justifikasi`).removeAttr('required')
                     $(`#kategori_${formId}_emisi`).prop('required', true)
+
+                    $(`#kategori_${formId}_jumlah`).removeAttr('disabled')
                     $(`#kategori_${formId}_jumlah`).prop('required', true)
+
+                    $(`#kategori_${formId}_justifikasi`).attr('required', false)
                     $(`#kategori_${formId}_justifikasi`).attr('disabled', true)
                     $(`#kategori_${formId}_justifikasi`).val(null)
 
                 } else {
                     const formId = $(this).attr('id');
-                    $(`#kategori_${formId}_emisi`).removeProp('required')
-                    $(`#kategori_${formId}_jumlah`).removeProp('required')
-                    $(`#kategori_${formId}_justifikasi`).removeAttr('disabled')
-                    $(`#kategori_${formId}_emisi`).attr('disabled', true)
+                    $(`#kategori_${formId}_jumlah`).attr('required', false)
                     $(`#kategori_${formId}_jumlah`).attr('disabled', true)
-                    $(`#kategori_${formId}_justifikasi`).prop('required', true)
-                    $(`#kategori_${formId}_emisi`).val(null)
                     $(`#kategori_${formId}_jumlah`).val(null)
+
+                    $(`#kategori_${formId}_emisi`).attr('required', false)
+                    $(`#kategori_${formId}_emisi`).attr('disabled', true)
+                    $(`#kategori_${formId}_emisi`).val(null)
+
+                    $(`#kategori_${formId}_justifikasi`).removeAttr('disabled')
+                    $(`#kategori_${formId}_justifikasi`).prop('required', true)
                 }
 
             })

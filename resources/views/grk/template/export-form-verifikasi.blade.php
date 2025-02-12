@@ -285,7 +285,7 @@
                                 </td>
                                 <td>
                                     <input type="checkbox"
-                                        {{ in_array('HFCS', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
+                                        {{ in_array('HFCs', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
                                     HFC<sub>s</sub>
                                 </td>
                             </tr>
@@ -297,15 +297,15 @@
                                 </td>
                                 <td>
                                     <input type="checkbox"
-                                        {{ in_array('PFCS', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
+                                        {{ in_array('PFCs', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
                                     PFC<sub>s</sub>
                                 </td>
                             </tr>
                             <tr>
                                 <td>
                                     <input type="checkbox"
-                                        {{ in_array('C2O', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
-                                    C<sub>2</sub>O
+                                        {{ in_array('N2O', $verifikasi->bt_jns_emisi) ? 'checked' : '' }} disabled>
+                                    N<sub>2</sub>O
                                 </td>
                                 <td>
                                     <input type="checkbox"
@@ -372,7 +372,7 @@
                                             <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
                                             <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
-                                                {{ $emisi->jumlah }}</td>
+                                                {{ empty($emisi->jumlah) ? '-' : $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>
@@ -383,7 +383,7 @@
                                             <td style="border: 1px solid black; width: 30%; text-align: center; font-size: 10px;">
                                                 {{ $emisi->emisi }}</td>
                                             <td style="border: 1px solid black; width: 10%; text-align: center; font-size: 10px;">
-                                                {{ $emisi->jumlah }}</td>
+                                                {{ empty($emisi->jumlah) ? '-' : $emisi->jumlah }}</td>
                                             <td style="border: 1px solid black; width: 30%; font-size: 10px;">{{ $emisi->justifikasi ?? "-" }}
                                             </td>
                                         </tr>

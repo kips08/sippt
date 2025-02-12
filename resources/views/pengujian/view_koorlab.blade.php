@@ -1205,17 +1205,17 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara !='' ) 
 										<?php
 											
-											$analis_cek = DB::table('tbl_jadwalkomite')->select('id_param')
+											$analis_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)->get();
-											$parameter_cek = DB::table('tbl_uji_parameter')->select('tbl_uji_parameter.id')
+											$parameter_cek = DB::table('tbl_uji_parameter')->selectRaw('distinct tbl_uji_parameter.id')
 																->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
 																->whereNull('tbl_uji_parameter.deleted_at')
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
 																->where('tbl_uji_parameter.jenis', '0')
 																->get();
-											$terima_cek = DB::table('tbl_jadwalkomite')->select('id_param')
+											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();

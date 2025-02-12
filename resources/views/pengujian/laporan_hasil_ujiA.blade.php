@@ -212,7 +212,7 @@
                         <tr>
                             <td colspan="5">
                                 <div class="text-title">
-                                    <span class="text-id" >LAPORAN HASIL UJI</span>
+                                    <span class="text-id" >LAPORAN HASIL UJI {{ $url }}</span>
                                     <br><span style="font-size: 13pt;" class="text-en">Report of Analysis</span>
                                 </div>
                             </td>

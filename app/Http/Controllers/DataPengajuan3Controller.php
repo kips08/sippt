@@ -1536,4 +1536,21 @@ class DataPengajuan3Controller extends Controller
 
 		return $file;
 	}
+
+	public function getLamp(Request $request)
+	{
+		$id_tr = $request->id;
+		$role = $request->role;
+		$file_hasil = DB::table('tbl_file_hasilkalibrasi')
+			->select('tbl_file_hasilkalibrasi.*','tbl_uji_parameter.kriteria_uji')
+			->join('tbl_jadwalkomite','tbl_file_hasilkalibrasi.id_tr','=','tbl_jadwalkomite.id_tr')
+			->join('tbl_uji_parameter','tbl_uji_parameter.id','=','tbl_jadwalkomite.id_param')
+			->where('tbl_file_hasilkalibrasi.id_tr',$id_tr)->get();
+		
+		$data = [
+			'file_hasil' => $file_hasil,
+			'role' => $role
+		];
+		return view("kalibrasi.lampiran", $data);
+	}
 }

@@ -1224,6 +1224,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 												if(count($analis_cek) == count($terima_cek)){
 										?>	
 													<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
 														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
 													</div>		
 										<?php	
@@ -1236,16 +1237,14 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										<?php
 												}
 											}else{
-												if(count($parameter_cek) == count($analis_cek)){
 										?>
 													<div class="box-footer" style="height:30px; float:right;">
 														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+														<?php if(count($parameter_cek) == count($analis_cek)){ ?>
+															<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+														<?php } ?>
 													</div>
-										<?php 
-												}
-											} 
-										?>
+										<?php } ?>
 										@else
 										<div class="box-footer" style="height:30px; float:right;">
 											<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject

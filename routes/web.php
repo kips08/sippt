@@ -1025,6 +1025,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	
 	Route::post('/grk/upd-status', 'GrkController@upd_status');
 	Route::get('grk/view/{id}', 'GrkController@view');
+
+	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

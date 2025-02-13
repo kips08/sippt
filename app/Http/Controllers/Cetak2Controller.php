@@ -431,6 +431,12 @@ class Cetak2Controller extends Controller
 			}
 		}
 
+		$tampung_temp = explode("&",$temp);
+		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
+		$kop = 'kop/'.$temp_kop->kop;
+		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
+		$footer = 'footer/'.$temp_footer->footer;
+
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
 		foreach ($pdf_files as $pdf_file) {
@@ -439,6 +445,18 @@ class Cetak2Controller extends Controller
 				$templateId = $fpdi->importPage($pageNo);
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
+				
+				// Tambahkan header jika file ada
+                $headerImagePath = public_path($kop); // Ganti dengan path header Anda
+                if (file_exists($headerImagePath)) {
+                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                }
+
+                // Tambahkan footer jika file ada
+                $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
+                if (file_exists($footerImagePath)) {
+                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                }
 			}
 		}
 
@@ -483,6 +501,12 @@ class Cetak2Controller extends Controller
 				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
 			}
 		}
+		
+		$tampung_temp = explode("&",$temp);
+		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
+		$kop = 'kop/'.$temp_kop->kop;
+		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
+		$footer = 'footer/'.$temp_footer->footer;
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
@@ -492,6 +516,18 @@ class Cetak2Controller extends Controller
 				$templateId = $fpdi->importPage($pageNo);
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
+				
+				// Tambahkan header jika file ada
+                $headerImagePath = public_path($kop); // Ganti dengan path header Anda
+                if (file_exists($headerImagePath)) {
+                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                }
+
+                // Tambahkan footer jika file ada
+                $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
+                if (file_exists($footerImagePath)) {
+                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                }
 			}
 		}
 

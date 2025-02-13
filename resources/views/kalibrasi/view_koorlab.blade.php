@@ -610,185 +610,190 @@ echo '</tr>';
 												    <div class="row">
                                                     <div class="col-lg-12">
 													@elseif($oto->huji == 1)
-													<p class="card-text">
+														<p class="card-text">
+															<div class="table-responsive">
+																<table id="example88" class="table table-bordered table-striped">
+																<thead>
+																<tr>
+																<th style="text-align:left; width:15%">Kode Alat</th>
+																<th style="text-align:left; width:10%">No.Kalibrasi</th>
+																<th style="text-align:left; width:15%">Nama Alat</th>
+																<th style="text-align:left; width:15%">Parameter</th>						
+																<th style="text-align:left; width:10%">Resolusi</th>
+																
+																<th style="text-align:left; width:15%">Lampiran Laporan</th>
+																<th style="text-align:left; width:10%">Action</th>
+																</tr>
+																	</thead>
+																	<tbody>
+																		<?php
+																		$i = 1;
+																		if (!empty($pic_ppc)) {
+																			foreach ($pic_ppc as $h) {				
+																				$idsampee = $h->id_sample;
+																				$idparam = $h->id_parameter_uji;
+																				$stu = DB::table('tbl_uji_sample')
+																				->where('id_sample',$idsampee)->first();
+																				$pra = DB::table('tbl_uji_parameter')
+																				->where('id',$idparam)->first();
+																				$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
+																				$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
+																				$info = $h->id_tr .'Þ'. $kodesamp;
+																				// $param2 = explode('->', $h->kriteria_uji);
+
+																				if($pengajuan->tarif_baru == 'tidak'){
+																					$param2 = explode('->', $h->kriteria_uji);
+																				}else{
+											
+																					$param2 = explode('|', $h->kriteria_uji);
+																				}
+
+																				$jml = count($param2);
+																				if($jml == 3){
+																					$param = $param2[2];
+																				}elseif($jml == 2)
+																				{
+																					$param = $param2[1];	
+																				}
+																				else{
+																					$param = $param2[3];
+																				}
+																				
+																				$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;
+																				if ($h->tipe == 1) {
+																					$st = "Insitu";
+																				} else {
+																					$st = "Laboratorium";
+																				}
+
+																				echo '<tr>';
+																				echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 50px;">' . $stu->kl_nomor. '</div></td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->ket_sample. '</div></td>';
+																				echo '<td style="vertical-align: middle;">' . $param . '</td>';
+																				echo '<td style="vertical-align: middle;">' . $stu->kl_resolusi . '</td>';
+																				
+																				echo '<td style="vertical-align: middle;">
+																					<button type="button" id="'.$h->id_tr.'" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button>
+																					<button type="button" id="'.$info.'" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button>
+																					</td>';									
+																				echo '<td style="vertical-align: middle;">';
+																				echo '<input type="hidden" id="ya_id" value="">';
+
+																				if ($h->st == 1) {
+																					echo '
+																					<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
+																					<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
+																														
+																				} else {
+																					if ($h->st == 2 || $h->st == 4) {
+																						$stat = "Approve";
+																						echo $stat;
+																						if($oto->hasiluji_app == 1){
+																							echo '
+																							<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>';
+																						}
+																					} else if ($h->st == 3 || $h->st == 5) {
+																						$stat = "Reject";
+																						echo $stat;
+																						if($oto->hasiluji_app == 1){
+																							echo '<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>';
+																						}
+																					} else {
+																						$stat = "Menunggu Analis";
+																						echo $stat;
+																					}
+																			
+																				}
+																				echo '</tr>';
+																			}
+																		}
+
+																		?>
+																	</tbody>
+																</table>
+															</div>
+														</p>
+													@else
+														<p class="card-text">
 														<div class="table-responsive">
 															<table id="example88" class="table table-bordered table-striped">
-															<thead>
-															<tr>
-															<th style="text-align:left; width:15%">Kode Alat</th>
-															<th style="text-align:left; width:10%">No.Kalibrasi</th>
-															<th style="text-align:left; width:15%">Nama Alat</th>
-															<th style="text-align:left; width:15%">Parameter</th>						
-															<th style="text-align:left; width:10%">Resolusi</th>
-															
-															<th style="text-align:left; width:15%">Lampiran Laporan</th>
-															<th style="text-align:left; width:10%">Action</th>
-															</tr>
-																</thead>
-																<tbody>
-													<?php
-												    $i = 1;
-													if (!empty($pic_ppc)) {
-													foreach ($pic_ppc as $h) {				
-														$idsampee = $h->id_sample;
-													$idparam = $h->id_parameter_uji;
-													$stu = DB::table('tbl_uji_sample')
-													->where('id_sample',$idsampee)->first();
-													$pra = DB::table('tbl_uji_parameter')
-													->where('id',$idparam)->first();
-													$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
-													$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
-													$info = $h->id_tr .'Þ'. $kodesamp;
-													// $param2 = explode('->', $h->kriteria_uji);
-													if($pengajuan->tarif_baru == 'tidak'){
-														$param2 = explode('->', $h->kriteria_uji);
-													}else{
-				  
-														$param2 = explode('|', $h->kriteria_uji);
-													}
-													$jml = count($param2);
-													if($jml == 3){
-													$param = $param2[2];
-													}elseif($jml == 2)
-													{
-													$param = $param2[1];	
-													}
-													else{
-													$param = $param2[3];
-													}
-													$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;
-													if (
-													$h->tipe == 1
-													) {
-													$st = "Insitu";
-												    } else {
-													$st = "Laboratorium";
-													}
-													echo '<tr>';
-													echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 50px;">' . $stu->kl_nomor. '</div></td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->ket_sample. '</div></td>';
-													echo '<td style="vertical-align: middle;">' . $param . '</td>';
-													echo '<td style="vertical-align: middle;">' . $stu->kl_resolusi . '</td>';
-													
-													echo '<td style="vertical-align: middle;">
-														<button type="button" id="'.$h->id_tr.'" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button>
-														<button type="button" id="'.$info.'" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button>
-														</td>';									
-													echo '<td style="vertical-align: middle;">';
-													echo '<input type="hidden" id="ya_id" value="">';
-
-											if ($h->st == 1) {
-												echo '
-												<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
-												<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
-																					
-											} else {
-												if ($h->st == 2 || $h->st == 4) {
-													$stat = "Approve";
-													echo $stat;
-													if($oto->hasiluji_app == 1){
-														echo '
-														<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>';
-														}
-												} else if ($h->st == 3 || $h->st == 5) {
-													$stat = "Reject";
-													echo $stat;
-													if($oto->hasiluji_app == 1){
-														echo '<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>';
-													}
-												} else {
-													$stat = "Menunggu Analis";
-													echo $stat;
-												}
-											
-											}
-											echo '</tr>';
-											}
-											}
-
-
-																	?>
-																</tbody>
-															</table>
-														</div>
-													</p>
-													@else
-	<p class="card-text">
-	<div class="table-responsive">
-	<table id="example88" class="table table-bordered table-striped">
-	<thead>
+																<thead>
 																	<tr>
-															<th style="text-align:center; width:4%">No.</th>
-															<th style="text-align:left; width:15%">Kode Alat</th>		
-															<th style="text-align:left; width:15%">No.Kalibrasi</th>
-															<th style="text-align:left; width:15%">Metode</th>
-															<th style="text-align:left; width:15%">Titik</th>
-															<th style="text-align:left; width:15%">Nama Alat</th>
-															<th style="text-align:left; width:15%">Parameter</th>
-															<th style="text-align:left; width:15%">Acuan</th>
-															<th style="text-align:left; width:15%">Lampiran Laporan</th>
-																																		                   <th style="text-align:center; width:15%">Status</th>
+																		<th style="text-align:center; width:4%">No.</th>
+																		<th style="text-align:left; width:15%">Kode Alat</th>		
+																		<th style="text-align:left; width:15%">No.Kalibrasi</th>
+																		<th style="text-align:left; width:15%">Metode</th>
+																		<th style="text-align:left; width:15%">Titik</th>
+																		<th style="text-align:left; width:15%">Nama Alat</th>
+																		<th style="text-align:left; width:15%">Parameter</th>
+																		<th style="text-align:left; width:15%">Acuan</th>
+																		<th style="text-align:left; width:15%">Lampiran Laporan</th>
+																		<th style="text-align:center; width:15%">Status</th>
 																	</tr>
 																</thead>
 																<tbody>
-													<?php
-													$i = 1;
-													if (!empty($pic_ppc)) {
-													foreach ($pic_ppc as $h) {
-													$idsampee = $h->id_sample;
-													$idparam = $h->id_parameter_uji;
-													$stu = DB::table('tbl_uji_sample')->where('id_sample',$idsampee)->first();
-													$pra = DB::table('tbl_uji_parameter')
-													->where('id',$idparam)->first();
-													$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
-													$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
-													//$info2 = $h->id_param;
-													$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->
-													$info2 = $h->id;
-													$info = $h->id_tr .'Þ'. $kodesamp;
-													if ($h->st == 2 || $h->st == 4) {
-													$stat = "Approve";
-													} else if ($h->st == 3 || $h->st == 5) {
-													$stat = "Reject";
-													} else {
-													$stat = "Sedang Proses";
-													}
-													// $param2 = explode('->', $h->kriteria_uji);
-													if($pengajuan->tarif_baru == 'tidak'){
-														$param2 = explode('->', $h->kriteria_uji);
-													}else{
-								
-														$param2 = explode('|', $h->kriteria_uji);
-													}
-													$jml = count($param2);
-													if($jml == 3){
-													$param = $param2[2];
-													}elseif($jml == 2)
-													{
-													$param = $param2[0].'->'.$param2[1];	
-													}
-													else{
-													$param = $param2[2].''.$param2[3];
-													}
-																echo '<tr>';
-													echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';							
-																			
-										            echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_nomor . '</div></td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_name_metode . '</div></td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_titik . '</div></td>';
-													echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->ket_sample. '</div></td>';									
-													echo '<td style="vertical-align: middle;">' . $param . '</td>';
-													echo '<td style="vertical-align: middle;">' . $h->kl_acuan . '</td>';	
-													echo '<td style="vertical-align: middle;">
-													<button type="button" id="{{$h->id_tr}}" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button>
-													<button type="button" id="{{$info}}" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button>
-														</td>';										
-													echo '<td style="vertical-align: right;">' . $stat . '</td>';
-													echo '</tr>';
+																	<?php
+																		$i = 1;
+																		if (!empty($pic_ppc)) {
+																			foreach ($pic_ppc as $h) {
+																				$idsampee = $h->id_sample;
+																				$idparam = $h->id_parameter_uji;
+																				$stu = DB::table('tbl_uji_sample')->where('id_sample',$idsampee)->first();
+																				$pra = DB::table('tbl_uji_parameter')
+																				->where('id',$idparam)->first();
+																				$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
+																				$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
+																				//$info2 = $h->id_param;
+																				$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->
+																				$info2 = $h->id;
+																				$info = $h->id_tr .'Þ'. $kodesamp;
+
+																				if ($h->st == 2 || $h->st == 4) {
+																					$stat = "Approve";
+																				} else if ($h->st == 3 || $h->st == 5) {
+																					$stat = "Reject";
+																				} else {
+																					$stat = "Sedang Proses";
+																				}
+
+																				// $param2 = explode('->', $h->kriteria_uji);
+																				if($pengajuan->tarif_baru == 'tidak'){
+																					$param2 = explode('->', $h->kriteria_uji);
+																				}else{
+															
+																					$param2 = explode('|', $h->kriteria_uji);
+																				}
+
+																				$jml = count($param2);
+																				if($jml == 3){
+																					$param = $param2[2];
+																				}elseif($jml == 2)
+																				{
+																					$param = $param2[0].'->'.$param2[1];	
+																				}
+																				else{
+																					$param = $param2[2].''.$param2[3];
+																				}
+
+																				echo '<tr>';
+																				echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';							
+																										
+																				echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_nomor . '</div></td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_name_metode . '</div></td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->kl_titik . '</div></td>';
+																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->ket_sample. '</div></td>';									
+																				echo '<td style="vertical-align: middle;">' . $param . '</td>';
+																				echo '<td style="vertical-align: middle;">' . $h->kl_acuan . '</td>';	
+																				echo '<td style="vertical-align: middle;">
+																				<button type="button" id="'.$h->id_tr.'" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button>
+																				<button type="button" id="'.$info.'" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button>
+																					</td>';										
+																				echo '<td style="vertical-align: right;">' . $stat . '</td>';
+																				echo '</tr>';
+																			}
 																		}
-																	}
 
 
 																	?>
@@ -989,47 +994,7 @@ echo '</tr>';
 							<th style="text-align:center; width:30%">Action </th>                       
 					</tr>
 					</thead>
-					<tbody>	
-				  <?php	
-				   $i =1;
-                    foreach($file_hasil as $n){	
-										
-						if($pengajuan->tarif_baru == 'tidak'){
-							$param2 = explode('->', $n->kriteria_uji);
-						}else{
-	
-							$param2 = explode('|', $n->kriteria_uji);
-						}
-						$jml = count($param2);
-
-						if($jml == 4){
-							$param = $param2[2].'->'.$param2[3];
-						}elseif($jml == 3){
-							$param = $param2[1].'->'.$param2[2];
-						}elseif($jml == 2)
-						{
-							$param = $param2[0].'->'.$param2[1];	
-						}else{
-							$param = $param2[3].'->'.$param2[4];
-						}				
-					echo '<tr>
-                            <td>'.$i++.'</td>
-                            <td>'.$param.'</td>
-                            <td>'.$n->file_name.'</td>
-							<td>';		
-							$info1 = $n->id; 					
-							$download = '';
-							$file = URL('UJI/'.$n->file_name.'');
-							echo $link = '<a href="'.$file.'" target="_blank" >									
-							<button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-md-3" aria-hidden="true"></i></i></button>
-                             </a>' ;							 
-							echo '							
-							<button type="button" id="' . $info1 . '" class="btn btn-danger pull-left btn_delete_attach"><i class="fa fa-trash fa-md-3" aria-hidden="true"></i></i></button>
-                            ' ;						 
-							 
-					echo '</td></tr>';
-				      }
-                    ?> 
+					<tbody id="lampiran">	
                     </tbody>
 	
 	</table>
@@ -1846,15 +1811,26 @@ echo '</tr>';
 		});
 		
 	$('.viewlamp').click(function(){
-	var val = $(this).get(0).id;
-	//alert(val);
-	$('#id_prm4').val(val);
-	$('#modal_vlamp').modal({
-		backdrop: 'static',
-		keyboard: false
-	});
-	$("#modal_vlamp").modal('show');
+		var id = $(this).get(0).id;
+		//alert(val);
+		$.ajax({
+			data : {id : id, _token : "{{ csrf_token() }}"},
+			url : "{{ URL('analis/getLamp') }}",
+			type : "POST",
+			success : function(response){
+				$('#lampiran').html(response);
+			},
+			error : function(XMLHttpRequest){
+				console.log(XMLHttpRequest);
+			}
 		});
+		$('#id_prm4').val(id);
+		$('#modal_vlamp').modal({
+			backdrop: 'static',
+			keyboard: false
+		});
+		$("#modal_vlamp").modal('show');
+	});
 	
 	$(".btn_delete_param").click(function(){
     var id = $(this).attr('id');

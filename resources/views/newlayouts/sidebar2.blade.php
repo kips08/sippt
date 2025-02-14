@@ -492,7 +492,7 @@
                                 <div
                                     class="hideable submenu collapse {{ Request::is('grk*') ? 'show' : '' }} {{ Request::is('Produk*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }} {{ Request::is('Sni*') ? 'show' : '' }}">
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('Sni*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/verifikasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/verifikasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Verifikasi</span>
@@ -502,7 +502,7 @@
                                         </li>
                                     </ul>
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/validasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/validasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Validasi</span>

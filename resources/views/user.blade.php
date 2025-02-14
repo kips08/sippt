@@ -32,7 +32,7 @@
 </div>
 
 
-<div class="modal fade" role="dialog" id="frm_user">
+<div class="modal fade" role="dialog" id="frm_user" style="overflow:hidden;">
           <div class="modal-dialog" style="width:600px">
             <div class="modal-content">
               <div class="modal-header">
@@ -500,6 +500,8 @@ $('.add_user').click(function(){
 	});
     $("#nik").val("");
     $("#email").val("");
+    $("#no_hp").val("");
+    $("#level").val("").change();
     $("#title_frm").text("Add User");
 
     $("#input_nik").hide();

@@ -55,7 +55,7 @@
           <!-- /.modal-dialog -->
 </div>
 
-<div class="modal fade" id="frm_user">
+<div class="modal fade" id="frm_user" role="dialog" style="overflow:hidden;">
 		<div class="modal-dialog modal-xl">
 			<div class="modal-content">
               <div class="modal-header">

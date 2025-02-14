@@ -202,10 +202,10 @@
                     <table width="100%;" cellpadding="0" cellspacing="0" style="margin-top: 0px;" >
                         <tr>	
 							<td>
-								<table style="margin-top: -50px;width:500px; border: 1px solid black" cellpadding="0" border="1" cellspacing="0">			
-									<td width="10%" border="1" class="info-text info-text-left ">Kepada<br><span class="text-en">To</span></td>
-									<td width="2%" border="1"  class="info-text info-text-left">:</td>
-									<td class="info-text info-text-left" border="1" >{{$company_pengusul}}<br>{{$alamat_company_pengusul}}</td>
+								<table style="margin-top: -50px;width:500px; border: 1px solid black" cellpadding="0" cellspacing="0">			
+									<td width="10%" class="info-text info-text-left ">Kepada<br><span class="text-en">To</span></td>
+									<td width="2%"  class="info-text info-text-left">:</td>
+									<td class="info-text info-text-left" >{{$company_pengusul}}<br>{{$alamat_company_pengusul}}</td>
 								</table>
 							</td>
                             <td width="0%" class="info-text info-text-left"></td>			
@@ -320,7 +320,7 @@
 					</table>
 				</div>
                 
-				<div style="position: fixed;bottom: 0px;">
+				<div style="position: fixed;bottom: 0px;width: 100%;">
 					<div style="position: relative;width: 100%;">
 						<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 						<br>
@@ -563,7 +563,7 @@
 										</td>
 									</tr>   
 								</table>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -573,7 +573,7 @@
 									</div>
 								</div>
 						<?php }else{ ?>
-							<div style="position: fixed;bottom: 0px;">
+							<div style="position: fixed;bottom: 0px;width: 100%;">
 								<div style="position: relative;width: 100%;">
 									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 									<br>
@@ -818,7 +818,7 @@
 											</td>
 										</tr>   
 									</table>
-									<div style="position: fixed;bottom: 0px;">
+									<div style="position: fixed;bottom: 0px;width: 100%;">
 										<div style="position: relative;width: 100%;">
 											<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 											<br>
@@ -828,7 +828,7 @@
 										</div>
 									</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1076,7 +1076,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1086,7 +1086,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1334,7 +1334,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1344,7 +1344,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1593,7 +1593,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1603,7 +1603,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -1851,7 +1851,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -1861,7 +1861,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2110,7 +2110,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2120,7 +2120,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2368,7 +2368,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2378,7 +2378,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2627,7 +2627,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2637,7 +2637,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -2885,7 +2885,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -2895,7 +2895,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3144,7 +3144,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3154,7 +3154,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3402,7 +3402,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3412,7 +3412,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3661,7 +3661,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3671,7 +3671,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>
@@ -3919,7 +3919,7 @@
 												</td>
 											</tr>   
 										</table>
-										<div style="position: fixed;bottom: 0px;">
+										<div style="position: fixed;bottom: 0px;width: 100%;">
 											<div style="position: relative;width: 100%;">
 												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 												<br>
@@ -3929,7 +3929,7 @@
 											</div>
 										</div>
 							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;">
+								<div style="position: fixed;bottom: 0px;width: 100%;">
 									<div style="position: relative;width: 100%;">
 										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
 										<br>

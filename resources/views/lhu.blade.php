@@ -142,59 +142,75 @@
 	}
     $(".btn_delete_param").click(function(){
 			var id = $(this).attr('id');
-		    //alert(id);
-			//var url = "{{ url('DataPengajuan/resetlhu') }}";
-			var url = "{{ url('DataPengajuan/resetlhu') }}";
-			$.ajax({
-				data : {id_sample : id, _token : "{{ csrf_token() }}"},
-				url : url,
-				type : "POST",
-				success : function(response){
-					window.location.reload();
-				}
-			});
+			if(confirm("Apakah anda yakin akan mereset print LHU?")){
+				//alert(id);
+				//var url = "{{ url('DataPengajuan/resetlhu') }}";
+				var url = "{{ url('DataPengajuan/resetlhu') }}";
+				$.ajax({
+					data : {id_sample : id, _token : "{{ csrf_token() }}"},
+					url : url,
+					type : "POST",
+					success : function(response){
+						window.location.reload();
+					}
+				});
+			}else{
+				return false;
+			}
 	});
     $(".btn_delete_param_elektronik").click(function(){
-			var id = $(this).attr('id');
-		    //alert(id);
-			//var url = "{{ url('DataPengajuan/resetlhu') }}";
-			var url = "{{ url('DataPengajuan/resetlhuelektronik') }}";
-			$.ajax({
-				data : {id_sample : id, _token : "{{ csrf_token() }}"},
-				url : url,
-				type : "POST",
-				success : function(response){
-					window.location.reload();
-				}
-			});
+			var id = $(this).attr('id');			
+			if(confirm("Apakah anda yakin akan mereset print LHU?")){
+				//alert(id);
+				//var url = "{{ url('DataPengajuan/resetlhu') }}";
+				var url = "{{ url('DataPengajuan/resetlhuelektronik') }}";
+				$.ajax({
+					data : {id_sample : id, _token : "{{ csrf_token() }}"},
+					url : url,
+					type : "POST",
+					success : function(response){
+						window.location.reload();
+					}
+				});
+			}else{
+				return false;
+			}
 	});
     $(".btn_delete_param_adendum").click(function(){
 			var id = $(this).attr('id');
-		    //alert(id);
-			//var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
-			var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
-			$.ajax({
-				data : {id_sample : id, _token : "{{ csrf_token() }}"},
-				url : url,
-				type : "POST",
-				success : function(response){
-					window.location.reload();
-				}
-			});
+			if(confirm("Apakah anda yakin akan mereset print LHU?")){
+				//alert(id);
+				//var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
+				var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
+				$.ajax({
+					data : {id_sample : id, _token : "{{ csrf_token() }}"},
+					url : url,
+					type : "POST",
+					success : function(response){
+						window.location.reload();
+					}
+				});
+			}else{
+				return false;
+			}
 	});
     $(".btn_delete_param_adendum_elektronik").click(function(){
 			var id = $(this).attr('id');
-		    //alert(id);
-			//var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
-			var url = "{{ url('DataPengajuan/resetlhuadendumelektronik') }}";
-			$.ajax({
-				data : {id_sample : id, _token : "{{ csrf_token() }}"},
-				url : url,
-				type : "POST",
-				success : function(response){
-					window.location.reload();
-				}
-			});
+			if(confirm("Apakah anda yakin akan mereset print LHU?")){
+				//alert(id);
+				//var url = "{{ url('DataPengajuan/resetlhuadendum') }}";
+				var url = "{{ url('DataPengajuan/resetlhuadendumelektronik') }}";
+				$.ajax({
+					data : {id_sample : id, _token : "{{ csrf_token() }}"},
+					url : url,
+					type : "POST",
+					success : function(response){
+						window.location.reload();
+					}
+				});
+			}else{
+				return false;
+			}
 	});
 </script>
 

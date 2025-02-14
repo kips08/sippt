@@ -521,6 +521,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
             <div class="card">
              <div class="card-body">
 
+<div class="table-responsive">
 <table  class="table table-bordered table-reponsive table-putih-parent">
 	<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
 
@@ -536,7 +537,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		<tr>
 
 			<td>
-			<table class="table table-responsive table-putih">
+			<table class="table  table-putih">
 			<tr style="vertical-align:middle;">
 			<td width="25%" align="right" class="form-control-label"><label>Nomor Order</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
@@ -554,13 +555,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
                 </td>
             </tr>
 
-            {{-- di disable agar jarak tidak terlalu renggang --}}
-			{{-- </table>
-			</td>
-		</tr>
-		<tr>
-			<td>
-			<table class="table table-responsive"> --}}
+            
 
 			<tr style="vertical-align:middle; display: none;">
 			<td width="25%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
@@ -623,14 +618,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			</tr>
             @endif
 
-            {{-- di disable agar jarak tidak rengang --}}
-			{{-- </table>
-			</td>
-		</tr>
-		<tr>
-
-			<td>
-			<table class="table table-responsive"> --}}
+            
 
 			<tr style="vertical-align:middle;">
 			<td width="25%" align="right" class="form-control-label"><label>Tanggal Order</label> </td>
@@ -744,13 +732,12 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
-									<div class="table-responsive">
 										<table class="table table-responsive table-bordered">
 											<tr>
 												<th style="text-align:left; width:10%">Kode Sample</th>
 												<th style="text-align:left; width:10%">Parameter Uji</th>
-												<th style="text-align:left; min-width:130px">Keterangan</th>
-												<th style="text-align:left; min-width:130px">Hasil Uji</th>
+												<th style="text-align:left; width:10%">Keterangan</th>
+												<th style="text-align:left; width:15%">Hasil Uji</th>
 												<th style="text-align:left; width:15%">Satuan</th>
 												<th style="text-align:left; width:10%">Persyaratan/Baku Mutu</th>
 												<th style="text-align:left; width:10%">Metode Uji</th>
@@ -845,7 +832,6 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 
 											@endforeach
 										</table>
-									</div>
 								</div>
 							</div>
 						</div>
@@ -875,7 +861,6 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			<div class="row">
 				<div class="col-md-12">
 					<div class="form-group">
-						<div class="table-responsive">
 							<table id="example88" class="table table-bordered table-striped">
 								<thead>
 									<tr>
@@ -886,6 +871,10 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										<th style="text-align:center; width:35%">Acuan</th>
 										<th style="text-align:center; width:20%">Keterangan Sample</th>
 										<th style="text-align:center; width:20%">Keterangan LHU</th>
+										<th style="text-align:center; width:20%">Keterangan Adendum</th>
+										<th style="text-align:center; width:20%">No Surat</th>
+										<th style="text-align:center; width:20%">File BA</th>
+										<th style="text-align:center; width:20%">Tanggal Addendum</th>
 										<!-- <th style="text-align:center; width:20%">Aksi</th> -->
 									</tr>
 								</thead>
@@ -909,27 +898,28 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 											}else{
 												$lot = '';
 											}
+
+											if($h->file_ba_adendum){
+												$download = '';
+												$download = URL('LHU/'.$h->file_ba_adendum);
+												$link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$h->file_ba_adendum.' </a>' ;
+												$file_ba_adendum_sample = $link;									
+											}
 									?>
 										
 										<tr>
 											<td align="center" style="vertical-align: middle;"> <?= $i++ ?></td>
-											<td style="vertical-align: middle;"> <?= $h->kode_lhu ?> -R</td>
+											<td style="vertical-align: middle;"> <?= $h->kode_lhu ?></td>
 											<td style="vertical-align: middle;"> <?= $h->nama_bahan ?></td>
 											<td style="vertical-align: middle;"> <?= $h->ket_sample ?> <br><?php echo $lat.$lot; ?></td>
 											<td style="vertical-align: middle;"> <?= $h->acuan ?></td>
 											
 											<td style="vertical-align: middle;"> <?= $h->keterangan ?></td>
 											<td style="vertical-align: middle;"> <?= $h->ket_standart ?></td>
-											<!-- <td style="vertical-align: middle;">															
-												@if($pengajuan->adendum == 2)
-													<button type='button' id="<?php echo $info; ?>" class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button>
-													<form action="{{url('adendum-lhu/sample/delete/'.$h->id_sample_adendum)}}" method="POST">
-														@csrf
-														<button type="submit" class="btn btn-danger pull-left" onClick="return confirm('Are you sure?')"><i class="fa fa-trash"></i> </button>
-													</form>
-												@endif
-												
-											</td> -->
+											<td style="vertical-align: middle;"> <?= $h->keterangan_adendum ?></td>
+											<td style="vertical-align: middle;"> <?= $h->no_surat_adendum ?></td>
+											<td style="vertical-align: middle;"> <?= $file_ba_adendum_sample ?></td>
+											<td style="vertical-align: middle;"> <?= $h->tgl_adendum ?></td>
 										</tr>
 									<?php													
 											}
@@ -937,7 +927,6 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 									?>
 								</tbody>
 							</table>
-						</div>
 					</div>
 				</div>
 			</div>
@@ -956,12 +945,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			<button class="btn btn-success" id="unduh_order_excel" style="margin-left : 10px ;display : none;"><i class="fa fa-download"></i> Unduh Order</button>
 			<form action="/pengajuan/unduhOrderExcel" method="POST" style="display : none;">
             {{ csrf_field() }}
-            <input name="id_pengajuan" value="{{@$id_pengajuan}}" />
+            <input name="id_pengajuan" value="{{$id_pengajuan}}" />
             <input class="btn btn-primary btn-xs" type="submit" id="tbn_unduh_order">
     </form>
 		</td>
 		</tr>
 	</table>
+	</div>
 </div>
 
 
@@ -1009,13 +999,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								}
 								if($ph->status == 2){
 									echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-									$status_name = "Rejected by ".$ph->name;
+									$status_name = "Rejected by ".$ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : '.$notes;
 								}
 								if($ph->status == 3){
 									echo '<li style="background:#d2d6de; font-size:12px;">';
-									$status_name = "Approved by ".$ph->name;
+									$status_name = "Approved by ".$ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : '.$notes;
 								}
@@ -1042,13 +1032,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								}
 								if($ph->status == 2){
 									echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-									$status_name = "Rejected by ".$ph->name;
+									$status_name = "Rejected by ".$ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : '.$notes;
 								}
 								if($ph->status == 3){
 									echo '<li style="background:#d2d6de; font-size:12px;">';
-									$status_name = "Approved by ".$ph->name;
+									$status_name = "Approved by ".$ph->name." - $ph->nama_level";
 									$notes = !empty($ph->notes) ? $ph->notes : '-';
 									$notes = '<br/>Note : '.$notes;
 								}
@@ -1250,7 +1240,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 				</div>
 				<div class="row">
 					<div class="col-md-12">
-						<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{@$id_pengajuan}}">
+						<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{$id_pengajuan}}">
 						<div class="form-group">
 							<label><br>Pilih Kode Sample</label><span class="label label-danger pull-right sample_uji_error"></span>
 							<select name="kodesample" id="kodesample" class="form-control">
@@ -1368,6 +1358,155 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 	</div>
 	<!-- /.modal-dialog -->
 </div>
+
+<div class="modal fade" role="dialog" id="confirm_printlhu_adendum">
+	<div class="modal-dialog" style="width:600px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Print LHU ADDENDUM</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">X</span></button>
+
+			</div>
+
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-12">
+						<label>Jenis Tampilan :</label><span class="label label-danger pull-right layanan_uji_error"></span><br>
+						<!-- <div class="radio-inline">
+							<label>
+								<input type="radio" name="opsiLayanan" id="opsi1" value="1" checked="checked">
+								Asli
+							</label>
+						</div> -->
+						<div class="radio-inline">
+							<label>
+								<input type="radio" name="opsiLayanan_adendum" id="opsi2" value="2">
+								Salinan<br>
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{$id_pengajuan}}">
+						<div class="form-group">
+							<label><br>Pilih Kode Sample</label><span class="label label-danger pull-right sample_uji_error"></span>
+							<select name="kodesample" id="kodesample_adendum" class="form-control">
+								@if(!empty($sample_adendum))
+								@foreach($sample_adendum as $l2)
+								<option id="{{$l2->id_sample}}" value="{{$l2->id_sample}}">{{$l2->kode_sample}} | {{$l2->ket_sample}}</option>
+								@endforeach
+								@endif
+							</select>
+						</div>
+						<div class="form-group">
+							<label><br>Pilih Template</label><span class="label label-danger pull-right sample_uji_error"></span>
+							<select name="template" id="template_adendum" class="form-control">								
+							<option id="t1" value="t1">Elektronik</option>
+							<option id="t2" value="t2">Cap Basah</option>
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih KOP</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="kop" id="kop_adendum" class="form-control">
+								@if(!empty($kop))
+								@foreach($kop as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih Judul</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="judul" id="judul_adendum" class="form-control">
+								<option value="0">Kosong</option>
+								@if(!empty($judul))
+								@foreach($judul as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih Footer</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="footer" id="footer_adendum" class="form-control">
+								@if(!empty($footer))
+								@foreach($footer as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih Footnote</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="footnote" id="footnote_adendum" class="form-control">
+								@if(!empty($footnote))
+								@foreach($footnote as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih Tembusan</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="tembusan" id="tembusan_adendum" class="form-control">
+								@if(!empty($tembusan))
+								@foreach($tembusan as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih Watermark</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="watermark" id="watermark_adendum" class="form-control">
+								<option value="0">Kosong</option>
+								@if(!empty($watermark))
+								@foreach($watermark as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih TTD Kiri</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="ttd_kiri" id="ttd_kiri_adendum" class="form-control">
+								<option value="0">Kosong</option>
+								@if(!empty($ttd))
+								@foreach($ttd as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+						<div class="form-group">
+		                  <label><br>Pilih TTD Kanan</label><span class="label label-danger pull-right sample_uji_error"></span>
+		                  <select name="ttd_kanan" id="ttd_kanan_adendum" class="form-control">
+								@if(!empty($ttd))
+								@foreach($ttd as $data)
+								<option value="{{$data->id}}">{{$data->nama}}</option>
+								@endforeach
+								@endif
+							</select>
+		                </div>
+
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+						<button type="button" class="btn btn-warning printlhu3_adendum">Proses Print</button>
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <script>
@@ -1464,27 +1603,27 @@ $('#print').click(function(){
 		$('#printlhu').click(function(e){
 			e.preventDefault();
 			//alert('dev');
-			$('#confirm_printlhu').modal({
+			$('#confirm_printlhu_adendum').modal({
 				backdrop: 'static',
 				keyboard: false
 			});
-			$('#confirm_printlhu').modal('show');
+			$('#confirm_printlhu_adendum').modal('show');
 
-			$('.printlhu3').click(function(){
-				var opsi 			= $('input[name="opsiLayanan"]:checked').val();
-				var kodesample		= $('#kodesample').val();
-				var template		= $('#template').val();
-				var id_pengajuan 	= "{{@$id_pengajuan}}";
-				var kop				= $('#kop').val();
-				var footer 			= $('#footer').val();
-				var footnote 		= $('#footnote').val();
-				var ttd_kiri 		= $('#ttd_kiri').val();
-				var ttd_kanan 		= $('#ttd_kanan').val();
-				var watermark 		= $('#watermark').val();
-				var judul 			= $('#judul').val();
-				var tembusan 			= $('#tembusan').val();
+			$('.printlhu3_adendum').click(function(){
+				var opsi 			= $('input[name="opsiLayanan_adendum"]:checked').val();
+				var kodesample		= $('#kodesample_adendum').val();
+				var template		= $('#template_adendum').val();
+				var id_pengajuan 	= "{{$id_pengajuan}}";
+				var kop				= $('#kop_adendum').val();
+				var footer 			= $('#footer_adendum').val();
+				var footnote 		= $('#footnote_adendum').val();
+				var ttd_kiri 		= $('#ttd_kiri_adendum').val();
+				var ttd_kanan 		= $('#ttd_kanan_adendum').val();
+				var watermark 		= $('#watermark_adendum').val();
+				var judul 			= $('#judul_adendum').val();
+				var tembusan 			= $('#tembusan_adendum').val();
 				
-				var id_pengajuan 	= "{{@$id_pengajuan}}";
+				var id_pengajuan 	= "{{$id_pengajuan}}";
 				
 				//alert('dee');
 				
@@ -1492,12 +1631,12 @@ $('#print').click(function(){
 					if(template == 't1'){
 					var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
 					window.open(url, '_blank');
-					$('#confirm_printlhu').modal('hide');
+					$('#confirm_printlhu_adendum').modal('hide');
 					}else
 					{
 					var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
 					window.open(url, '_blank');
-					$('#confirm_printlhu').modal('hide');	
+					$('#confirm_printlhu_adendum').modal('hide');	
 					}
 			   }
 			   else
@@ -1506,12 +1645,12 @@ $('#print').click(function(){
 					if(template == 't1'){
 					var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
 					window.open(url, '_blank');
-					$('#confirm_printlhu').modal('hide');
+					$('#confirm_printlhu_adendum').modal('hide');
 					}else
 					{
 					var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
 					window.open(url, '_blank');
-					$('#confirm_printlhu').modal('hide');	
+					$('#confirm_printlhu_adendum').modal('hide');	
 					}
 			   }
 

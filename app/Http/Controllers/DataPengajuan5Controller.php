@@ -244,12 +244,20 @@ class DataPengajuan5Controller extends Controller
 			->get();
 
 		$history = DB::table('tbl_history_pengajuan')
-			->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-			->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-			->leftJoin('tbl_level', 'tbl_level.id', '=', 'users.level')
-			->where('id_pengajuan', $id_pengajuan)
-			->orderBy('tbl_history_pengajuan.id')
-			->get();
+		->select('tbl_history_pengajuan.*','users.name')
+		->selectRaw("
+			CASE
+				WHEN tbl_history_pengajuan.role_id is null THEN 
+					(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+				ELSE
+					(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+			END as nama_level
+		")
+		->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+		// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+		->where('id_pengajuan', $id_pengajuan)
+		->orderBy('tbl_history_pengajuan.id')
+		->get();
 
 		$select = array(
 			'tbl_jadwalkomite.*', 'users.*', 'tbl_uji_parameter.kriteria_uji as kriteria_uji', 'tbl_uji_sample.*',
@@ -1241,7 +1249,8 @@ class DataPengajuan5Controller extends Controller
 			'status'		=> $status,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if ($status == 3) {
@@ -1888,9 +1897,10 @@ class DataPengajuan5Controller extends Controller
             $qrCodeFilename = 'qrcode/img-' . $id_uji . time() . '.png';
             $qrCodeStringText = URL::to('certificate?ref=' . md5($id_uji));
             // $qrCodeStringText = URL('tracking/' . base64_encode($id_uji));
-            $qrCodeBin = DNS2D::getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
+			$qrCodeBin = new DNS2D();
+            $qrCodeBin = $qrCodeBin->getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
             Storage::disk('local')->put($qrCodeFilename, base64_decode($qrCodeBin));
-            $templateQrCode = base_path() . '/storage/app/' . $qrCodeFilename;
+            $templateQrCode = base_path() . '/storage/app/private/' . $qrCodeFilename;
 
             $templateProcessor->setImageValue('qrcode', $templateQrCode);
 

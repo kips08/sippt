@@ -680,7 +680,9 @@ class DataPengajuanController extends Controller
 			'status'		=> $status,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
+
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if ($status == 3) {
@@ -848,9 +850,17 @@ class DataPengajuanController extends Controller
 				///dd($parameter_uji);
 
 				$history = DB::table('tbl_history_pengajuan')
-				->select('tbl_history_pengajuan.*','tbl_level.nama_level','users.name')
+				->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
 				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-				->leftJoin('tbl_level', 'tbl_level.id', '=', 'users.level')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
 				->where('id_pengajuan', $id_pengajuan)
 				->orderBy('tbl_history_pengajuan.id')
 				->get();
@@ -1491,12 +1501,20 @@ class DataPengajuanController extends Controller
 			->get();
 
 		$history = DB::table('tbl_history_pengajuan')
-			->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-			->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-			->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
-			->where('id_pengajuan', $id_pengajuan)
-			->orderBy('tbl_history_pengajuan.id')
-			->get();
+			->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
+				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+				->where('id_pengajuan', $id_pengajuan)
+				->orderBy('tbl_history_pengajuan.id')
+				->get();
 
 		$select = array('tbl_jadwalkomite.*', 'users.*', 'tbl_uji_parameter.kriteria_uji as kriteria_uji', 'tbl_uji_sample.*');
 		$pic_ppc = DB::table('tbl_jadwalkomite')->select($select)
@@ -2240,7 +2258,8 @@ class DataPengajuanController extends Controller
 			'status'		=> $nilai,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if($status == 3){
@@ -2548,20 +2567,20 @@ class DataPengajuanController extends Controller
 		$kesimpulan	 		= !empty($request->kesimpulan) ? $request->kesimpulan : '';
 		$lhu	 		    = !empty($request->lhu) ? $request->lhu : 0;
 
-		$keterangan_adendum = !empty($request->keterangan) ? $request->keterangan : '';
-		$no_surat_adendum = !empty($request->no_surat) ? $request->no_surat : '';
+		// $keterangan_adendum = !empty($request->keterangan) ? $request->keterangan : '';
+		// $no_surat_adendum = !empty($request->no_surat) ? $request->no_surat : '';
 
 		$filename='';
-		if($request->hasFile('file')){
-			$uploadedFile = $request->file('file');
-			// $destinationPath = 'public/LHU';
-            $destinationPath = 'LHU';
-			$nama_file = $uploadedFile->getClientOriginalName();
-			$ext = $uploadedFile->getClientOriginalExtension();
-			$filename = time().'adendum'.$id_pengajuan.'.'.$ext;
+		// if($request->hasFile('file')){
+		// 	$uploadedFile = $request->file('file');
+		// 	// $destinationPath = 'public/LHU';
+        //     $destinationPath = 'LHU';
+		// 	$nama_file = $uploadedFile->getClientOriginalName();
+		// 	$ext = $uploadedFile->getClientOriginalExtension();
+		// 	$filename = time().'adendum'.$id_pengajuan.'.'.$ext;
 		
-			$uploadedFile->move($destinationPath,$filename);
-		}
+		// 	$uploadedFile->move($destinationPath,$filename);
+		// }
 
 		$jml_approver		= !empty($request->jml_approver) ? $request->jml_approver : '';
 		$tgl 				= date('Y-m-d H:i:s');
@@ -2596,7 +2615,16 @@ class DataPengajuanController extends Controller
 		if($vendor !== null){
 			if($status == 2){
 				if($vendor->adendum == 0){
-					$dt_updt = array('adendum' => 1, 'adendum_penyelia' => $notes, 'adendum_approve' => $appr, 'no_surat_adendum' =>  $no_surat_adendum, 'keterangan_adendum' => $keterangan_adendum,'file_ba_adendum' => $filename, 'tgl_adendum' => $tgl);
+					$dt_updt = array(
+						'adendum' => 1, 
+						'adendum_penyelia' => $notes, 
+						'adendum_approve' => $appr, 
+						// 'no_surat_adendum' =>  $no_surat_adendum, 
+						// 'keterangan_adendum' => $keterangan_adendum,
+						// 'file_ba_adendum' => $filename, 
+						// 'tgl_adendum' => $tgl
+					);
+
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2605,7 +2633,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> 'adendum reject',
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				} else{
@@ -2618,13 +2647,23 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> $notes,
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				}
 			}else{
 				if($vendor->adendum == 0){
-					$dt_updt = array('adendum' => 1, 'adendum_penyelia' => $notes, 'adendum_approve' => $appr, 'no_surat_adendum' =>  $no_surat_adendum, 'keterangan_adendum' => $keterangan_adendum,'file_ba_adendum' => $filename, 'tgl_adendum' => $tgl);
+					$dt_updt = array(
+						'adendum' => 1, 
+						'adendum_penyelia' => $notes, 
+						'adendum_approve' => $appr, 
+						// 'no_surat_adendum' =>  $no_surat_adendum, 
+						// 'keterangan_adendum' => $keterangan_adendum,
+						// 'file_ba_adendum' => $filename, 
+						// 'tgl_adendum' => $tgl
+					);
+
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2633,7 +2672,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> 'adendum',
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				} else{
@@ -2646,7 +2686,8 @@ class DataPengajuanController extends Controller
 						'status'		=> $status,
 						'status_by'		=> Auth::user()->id,
 						'notes'			=> $notes,
-						'created_at'	=> $tgl
+						'created_at'	=> $tgl,
+						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 				}
@@ -3027,46 +3068,49 @@ class DataPengajuanController extends Controller
 
 		);
 		//dd($id_prm);
-		$tampung = '';
+
 		$update = DB::table('tbl_jadwaladendum')->where('id_jadwal',$id_prm);
 		if($update->first() == null){
 			$tampung = $update->insert($data);
 		}else{
 			$tampung = $update->update($data);
 		}
-		echo $tampung;
+		
+		return redirect()->back()->with('status', 'Data Berhasiladendum Berhasilsukses Diupdate');
+
 	}
 
 	public function HASILALLADENDUM(Request $request){
-		$id = !empty($request->id)? $request->id:0;
+		$id_sample 	= !empty($request->id)? $request->id:0;
 		$select = array('tbl_jadwalkomite.*', 'tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample','tbl_uji_parameter.id as id_parameter_uji');
 		$selected_param = DB::table('tbl_jadwalkomite')
 				->select($select)
 				->LeftJoin('tbl_uji_parameter', 'tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
-				->where('tbl_jadwalkomite.id_pengajuan', $id)
+				->where('tbl_uji_parameter.id_sample', $id_sample)
 				->get();
 		$tampung = '';
+	
 		foreach ($selected_param as $value) {
 			
-			$id_prm 	= $value->id_tr?? 0;
-			$catatan_analis 	= $value->catatan_analis?? 0;
-			$tipe 	= $value->tipe?? 0;
-			$hs	= $value->hasil_analisa?? 0;
-			$bakumutu	= $value->bakumutu?? 0;	
-			$standart	= $value->standart?? 0;
-			$satuan	= $value->satuan?? 0;		
-			$metode_uji	= $value->metode_uji?? 0;
-			$id_analis	= Auth::user()->id;
-			$id_pengajuan = $value->id_pengajuan?? 0;
-			$id_param = $value->id_param?? 0;
-			$id_user = $value->id_user?? 0;
-			$akreditasi = $value->akreditasi?? 0;
-			$subkon = $value->subkon?? 0;
+			$id_prm 	 	= $value->id_tr?? 0;
+			$catatan_analis = $value->catatan_analis?? 0;
+			$tipe 			= $value->tipe?? 0;
+			$hs				= $value->hasil_analisa?? 0;
+			$bakumutu		= $value->bakumutu?? 0;	
+			$standart		= $value->standart?? 0;
+			$satuan			= $value->satuan?? 0;		
+			$metode_uji		= $value->metode_uji?? 0;
+			$user			= Auth::user()->id;
+			$id_pengajuan 	= $value->id_pengajuan?? 0;
+			$id_param 		= $value->id_param?? 0;
+			$id_user 		= $value->id_user?? 0;
+			$akreditasi 	= $value->akreditasi?? 0;
+			$subkon 		= $value->subkon?? 0;
 			
 			$data = array(
 				'catatan_analis'	=> $catatan_analis,
 				'hasil_analisa'	=> $hs,
-				'updated_by'=> $id_analis,
+				'updated_by'=> $user,
 				'bakumutu'=> $bakumutu,	
 				'satuan'=> $satuan,	
 				'standart'=> $standart,					
@@ -3080,7 +3124,6 @@ class DataPengajuanController extends Controller
 				'subkon' => $subkon
 	
 			);
-			//dd($id_prm);
 			$update = DB::table('tbl_jadwaladendum')->where('id_jadwal',$id_prm);
 			if($update->first() == null){
 				$tampung = $update->insert($data);
@@ -3088,33 +3131,157 @@ class DataPengajuanController extends Controller
 				$tampung = $update->update($data);
 			}
 		}
-		
-		// dd($selected_param);
 		return redirect()->back()->with('status', 'Data Berhasiladendum Berhasilsukses Diupdate');
 	}
 
 	public function HASILSAMPLEADENDUM(Request $request){
-		$id_sample_adendum = !empty($request->id_sample_adendum)? $request->id_sample_adendum:0;
-		$acuan 	= $request->input('acuan');
-		$ket_sample 	= $request->input('ket_sample');
-		$keterangan 	= $request->input('keterangan');
-		$latlot 	= $request->input('latlot');
-		$latlot2 	= $request->input('latlot2');
-		$lokasi 	= $request->input('lokasi');
-		$ket_standart 			= !empty($request->input('ket_standart'))? $request->input('ket_standart'): '';
-		//dd($id_sample);
-		$data 	= array(
-				'ket_sample' => $ket_sample,
-				'acuan'	   => $acuan,
-				'keterangan' => $keterangan,
-				'latlot'	   => $latlot,
-				'latlot2'	   => $latlot2,
-				'lokasi'	   => $lokasi,
-				'ket_standart'=> $ket_standart
-		);		
-		$save = DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum', $id_sample_adendum)->update($data);
-		// return redirect()->back()->with('status', 'Data Berhasiladendum Berhasilsukses Diupdate');
-		echo 'success';
+		$satker = Session::get('_KODESATKER');
+		$id_sample_adendum = !empty($request->id)? $request->id:0;
+
+		$satker_detail	   = DB::table('tbl_satuankerja')->where('id_satker',  $satker)->first();
+		$kode_satker = $satker_detail->kode_satker;
+			
+		$date = date('Y-m-d');
+		$bln_date = date('m', strtotime($date));
+		$year = date('y', strtotime($date));
+
+		if($bln_date == 1) {
+			$bln = "I";
+		}else if($bln_date == 2){
+			$bln = "II";
+		}else if($bln_date == 3){
+			$bln = "III";
+		}else if($bln_date == 4){
+			$bln = "IV";
+		}else if($bln_date == 5){
+			$bln = "V";
+		}else if($bln_date == 6){
+			$bln = "VI";
+		}else if($bln_date == 7){
+			$bln = "VII";
+		}else if($bln_date == 8){
+			$bln = "VIII";
+		}else if($bln_date == 9){
+			$bln = "IX";
+		}else if($bln_date == 10){
+			$bln = "X";
+		}else if($bln_date == 11){
+			$bln = "XI";
+		}else{
+			$bln = "XII";
+		}	
+
+		if($bln == 'I'){
+			$bulan_lhu = '-1';
+			$tahun_lhu = '-4,2';
+		}else if($bln == 'II'){
+			$bulan_lhu = '-2';
+			$tahun_lhu = '-5,2';
+		}else if($bln == 'III'){
+			$bulan_lhu = '-3';
+			$tahun_lhu = '-6,2';
+		}else if($bln == 'IV'){
+			$bulan_lhu = '-2';
+			$tahun_lhu = '-5,2';
+		}else if($bln == 'V'){
+			$bulan_lhu = '-1';
+			$tahun_lhu = '-4,2';
+		}else if($bln == 'VI'){
+			$bulan_lhu = '-2';
+			$tahun_lhu = '-5,2';
+		}else if($bln == 'VII'){
+			$bulan_lhu = '-3';
+			$tahun_lhu = '-6,2';
+		}else if($bln == 'VIII'){
+			$bulan_lhu = '-4';
+			$tahun_lhu = '-7,2';
+		}else if($bln == 'IX'){
+			$bulan_lhu = '-2';
+			$tahun_lhu = '-5,2';
+		}else if($bln == 'X'){
+			$bulan_lhu = '-1';
+			$tahun_lhu = '-4,2';
+		}else if($bln == 'XI'){
+			$bulan_lhu = '-2';
+			$tahun_lhu = '-5,2';
+		}else{
+			$bulan_lhu = '-3';
+			$tahun_lhu = '-6,2';
+		}
+
+		// Menyusun query UNION dengan SQL mentah
+		$sql = "
+		SELECT MAX(kode_lhu) AS max_kode_lhu
+    	FROM (
+			(
+				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
+				FROM tbl_uji_sample
+				WHERE sample_satker = '$satker'
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
+				AND kode_lhu is not null
+			)
+			UNION
+			(
+				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
+				FROM tbl_uji_sample_adendum 
+				WHERE sample_satker = '$satker'
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
+				AND kode_lhu is not null
+			)
+		) AS combined_result
+		";
+
+		// Eksekusi query SQL mentah
+		$kode_lhu = DB::select($sql);
+
+		// $kode_lhu	= DB::table('tbl_uji_sample')
+		// 			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
+		// 			->where('sample_satker', $satker)
+		// 			// ->whereRaw("substring(kode_lhu,$bulan_lhu) = '$bln' ")
+		// 			->whereRaw("substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y') ")
+		// 			->whereNotNull('kode_lhu')
+		// 			->first();
+		
+		$kode_lhu = !empty($kode_lhu[0]->max_kode_lhu) ? $kode_lhu[0]->max_kode_lhu : 0;
+
+		if($kode_lhu == 0){
+			$kode_lhu = 000001;
+		}else{
+			$kode_lhu = $kode_lhu+1;
+		}
+
+		$pjg = strlen($kode_lhu);
+		if($pjg == 1)
+		{
+			$kode_lhu = "00000".$kode_lhu;
+		}else if($pjg == 2)
+		{
+			$kode_lhu = "0000".$kode_lhu;
+		}else if($pjg == 3)
+		{
+			$kode_lhu = "000".$kode_lhu;
+		}else if($pjg == 4)
+		{
+			$kode_lhu = "00".$kode_lhu;
+		}else if($pjg == 5)
+		{
+			$kode_lhu = "0".$kode_lhu;
+		}
+		else
+		{
+			$kode_lhu =  $kode_lhu;
+		}
+		
+		$nomor_lhu = $kode_lhu.'.A/LHU'.'/'.$kode_satker.'/'.$year.'/'.$bln;
+	
+		$sample_adendum = DB::table('tbl_uji_sample_adendum')
+							->where('id_sample_adendum', $id_sample_adendum)
+							->update([
+								'kode_lhu' 	=> $nomor_lhu
+							]);
+
+		return redirect()->back()->with('status', 'Data Berhasil');
+		
 	}
 
 	public function HASILSAMPLEALLADENDUM(Request $request){
@@ -3554,15 +3721,41 @@ class DataPengajuanController extends Controller
 			$tahun_lhu = '-6,2';
 		}
 
-		$kode_lhu	= DB::table('tbl_uji_sample')
-		->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
-		->where('sample_satker', $satker)
-		// ->whereRaw("substring(kode_lhu,$bulan_lhu) = '$bln' ")
-		->whereRaw("substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y') ")
-		->whereNotNull('kode_lhu')
-		->first();
-		///000030/LHU/B021101/21/II
-		$kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
+		// Menyusun query UNION dengan SQL mentah
+		$sql = "
+		SELECT MAX(kode_lhu) AS max_kode_lhu
+    	FROM (
+			(
+				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
+				FROM tbl_uji_sample
+				WHERE sample_satker = '$satker'
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
+				AND kode_lhu is not null
+			)
+			UNION
+			(
+				SELECT max(substr(kode_lhu,1,6)) as kode_lhu
+				FROM tbl_uji_sample_adendum 
+				WHERE sample_satker = '$satker'
+				AND SUBSTRING_INDEX(SUBSTRING_INDEX(kode_lhu, '/', -2), '/', 1) = DATE_FORMAT(NOW(), '%y')
+				AND kode_lhu is not null
+			)
+		) AS combined_result
+		";
+
+		// Eksekusi query SQL mentah
+		$kode_lhu = DB::select($sql);
+
+		// $kode_lhu	= DB::table('tbl_uji_sample')
+		// 			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
+		// 			->where('sample_satker', $satker)
+		// 			// ->whereRaw("substring(kode_lhu,$bulan_lhu) = '$bln' ")
+		// 			->whereRaw("substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y') ")
+		// 			->whereNotNull('kode_lhu')
+		// 			->first();
+		
+		$kode_lhu = !empty($kode_lhu[0]->max_kode_lhu) ? $kode_lhu[0]->max_kode_lhu : 0;
+		// $kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
 
 		if($kode_lhu == 0){
 		$kode_lhu = 000001;
@@ -3780,7 +3973,8 @@ class DataPengajuanController extends Controller
 						$qrCodeFilename = 'qrcode/img-' . $item->id . time() . '.png';
 						$qrCodeStringText = URL::to('certificate?ref=' . md5($item->id));
                         // $qrCodeStringText = URL::to('tracking/' . base64_encode($item->id));
-						$qrCodeBin = DNS2D::getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
+						$qrCodeBin = new DNS2D();
+                        $qrCodeBin = $qrCodeBin->getBarcodePNG($qrCodeStringText, "QRCODE", 4, 4);
 						Storage::disk('local')->put($qrCodeFilename, base64_decode($qrCodeBin));
 						$templateQrCode = base_path() . '/storage/app/' . $qrCodeFilename;
 
@@ -3825,6 +4019,92 @@ class DataPengajuanController extends Controller
 		$delete = DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum',$id);
 
 			$save = $delete->delete($data);
+
+		return redirect()->back();
+	}
+
+	public function upload_ba_adendum(Request $request){
+		$id_pengajuan = $request->id;
+		$id_sample = $request->id_sample;
+		$no_surat = $request->no_surat;
+		$keterangan = $request->keterangan;
+
+		$filename='';
+		if($request->hasFile('file')){
+			$uploadedFile = $request->file('file');
+			$destinationPath = 'LHU';
+			$nama_file = $uploadedFile->getClientOriginalName();
+			$ext = $uploadedFile->getClientOriginalExtension();
+			$filename = time().'BA-adendum'.$id_pengajuan.'.'.$ext;
+		
+			$uploadedFile->move($destinationPath,$filename);
+		}
+
+		$uji = DB::table('tbl_uji_kalibrasi')
+				->where('id_pengajuan', $id_pengajuan)
+				->update([
+					'adendum' => 0
+				]);
+			
+		// if($uji){
+			
+			$select = array('tbl_uji_sample.*', 'tbl_laboratorium.nama_lab', 'tbl_laboratorium.kode_lab', 'tbl_laboratorium.id_koorlab');
+			$sample = DB::table('tbl_uji_sample')->select($select)
+				->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
+				->leftjoin('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+				->groupBy('tbl_uji_sample.id_sample')
+				->where('tbl_uji_sample.id_sample', $id_sample)
+				->first();
+	
+			$data = array(
+				'id_pengajuan'			=> $id_pengajuan,
+				'kode_sample' 			=> $sample->kode_sample,
+				'acuan' 				=> $sample->acuan,
+				'keterangan' 			=> $sample->keterangan,
+				// 'kode_lhu' 				=> $sub_awal.'.A'.$sub_akhir,
+				// 'kode_lhu' 				=> $nomor_lhu,
+				'nama_bahan' 			=> $sample->nama_bahan,
+				'ket_sample' 			=> $sample->ket_sample,
+				'qty' 					=> $sample->qty,
+				'lokasi' 				=> $sample->lokasi,
+				'satuan' 				=> $sample->satuan,
+				'sample_satker' 		=> $sample->sample_satker,				
+				'created_at' 			=> date('Y-m-d H:i:s'),				
+				'created_by'			=> Auth::user()->id,
+				'id_paket' 				=> $sample->id_paket,
+				'id_lab' 				=> $sample->id_lab,
+				'latlot' 				=> $sample->latlot,
+				'ket_standart' 			=> $sample->ket_standart,
+				'latlot2' 				=> $sample->latlot2,
+				'namattd' 				=> $sample->namattd,
+				'tglttd' 				=> $sample->tglttd,
+				'kl_pabrik' 			=> $sample->kl_pabrik,
+				'kl_tipe' 				=> $sample->kl_tipe,
+				'kl_seri' 				=> $sample->kl_seri,
+				'kl_kapasitas' 			=> $sample->kl_kapasitas,
+				'kl_resolusi' 			=> $sample->kl_resolusi,
+				'tgl_terima' 			=> $sample->tgl_terima,
+				'kl_name_standart' 		=> $sample->kl_name_standart,
+				'kl_val_standart' 		=> $sample->kl_val_standart,
+				'kl_name_metode' 		=> $sample->kl_name_metode,
+				'kl_val_metode' 		=> $sample->kl_val_metode,
+				'kl_titik' 				=> $sample->kl_titik,
+				'kl_nomor' 				=> $sample->kl_nomor,
+				'no_surat_adendum' 		=> $no_surat,
+				'keterangan_adendum' 	=> $keterangan,
+				'file_ba_adendum' 		=> $filename,
+				'tgl_adendum' 			=> date('Y-m-d H:i:s'),
+				'id_sample_adendum' 	=> $sample->id_sample
+			);
+			//dd($id_prm);
+			$update = DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum',$sample->id_sample);
+	
+			if($update->first() == null){
+				$tampung = $update->insert($data);
+			}else{
+				$tampung = $update->update($data);
+			}
+		// }
 
 		return redirect()->back();
 	}

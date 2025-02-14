@@ -1423,13 +1423,13 @@ echo '</tr>';
 										}
 										if($ph->status == 2){
 											echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-											$status_name = "Rejected by ".$ph->name;
+											$status_name = "Rejected by ".$ph->name." - $ph->nama_level";
 											$notes = !empty($ph->notes) ? $ph->notes : '-';
 											$notes = '<br/>Note : '.$notes;
 										}
 										if($ph->status == 3){
 											echo '<li style="background:#d2d6de; font-size:12px;">';
-											$status_name = "Approved by ".$ph->name;
+											$status_name = "Approved by ".$ph->name." - $ph->nama_level";
 											$notes = !empty($ph->notes) ? $ph->notes : '-';
 											$notes = '<br/>Note : '.$notes;
 										}
@@ -1456,13 +1456,13 @@ echo '</tr>';
 										}
 										if($ph->status == 2){
 											echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-											$status_name = "Rejected by ".$ph->name;
+											$status_name = "Rejected by ".$ph->name." - $ph->nama_level";
 											$notes = !empty($ph->notes) ? $ph->notes : '-';
 											$notes = '<br/>Note : '.$notes;
 										}
 										if($ph->status == 3){
 											echo '<li style="background:#d2d6de; font-size:12px;">';
-											$status_name = "Approved by ".$ph->name;
+											$status_name = "Approved by ".$ph->name." - $ph->nama_level";
 											$notes = !empty($ph->notes) ? $ph->notes : '-';
 											$notes = '<br/>Note : '.$notes;
 										}
@@ -1776,8 +1776,8 @@ echo '</tr>';
 						<div class="form-group">
 							<label><br>Pilih Kode Sample</label><span class="label label-danger pull-right sample_uji_error"></span>
 							<select name="kodesample" id="kodesample" class="form-control">
-								@if(!empty($sample))
-								@foreach($sample as $l2)
+								@if(!empty($sample_adendum))
+								@foreach($sample_adendum as $l2)
 								<option id="{{$l2->id_sample}}" value="{{$l2->id_sample}}">{{$l2->kode_sample}} | {{$l2->ket_sample}}</option>
 								@endforeach
 								@endif

@@ -1157,7 +1157,7 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 													echo '<td style="vertical-align: middle;">' . $h->kl_nilai_koreksi . '</td>';
 													echo '<td style="vertical-align: middle;">' . $h->kl_nilai_tidak_pasti . '</td>';
 													echo '<td style="vertical-align: middle;">' . $h->kl_cmc . '</td>';
-													echo '<td style="vertical-align: middle;"><button type="button" id="{{$h->id_tr}}" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></td>';									
+													echo '<td style="vertical-align: middle;"><button type="button" id="'.$h->id_tr.'" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></td>';									
 													
 											echo '</tr>';
 											}
@@ -1193,18 +1193,17 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 									<tbody>
 										<?php
 										$i = 1;
-										if (!empty($sample2)) {
-											foreach ($sample as $h) {
+										if (!empty($pic_ppc)) {
+											foreach ($pic_ppc as $h) {
 												$tgl = date("d-M-y H:i", strtotime($h->created_at));
-												$info = $h->id_sample . 'Þ' . $h->kode_lhu;
-
+												$info = $h->id_tr;
 
 												echo '<tr>';
 												echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 												echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
 												echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 												echo '<td style="vertical-align: middle;">' . $h->ket_sample . '</td>';
-												echo '<td style="vertical-align: middle;"><button type="button" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></td>';
+												echo '<td style="vertical-align: middle;"><button type="button" id="' . $info . '" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></td>';
 												echo '</tr>';
 											}
 										}
@@ -1341,13 +1340,13 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 									}
 									if ($ph->status == 2) {
 										echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-										$status_name = "Rejected by " . $ph->name;
+										$status_name = "Rejected by " . $ph->name." - $ph->nama_level";
 										$notes = !empty($ph->notes) ? $ph->notes : '-';
 										$notes = '<br/>Note : ' . $notes;
 									}
 									if ($ph->status == 3) {
 										echo '<li style="background:#d2d6de; font-size:12px;">';
-										$status_name = "Approved by " . $ph->name;
+										$status_name = "Approved by " . $ph->name." - $ph->nama_level";
 										$notes = !empty($ph->notes) ? $ph->notes : '-';
 										$notes = '<br/>Note : ' . $notes;
 									}
@@ -1382,7 +1381,7 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 										if ($ph1->urutan == 1) {
 											$statuse = "Customer Service ";
 										} else {
-											$statuse = $ph1->name;
+											$statuse = $ph1->name." - $ph1->nama_level";
 										}
 										echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
 										echo	'<span class="text">' . $status_name . ' : ' . $statuse . '</span></li>';
@@ -1759,25 +1758,25 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 						<th style="text-align:center; width:10%">Action </th>                       
 					</tr>
 					</thead>
-					<tbody>	
+					<tbody id="lampiran">	
 				  <?php	
-				   $i =1;
-                    foreach($file as $n){					
-					echo '<tr>
-                            <td>'.$i++.'</td>
-                            <td>'.$n->file_name.'</td>
-							<td>';						
-							$download = '';
-							$file = URL('UJI/'.$n->file_name.'');
-							echo $link = '<a href="'.$file.'" target="_blank" >									
-							<button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-md-3" aria-hidden="true"></i></i></button>
-                             </a>' ;							 
-							// echo '							
-							//<button type="button" class="btn btn-danger pull-left"><i class="fa fa-trash fa-md-3" aria-hidden="true"></i></i></button>
-                            // ' ;						 
+				//    $i =1;
+                //     foreach($file as $n){					
+				// 	echo '<tr>
+                //             <td>'.$i++.'</td>
+                //             <td>'.$n->file_name.'</td>
+				// 			<td>';						
+				// 			$download = '';
+				// 			$file = URL('UJI/'.$n->file_name.'');
+				// 			echo $link = '<a href="'.$file.'" target="_blank" >									
+				// 			<button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-md-3" aria-hidden="true"></i></i></button>
+                //              </a>' ;							 
+				// 			// echo '							
+				// 			//<button type="button" class="btn btn-danger pull-left"><i class="fa fa-trash fa-md-3" aria-hidden="true"></i></i></button>
+                //             // ' ;						 
 							 
-					echo '</td></tr>';
-				      }
+				// 	echo '</td></tr>';
+				//       }
                     ?> 
                     </tbody>	
 	          </table>		
@@ -2348,14 +2347,25 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 
        });
 	$('.viewlamp').click(function(){
-	var val = $(this).get(0).id;
-	//alert(val);
-	$('#id_prm4').val(val);
-	$('#modal_vlamp').modal({
-		backdrop: 'static',
-		keyboard: false
-	});
-	$("#modal_vlamp").modal('show');
+		var id = $(this).get(0).id;
+		//alert(val);
+		$.ajax({
+			data : {id : id, role:'cs',_token : "{{ csrf_token() }}"},
+			url : "{{ URL('analis/getLamp') }}",
+			type : "POST",
+			success : function(response){
+				$('#lampiran').html(response);
+			},
+			error : function(XMLHttpRequest){
+				console.log(XMLHttpRequest);
+			}
+		});
+		$('#id_prm4').val(id);
+		$('#modal_vlamp').modal({
+			backdrop: 'static',
+			keyboard: false
+		});
+		$("#modal_vlamp").modal('show');
 	});
 	$('#updateBA').click(function() {
 			$('#updateba').modal({

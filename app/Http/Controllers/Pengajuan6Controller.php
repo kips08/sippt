@@ -63,6 +63,7 @@ class Pengajuan6Controller extends Controller
         return view('inspeksi/pengajuan',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar, 'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 			$pelanggan = DB::table('tbl_pelanggan')
+			->select('tbl_pelanggan.*','users.*','tbl_level.id as id_level')
 			->Join('users','users.email', '=', 'tbl_pelanggan.emails')
 			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
 			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")

@@ -15,7 +15,7 @@ class Handler extends ExceptionHandler
      * @var array
      */
     protected $dontReport = [
-        //
+        //ErrorException::class,
     ];
 
     /**
@@ -36,6 +36,11 @@ class Handler extends ExceptionHandler
      */
     public function report(Throwable $exception)
     {
+        if(($exception instanceof Error || $exception instanceof TypeError) && strpos(strtolower(@$exception->getMessage()), 'cookie') > -1){
+            error_reporting(0);
+            return false;
+        }
+        
         parent::report($exception);
     }
 
@@ -54,6 +59,9 @@ class Handler extends ExceptionHandler
             $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
             $response = $kernel->handle($request)->send();
             return $kernel->terminate($request, $response);
+        }elseif(($exception instanceof Error || $exception instanceof TypeError) && strpos(strtolower(@$exception->getMessage()), 'cookie') > -1){
+            error_reporting(0);
+            return false;
         }
 
         return parent::render($request, $exception);
@@ -64,6 +72,6 @@ class Handler extends ExceptionHandler
       if($request->expectsJson()){
         return response()->json(['error' => 'Unauthenticated.'], 401);
       }
-      return redirect('/welcome');
+      return redirect()->route('welcome');
     }
 }

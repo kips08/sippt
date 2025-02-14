@@ -1444,7 +1444,7 @@
                             </div>
                             <b class="sub-arrow"></b>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
                                 <i class="nav-icon fa fa-cog"></i>
                                 <span class="nav-text fadeable">
@@ -1465,7 +1465,7 @@
                                 </ul>
                             </div>
                             <b class="sub-arrow"></b>
-                        </li>
+                        </li> -->
                     @endif
                     <!-- END ## Added by sani -->
 
@@ -1655,7 +1655,9 @@
                   --}}
                         @endif
 
-                        @if (Session::get('_USERS') > 0 || Session::get('_LEVEL') > 0)
+                        
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
 
                             <li class="nav-item">
                                 <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -1668,7 +1670,7 @@
 
                                 <div class="hideable submenu collapse">
                                     <ul class="submenu-inner">
-                                        @if (Session::get('_LEVEL') > 0)
+                                        @if (Session::get('_LEVEL_NAME') == 'Admin')
                                             <li class="nav-item {{ Request::is('level*') ? 'active' : '' }}">
                                                 <a href="{{ url('/level') }}" class="nav-link">
                                                     <span class="nav-text">
@@ -1710,9 +1712,6 @@
 
                         @endif
 
-                        @if (Session::get('_LEVEL_NAME') == 'Admin')
-                        @endif
-
 
                         <?php //if (substr(Session::get('_LEVEL_NAME'),0,5) == 'Admin' || substr(Session::get('_LEVEL_NAME'),0,6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'),0,9) == 'Pelanggan')
                         ?>
@@ -1731,7 +1730,11 @@
                         @endif
                         @if (Session::get('_LEVEL_NAME') == 'Admin' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
-                                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai')
+                                substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium')
                             <li class="nav-item">
                                 <a href="{{ url('tte') }}" class="nav-link">
                                     <i class="nav-icon fa fa-tachometer-alt"></i>

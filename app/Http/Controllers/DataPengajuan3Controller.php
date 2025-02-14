@@ -247,12 +247,20 @@ class DataPengajuan3Controller extends Controller
 			->get();
 
 		$history = DB::table('tbl_history_pengajuan')
-			->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-			->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-			->leftJoin('tbl_level', 'tbl_level.id', '=', 'users.level')
-			->where('id_pengajuan', $id_pengajuan)
-			->orderBy('tbl_history_pengajuan.id')
-			->get();
+		->select('tbl_history_pengajuan.*','users.name')
+		->selectRaw("
+			CASE
+				WHEN tbl_history_pengajuan.role_id is null THEN 
+					(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+				ELSE
+					(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+			END as nama_level
+		")
+		->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+		// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+		->where('id_pengajuan', $id_pengajuan)
+		->orderBy('tbl_history_pengajuan.id')
+		->get();
 
 		$select = array('tbl_jadwalkomite.*', 'users.*', 'tbl_uji_parameter.kriteria_uji as kriteria_uji', 'tbl_uji_sample.*');
 		$pic_ppc = DB::table('tbl_jadwalkomite')->select($select)
@@ -910,7 +918,8 @@ class DataPengajuan3Controller extends Controller
 			'status'		=> $status,
 			'status_by'		=> Auth::user()->id,
 			'notes'			=> $notes,
-			'created_at'	=> $tgl
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 		if ($status == 3) {
@@ -1526,5 +1535,22 @@ class DataPengajuan3Controller extends Controller
 		$file = Excel::download(new LaporanOrder($kalibrasi[0], $pelanggan[0], $sample, $parameter), "Laporan Order " . $kalibrasi[0]->no_berita_acara . ".xlsx");
 
 		return $file;
+	}
+
+	public function getLamp(Request $request)
+	{
+		$id_tr = $request->id;
+		$role = $request->role;
+		$file_hasil = DB::table('tbl_file_hasilkalibrasi')
+			->select('tbl_file_hasilkalibrasi.*','tbl_uji_parameter.kriteria_uji')
+			->join('tbl_jadwalkomite','tbl_file_hasilkalibrasi.id_tr','=','tbl_jadwalkomite.id_tr')
+			->join('tbl_uji_parameter','tbl_uji_parameter.id','=','tbl_jadwalkomite.id_param')
+			->where('tbl_file_hasilkalibrasi.id_tr',$id_tr)->get();
+		
+		$data = [
+			'file_hasil' => $file_hasil,
+			'role' => $role
+		];
+		return view("kalibrasi.lampiran", $data);
 	}
 }

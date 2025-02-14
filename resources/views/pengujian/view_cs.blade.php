@@ -1030,6 +1030,16 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >
+							@if($pengajuan->file_kaji_ulang != null)
+								<a href="{{ asset('kaji_ulang/'.$pengajuan->file_kaji_ulang)}}" target="_blank" rel="noopener noreferrer">File Kaji Ulang</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"></td>
 						<td width="2%" class="form-control-label"><label></label></td>
 						<td class="form-control-label">
@@ -1585,13 +1595,13 @@ echo '</tr>';
 									}
 									if ($ph->status == 2) {
 										echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-										$status_name = "Rejected by " . $ph->name;
+										$status_name = "Rejected by " . $ph->name." - $ph->nama_level";
 										$notes = !empty($ph->notes) ? $ph->notes : '-';
 										$notes = '<br/>Note : ' . $notes;
 									}
 									if ($ph->status == 3) {
 										echo '<li style="background:#d2d6de; font-size:12px;">';
-										$status_name = "Approved by " . $ph->name;
+										$status_name = "Approved by " . $ph->name." - $ph->nama_level";
 										$notes = !empty($ph->notes) ? $ph->notes : '-';
 										$notes = '<br/>Note : ' . $notes;
 									}
@@ -1626,7 +1636,7 @@ echo '</tr>';
 										if ($ph1->urutan == 1) {
 											$statuse = "Customer Service ";
 										} else {
-											$statuse = $ph1->name;
+											$statuse = $ph1->name." - $ph1->nama_level";
 										}
 										echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
 										echo	'<span class="text">' . $status_name . ' : ' . $statuse . '</span></li>';
@@ -2453,6 +2463,7 @@ $(document).ready(function() {
 
 		var formData = new FormData();
 		formData.append('file_ba', $('#file_ba')[0].files[0]);
+		formData.append('file_kaji_ulang', $('#file_kaji_ulang')[0].files[0]);
 
 		formData.append('id',  id,);
 		formData.append('type_bayar', type_bayar,);

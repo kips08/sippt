@@ -356,25 +356,30 @@ class UploadController extends Controller
 			],
 		]);	  
 		
+		$statusCode = $response->getStatusCode();
 		$hasil = $response->getBody();
 		$array  = json_decode($hasil); 
-		
-		$dev = '{"method": "billingcode_v4","data": '.json_encode($req_data).'}';
-		$kode = $array->code; 
-		if($array->response->code == '00'){	
-			$g_billing = DB::table('tbl_uji_kalibrasi')->select('generate_billing')->where('id_pengajuan', $id_pengajuan)->first();
-			$plus_g_billing = (int)$g_billing->generate_billing + 1;	  
-			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('cara_bayar'=>1,'no_billing'=>$array->response->data[1],'generate_billing'=>$plus_g_billing,'jenis_billing' => 'simponi'));
-			
-			$data_file = array('trx_id' => $array->response->data[0],'id_pengajuan'=>$id_pengajuan,'kode_billing'=>$array->response->data[1],'total_bayar' => $total,'tgl_jam_billing'=>$array->response->data[2],'tgl_jam_expired_billing' => $array->response->data[3],'created_by' => Auth::user()->id,'file' => $hasil);
-			DB::table('tbl_billing')->insert($data_file); 
+		// dd($statusCode, $array);
+		if ($statusCode >= 200 && $statusCode < 300) {
+			$dev = '{"method": "billingcode_v4","data": '.json_encode($req_data).'}';
+			$kode = $array->code; 
+			if($array->response->code == '00'){	
+				$g_billing = DB::table('tbl_uji_kalibrasi')->select('generate_billing')->where('id_pengajuan', $id_pengajuan)->first();
+				$plus_g_billing = (int)$g_billing->generate_billing + 1;	  
+				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('cara_bayar'=>1,'no_billing'=>$array->response->data[1],'generate_billing'=>$plus_g_billing,'jenis_billing' => 'simponi'));
+				
+				$data_file = array('trx_id' => $array->response->data[0],'id_pengajuan'=>$id_pengajuan,'kode_billing'=>$array->response->data[1],'total_bayar' => $total,'tgl_jam_billing'=>$array->response->data[2],'tgl_jam_expired_billing' => $array->response->data[3],'created_by' => Auth::user()->id,'file' => $hasil);
+				DB::table('tbl_billing')->insert($data_file); 
+			}else{
+				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
+			}		
 		}else{
-			return response()->json(['error'=>'masalah data kirim simponi']);
+			return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 		}
 		
 		//dd(is_null($request->file('gambar')));
 		if (is_null($request->file('gambar'))) {		
-			return response()->json(['success'=>'Berhasil']);		
+			return response()->json(['status'=>'success','message'=>'Berhasil']);		
 		}else
 		{
 			$uploadedFile = $request->file('gambar');
@@ -385,9 +390,9 @@ class UploadController extends Controller
 			$filename = time().$id_pengajuan.'.'.$ext;
 			$uploadedFile->move($destinationPath,$filename);				
 			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('file_billing'=>$filename));   
-			return response()->json(['success'=>'Berhasil']);
+			return response()->json(['status'=>'success','message'=>'Berhasil']);
 		}		   
-		return response()->json(['error'=>$validator->errors()->all()]);
+		return response()->json(['status' => 'error', 'pesan'=>$validator->errors()->all()]);
      
     }	  
 	public function StoreUploadFile2(Request $request)

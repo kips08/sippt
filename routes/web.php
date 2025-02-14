@@ -987,6 +987,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/DataPengajuan/adendum/{id}', 'DataPengajuanController@adendum');
 	Route::post('/adendum-lhu/delete/{id}', 'DataPengajuanController@adendum_delete');
 	Route::post('/adendum-lhu/sample/delete/{id}', 'DataPengajuanController@adendum_sample_delete');
+	Route::post('/adendum/upload_ba_adendum', 'DataPengajuanController@upload_ba_adendum');
 
 	Route::get("/lhu", "DepanController@lhu");
 
@@ -1024,6 +1025,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	
 	Route::post('/grk/upd-status', 'GrkController@upd_status');
 	Route::get('grk/view/{id}', 'GrkController@view');
+
+	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

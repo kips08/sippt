@@ -71,5 +71,12 @@ return Application::configure(basePath: dirname(__DIR__))
 		]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->dontReportDuplicates();
+        
+        $exceptions->dontReport([
+            \ErrorException::class,
+            \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        ]);
     })->create();

@@ -72,7 +72,7 @@ class UserRoleController extends Controller
         $idsatker = Session::get('_ID_SATKER');
         $userList = DB::table('users')
         ->join('tbl_level','tbl_level.id','users.level')
-       ->select('users.id AS id','users.name AS name','id_satker AS id_satker','users.username')
+       ->select('users.id AS id','users.name AS name','id_satker AS id_satker','users.username','tbl_level.nama_level')
        // ->join('tbl_satuankerja','tbl_satuankerja.id_satker','tbl_level.id_satker')
         ->where('tbl_level.id_satker',$idsatker)
         ->get();
@@ -134,6 +134,7 @@ class UserRoleController extends Controller
         $idsatker = Session::get('_ID_SATKER');
         $userList = DB::table('users')->select('users.*')
                     ->join('tbl_level','tbl_level.id','users.level')
+                    ->select('users.id AS id','users.name AS name','id_satker AS id_satker','users.username','tbl_level.nama_level')
                     //->join('tbl_satuankerja','tbl_satuankerja.id_satker','tbl_level.id_satker')
                     ->where('tbl_level.id_satker',$idsatker)
                     ->get();

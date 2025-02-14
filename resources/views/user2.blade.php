@@ -31,7 +31,7 @@
 
 
 
-<div class="modal fade" role="dialog" id="frm_user2">
+<div class="modal fade" role="dialog" id="frm_user2" style="overflow:hidden;">
 	<div class="modal-dialog" style="width:600px">
 		<div class="modal-content">
 			<div class="modal-header">

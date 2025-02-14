@@ -51,7 +51,9 @@
                 </li>
 
                 @if (Session::get('_PENGAJUAN') > 0)
-                    @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
+                    @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
                         <li class="nav-item has-treeview {{ Request::is('pengajuan*') ? 'active' : '' }}">
                             <a href="{{ url('/pengajuan') }}" class="nav-link">
                                 <i class="nav-icon fa fa-cube"></i>
@@ -300,9 +302,11 @@
                         </li>
                     @endif
 
-                    @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                    @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 
                         <li class="nav-item has-treeview menu-open">
@@ -602,7 +606,10 @@
 
                 @endif
 
-                @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
+                @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
                     <li class="nav-item">
 
                         <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -649,7 +656,9 @@
                     </li>
                 @endif
 
-                @if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
+                @if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
                     <li class="nav-item {{ Request::is('persetujuan_tarif*') ? 'active open' : '' }}">
 
                         <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -937,8 +946,8 @@
                         class="d-flex align-items-center bgc-primary-tp2 shadow-sm mx-2 mt-2px py-2 radius-t-1 border-x-1 border-t-2 brc-white-tp2">
                         <div class="d-flex mr-auto py-1">
                             <div class="pos-rel">
-                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}"
-                                    width="42" class="px-1px radius-round mx-2 border-2 brc-default-m4" />
+                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}" width="42"
+                                    class="px-1px radius-round mx-2 border-2 brc-default-m4" />
                                 <span
                                     class="bgc-success-tp2 radius-round border-2 brc-white p-1 position-tr mr-1 mt-1"></span>
                             </div>

@@ -136,6 +136,8 @@
 			$kl_resolusi			   = !empty($sample->kl_resolusi)? $sample->kl_resolusi: '';
 			$tgl_pengujian				= !empty($pengajuan->tgl_pengujian)? date_format(date_create($pengajuan->tgl_pengujian), 'd-m-Y'): '';
 			$tgl_penerimaan 			= !empty($sample->tgl_terima)? (date_format(date_create($sample->tgl_terima), 'd-m-Y')): '';
+			$tgl_terima_sample 			= !empty($pengajuan->tgl_terima_sample)? (date_format(date_create($pengajuan->tgl_terima_sample), 'd-m-Y')): '';
+			$tgl_kalibrasi 			= !empty($pengajuan->tgl_kalibrasi)? (date_format(date_create($pengajuan->tgl_kalibrasi), 'd-m-Y')): '';
 			
 			$kl_name_standart		   = !empty($sample->kl_name_standart)? $sample->kl_name_standart: ''; 
 			$kl_val_standart		   = !empty($sample->kl_val_standart)? $sample->kl_val_standart: ''; 
@@ -194,23 +196,23 @@
 
 				<div>
 					
-                    <div align="center">  
+				<div align="center">  
 						<p class="text-title">
 							<span class="text-id" style="text-decoration: underline;">SERTIFIKAT KALIBRASI </span>
 							<br><span style="font-size: 8pt;" class="text-en">CALIBRATION CERTIFICATE</span>
-							<br><span style="font-size: 8pt;" class="text-en">{{$lhuno}}</span>
+							<!-- <br><span style="font-size: 8pt;" class="text-en">$lhuno</span> -->
 						</p>
 					</div>
 					
-					<div>
+					<!-- <div>
 						<p style="text-decoration: underline;text-align: right;">
-							<table style="posision: relative; float: right;  margin-right: 25px;"  cellpadding="0" cellspacing="0"> 
+							<table style="posision: relative; float: right; margin-right: 25px;"  cellpadding="0" cellspacing="0"> 
 								<tr>
 									<td rowspan="2">WO:</td>
-									<td style="font-size: 8pt;" class="text-en">{{$sampleno}} <hr></td>
+									<td style="font-size: 8pt;" class="text-en">$sampleno <hr></td>
 								</tr>
 								<tr>
-									<td style="font-size: 8pt;" class="text-en">{{$kl_nomor}}</td>
+									<td style="font-size: 8pt;" class="text-en">$kl_nomor</td>
 								</tr>
 							</table>						
 							<table style="posision: relative; float: left;"  cellpadding="0" cellspacing="0">
@@ -219,14 +221,37 @@
 								</tr>
 							</table>		
 						</p>
-					</div>	
+					</div>	 -->
 
 					<table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 10px; margin-left: 25px;">
+						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS SERTIFIKAT,<span class="text-en">Certificate Identity</span> </p></td></tr>
+						<tr>		    
+							<td width="40%" class="info-text info-text-left">Nomor /<span class="text-en">Number</span></td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text"><?php echo $kl_nomor;?><br></td>
+						</tr>
+						<tr>		    
+							<td width="40%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of Issued</span></td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text"><?php echo date('d MM Y'); ?><br></td>
+						</tr>
+						<tr>		    
+							<td width="40%" class="info-text info-text-left ">Nomor Order /<span class="text-en">Received Order Number</span></td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text"><?php echo $no_berita_acara; ?><br></td>
+						</tr>
+						<tr>		    
+							<td width="40%" class="info-text info-text-left ">Kode Alat /<span class="text-en">Equipment Code</span></td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text"><?php echo $sampleno; ?><br></td>
+						</tr>
+
+						<tr><td colspan="3">&nbsp;</p></td></tr>
 						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS ALAT,<span class="text-en">Equipment Identity</span> </p></td></tr>
 						<tr>		    
-							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
+							<td width="40%" class="info-text info-text-left ">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $merk_sample;?><br></td>
+							<td class="info-text"><?php echo $merk_sample; ?><br></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Pabrik Pembuat /<span class="text-en">Manufacture</span></td>
@@ -239,35 +264,32 @@
 							<td class="info-text"><?php echo $kl_tipe; ?><br></td>
 						</tr>
 						<tr>		    
-							<td width="40%" class="info-text info-text-left ">Nomor Seri /<span class="text-en">Serial Number</span></td>
+						<td width="40%" class="info-text info-text-left ">Nomor Seri /<span class="text-en">Serial Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_seri; ?><br></td>
+							<td class="info-text"><?php echo $kl_seri;?><br></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Kapasitas /<span class="text-en">Capacity</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $kl_kapasitas; ?><br></td>
-						</tr>
+						</tr>	
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Resolusi /<span class="text-en">Resolution</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $kl_resolusi; ?><br></td>
 						</tr>
 						<tr>		    
-							<td width="40%" class="info-text info-text-left ">Tanggal diterima alat /<span class="text-en">Date of Acceptance</span></td>
+							<td width="40%" class="info-text info-text-left ">Tanggal Diterima Alat /<span class="text-en">Date of Acceptance</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $tgl_penerimaan; ?><br></td>
+							<td class="info-text"><?php echo $tgl_terima_sample; ?><br></td>
 						</tr>
 						<tr>		    
-						<td width="40%" class="info-text info-text-left ">Tanggal Kalibrasi /<span class="text-en">Date of Calibration</span></td>
+							<td width="40%" class="info-text info-text-left ">Tanggal Kalibrasi /<span class="text-en">Date of Calibration</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $tgl_pengujian;?><br></td>
+							<td class="info-text"><?php echo $tgl_kalibrasi; ?><br></td>
 						</tr>
-						<!-- <tr>		    
-							<td width="40%" class="info-text info-text-left ">Nomor Kalibrasi /<span class="text-en">Number of Calibration</span></td>
-							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php //echo $kl_nomor; ?><br></td>
-						</tr>	 -->
+
+						<tr><td colspan="3">&nbsp;</p></td></tr>
 						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS PEMILIK,<span class="text-en">Owner Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
@@ -279,6 +301,8 @@
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $alamat_company_pengusul; ?><br></td>
 						</tr>		
+
+						<tr><td colspan="3">&nbsp;</p></td></tr>
 						<tr><td colspan="3">IDENTITAS STANDART,<span class="text-en">Standart Identity</span></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
@@ -290,18 +314,21 @@
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $kl_val_standart; ?><br></td>
 						</tr>
+
+						<tr><td colspan="3">&nbsp;</p></td></tr>
 						<tr><td colspan="3"><p style="text-decoration: underline;">METODE KALIBRASI,<span class="text-en">Calibration Method</span></p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $kl_name_standart; ?><br></td>
 						</tr>
-						<tr>		    
+						<!-- <tr>		    
 							<td width="40%" class="info-text info-text-left">Acuan /<span class="text-en">References</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">
-								<?php echo $kl_val_standart; ?><br><br></td>
-						</tr>
+								<?php //echo $kl_val_standart; ?><br><br></td>
+						</tr> -->
+
 						<tr><td colspan="3"><br></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">PARAMETER KALIBRASI,<span class="text-en">Item of Calibrations</span> </td>
@@ -314,10 +341,11 @@
 									}
 									echo substr($info, 2);
 									?>
-							<br><br></td>
-							
+							</td>							
 						</tr>	
-						<tr>		    
+						
+						<tr><td colspan="3">&nbsp;</p></td></tr>
+						<tr>			    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">HASIL KALIBRASI,<span class="text-en">Result of Calibrations</span> </td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">Pada Halaman ke-2<br></td>

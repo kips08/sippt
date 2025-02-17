@@ -1009,6 +1009,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/grk/verifikasi/{id}/set-ketua-verifikator', 'VerifikasiGrkController@setKetuaVerifikator');
 	Route::put('/grk/verifikasi/{id}/set-role-verificator', 'VerifikasiGrkController@setRoleVerificator');
 	Route::post('/grk/verifikasi/{id}/add-witness', 'VerifikasiGrkController@addWitness');
+	Route::get('/grk/verifikasi/{id}/surat-penugasan-verificator', 'VerifikasiGrkController@generateSuratTugasVerificator');
 	Route::get('/grk/verifikasi/{id}/remove-document', 'VerifikasiGrkController@removeDocument');
 	Route::get('/grk/verifikasi/{id}/set-ketua-peninjau', 'VerifikasiGrkController@setKetuaPeninjau');
 	Route::post('/grk/verifikasi/{id}/upload-request-perbaikan', 'VerifikasiGrkController@uploadReqPerbaikan');

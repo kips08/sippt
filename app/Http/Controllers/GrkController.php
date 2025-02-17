@@ -274,12 +274,15 @@ class GrkController extends Controller
                 ->groupBy('section');
 
             $grk_approval = DB::table('tbl_grk_vv')
-                ->select('tbl_grk_vv.*', 'users.name')
+                ->select('tbl_grk_vv.*', 'users.name', 'tbl_grk_vv.name as witness_name')
                 ->leftJoin('users', 'tbl_grk_vv.user_id', '=', 'users.id')
                 ->where('grk_id', $grk->id)
                 ->where(function ($query) {
                     $query->where('tbl_grk_vv.role', 'ketua')
-                        ->orWhere('tbl_grk_vv.role', 'anggota');
+                        ->orWhere('tbl_grk_vv.role', 'anggota')
+                        ->orWhere('tbl_grk_vv.role', 'observer')
+                        ->orWhere('tbl_grk_vv.role', 'witness')
+                        ->orWhere('tbl_grk_vv.role', 'tenaga ahli');
                 })
                 ->orderBy('tbl_grk_vv.role', 'desc')
                 ->get();

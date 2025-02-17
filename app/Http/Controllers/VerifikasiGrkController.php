@@ -1779,7 +1779,7 @@ class VerifikasiGrkController extends Controller
         $verifikasi->periode = $this->fomartDateHuman(Carbon::createFromFormat('d-m-Y', $periode[0])->format('d/m/Y')) .
             ' s/d ' . $this->fomartDateHuman(Carbon::createFromFormat('d-m-Y', $periode[1])->format('d/m/Y'));
 
-        if($verifikasi->submission_type == 'verifikasi'){
+        if ($verifikasi->submission_type == 'verifikasi') {
             $pdf = PDF::loadView('grk/template/export-form-verifikasi', compact('verifikasi'));
         } else {
             $pdf = PDF::loadView('grk/template/export-form-validasi', compact('verifikasi'));
@@ -1838,5 +1838,52 @@ class VerifikasiGrkController extends Controller
         $data = Carbon::createFromFormat('d/m/Y', $date)->locale('id');
 
         return $data->day . ' ' . $data->monthName . ' ' . $data->year;
+    }
+
+    public function setRoleVerificator(Request $request, $id)
+    {
+        $pengajuan = DB::table('tbl_grk_vv')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->where('id', $id)
+                ->update([
+                    'role' => $request->role ?? 'anggota'
+                ]);
+
+            if ($request->role == 'witness') {
+                DB::table('tbl_grk_vv')
+                    ->where('id', $id)
+                    ->update([
+                        'is_approve' => 'approve'
+                    ]);
+            }
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $pengajuan->pengajuan_id);
+    }
+
+    public function addWitness(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        try {
+            DB::beginTransaction();
+
+            DB::table('tbl_grk_vv')
+                ->insert([
+                    'pengajuan_id' => $grk->tbl_uji_kalibrasi_id,
+                    'grk_id' => $id,
+                    'name' => $request->name,
+                    'role' => 'witness',
+                    'created_at' => Carbon::now()
+                ]);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
+        return redirect('grk/view/' . $grk->tbl_uji_kalibrasi_id);
     }
 }

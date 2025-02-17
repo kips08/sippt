@@ -1249,7 +1249,7 @@ $('.x_lhu').click(function(){
 	blne = "XII";
 	}
         var kode_satker = "{{$kode_satker}}";
-		var url 	= "{{ URL('pengajuan/gen_lhu') }}";
+		var url 	= "{{ URL('kalibrasi/gen_lhu') }}";
 		$.ajax({
 			data : {kode_satker:kode_satker,id_sample:id_sample,id_pengajuan : id_pengajuan,bln:blne,year:year, _token: "{{ csrf_token() }}"},
 			url : url,

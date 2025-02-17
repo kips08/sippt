@@ -285,7 +285,10 @@ class GrkController extends Controller
                         ->orWhere('tbl_grk_vv.role', 'tenaga ahli');
                 })
                 ->orderBy('tbl_grk_vv.role', 'desc')
-                ->get();
+                ->get()
+                ->sortBy(function ($item) {
+                    return !in_array($item->role, ['ketua', 'anggota']);
+                });
 
             $grk_peninjau = DB::table('tbl_grk_vv')
                 ->select('tbl_grk_vv.*', 'users.name')

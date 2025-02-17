@@ -1087,7 +1087,7 @@
                                                                 </button>
                                                                 <button type="button"
                                                                     class="btn btn-success mt-3 add-witness"
-                                                                    value="{{ $pengajuan->grk->id }}"> Tambah Saksi
+                                                                    value="{{ $pengajuan->grk->id }}"> Tambah Witness
                                                                 </button>
                                                                 <script>
                                                                     $(document).ready(function() {
@@ -1161,18 +1161,19 @@
                                                                                             class="btn btn-sm btn-danger remove-peninjau">
                                                                                             <i class="fa fa-minus"></i>
                                                                                         </a>
-                                                                                        @if ($leadPeninjau->id != $approval->id && $approval->role != 'witness')
-                                                                                            <a href="{{ URL('grk/verifikasi/' . $approval->id . '/set-ketua-verifikator') }}"
-                                                                                                class="btn btn-sm btn-info remove-peninjau">
-                                                                                                Set Ketua
-                                                                                            </a>
-                                                                                        @endif
                                                                                         @if ($approval->role != 'witness')
                                                                                             <button type="button"
                                                                                                 class="btn btn-sm btn-warning btn-set-as"
                                                                                                 value="{{ $approval->id }}">
                                                                                                 Set As
                                                                                             </button>
+                                                                                        @endif
+                                                                                        
+                                                                                        @if ($leadPeninjau->id != $approval->id && $approval->role != 'witness')
+                                                                                            <a href="{{ URL('grk/verifikasi/' . $approval->id . '/set-ketua-verifikator') }}"
+                                                                                                class="btn btn-sm btn-info remove-peninjau">
+                                                                                                Set Ketua
+                                                                                            </a>
                                                                                         @endif
                                                                                     </td>
                                                                                     <script>

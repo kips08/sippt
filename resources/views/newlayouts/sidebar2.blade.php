@@ -1780,6 +1780,32 @@
                         <?php //}
                         ?>
 
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
+                            <li class="nav-item">
+                                <a href="#" class="nav-link dropdown-toggle collapsed">
+                                    <i class="nav-icon fa fa-cog"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>Pengaturan</span>
+                                    </span>
+                                    <b class="caret fa fa-angle-left rt-n90"></b>
+                                </a>
+                                <div class="hideable submenu collapse">
+                                    <ul class="submenu-inner">
+                                        <li
+                                            class="nav-item {{ Request::is('setting/lhu-kalibrasi*') ? 'active' : '' }}">
+                                            <a href="{{ url('/setting/lhu-kalibrasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Format LHU Kalibrasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <b class="sub-arrow"></b>
+                            </li>
+                        @endif
+
                         <li class="nav-item">
                             <h1 style="text-align: center;">
                                 <img src="{{ asset('assets/logo-bsre.png') }}" alt=""

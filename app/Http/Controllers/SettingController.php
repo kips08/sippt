@@ -103,4 +103,64 @@ class SettingController extends Controller
 			echo json_encode(array('status' => false, 'data' => 'Terjadi kesalahan ketika menyimpan data.'));
 		};
 	}
+
+	public function settingLHUKalibrasi()
+	{
+		$idUnor = Session::get('_ID_SATKER');
+		$settingSertifikat = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $idUnor)->first();
+		$satuanKerja = DB::table('tbl_satuankerja')->where('id_satker', $idUnor)->first();
+
+		return view(
+			'setting/format_lhu_kalibrasi',
+			[
+				'id_unor' => $idUnor,
+				'id_pengajuan' => 0,
+				'setting_sertifikat' => $settingSertifikat,
+				'satuan_kerja' => $satuanKerja,
+			]
+		);
+	}
+	
+	private function getAutoIncrement($pattern, $kodeSatker)
+    {
+        // Cari atau buat auto increment berdasarkan pola dan kode_satker di database
+        $autoIncrement = AutoIncrement::firstOrCreate(
+            ['pattern' => $pattern, 'kode_satker' => $kodeSatker],
+            ['increment' => '000000'] // Inisialisasi jika belum ada
+        );
+
+        // Tingkatkan nilai auto increment
+        $incrementValue = (int)$autoIncrement->increment + 1;
+        $autoIncrement->increment = str_pad($incrementValue, 6, '0', STR_PAD_LEFT);
+        $autoIncrement->save();
+
+        return $autoIncrement->increment;
+    }
+
+	public function save_settingLHUKalibrasi(Request $request)
+	{
+		try {
+			$id_unor = $request->id_unor;
+			$last_nomor = $request->last_nomor;
+			$format_nomor = $request->format_nomor;
+
+			$isExist = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $id_unor)->first();
+
+			$payload = array(
+				'kode_satker' => $id_unor,
+				'inc' => $last_nomor,
+				'pattern' => $format_nomor,
+			);
+
+			if (is_null($isExist)) {
+				DB::table('tbl_setting_lhu_kalibrasi')->insert($payload);
+			} else {
+				DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $id_unor)->update($payload);
+			};
+
+			echo json_encode(array('status' => true, 'data' => 'Data berhasil disimpan.'));
+		} catch (\Throwable $th) {
+			echo json_encode(array('status' => false, 'data' => 'Terjadi kesalahan ketika menyimpan data.'));
+		};
+	}
 }

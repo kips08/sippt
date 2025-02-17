@@ -1303,48 +1303,49 @@ class DataPengajuan3Controller extends Controller
 
 		echo $update;
 	}
+	private function getAutoIncrement($pattern, $kodeSatker)
+    {
+		if($pattern == null){
+			// Cari atau buat auto increment berdasarkan pola dan kode_satker di database
+			$inc = DB::table('tbl_setting_lhu_kalibrasi')->insertGetId(
+				['pattern' => 'autoincr/SKAL/kode_balai/tahun/bulan', 'kode_satker' => $kodeSatker,'inc' => '-1']
+			);
+			
+			$autoIncrement = DB::table('tbl_setting_lhu_kalibrasi')->where('id', $inc)->first();
+		}else{
+			$autoIncrement = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
+		}
+
+		$incrementValue = (int)$autoIncrement->inc + 1;
+		$final_inc = str_pad($incrementValue, 6, '0', STR_PAD_LEFT);
+		// Update nilai increment
+		$tampung = DB::table('tbl_setting_lhu_kalibrasi')
+			->where('kode_satker', $kodeSatker)
+			->update(['inc' => $final_inc]);
+
+        return $final_inc;
+    }
+	
 	public function genlhu2(Request $request)
 	{
-		$satker = Session::get('_KODESATKER');
-		$id_pengajuan	= !empty($request->id_pengajuan) ? $request->id_pengajuan : 0;
-		$year 	= !empty($request->year) ? $request->year : 0;
-		$bln 	= !empty($request->bln) ? $request->bln : 0;
-		$kode_satker = !empty($request->kode_satker) ? $request->kode_satker : 0;
-		$kode_lhu	= DB::table('tbl_uji_sample')
-			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
-			->where('sample_satker',  $satker)->whereNotNull('kode_lhu')
-			->first();
-		///000030/LHU/B021101/21/II
-		$kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
+		$kodeSatker = Session::get('_ID_SATKER');
+		$id_pengajuan 	= !empty($request->id_pengajuan)? $request->id_pengajuan:0;
+		$settingSertifikat = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
+		// Mendapatkan tahun dan bulan saat ini
+        $year = date('y');
+        $month = date('m');
+		
+		// Mengganti pola dengan nilai yang sesuai
+        $formattedString = str_replace(
+            ['autoincr', 'kode_balai', 'tahun', 'bulan'],
+            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $kodeSatker, $year, $month],
+            $settingSertifikat->pattern
+        );
 
-		//dd($kode_lhu);
-
-		if ($kode_lhu == 0) {
-			$kode_lhu = 000001;
-		} else {
-			$kode_lhu = $kode_lhu + 1;
-		}
-
-		//dd($kode_lhu);
-		$pjg = strlen($kode_lhu);
-		if ($pjg == 1) {
-			$kode_lhu = "00000" . $kode_lhu;
-		} else if ($pjg == 2) {
-			$kode_lhu = "0000" . $kode_lhu;
-		} else if ($pjg == 3) {
-			$kode_lhu = "000" . $kode_lhu;
-		} else if ($pjg == 4) {
-			$kode_lhu = "00" . $kode_lhu;
-		} else if ($pjg == 5) {
-			$kode_lhu = "0" . $kode_lhu;
-		} else {
-			$kode_lhu =  $kode_lhu;
-		}
 		$cek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as jml'))
-			->where('kode_lhu', $kode_lhu)->first();
+			->where('kode_lhu', $formattedString)->first();
 		if ($cek->jml == 0) {
-			$nomor_lhu = $kode_lhu . '/LHU' . '/' . $kode_satker . '/' . $year . '/' . $bln;
-			$update = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->update(array('kode_lhu' => $nomor_lhu));
+			$update = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->update(array('kode_lhu' => $formattedString));
 		}
 		echo $update;
 	}

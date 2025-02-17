@@ -750,6 +750,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/pengajuan/gen_sample_all', 'DataPengajuanController@gensampleall');
 
 	Route::post('/pengajuan/gen_lhu', 'DataPengajuanController@genlhu2');
+	Route::post('/kalibrasi/gen_lhu', 'DataPengajuan3Controller@genlhu2');
 	Route::get('/jns_uji', 'DataPengajuanController@jns_uji')->name('jns_uji');
 	Route::get('/jns_uji2', 'DataPengajuanController@jns_uji2')->name('jns_uji2');
 	Route::post('/jns_uji/store', 'DataPengajuanController@simpan');
@@ -1027,6 +1028,9 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('grk/view/{id}', 'GrkController@view');
 
 	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
+	
+	Route::get('/setting/lhu-kalibrasi', 'SettingController@settingLHUKalibrasi');
+	Route::post('/setting/save-lhu-kalibrasi', 'SettingController@save_settingLHUKalibrasi');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

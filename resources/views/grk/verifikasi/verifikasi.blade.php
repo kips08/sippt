@@ -1044,7 +1044,7 @@
 
                                                         </div>
                                                     </div>
-                                                    <span class="text-secondary">Jumlah tingkat level transferdata dari
+                                                    <span class="text-secondary"><i class="fa fa-info-circle mr-2"></i>Jumlah tingkat level transferdata dari
                                                         paling Bawah sampai sentral data</span>
                                                 </td>
                                             </tr>
@@ -1123,7 +1123,7 @@
 
                                             <tr>
                                                 <td colspan="3">
-                                                    <span class="text-secondary">Apabila perusahaan terdapat emisi yang di
+                                                    <span class="text-secondary"><i class="fa fa-info-circle mr-2"></i>Apabila perusahaan terdapat emisi yang di
                                                         hasilkan dari 1.1 s/d 1.5 maka wajib dilaporkan</span>
                                                 </td>
                                             </tr>
@@ -2344,7 +2344,7 @@
                                                 <td>
                                                     <p class="font-weight-light">Dokumen Dapat di upload setelah kajian
                                                         permohonan</p>
-                                                    <span class="text-secondary"> <sup>*</sup>Jika ada maka sebutkan nomor dokumen,
+                                                    <span class="text-secondary"><i class="fa fa-info-circle mr-2"></i>Jika ada maka sebutkan nomor dokumen,
                                                         jika tidak ada berikan keterangan tidak ada</span>
                                                 </td>
                                             </tr>

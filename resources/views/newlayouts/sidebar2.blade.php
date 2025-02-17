@@ -492,7 +492,7 @@
                                 <div
                                     class="hideable submenu collapse {{ Request::is('grk*') ? 'show' : '' }} {{ Request::is('Produk*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }} {{ Request::is('Sni*') ? 'show' : '' }}">
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('Sni*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/verifikasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/verifikasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Verifikasi</span>
@@ -502,7 +502,7 @@
                                         </li>
                                     </ul>
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/validasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/validasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Validasi</span>
@@ -741,7 +741,7 @@
                                     <div
                                         class="hideable submenu collapse {{ Request::is('grk*') ? 'show' : '' }} {{ Request::is('Produk*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }} {{ Request::is('Sni*') ? 'show' : '' }}">
                                         <ul class="submenu-inner">
-                                            <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                            <li class="nav-item {{ Request::is('grk/verifikasi') ? 'active' : '' }}">
                                                 <a href="{{ url('/grk/verifikasi') }}" class="nav-link">
                                                     <span class="nav-text">
                                                         <span>Verifikasi</span>
@@ -750,7 +750,7 @@
                                             </li>
                                         </ul>
                                         <ul class="submenu-inner">
-                                            <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                            <li class="nav-item {{ Request::is('grk/validasi') ? 'active' : '' }}">
                                                 <a href="{{ url('/grk/validasi') }}" class="nav-link">
                                                     <span class="nav-text">
                                                         <span>Validasi</span>
@@ -1812,8 +1812,8 @@
                         class="d-flex align-items-center bgc-primary-tp2 shadow-sm mx-2 mt-2px py-2 radius-t-1 border-x-1 border-t-2 brc-white-tp2">
                         <div class="d-flex mr-auto py-1">
                             <div class="pos-rel">
-                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}"
-                                    width="42" class="px-1px radius-round mx-2 border-2 brc-default-m4" />
+                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}" width="42"
+                                    class="px-1px radius-round mx-2 border-2 brc-default-m4" />
                                 <span
                                     class="bgc-success-tp2 radius-round border-2 brc-white p-1 position-tr mr-1 mt-1"></span>
                             </div>

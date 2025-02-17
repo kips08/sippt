@@ -1073,6 +1073,8 @@
                                             <tr>
                                                 <td>
                                                     <p class="font-weight-light">Dokumen Dapat di upload setelah kajian permohonan</p>
+                                                    <span class="text-secondary"> <sup>*</sup>Jika ada maka sebutkan nomor dokumen,
+                                                        jika tidak ada berikan keterangan tidak ada</span>
                                                 </td>
                                             </tr>
                                         </table>

@@ -134,7 +134,8 @@
                                     if ($pengajuan->next_urutan == 10) {
                                         $approver = collect($pengajuan->grk_approval)
                                             ->filter(function ($item) {
-                                                return $item->role != 'witness';
+                                                // return $item->role != 'witness';
+                                                return in_array($item->role, ['ketua', 'anggota']);
                                             })
                                             ->pluck('user_id')
                                             ->toArray();

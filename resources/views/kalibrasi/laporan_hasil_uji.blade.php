@@ -225,7 +225,7 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nomor /<span class="text-en">Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_nomor;?><br></td>
+							<td class="info-text"><?php echo $lhuno;?><br></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of Issued</span></td>

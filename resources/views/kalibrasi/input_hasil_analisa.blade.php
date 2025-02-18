@@ -390,6 +390,13 @@ $jml_st2 = DB::table('tbl_uji_parameter')->select(DB::raw('count(id) as count'))
 ->get();
 $jml_st2 = $jml_st2[0]->count;
 
+$jml_input_analis = DB::table('tbl_jadwalkomite')->select(DB::raw('count(id_tr) as count'))
+->where('id_pengajuan', $id_pengajuan)
+->where('user_id', Auth::user()->id)
+->where('st',0)
+->get();
+$jml_input_analis = $jml_input_analis[0]->count;
+
 $jml_lamp = DB::table('tbl_file_hasilkalibrasi')->select(DB::raw('count(id) as count'))
 ->where('id_pengajuan',$id_pengajuan)
 ->where('created_by', Auth::user()->id)
@@ -869,15 +876,14 @@ $nomor_final_internal = '';
 									</div>									
 									<div class="col-md-9">
 									@if(!empty($role_urutan))
-									@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
-									@if($jml_st == 0 && $jml_st2 == 0)
-									<div class="box-footer" style="height:30px; float:right;">
-								       <button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-										<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-										
-									</div>
-									@endif
-									@endif
+										@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
+											<div class="box-footer" style="height:30px; float:right;">
+												@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
+													<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+												@endif
+												<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>													
+											</div>
+										@endif
 									@endif
 								    </div>
 									

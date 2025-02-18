@@ -358,7 +358,7 @@ $updated_at = date("d-M-y H:i", strtotime($pengajuan->updated_at));
 
 $role_urutan 	= DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->first();
 
-$inbox = DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('approval_by', Auth::user()->id)->first();
+$inbox		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('role', Session::get('_ROLEID'))->where('approval_by', Session::get('_ID'))->where('urutan', $next_urutan)->latest()->first();
 
 $next = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $next_urutan]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
 $jml_next = !empty($next->urutan)? $next->urutan : 0;
@@ -683,206 +683,202 @@ $nomor_final_internal = '';
 						@if($selected_param->isNotEmpty())
 
 							<form role="form" id="form_users" autocomplete="off">
-							{{ csrf_field() }}
-									<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{$pengajuan->id_pengajuan}}">
-									<div class="row">
+								{{ csrf_field() }}
+								<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{$pengajuan->id_pengajuan}}">
+								<div class="row">
 									<div class="col-md-12">
 										<div class="form-group">
-								   <table class="table table-responsive table-bordered">
-								   <tr>
-								        <th style="text-align:left; width:15%">Kode Alat</th>
-										<th style="text-align:left; width:15%">No Kalibrasi</th>
-								        <th style="text-align:left; width:15%">Nama Alat</th>
-										<th style="text-align:left; width:15%">Metode</th>
-										<th style="text-align:left; width:15%">Titik</th>
-										<th style="text-align:left; width:15%">Parameter</th>
-										<th style="text-align:left; width:15%">Resolusi</th>
-									  	<th style="text-align:left; width:15%">Lampiran Laporan</th>
-										<th style="text-align:left; width:10%">Action</th>
+											<table class="table table-responsive table-bordered">
+												<tr>
+													<th style="text-align:left; width:15%">Kode Alat</th>
+													<th style="text-align:left; width:15%">No Kalibrasi</th>
+													<th style="text-align:left; width:15%">Nama Alat</th>
+													<th style="text-align:left; width:15%">Metode</th>
+													<th style="text-align:left; width:15%">Titik</th>
+													<th style="text-align:left; width:15%">Parameter</th>
+													<th style="text-align:left; width:15%">Resolusi</th>
+													<th style="text-align:left; width:15%">Lampiran Laporan</th>
+													<th style="text-align:left; width:10%">Action</th>
 
-									</tr>
+												</tr>
 
-										@foreach($selected_param as $s)
-										<?php
-										if($s->tipe == 1){
-											$st = "Insitu";
-										}else{
-											$st = "Laboratorium";
-										}
-										// $param2 = explode('->', $s->kriteria_uji);
-										if($pengajuan->tarif_baru == 'tidak'){
-											$param2 = explode('->', $s->kriteria_uji);
-										}else{
-					
-											$param2 = explode('|', $s->kriteria_uji);
-										}
-										$jml = count($param2);
-
-										if($jml == 4){
-											$param = $param2[2].'->'.$param2[3];
-										}elseif($jml == 3){
-											$param = $param2[1].'->'.$param2[2];
-										}elseif($jml == 2)
-										{
-											$param = $param2[0].'->'.$param2[1];	
-										}else{
-											$param = $param2[3].'->'.$param2[4];
-										}
-										
-                                        $idsampee = $s->id_sample;
-										$idparam = $s->id_parameter_uji;
-										$stu = DB::table('tbl_uji_sample')
-										->where('id_sample',$idsampee)->first();
-										 $pra = DB::table('tbl_uji_parameter')
-										->where('id',$idparam)->first();
-										$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
-										$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
-										if($s->st == 2)
-										{
-										$status = "Approve";
-										}
-										else if($s->st == 3)
-										{
-										$status = "Reject";
-										}
-										else
-                                        {
-										$status = "Update Analis";
-										}
-										?>
-										<tr>
-										<?php										
-										$info = '';
-										$info2 = '';
-										$info3 = '';
-										$info4 = '';
-										$info4 = $stu->id_sample .'Þ'. $s->kl_resolusi;
-							            $info = $s->id_tr .'Þ'. $kodesamp;
-										$info2 = $stu->id_sample.'Þ'.$stu->kl_name_standart.'Þ'. $stu->kl_val_standart.'Þ'.$stu->kl_name_metode.'Þ'.$stu->kl_val_metode.'Þ'. $stu->kl_pabrik.'Þ'. $stu->kl_tipe.'Þ'. $stu->kl_seri.'Þ'. $stu->kl_kapasitas.'Þ'. $stu->kl_resolusi.'Þ'. $stu->keterangan;
-										
-										$info3 = $s->id_tr.'Þ'.$s->kl_metode.'Þ'.$s->kl_acuan.'Þ'. $s->kl_nilai_alat.'Þ'.$s->kl_nilai_acuan.'Þ'.$s->kl_nilai_koreksi.'Þ'.$s->kl_resolusi.'Þ'. $s->kl_nilai_tidak_pasti.'Þ'. $s->kl_cmc.'Þ'.$s->kl_tipe;										
-										
-										?>
-										<td width="10%" class="form-control-label"><label>{{$kodesamp}}						
-										
-										</label></td>
-										<td width="15%" class="form-control-label"><label>{{$stu->kl_nomor}} </label></td>
-										<td width="15%" class="form-control-label"><label>{{$stu->ket_sample}} </label></td>
-										<td width="15%" class="form-control-label"><label>{{$stu->kl_name_metode}} </label></td>
-										<td width="15%" class="form-control-label"><label>{{$stu->kl_titik}} </label></td>
-										
-										<td width="15%" class="form-control-label"><label>{{$param}} </label></td>							
-										<td width="15%" class="form-control-label"><label>{{$stu->kl_resolusi}} </label>
-											@if($oto->isihasiluji == 1)		
-												<button type="button" id="{{$info4}}" class="btn btn-success pull-left inputres"> <i class="fa fa fa-edit"></i></button>
-											@endif
-										</td>								
-																			
-										<td width="15%" class="form-control-label">
-								       
-										@if($oto->isihasiluji == 1)
-										<p><button type="button" id="{{$s->id_tr}}" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></p>
-										<p><button type="button" id="{{$info}}" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button></p>
-											<?php
-											// $download = '';
-											// $file = URL('UJI/'.$s->kl_lampiran.'');
-											// if($file == "-"){
-											// 	// echo $link = '<a href="#" target="_blank" >			
-												
-											// 	// <button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-lg" aria-hidden="true"></i></i></button>										
-											// 	// </a>' ;	
-											// }else
-											// {
-											// // echo $link = '<a href="'.$file.'" target="_blank" >									
-											// // <button type="button" class="btn btn-success pull-left"><i class="fa fa-download fa-lg" aria-hidden="true"></i></i></button>
-											// //  </a>' ;		
-											// }	
-											
-											?>
-
-										@else
-											<?php
-											$download = '';
-											$file = URL('UJI/'.$s->kl_lampiran.'');
-											echo $link = '<p>
-											<button type="button" id="{{$s->id_tr}}" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></p>';								      
-											?>
-
-										@endif					
-
-										 </td>
-
-										<td width="10%" class="form-control-label">
-										 <?php									   
-									    $cekval = $s->kl_name_standart;
-									    ?>
-										@if(!empty($role_urutan))
-				                        @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
-                                 
-										@if($oto->isihasiluji == 1)										
-										<!-- <p><button type="button" id="{{$info3}}" class="btn btn-primary pull-left inputhasil"><i class="fa fa fa-check"></i></button></p> -->
-										
-									    @if($cekval == "-")
-									    <button type="button" id="{{$info2}}" class="btn btn-primary pull-left inputcatat"><i class="fa fa fa-plus"></i></button>
-										@else
-										<button type="button" id="{{$info2}}" class="btn btn-success pull-left inputcatat"><i class="fa fa fa-edit"></i></button>	
-                                        @endif
-										@else
-                                        <label>{{$status}}</label>
+												@foreach($selected_param as $s)
+													<?php
+														if($s->tipe == 1){
+															$st = "Insitu";
+														}else{
+															$st = "Laboratorium";
+														}
+														// $param2 = explode('->', $s->kriteria_uji);
+														if($pengajuan->tarif_baru == 'tidak'){
+															$param2 = explode('->', $s->kriteria_uji);
+														}else{
 									
+															$param2 = explode('|', $s->kriteria_uji);
+														}
+														$jml = count($param2);
 
-										@endif
-										@else
-                                        <label>{{$status}}</label>
-										@endif
-										@else
-                                        <label>{{$status}}</label>
-                                        @endif
+														if($jml == 4){
+															$param = $param2[2].'->'.$param2[3];
+														}elseif($jml == 3){
+															$param = $param2[1].'->'.$param2[2];
+														}elseif($jml == 2)
+														{
+															$param = $param2[0].'->'.$param2[1];	
+														}else{
+															$param = $param2[3].'->'.$param2[4];
+														}
+														
+														$idsampee = $s->id_sample;
+														$idparam = $s->id_parameter_uji;
+														$stu = DB::table('tbl_uji_sample')
+																->where('id_sample',$idsampee)->first();
+														$pra = DB::table('tbl_uji_parameter')
+																->where('id',$idparam)->first();
+														$kodesamp =  !empty($stu->kode_sample) ? $stu->kode_sample : 0;
+														$baku_mutu =  !empty($pra->baku_mutu) ? $pra->baku_mutu : 0;
+														if($s->st == 2)
+														{
+															$status = "Approve";
+														}
+														else if($s->st == 3)
+														{
+															$status = "Reject";
+														}
+														else
+														{
+															$status = "Update Analis";
+														}
+													?>
+													<tr>
+													<?php										
+														$info = '';
+														$info2 = '';
+														$info3 = '';
+														$info4 = '';
+														$info4 = $stu->id_sample .'Þ'. $s->kl_resolusi;
+														$info = $s->id_tr .'Þ'. $kodesamp;
+														$info2 = $stu->id_sample.'Þ'.$stu->kl_name_standart.'Þ'. $stu->kl_val_standart.'Þ'.$stu->kl_name_metode.'Þ'.$stu->kl_val_metode.'Þ'. $stu->kl_pabrik.'Þ'. $stu->kl_tipe.'Þ'. $stu->kl_seri.'Þ'. $stu->kl_kapasitas.'Þ'. $stu->kl_resolusi.'Þ'. $stu->keterangan;
+														
+														$info3 = $s->id_tr.'Þ'.$s->kl_metode.'Þ'.$s->kl_acuan.'Þ'. $s->kl_nilai_alat.'Þ'.$s->kl_nilai_acuan.'Þ'.$s->kl_nilai_koreksi.'Þ'.$s->kl_resolusi.'Þ'. $s->kl_nilai_tidak_pasti.'Þ'. $s->kl_cmc.'Þ'.$s->kl_tipe;										
+													
+													?>
+													<td width="10%" class="form-control-label"><label>{{$kodesamp}}	</label></td>
+													<td width="15%" class="form-control-label"><label>{{$stu->kl_nomor}} </label></td>
+													<td width="15%" class="form-control-label"><label>{{$stu->ket_sample}} </label></td>
+													<td width="15%" class="form-control-label"><label>{{$stu->kl_name_metode}} </label></td>
+													<td width="15%" class="form-control-label"><label>{{$stu->kl_titik}} </label></td>
+													
+													<td width="15%" class="form-control-label"><label>{{$param}} </label></td>							
+													<td width="15%" class="form-control-label"><label>{{$stu->kl_resolusi}} </label>
+														@if($oto->isihasiluji == 1)		
+															<button type="button" id="{{$info4}}" class="btn btn-success pull-left inputres"> <i class="fa fa fa-edit"></i></button>
+														@endif
+													</td>								
+																						
+													<td width="15%" class="form-control-label">
+													
+														@if($oto->isihasiluji == 1)
+															<p><button type="button" id="{{$s->id_tr}}" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></p>
+															<p><button type="button" id="{{$info}}" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button></p>
+															<?php
+																// $download = '';
+																// $file = URL('UJI/'.$s->kl_lampiran.'');
+																// if($file == "-"){
+																// 	// echo $link = '<a href="#" target="_blank" >			
+																	
+																// 	// <button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-lg" aria-hidden="true"></i></i></button>										
+																// 	// </a>' ;	
+																// }else
+																// {
+																// // echo $link = '<a href="'.$file.'" target="_blank" >									
+																// // <button type="button" class="btn btn-success pull-left"><i class="fa fa-download fa-lg" aria-hidden="true"></i></i></button>
+																// //  </a>' ;		
+																// }	
+															
+															?>
 
-										 </td>
-										</tr>
+														@else
+															<?php
+															$download = '';
+															$file = URL('UJI/'.$s->kl_lampiran.'');
+															echo $link = '<p>
+															<button type="button" id="'.$s->id_tr.'" class="btn btn-primary pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button></p>';								      
+															?>
 
-										@endforeach
-							     </table>
-								 
-								</div>
-								</div>
+														@endif					
+
+													</td>
+
+													<td width="10%" class="form-control-label">
+														<?php									   
+															$cekval = $s->kl_name_standart;
+															// dd($oto->isihasiluji);
+														?>
+														@if(!empty($role_urutan))
+															@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
+												
+																@if($oto->isihasiluji == 1)										
+																	<!-- <p><button type="button" id="{{$info3}}" class="btn btn-primary pull-left inputhasil"><i class="fa fa fa-check"></i></button></p> -->
+														
+																	@if($cekval == "-")
+																		<button type="button" id="{{$info2}}" class="btn btn-primary pull-left inputcatat"><i class="fa fa fa-plus"></i></button>
+																	@else
+																		<button type="button" id="{{$info2}}" class="btn btn-success pull-left inputcatat"><i class="fa fa fa-edit"></i></button>	
+																	@endif
+																@else
+																	<label>{{$status}}</label>
+																@endif
+															@else
+																<label>{{$status}}</label>
+															@endif
+														@else
+															<label>{{$status}}</label>
+														@endif
+
+													</td>
+													</tr>
+
+												@endforeach
+											</table>
+								
+										</div>
+									</div>
 								</div>
 								<table>
-								<div class="row">
-								   
-									<div class="col-md-3">
-									    <?php
-										// echo $next_urutan ;
-										// echo "-";
-										// echo $role_urutan->urutan;
-										// echo "-";
-										// echo $inbox->status;							
-										
-										if($jml_st > 0 || $jml_st2 > 0 && $next_urutan == 8)
-										{
-
-			                           // echo '<button class="btn btn-success" id="save">Proses Hasil</button>';
-									   //<a href="#" title="save" id="{{$info}}" class="save"><button class="btn btn-success"> Update</button></a>
-										}
-										?>
-									</div>									
-									<div class="col-md-9">
-									@if(!empty($role_urutan))
-									@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
-									@if($jml_st == 0 && $jml_st2 == 0)
-									<div class="box-footer" style="height:30px; float:right;">
-								       <button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-										<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-										
-									</div>
-									@endif
-									@endif
-									@endif
-								    </div>
+									<div class="row">
+								
+										<div class="col-md-3">
+											<?php
+												// echo $next_urutan ;
+												// echo "-";
+												// echo $role_urutan->urutan;
+												// echo "-";
+												// echo $inbox->status;							
+												
+												if($jml_st > 0 || $jml_st2 > 0 && $next_urutan == 8)
+												{
+													// echo '<button class="btn btn-success" id="save">Proses Hasil</button>';
+													//<a href="#" title="save" id="{{$info}}" class="save"><button class="btn btn-success"> Update</button></a>
+												}
+											?>
+										</div>									
+										<div class="col-md-9">
+											@if(!empty($role_urutan))
+												@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
+													@if($jml_st == 0 && $jml_st2 == 0)
+														<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+															<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+															
+														</div>
+													@endif
+												@endif
+											@endif
+										</div>
 									
-								 </div>
-								 </table>
+									</div>
+								</table>
 							</form>
 						@endif
                 </p>
@@ -922,49 +918,7 @@ $nomor_final_internal = '';
 									<th style="text-align:center; width:30%">Action </th>                       
 								</tr>
 							</thead>
-							<tbody>	
-								<?php	
-									$i =1;
-									foreach($file_hasil as $n){		
-										
-										if($pengajuan->tarif_baru == 'tidak'){
-											$param2 = explode('->', $n->kriteria_uji);
-										}else{
-					
-											$param2 = explode('|', $n->kriteria_uji);
-										}
-										$jml = count($param2);
-
-										if($jml == 4){
-											$param = $param2[2].'->'.$param2[3];
-										}elseif($jml == 3){
-											$param = $param2[1].'->'.$param2[2];
-										}elseif($jml == 2)
-										{
-											$param = $param2[0].'->'.$param2[1];	
-										}else{
-											$param = $param2[3].'->'.$param2[4];
-										}
-										
-										
-										echo '<tr>
-												<td>'.$i++.'</td>
-												<td>'.$param.'</td>
-												<td>'.$n->file_name.'</td>
-												<td>';		
-												$info1 = $n->id; 							
-												$download = '';
-												$file = URL('UJI/'.$n->file_name.'');
-												echo $link = '<a href="'.$file.'" target="_blank" >									
-												<button type="button" class="btn btn-danger pull-left"><i class="fa fa-download fa-md-3" aria-hidden="true"></i></i></button>
-												</a>' ;							 
-												echo '							
-												<br><button type="button" id="' . $info1 . '" class="btn btn-danger pull-left btn_delete_attach"><i class="fa fa-trash fa-md-3" aria-hidden="true"></i></i></button>
-												' ;						 
-												
-										echo '</td></tr>';
-									}
-								?> 
+							<tbody id="lampiran">	
 							</tbody>
 	
        					</table>
@@ -1099,9 +1053,20 @@ $('#upload2').click(function(){
 	  })
 	 });
 $('.viewlamp').click(function(){
-	var val = $(this).get(0).id;
+	var id = $(this).get(0).id;
 	//alert(val);
-	$('#id_prm4').val(val);
+	$.ajax({
+		data : {id : id, _token : "{{ csrf_token() }}"},
+		url : "{{ URL('analis/getLamp') }}",
+		type : "POST",
+		success : function(response){
+			$('#lampiran').html(response);
+		},
+		error : function(XMLHttpRequest){
+			console.log(XMLHttpRequest);
+		}
+	});
+	$('#id_prm4').val(id);
 	$('#modal_vlamp').modal({
 		backdrop: 'static',
 		keyboard: false

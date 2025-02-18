@@ -63,7 +63,12 @@
                                 <label>Jenis Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="nama_bahan2" name="nama_bahan2" class="form-control">					
+                                <select id="nama_bahan2" name="nama_bahan2" class="form-control" >
+                                    <option value="" disabled>Jenis Kalibrasi</option>
+                                    <option value="awal">Kalibrasi Awal</option>
+                                    <option value="ulang">Kalibrasi Ulang</option>
+                                    <option value="tambah">Penambahan Ruang Lingkup</option>
+                                </select>				
                             </div>
                         </div>
                        <div class="row align-items-center" style="margin-top: 20px;">
@@ -82,6 +87,15 @@
                             </div>
                             <div class="col-8">
                                 <input type="text" id="kl_name_metode2" name="kl_name_metode2" class="form-control">
+                            </div>
+                        </div>
+						
+						<div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="txtacuan2" name="txtacuan2" class="form-control">
                             </div>
                         </div>
 						
@@ -270,6 +284,15 @@ $jml_sample = $ceksample->count;
 						
 						<div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="txtacuan" name="txtacuan" class="form-control">
+                            </div>
+                        </div>
+						
+						<div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Titik Kalibrasi / Rentang Ukur</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
@@ -380,6 +403,7 @@ $jml_sample = $ceksample->count;
 													<th style="text-align:center; width:10%">Jenis Kalibrasi</th>				
 													<th style="text-align:center; width:40%">Nama Alat</th>	
 													<th style="text-align:center; width:15%">Metode</th>
+													<th style="text-align:center; width:15%">Acuan</th>
 													<th style="text-align:center; width:15%">Titik Kalibrasi / Rentang Ukur</th>					
 													<th style="text-align:center; width:15%">Kapasitas</th>					
 													<th style="text-align:center; width:20%">Action</th>
@@ -393,18 +417,19 @@ $jml_sample = $ceksample->count;
 										foreach($param as $n){
 
 											$info = '';
-											$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_titik.'Þ'.$n->kl_kapasitas;
+											$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_titik.'Þ'.$n->kl_kapasitas.'Þ'.$n->acuan;
 											
 																echo '<tr>';
 																echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 																echo '<td style="vertical-align: middle;">'.$n->nama_bahan.'</td>';
 																echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>';
 																echo '<td style="vertical-align: middle;">'.$n->kl_name_metode.'</td>';
+																echo '<td style="vertical-align: middle;">'.$n->acuan.'</td>';
 																echo '<td style="vertical-align: middle;">'.$n->kl_titik.'</td>';					
 																echo '<td style="vertical-align: middle;">'.$n->kl_kapasitas.'</td>';					
 																
 																echo '<td align="center" style="vertical-align: middle;">
-                                            <a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-danger"><i class="fa fa-edit-o"></i> Edit</button></a>	
+                                            <a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-info"><i class="fa fa-edit-o"></i> Edit</button></a>	
                                             <a href="#" title="Delete" id="'.$n->id_sample.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
                                 echo '</tr>';
 															}
@@ -670,26 +695,26 @@ $(function() {
     });
 });
 
- $( "#ket_sample2" ).autocomplete({
-    source: function(request, response) {
-     $.ajax({
-            url: "{{url('autocomplete3')}}",
-            data: {
-                    term : request.term
-             },
-            dataType: "json",
-            success: function(data){
-               var resp = $.map(data,function(obj){
-                $('#ket_sample').val(obj.kriteria_uji);
-                return obj.kriteria_uji;
-               });
+//  $( "#ket_sample2" ).autocomplete({
+//     source: function(request, response) {
+//      $.ajax({
+//             url: "{{url('autocomplete3')}}",
+//             data: {
+//                     term : request.term
+//              },
+//             dataType: "json",
+//             success: function(data){
+//                var resp = $.map(data,function(obj){
+//                 $('#ket_sample').val(obj.kriteria_uji);
+//                 return obj.kriteria_uji;
+//                });
 
-               response(resp);
-            }
-        });
-    },
-    minLength: 1
- }); 
+//                response(resp);
+//             }
+//         });
+//     },
+//     minLength: 1
+//  }); 
 $('.edit_user').click(function(){
 	var val = $(this).get(0).id;
 	var dt = val.split('Þ');
@@ -699,6 +724,7 @@ $('.edit_user').click(function(){
 	$('#kl_name_metode2').val(dt[4]);
 	$('#kl_titik2').val(dt[5]);
 	$('#kl_kapasitas2').val(dt[6]);
+	$('#txtacuan2').val(dt[7]);
 	$('#confirm_edit').modal({
 		backdrop: 'static',
 		keyboard: false
@@ -713,8 +739,9 @@ $('.yes_edit').click(function(){
 	var kl_name_metode	= $('#kl_name_metode2').val();
 	var kl_titik	= $('#kl_titik2').val();
 	var kl_kapasitas	= $('#kl_kapasitas2').val();
+	var acuan	= $('#txtacuan2').val();
 	$.ajax({
-		data : {id_sample: id_sample,nama_bahan:nama_bahan, kl_name_metode : kl_name_metode,ket_sample : ket_sample,kl_titik : kl_titik,kl_kapasitas : kl_kapasitas, _token: "{{ csrf_token() }}",},
+		data : {id_sample: id_sample,nama_bahan:nama_bahan, kl_name_metode : kl_name_metode,ket_sample : ket_sample,kl_titik : kl_titik,kl_kapasitas : kl_kapasitas, acuan:acuan, _token: "{{ csrf_token() }}",},
 		url : url,
 		type : "POST",
 		success:function(response){

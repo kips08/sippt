@@ -1330,6 +1330,7 @@ class DataPengajuan3Controller extends Controller
 	{
 		$kodeSatker = Session::get('_ID_SATKER');
 		$id_pengajuan 	= !empty($request->id_pengajuan)? $request->id_pengajuan:0;
+		$id_sample 	= !empty($request->id_sample)? $request->id_sample:0;
 		$settingSertifikat = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
 		// Mendapatkan tahun dan bulan saat ini
         $year = date('y');
@@ -1345,7 +1346,7 @@ class DataPengajuan3Controller extends Controller
 		$cek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as jml'))
 			->where('kode_lhu', $formattedString)->first();
 		if ($cek->jml == 0) {
-			$update = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->update(array('kode_lhu' => $formattedString));
+			$update = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update(array('kode_lhu' => $formattedString));
 		}
 		echo $update;
 	}

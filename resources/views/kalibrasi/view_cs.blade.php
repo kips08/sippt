@@ -1754,6 +1754,7 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				 <table id="example88" class="table table-bordered table-striped">
 			     <thead><tr>
 						<th style="text-align:center; width:4%">No.</th>
+						<th style="text-align:center; width:20%">Parameter</th>
 						<th style="text-align:center; width:20%">Nama File</th>
 						<th style="text-align:center; width:10%">Action </th>                       
 					</tr>

@@ -136,6 +136,7 @@
             </tr>
         </table>
     </div>
+
     @if (Auth::user()->id == $grk->from_id)
         <div class="footer">
             <table style="width: 100%;">
@@ -156,8 +157,10 @@
                 </tr>
             </table>
         </div>
+
         <hr>
-        <p>1. Saya menyatakan {{ $grk->is_approve == true ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        
+        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
         <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>
@@ -182,7 +185,7 @@
             </table>
         </div>
     @else
-        <p>1. Saya menyatakan {{ $grk->is_approve == true ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
         <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>

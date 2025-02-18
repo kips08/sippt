@@ -1930,13 +1930,23 @@ class VerifikasiGrkController extends Controller
             ->first();
 
         $grk_team = DB::table('tbl_grk_vv')
-            ->select('users.name as nama', 'tbl_grk_vv.name as witness_name', 'tbl_grk_vv.role as jabatan', 'tbl_grk_vv.approve_date', 'tbl_grk_vv.created_at')
+            ->select(
+                'users.name as nama',
+                'tbl_grk_vv.name as witness_name',
+                'tbl_grk_vv.role as jabatan',
+                'tbl_grk_vv.approve_date',
+                'tbl_grk_vv.created_at',
+                'tbl_grk_vv.is_approve',
+                'tbl_grk_vv.first_time',
+            )
             ->leftJoin('users', 'users.id', 'tbl_grk_vv.user_id')
             ->where('grk_id', $id)
             ->where('tbl_grk_vv.id', $request->verificator_id)
             ->orderBy('role', 'DESC')
             ->first();
 
+        $grk->is_approve = $grk_team->is_approve;
+        $grk->firs_time = $grk_team->firs_time;
         $grk->bt_pelaporan = explode(', ', $grk->bt_pelaporan);
         $grk->from_name = $from->from_name;
         $grk->from_id = $from->from_id;
@@ -1957,5 +1967,20 @@ class VerifikasiGrkController extends Controller
         $filename = strtotime(Carbon::now()) . '_' . '_Surat Tugas_' . $grk->jns_uji . '.pdf';
         $pdf = PDF::loadView('grk/template/surat-tugas-verificator', compact('grk', 'grk_team'));
         return $pdf->stream();
+    }
+
+    public function updateTermsVerification(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        DB::table('tbl_grk_vv')
+            ->where('grk_id', $id)
+            ->where('user_id', Auth::user()->id)
+            ->update([
+                'is_approve' => $request->is_approve,
+                'approve_date' => Carbon::now(),
+                'first_time' => $request->first_time
+            ]);
+
+        return redirect('grk/view/' . $grk->tbl_uji_kalibrasi_id);
     }
 }

@@ -137,6 +137,10 @@
                                                 // return $item->role != 'witness';
                                                 return in_array($item->role, ['ketua', 'anggota']);
                                             })
+                                            ->filter(function ($item) {
+                                                // return $item->role != 'witness';
+                                                return empty($item->is_approve) || $item->is_approve == 'approve';
+                                            })
                                             ->pluck('user_id')
                                             ->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approver) {
@@ -1152,6 +1156,9 @@
                                                                             <th>
                                                                                 Posisi
                                                                             </th>
+                                                                            <th>
+                                                                                Status
+                                                                            </th>
                                                                             @if ($pengajuan->next_urutan == 10)
                                                                                 <th>
                                                                                     Action
@@ -1167,6 +1174,9 @@
                                                                                 </td>
                                                                                 <td>
                                                                                     {{ Str::title($approval->role) }}
+                                                                                </td>
+                                                                                <td>
+                                                                                    {{ empty($approval->is_approve) ? 'Menunggu Konfirmasi' : ($approval->is_approve == 'approve' ? 'Sanggup' : 'Tidak Sanggup') }}
                                                                                 </td>
                                                                                 @if ($pengajuan->next_urutan == 10)
                                                                                     <td>

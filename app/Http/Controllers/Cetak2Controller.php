@@ -540,9 +540,9 @@ class Cetak2Controller extends Controller
 		foreach ($file_uji as $value) {
 			$existingPdfPath = public_path('UJI/' . $value->file_name);
 			if (file_exists($existingPdfPath)) {
-				$pdf_files[] = $existingPdfPath;
+				// $pdf_files[] = $existingPdfPath;
 			} else {
-				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				// return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
 			}
 		}
 		

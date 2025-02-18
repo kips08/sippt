@@ -111,10 +111,10 @@ class CetakController extends Controller
 				case 'penerimaan2_adendum':				   
                     $form = 'pengujian/penawaran2_adendum';				
                     break;	
-			     case 'ik':
-                    $form = 'sample/spk';
-                    break;
-				 case 'cetakalat':
+				case 'ik':
+				$form = 'sample/spk';
+				break;
+				case 'cetakalat':
                     $form = 'sample/cetakalat';
                     break;
 				case 'ppc':

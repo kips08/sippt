@@ -573,9 +573,9 @@ class Cetak2Controller extends Controller
 		foreach ($file_uji as $value) {
 			$existingPdfPath = public_path('UJI/' . $value->file_name);
 			if (file_exists($existingPdfPath)) {
-				// $pdf_files[] = $existingPdfPath;
+				$pdf_files[] = $existingPdfPath;
 			} else {
-				// return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
 			}
 		}
 		
@@ -589,6 +589,16 @@ class Cetak2Controller extends Controller
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
+		
+		$total_halaman = 0;
+		foreach ($pdf_files as $pdf_file) {
+			$pageCount = $fpdi->setSourceFile($pdf_file);
+			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+				$total_halaman += $fpdi->setSourceFile($pdf_file);
+			}
+		}
+
+		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
@@ -609,7 +619,7 @@ class Cetak2Controller extends Controller
 				// Tambahkan nomor halaman di atas footer
 				$fpdi->SetY($pageNumberY); // Pindah ke posisi Y untuk nomor halaman
 				$fpdi->SetFont('Arial', 'I', 8); // Set font untuk nomor halaman
-				$fpdi->Cell(0, 10, 'Halaman ' . $pageNo . ' dari '. $pageCount, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
+				$fpdi->Cell(0, 10, 'Halaman ' . $totalPageNumber . ' dari '. $total_halaman, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
 
 				
 				// Tambahkan footnote di sebelah kanan
@@ -621,6 +631,8 @@ class Cetak2Controller extends Controller
                 if (file_exists($footerImagePath)) {
                     $fpdi->Image($footerImagePath, 0, $footerY, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
                 }
+				// Increment nomor halaman total
+				$totalPageNumber++; // Tambahkan 1 untuk setiap halaman yang ditambahkan
 			}
 		}
 

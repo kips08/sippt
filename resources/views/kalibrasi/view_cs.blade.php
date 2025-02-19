@@ -735,7 +735,14 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
 						</td>
 					</tr>
-						<tr style="vertical-align:middle;">
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Penerima Alat</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->penerima_contoh; ?></label>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="100%" align="right" colspan="3" class="form-control-label">
 							<div class="table-responsive">
 								<table id="example88" class="table table-bordered table-striped">

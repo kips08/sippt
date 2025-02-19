@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\NotificationMessage;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -255,6 +256,8 @@ class GrkController extends Controller
             $grk = DB::table('tbl_grk')
                 ->where('tbl_uji_kalibrasi_id', $id_pengajuan)
                 ->first();
+            $grk->start_date_revision = Carbon::parse($grk->start_date_revision)->format('d-m-Y');
+            $grk->end_date_revision = Carbon::parse($grk->end_date_revision)->format('d-m-Y');
             $grk_emisi = DB::table('tbl_grk_emisi')
                 ->where('grk_id', $grk->id)
                 ->get()

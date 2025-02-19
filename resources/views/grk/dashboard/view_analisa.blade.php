@@ -938,7 +938,7 @@
                                     </p>
                                     <p>
                                     <p> 2. Saya menyatakan
-                                        <b>{{ $currentApproval->first_time ? 'Pernah' : 'Tidak Pernah' }}</b> layanan
+                                        <b>{{ $currentApproval->first_time == 1 ? 'Tidak Pernah' : 'Pernah' }}</b> layanan
                                         konsultansi terkait
                                         penyiapan atau
                                         penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua)

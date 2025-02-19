@@ -1003,6 +1003,7 @@
                                                                 isset($pengajuan->grk_document['surat_tugas'][0]->filename) &&
                                                                 file_exists('files/' . $pengajuan->grk_document['surat_tugas'][0]->filename))
                                                             <a href="{{ URL::to('files/' . $pengajuan->grk_document['surat_tugas'][0]->filename) }}"
+                                                                class="download-surat-tugas"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
                                                                 Download Surat Tugas
@@ -2270,6 +2271,8 @@
             });
 
             $('.generate-surat-tugas').click(function() {
+                $('.download-surat-tugas').attr('href', '#');
+                $('.download-surat-tugas').html('Loading...');
                 var id = "{{ $pengajuan->grk->id }}";
                 var tanggal_surat_tugas = $('#tanggal_surat_tugas').val();
                 var tanggal_mulai_mandays = $('#tgl_mulai_mandays').val();

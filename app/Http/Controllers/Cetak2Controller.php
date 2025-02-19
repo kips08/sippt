@@ -484,7 +484,9 @@ class Cetak2Controller extends Controller
 		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
 		$kop = 'kop/'.$temp_kop->kop;
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
-		$footer = 'footer/'.$temp_footer->footer;		
+		$footer = 'footer/'.$temp_footer->footer;	
+		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+		$footnote = $temp_footnote->footnote;	
 		$temp_ttd_kiri = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
 		$user_kiri = $temp_ttd_kiri->user_id;
 		$temp_ttd_kanan = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
@@ -492,6 +494,15 @@ class Cetak2Controller extends Controller
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
+		$total_halaman = 0;
+		foreach ($pdf_files as $pdf_file) {
+			$pageCount = $fpdi->setSourceFile($pdf_file);
+			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+				$total_halaman += $fpdi->setSourceFile($pdf_file);
+			}
+		}
+
+		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
@@ -502,14 +513,30 @@ class Cetak2Controller extends Controller
 				// Tambahkan header jika file ada
                 $headerImagePath = public_path($kop); // Ganti dengan path header Anda
                 if (file_exists($headerImagePath)) {
-                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($headerImagePath, 0, 0, 210,35); // Sesuaikan posisi dan ukuran
                 }
+
+				// Tentukan posisi Y untuk nomor halaman (di atas footer)
+				$footerY = 270; // Y position of the footer
+				$pageNumberY = $footerY - 10; // Y position for page number (10 points above footer)
+		
+				// Tambahkan nomor halaman di atas footer
+				$fpdi->SetY($pageNumberY); // Pindah ke posisi Y untuk nomor halaman
+				$fpdi->SetFont('Arial', 'I', 8); // Set font untuk nomor halaman
+				$fpdi->Cell(0, 10, 'Halaman ' . $totalPageNumber . ' dari '. $total_halaman, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
+
+				
+				// Tambahkan footnote di sebelah kanan
+				$fpdi->SetX(190); // Pindah ke posisi X untuk footnote (sejajar dengan kanan)
+				$fpdi->Cell(0, 10, $footnote, 0, 0, 'R'); // Tambahkan footnote di sebelah kanan
 
                 // Tambahkan footer jika file ada
                 $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
                 if (file_exists($footerImagePath)) {
-                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($footerImagePath, 0, $footerY, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
                 }
+				// Increment nomor halaman total
+				$totalPageNumber++; // Tambahkan 1 untuk setiap halaman yang ditambahkan
 			}
 		}
 

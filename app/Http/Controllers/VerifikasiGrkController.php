@@ -1112,6 +1112,8 @@ class VerifikasiGrkController extends Controller
                 ->update([
                     'start_date_deskreview' => Carbon::createFromFormat('d/m/Y', $request->tanggal_mulai_mandays)->format('Y-m-d'),
                     'end_date_deskreview' => Carbon::createFromFormat('d/m/Y', $request->tanggal_selesai_mandays)->format('Y-m-d'),
+                    'start_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_mulai_perbaikan)->format('Y-m-d'),
+                    'end_date_revision' => Carbon::createFromFormat('d/m/Y', $request->tgl_selesai_perbaikan)->format('Y-m-d')
                 ]);
 
             DB::commit();
@@ -1955,6 +1957,8 @@ class VerifikasiGrkController extends Controller
             ->orderBy('role', 'DESC')
             ->first();
 
+        $grk->tgl_mulai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->start_date_revision)->format('d/m/Y'));
+        $grk->tgl_selesai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->end_date_revision)->format('d/m/Y'));
         $grk->is_approve = $grk_team->is_approve;
         $grk->firs_time = $grk_team->firs_time;
         $grk->bt_pelaporan = explode(', ', $grk->bt_pelaporan);

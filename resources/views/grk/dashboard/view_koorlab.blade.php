@@ -1943,7 +1943,7 @@
                 </div>
 
                 <div class="modal-body">
-                    <form class="needs-validation">
+                    <form class="needs-validation-surat-tugas">
                         <div class="form-group">
                             <label for="tanggal_surat_tugas">Tanggal Surat Tugas</label>
                             <input type="text" id="tanggal_surat_tugas" name="tanggal_surat_tugas"
@@ -2214,7 +2214,6 @@
                 const url = `{{ URL('/grk/verifikasi/${id}/add-witness') }}`
                 $('#modal-add-witness').modal('show')
                 $('#form-add-witness').attr('action', url)
-                console.log(id);
                 $('.id-grk').val(id);
             })
 
@@ -2341,10 +2340,12 @@
 
             $('.generate-surat-tugas').click(function() {
                 var isValid = true;
-                $('.needs-validation input[required]').each(function() {
-                    if (!$(this).val().trim()) {
+                $('.needs-validation-surat-tugas input[required]').each(function() {
+                    if (!$(this).val()) {
                         isValid = false;
                         $(this).addClass('is-invalid')
+                    } else {
+                        $(this).removeClass('is-invalid')
                     }
                 });
                 if (!isValid) return false;

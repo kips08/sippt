@@ -103,7 +103,7 @@
                             {{ $anggota->no }}
                         </td>
                         <td>
-                            {{ $anggota->nama }}
+                            {{ $anggota->nama ?? $anggota->witness_name }}
                         </td>
                         <td>
                             {{ $anggota->jabatan }}

@@ -161,11 +161,16 @@ $('.btn_save').click(function(){
 				kode = '11';
 			}else if(response == '15'){ //rancang bangun
 				kode = '11';
+			}else if(response == '118'){ //rancang bangun
+				kode = '18';
 			}else{
 				kode = '';
 			}
 			
 			var ur = '/DataPengajuan'+kode+'/view'+'/'+id_pengajuan;
+			if(kode == '18'){
+				ur = `/grk/view/${id_pengajuan}`
+			}
 			var redir = "<?php echo url('/'); ?>"+ur;
 			if(response > 0){
 				alert('Terima kasih sudah mengisi survey, respon anda sudah kami simpan.');

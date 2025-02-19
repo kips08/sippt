@@ -82,7 +82,7 @@
     </div>
     <div class="content">
         <p>
-            (Jabatan) memberikan tugas kepada :
+            Manajer Lembaga memberikan tugas kepada :
         </p>
         <div class="table-container">
             <table>
@@ -120,7 +120,7 @@
             <tr>
                 <td style="width: 40%; border: none;">Kegiatan</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ $grk->jns_uji }}</td>
+                <td style="border: none;">{{ Str::title($grk->submission_type) }} - {{$grk->kriteria}}</td>
             </tr>
             <tr>
                 <td style="width: 40%; border: none;">Tempat</td>
@@ -148,20 +148,19 @@
         </p>
     </div>
     <div class="footer">
-        <table>
+        <table style="width: 100%;">
             <tr style="border: none;">
-                <td style="width: 50%; border: none;"></td>
+                <td style="width: 50%; border: none;">
+                </td>
                 <td style="border: none;">
                     <p>
                         Dikeluarkan di : {{ $grk->alamat_satker }}
                     </p>
                     <p>
-                        Pada tanggal : {{ $grk->tanggal_generate }}
+                        Pada tanggal : {{ $grk->tanggal }}
                     </p>
                 </td>
             </tr>
-        </table>
-        <table style="width: 100%;">
             <tr style="border: none;" width="100%">
                 <td style="border: none;">
                     <p>
@@ -180,7 +179,7 @@
                 </td>
                 <td style="border: none;">
                     <p>
-                        (Jabatan)
+                        Manajer Lembaga
                     </p>
                     <br>
                     <br>
@@ -192,12 +191,6 @@
                 </td>
             </tr>
         </table>
-    </div>
-    <div class="footer-note">
-        <p>
-            F/LVV/VV/01
-            &amp;
-        </p>
     </div>
 </body>
 

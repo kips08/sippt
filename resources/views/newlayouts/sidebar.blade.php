@@ -459,7 +459,7 @@
                                 <div
                                     class="hideable submenu collapse {{ Request::is('grk*') ? 'show' : '' }} {{ Request::is('Produk*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }} {{ Request::is('Sni*') ? 'show' : '' }}">
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('Sni*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/verifikasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/verifikasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Verifikasi</span>
@@ -469,7 +469,7 @@
                                         </li>
                                     </ul>
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                        <li class="nav-item {{ Request::is('grk/validasi') ? 'active' : '' }}">
                                             <a href="{{ url('/grk/validasi') }}" class="nav-link">
                                                 <span class="nav-text">
                                                     <span>Validasi</span>
@@ -708,7 +708,7 @@
                                     <div
                                         class="hideable submenu collapse {{ Request::is('grk*') ? 'show' : '' }} {{ Request::is('Produk*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }} {{ Request::is('Sni*') ? 'show' : '' }}">
                                         <ul class="submenu-inner">
-                                            <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                            <li class="nav-item {{ Request::is('grk/verifikasi') ? 'active' : '' }}">
                                                 <a href="{{ url('/grk/verifikasi') }}" class="nav-link">
                                                     <span class="nav-text">
                                                         <span>Verifikasi</span>
@@ -717,7 +717,7 @@
                                             </li>
                                         </ul>
                                         <ul class="submenu-inner">
-                                            <li class="nav-item {{ Request::is('grk*') ? 'active' : '' }}">
+                                            <li class="nav-item {{ Request::is('grk/validasi') ? 'active' : '' }}">
                                                 <a href="{{ url('/grk/validasi') }}" class="nav-link">
                                                     <span class="nav-text">
                                                         <span>Validasi</span>
@@ -1747,6 +1747,32 @@
                         @endif
                         <?php //}
                         ?>
+
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
+                            <li class="nav-item">
+                                <a href="#" class="nav-link dropdown-toggle collapsed">
+                                    <i class="nav-icon fa fa-cog"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>Pengaturan</span>
+                                    </span>
+                                    <b class="caret fa fa-angle-left rt-n90"></b>
+                                </a>
+                                <div class="hideable submenu collapse">
+                                    <ul class="submenu-inner">
+                                        <li
+                                            class="nav-item {{ Request::is('setting/lhu-kalibrasi*') ? 'active' : '' }}">
+                                            <a href="{{ url('/setting/lhu-kalibrasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Format LHU Kalibrasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <b class="sub-arrow"></b>
+                            </li>
+                        @endif
 
                         <li class="nav-item">
                             <h1 style="text-align: center;">

@@ -1030,6 +1030,16 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >
+							@if($pengajuan->file_kaji_ulang != null)
+								<a href="{{ asset('kaji_ulang/'.$pengajuan->file_kaji_ulang)}}" target="_blank" rel="noopener noreferrer">File Kaji Ulang</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"></td>
 						<td width="2%" class="form-control-label"><label></label></td>
 						<td class="form-control-label">
@@ -2453,6 +2463,7 @@ $(document).ready(function() {
 
 		var formData = new FormData();
 		formData.append('file_ba', $('#file_ba')[0].files[0]);
+		formData.append('file_kaji_ulang', $('#file_kaji_ulang')[0].files[0]);
 
 		formData.append('id',  id,);
 		formData.append('type_bayar', type_bayar,);

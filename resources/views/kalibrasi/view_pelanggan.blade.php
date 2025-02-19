@@ -702,10 +702,17 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 								</div>
 							@endif
 				  		@elseif($type_bayar == "06")
-							<div class="box-footer" style="height:30px; float:right;">
-								<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
-								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-							</div>
+							@if($sbayar == 1)
+								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Cancel </button>
+									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i>Tidak Ada Pembayaran</button>
+								</div>
+							@else
+								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+								</div>
+							@endif
 						@else
 
 							@if($sbayar == 1)

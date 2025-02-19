@@ -302,30 +302,87 @@ class PengajuanController extends Controller
 		$uraian_pengujian = !empty($request->uraian_pengujian)? $request->uraian_pengujian:$data_old->uraian_pengujian;    	
 				
 		$uploadedFile = $request->file('file_ba');
-		if(!empty($uploadedFile)){
-			// $destinationPath = 'public/BA';			
-            $destinationPath = 'BA';         
-			$nama_file = $uploadedFile->getClientOriginalName();
-			$ext = $uploadedFile->getClientOriginalExtension();
-			$filename = time().$nama_file;
-			$uploadedFile->move($destinationPath,$filename);	
-			$data = array(
-				'merek_sample'	=> $sample,
-				'penerima_contoh'	=> $penerima_contoh,
-				// 'type'	=> $nama_jp,
-				'type_bayar'	=> $type_bayar,
-				// 'nama_kontak_pengusul'	=> $nama_kontak_pengusul,
-				// 'alamat_kontak_pengusul'	=> $alamat_kontak_pengusul,
-				// 'company_pengusul'	=> $company_pengusul,
-				// 'alamat_company_pengusul'	=> $alamat_company_pengusul,
-				'ket_pengujian'	=> $ket_pen,
-				'company_biaya'	=> $company_biaya,
-				'alamat_company_biaya'	=> $alamat_company_biaya,
-				'company_laporan'	=> $company_laporan,
-				'alamat_company_laporan'	=> $alamat_company_laporan,
-				'uraian_pengujian'	=> $uraian_pengujian,
-				'file_ba'	=> $filename,
-			);		
+		$uploadedFile_kaji = $request->file('file_kaji_ulang');
+		if(!empty($uploadedFile) || !empty($uploadedFile_kaji)){
+			// $destinationPath = 'public/BA';		
+			if(!empty($uploadedFile) && !empty($uploadedFile_kaji)){
+				$destinationPath = 'BA';         
+				$nama_file = $uploadedFile->getClientOriginalName();
+				$ext = $uploadedFile->getClientOriginalExtension();
+				$filename = time().$nama_file;
+				$uploadedFile->move($destinationPath,$filename);	
+				
+				$destinationPath_kaji = 'kaji_ulang';         
+				$nama_file_kaji = $uploadedFile_kaji->getClientOriginalName();
+				$ext_kaji = $uploadedFile_kaji->getClientOriginalExtension();
+				$filename_kaji = time().$nama_file_kaji;
+				$uploadedFile_kaji->move($destinationPath_kaji,$filename_kaji);	
+
+				$data = array(
+					'merek_sample'	=> $sample,
+					'penerima_contoh'	=> $penerima_contoh,
+					// 'type'	=> $nama_jp,
+					'type_bayar'	=> $type_bayar,
+					// 'nama_kontak_pengusul'	=> $nama_kontak_pengusul,
+					// 'alamat_kontak_pengusul'	=> $alamat_kontak_pengusul,
+					// 'company_pengusul'	=> $company_pengusul,
+					// 'alamat_company_pengusul'	=> $alamat_company_pengusul,
+					'ket_pengujian'	=> $ket_pen,
+					'company_biaya'	=> $company_biaya,
+					'alamat_company_biaya'	=> $alamat_company_biaya,
+					'company_laporan'	=> $company_laporan,
+					'alamat_company_laporan'	=> $alamat_company_laporan,
+					'uraian_pengujian'	=> $uraian_pengujian,
+					'file_ba'	=> $filename,
+					'file_kaji_ulang'	=> $filename_kaji,
+				);					
+			}else if(!empty($uploadedFile_kaji)){
+				$destinationPath = 'kaji_ulang';         
+				$nama_file = $uploadedFile_kaji->getClientOriginalName();
+				$ext = $uploadedFile_kaji->getClientOriginalExtension();
+				$filename = time().$nama_file;
+				$uploadedFile_kaji->move($destinationPath,$filename);	
+				$data = array(
+					'merek_sample'	=> $sample,
+					'penerima_contoh'	=> $penerima_contoh,
+					// 'type'	=> $nama_jp,
+					'type_bayar'	=> $type_bayar,
+					// 'nama_kontak_pengusul'	=> $nama_kontak_pengusul,
+					// 'alamat_kontak_pengusul'	=> $alamat_kontak_pengusul,
+					// 'company_pengusul'	=> $company_pengusul,
+					// 'alamat_company_pengusul'	=> $alamat_company_pengusul,
+					'ket_pengujian'	=> $ket_pen,
+					'company_biaya'	=> $company_biaya,
+					'alamat_company_biaya'	=> $alamat_company_biaya,
+					'company_laporan'	=> $company_laporan,
+					'alamat_company_laporan'	=> $alamat_company_laporan,
+					'uraian_pengujian'	=> $uraian_pengujian,
+					'file_kaji_ulang'	=> $filename,
+				);		
+			}else{
+				$destinationPath = 'BA';         
+				$nama_file = $uploadedFile->getClientOriginalName();
+				$ext = $uploadedFile->getClientOriginalExtension();
+				$filename = time().$nama_file;
+				$uploadedFile->move($destinationPath,$filename);	
+				$data = array(
+					'merek_sample'	=> $sample,
+					'penerima_contoh'	=> $penerima_contoh,
+					// 'type'	=> $nama_jp,
+					'type_bayar'	=> $type_bayar,
+					// 'nama_kontak_pengusul'	=> $nama_kontak_pengusul,
+					// 'alamat_kontak_pengusul'	=> $alamat_kontak_pengusul,
+					// 'company_pengusul'	=> $company_pengusul,
+					// 'alamat_company_pengusul'	=> $alamat_company_pengusul,
+					'ket_pengujian'	=> $ket_pen,
+					'company_biaya'	=> $company_biaya,
+					'alamat_company_biaya'	=> $alamat_company_biaya,
+					'company_laporan'	=> $company_laporan,
+					'alamat_company_laporan'	=> $alamat_company_laporan,
+					'uraian_pengujian'	=> $uraian_pengujian,
+					'file_ba'	=> $filename,
+				);		
+			}
 		}else{
 			$data = array(
 				'merek_sample'	=> $sample,

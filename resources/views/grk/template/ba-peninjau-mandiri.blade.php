@@ -94,11 +94,12 @@
         </div>
         <div class="content">
             <p>
-                Pada hari ini, {{$grk->hari}} tanggal {{$grk->tanggal_generate}} bulan {{$grk->bulan}} tahun {{$grk->tahun}} Tim Peninjau
+                Pada hari ini, {{ $grk->hari }} tanggal {{ $grk->day }} bulan {{ $grk->bulan }} tahun
+                {{ $grk->tahun }} Tim Peninjau
                 Mandiri telah melaksanakan tinjauan atas proses verifikasi/validasi dari:
             </p>
             <p style="text-align: center;">
-                (Nama Responsible Party/Project Proponent)
+                {{ $grk->nama_perusahaan }}
             </p>
             <p>
                 memberikan keputusan
@@ -108,32 +109,47 @@
                 :
             </p>
             <div class="decision">
-                <input type="checkbox" {{$grk->menerbitkan_ba == 'true' ? 'checked' : ''}}/>
+                <input type="checkbox" {{ $grk->menerbitkan_ba == 'true' ? 'checked' : '' }} />
                 Menerbitkan Pernyataan, dengan kategori:
-                <ul>
-                    <li>
-                        <input type="checkbox" {{$grk->ba_deskripsi == 'Wajar Tanpa Pengecualian (Unmodified)' ? 'checked' : ''}}/>
-                        Wajar Tanpa Pengecualian (Unmodified)
-                    </li>
-                    <li>
-                        <input type="checkbox" {{$grk->ba_deskripsi == 'Wajar Dengan Pengecualian (Modified)' ? 'checked' : ''}}/>
-                        Wajar Dengan Pengecualian (Modified)
-                    </li>
-                    <li>
-                        <input type="checkbox" {{$grk->ba_deskripsi == 'Tidak Wajar (Adverse)' ? 'checked' : ''}}/>
-                        Tidak Wajar (Adverse)
-                    </li>
-                </ul>
-                <input type="checkbox" {{$grk->menerbitkan_ba == 'false' ? 'checked' : ''}}/>
-                Tidak Menerbitkan Pernyataan
+                @if (in_array($grk->ba_deskripsi, [
+                        'Wajar Tanpa Pengecualian (Unmodified)',
+                        'Wajar Dengan Pengecualian (Modified)',
+                        'Tidak Wajar (Adverse)',
+                    ]))
+                    <ul>
+                        <li>
+                            <input type="checkbox"
+                                {{ $grk->ba_deskripsi == 'Wajar Tanpa Pengecualian (Unmodified)' ? 'checked' : '' }} />
+                            Wajar Tanpa Pengecualian (Unmodified)
+                        </li>
+                        <li>
+                            <input type="checkbox"
+                                {{ $grk->ba_deskripsi == 'Wajar Dengan Pengecualian (Modified)' ? 'checked' : '' }} />
+                            Wajar Dengan Pengecualian (Modified)
+                        </li>
+                        <li>
+                            <input type="checkbox"
+                                {{ $grk->ba_deskripsi == 'Tidak Wajar (Adverse)' ? 'checked' : '' }} />
+                            Tidak Wajar (Adverse)
+                        </li>
+                    </ul>
+                @else
+                    <ul>
+                        <li><input type="checkbox" checked />
+                            {{ Str::title($grk->ba_deskripsi) }}
+                        </li>
+                    </ul>
+                    <input type="checkbox" {{ $grk->menerbitkan_ba == 'false' ? 'checked' : '' }} />
+                    Tidak Menerbitkan Pernyataan
+                @endif
             </div>
             <p>
                 Demikian berita acara ini dibuat dengan sesungguhnya.
             </p>
             <p>
-                Dibuat di : Yogyakarta
+                Dibuat di : {{ Str::title($grk->alamat_satker)}}
                 <br />
-                Pada tanggal : {{ $grk->tanggal_generate }}
+                Pada tanggal : {{ $grk->tanggal }}
             </p>
             <div class="signature">
                 <p>
@@ -171,33 +187,6 @@
                     @endforeach
                 </table>
             </div>
-            <p>
-                <sup>
-                    *)
-                </sup>
-                pilih yang sesuai
-            </p>
-        </div>
-        <div class="footer">
-           <table>
-            <tr>
-                <td>
-                    <p>
-                        F/LVV/TMP/03
-                    </p>
-                </td>
-                <td>
-                    <p>
-                        Rev. 00
-                    </p>
-                </td>
-                <td>
-                    <p>
-                        Tanggal berlaku: {{ $grk->tanggal_generate }}
-                    </p>
-                </td>
-            </tr>
-           </table>
         </div>
     </div>
 </body>

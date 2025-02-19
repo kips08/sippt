@@ -5,6 +5,8 @@
 
 
 @section('isi')
+<link rel="stylesheet" href="{{url('lte/plugins/select2/css/select2.min.css')}}">
+<link rel="stylesheet" href="{{url('lte/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css')}}">
 
 <style type="text/css">
 	.row * {
@@ -58,7 +60,7 @@
           <!-- /.modal-dialog -->
 </div>
 
-<div class="modal fade" role="dialog" id="frm_user">
+<div class="modal fade" role="dialog" id="frm_user" style="overflow:hidden;">
           <div class="modal-dialog" style="width:400px">
             <div class="modal-content">
               <div class="modal-header">
@@ -78,11 +80,11 @@
 
                <div class="form-group" style="width: 100%;">
                   <label>Nama</label><span class="label label-danger pull-right nama_error"></span>
-				  <select class="form-control" name="user_id" id="user_id">
+				  <select class="form-control select2" name="user_id" id="user_id">
 		              	<option value="" disabled selected>--Pilih User--</option>
 		                  	@if(!empty($users))
 		                  		@foreach($users as $u)
-		                  			<option value="{{$u->id}}">{{$u->name}}</option>
+		                  			<option value="{{$u->id}}">{{$u->name}} - {{$u->nama_level}}</option>
 		                  		@endforeach
 		                  	@endif
 		            </select>
@@ -198,7 +200,11 @@
 </div>
 
 
+<script src="{{url('lte/plugins/select2/js/select2.full.min.js')}}"></script>
 <script type="text/javascript">
+
+$('.select2').select2();
+
 $("#success-alert").hide();
 $("input").attr("autocomplete", "off");
 

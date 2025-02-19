@@ -20,7 +20,8 @@ class GrkController extends Controller
             ->select($select)
             ->where('id_pengajuan', $id_pengajuan)
             ->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
-            ->leftJoin('tbl_jenis_pelanggan', 'tbl_uji_kalibrasi.type', '=', 'tbl_jenis_pelanggan.kode_jp')
+            ->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', 'tbl_uji_kalibrasi.email_pengusul')
+            ->leftJoin('tbl_jenis_pelanggan', 'tbl_pelanggan.type', '=', 'tbl_jenis_pelanggan.kode_jp')
             ->first();
 
         $jenis_aju = !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
@@ -189,7 +190,7 @@ class GrkController extends Controller
         $stat = $next_approver2->first();
 
         if ($pengajuan->kode_uji == 18) {
-            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 14 || $obj->urutan == 20) {
+            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 14 || $obj->urutan == 21) {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)
@@ -273,15 +274,21 @@ class GrkController extends Controller
                 ->groupBy('section');
 
             $grk_approval = DB::table('tbl_grk_vv')
-                ->select('tbl_grk_vv.*', 'users.name')
+                ->select('tbl_grk_vv.*', 'users.name', 'tbl_grk_vv.name as witness_name')
                 ->leftJoin('users', 'tbl_grk_vv.user_id', '=', 'users.id')
                 ->where('grk_id', $grk->id)
                 ->where(function ($query) {
                     $query->where('tbl_grk_vv.role', 'ketua')
-                        ->orWhere('tbl_grk_vv.role', 'anggota');
+                        ->orWhere('tbl_grk_vv.role', 'anggota')
+                        ->orWhere('tbl_grk_vv.role', 'observer')
+                        ->orWhere('tbl_grk_vv.role', 'witness')
+                        ->orWhere('tbl_grk_vv.role', 'tenaga ahli');
                 })
                 ->orderBy('tbl_grk_vv.role', 'desc')
-                ->get();
+                ->get()
+                ->sortBy(function ($item) {
+                    return !in_array($item->role, ['ketua', 'anggota']);
+                });
 
             $grk_peninjau = DB::table('tbl_grk_vv')
                 ->select('tbl_grk_vv.*', 'users.name')
@@ -825,7 +832,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 15)) {
+                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -964,7 +971,7 @@ class GrkController extends Controller
         } else if ((Session::get('_AKSES') == 'koorlab') && ($status == 3 || $status == 4)) {
 
             #update inbox untuk approve
-            if ($current_urutan == 15) {
+            if ($current_urutan == 17) {
                 $inbox_upd = DB::table('tbl_inbox')
                     ->where('id_pengajuan', $id_pengajuan)
                     ->where('approval_by', Auth::user()->id)
@@ -984,7 +991,7 @@ class GrkController extends Controller
 
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 15)) {
+            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
 
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
                     if ($diff > 0) {

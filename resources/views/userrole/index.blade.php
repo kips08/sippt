@@ -15,7 +15,7 @@
 </div>
 
 <!--Test Modal using ajax-->
-<div class="modal fade" id="modalid" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+<div class="modal fade" id="modalid" aria-hidden="true" data-backdrop="static" data-keyboard="false" role="dialog" style="overflow:hidden;">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">

@@ -1943,11 +1943,11 @@
                 </div>
 
                 <div class="modal-body">
-                    <form>
+                    <form class="needs-validation">
                         <div class="form-group">
                             <label for="tanggal_surat_tugas">Tanggal Surat Tugas</label>
                             <input type="text" id="tanggal_surat_tugas" name="tanggal_surat_tugas"
-                                class="form-control" placeholder="dd/mm/yyyy">
+                                class="form-control" placeholder="dd/mm/yyyy" required>
                             <script>
                                 $(document).ready(function() {
                                     $('#tanggal_surat_tugas').datetimepicker({
@@ -1962,31 +1962,31 @@
                             <div class="form-group mt-2">
                                 <label>Nomor Surat</label>
                                 <input type="text" id="nomor_surat_surat_tugas" placeholder="nomor surat"
-                                    name="nomor_surat" class="form-control">
+                                    name="nomor_surat" class="form-control" required>
                             </div>
 
                             <div class="row">
                                 <div class="col">
                                     <label>Tanggal Mulai Deskreview</label>
                                     <input type="text" id="tgl_mulai_mandays" name="tgl_mulai_mandays"
-                                        class="form-control">
+                                        class="form-control" required>
                                 </div>
                                 <div class="col">
                                     <label>Tanggal Selesai Deskreview</label>
                                     <input type="text" id="tgl_selesai_mandays" name="tgl_selesai_mandays"
-                                        class="form-control">
+                                        class="form-control" required>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col">
                                     <label class="form-label">Tanggal Mulai Perbaikan</label>
                                     <input type="text" id="tgl_mulai_perbaikan" name="tgl_mulai_perbaikan"
-                                        class="form-control">
+                                        class="form-control" required>
                                 </div>
                                 <div class="col">
                                     <label>Tanggal Selesai Perbaikan</label>
                                     <input type="text" id="tgl_selesai_perbaikan" name="tgl_selesai_perbaikan"
-                                        class="form-control">
+                                        class="form-control" required>
                                 </div>
                             </div>
                             <script>
@@ -2340,6 +2340,14 @@
             });
 
             $('.generate-surat-tugas').click(function() {
+                var isValid = true;
+                $('.needs-validation input[required]').each(function() {
+                    if (!$(this).val().trim()) {
+                        isValid = false;
+                        $(this).addClass('is-invalid')
+                    }
+                });
+                if (!isValid) return false;
                 $('.download-surat-tugas').attr('href', '#');
                 $('.download-surat-tugas').html('Loading...');
                 var id = "{{ $pengajuan->grk->id }}";

@@ -2621,7 +2621,7 @@
                 if ('{{ $pengajuan->next_urutan }}' == 17 &&
                     '{{ $ketuaPeninjau->user_id }}' == '{{ Auth::user()->id }}' &&
                     !'{{ $pengajuan->grk_document['ba_peninjauan_mandiri'] }}') {
-                    alert('Silahkan generate surat tugas terlebih dahulu');
+                    alert('Silahkan generate BA peninjauan mandiri terlebih dahulu');
                     return false;
                 }
                 if ('{{ $pengajuan->next_urutan }}' == 18 &&

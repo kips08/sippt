@@ -955,88 +955,6 @@
                                 <td>
                                     <div class="card mt-2">
                                         <div class="card-body">
-                                            <table class="table table-bordered">
-                                                <thead>
-                                                    <tr>
-                                                        <th colspan="4" scope="col">Dokumen Hasil Temuan Tim
-                                                            Verikasi/Validasi</th>
-                                                    </tr>
-                                                </thead>
-
-                                                <tbody class="needs-validation">
-                                                    @if (isset($pengajuan->grk_document['dokumen_request_perbaikan']))
-                                                        <?php
-                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])
-                                                            ->where('user_id', Auth::user()->id)
-                                                            ->values()
-                                                            ->all();
-                                                        ?>
-                                                        @foreach ($grkDocuments as $perbaikan_document)
-                                                            <tr>
-                                                                <td>
-                                                                    <label
-                                                                        class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
-                                                                </td>
-                                                                <td>
-                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
-                                                                        target="blank">
-                                                                        <i class="fa fa-download"></i>
-                                                                        Download File
-                                                                    </a>
-                                                                </td>
-                                                                <td>
-                                                                    <label
-                                                                        class="form-label">{{ $perbaikan_document->keterangan }}</label>
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    @endif
-                                                </tbody>
-                                            </table>
-
-                                            @if ($pengajuan->next_urutan >= 14)
-                                                <table class="table table-bordered">
-                                                    <thead>
-                                                        <tr>
-                                                            <th colspan="4" scope="col">Dokumen
-                                                                Perbaikan Oleh User</th>
-                                                        </tr>
-                                                    </thead>
-
-                                                    <tbody>
-                                                        @if (isset($pengajuan->grk_document['dokumen_perbaikan']))
-                                                            <?php
-                                                            $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])->values()->all();
-                                                            ?>
-                                                            @foreach ($grkDocuments as $perbaikan_document)
-                                                                <tr>
-                                                                    <td>
-                                                                        <label
-                                                                            class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
-                                                                    </td>
-                                                                    <td>
-                                                                        <label
-                                                                            class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
-                                                                    </td>
-                                                                    <td>
-                                                                        <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
-                                                                            target="blank">
-                                                                            <i class="fa fa-download"></i>
-                                                                            Download File
-                                                                        </a>
-                                                                    </td>
-                                                                    <td>
-                                                                        <label
-                                                                            class="form-label">{{ $perbaikan_document->keterangan }}</label>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        @endif
-                                                    </tbody>
-                                                </table>
-                                            @endif
-
-
                                             @if ($pengajuan->next_urutan >= 13)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
@@ -1158,6 +1076,87 @@
                                                     </div>
                                                     @endif
                                                 </form>
+                                            @endif
+                                            
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="4" scope="col">Dokumen Hasil Temuan Tim
+                                                            Verikasi/Validasi</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody class="needs-validation">
+                                                    @if (isset($pengajuan->grk_document['dokumen_request_perbaikan']))
+                                                        <?php
+                                                        $grkDocuments = collect($pengajuan->grk_document['dokumen_request_perbaikan'])
+                                                            ->where('user_id', Auth::user()->id)
+                                                            ->values()
+                                                            ->all();
+                                                        ?>
+                                                        @foreach ($grkDocuments as $perbaikan_document)
+                                                            <tr>
+                                                                <td>
+                                                                    <label
+                                                                        class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
+                                                                </td>
+                                                                <td>
+                                                                    <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
+                                                                        target="blank">
+                                                                        <i class="fa fa-download"></i>
+                                                                        Download File
+                                                                    </a>
+                                                                </td>
+                                                                <td>
+                                                                    <label
+                                                                        class="form-label">{{ $perbaikan_document->keterangan }}</label>
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    @endif
+                                                </tbody>
+                                            </table>
+
+                                            @if ($pengajuan->next_urutan >= 14)
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th colspan="4" scope="col">Dokumen
+                                                                Perbaikan Oleh User</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                        @if (isset($pengajuan->grk_document['dokumen_perbaikan']))
+                                                            <?php
+                                                            $grkDocuments = collect($pengajuan->grk_document['dokumen_perbaikan'])->values()->all();
+                                                            ?>
+                                                            @foreach ($grkDocuments as $perbaikan_document)
+                                                                <tr>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ Str::title(str_replace('_', ' ', $perbaikan_document->document_name)) }}</label>
+                                                                    </td>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ Str::title($perbaikan_document->uploaded_by) }}</label>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a href="{{ URL::to('/files/' . $perbaikan_document->filename) }}"
+                                                                            target="blank">
+                                                                            <i class="fa fa-download"></i>
+                                                                            Download File
+                                                                        </a>
+                                                                    </td>
+                                                                    <td>
+                                                                        <label
+                                                                            class="form-label">{{ $perbaikan_document->keterangan }}</label>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
+                                                    </tbody>
+                                                </table>
                                             @endif
                                         </div>
                                     </div>

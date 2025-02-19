@@ -151,10 +151,22 @@
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                         }
                                     } elseif ($pengajuan->next_urutan == 12) {
-                                        $approversGrk = collect($pengajuan->grk_approval)->pluck('user_id')->toArray();
+                                        $approversGrk = collect($pengajuan->grk_approval)
+                                        ->filter(function ($item) {
+                                                // return $item->role != 'witness';
+                                                return in_array($item->role, ['ketua', 'anggota']);
+                                            })
+                                            ->filter(function ($item) {
+                                                // return $item->role != 'witness';
+                                                return empty($item->is_approve) || $item->is_approve == 'approve';
+                                            })
+                                        ->pluck('user_id')
+                                        ->toArray();
+                                        
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
                                             return in_array($item->id_user, $approversGrk);
                                         });
+                                        
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';

@@ -1043,15 +1043,25 @@ class VerifikasiGrkController extends Controller
             $grk->alamat_satker = $grk->nama_kabupaten_satker;
         }
 
+        $role_map = [
+            'ketua' => 'Ketua',
+            'anggota' => 'Anggota Tim',
+            'witness' => 'Witness',
+            'observer' => 'Observer',
+            'tenaga ahli' => 'Tenaga Ahli'
+        ];
         $grk_team = DB::table('tbl_grk_vv')
-            ->select('users.name as nama', 'tbl_grk_vv.role as jabatan')
+            ->select('users.name as nama', 'tbl_grk_vv.role as jabatan', 'tbl_grk_vv.name as witness_name')
             ->leftJoin('users', 'users.id', 'tbl_grk_vv.user_id')
             ->where('grk_id', $id)
             ->where('is_approve', 'approve')
             ->orderBy('role', 'DESC')
             ->get()
-            ->map(function ($item) {
-                $item->jabatan = $item->jabatan == 'ketua' ? 'Ketua Tim' : 'Anggota Tim';
+            ->sortBy(function ($item) {
+                return !in_array($item->jabatan, ['ketua', 'anggota']);
+            })
+            ->map(function ($item) use($role_map) {
+                $item->jabatan = $role_map[$item->jabatan];
                 return $item;
             });
 

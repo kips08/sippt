@@ -7,7 +7,7 @@
                 can be of the full height and width !
              **/
 			* {
-				font-family: Verdana, Arial, sans-serif;
+				font-family: DejaVu Sans, Verdana, Arial, sans-serif;
 			}
             @page {
                 margin: 0cm 0cm;
@@ -143,6 +143,7 @@
 			$kl_val_standart		   = !empty($sample->kl_val_standart)? $sample->kl_val_standart: ''; 
 			$kl_name_metode			   = !empty($sample->kl_name_metode)? $sample->kl_name_metode: ''; 
 			$kl_val_metode			  = !empty($sample->kl_val_metode)? $sample->kl_val_metode: ''; 
+			$acuan			  = !empty($sample->acuan)? $sample->acuan: ''; 
 			$keterangan			  = !empty($sample->keterangan)? $sample->keterangan: ''; 
 
 			$kode_lhu					= DB::table('tbl_uji_sample')->where('sample_satker',  $id_satker)->whereNotNull('kode_lhu')->latest()->first();
@@ -167,14 +168,14 @@
         </header> -->
 
         <footer>
-			<p style="font-size: 8pt;float: right;margin-top: -45px;margin-right: 10px;">{{ $footnote }}</p>
+			<!-- <p style="font-size: 8pt;float: right;margin-top: -45px;margin-right: 10px;">{{ $footnote }}</p> -->
 			<hr style="margin-top: -20px;height: 3px;">
 			
 			<?php if (@getimagesize(asset($footer))) {  ?>
-				<div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div>
+				<!-- <div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div> -->
 				<!-- <img alt="" src="<?php //echo public_path($footer); ?>" style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
 			<?php }else{ ?>
-				<div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div>
+				<!-- <div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div> -->
 					<!-- <img alt="" src="<?php //echo asset('blank.png'); ?>" style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
 			<?php } ?>
 			
@@ -230,7 +231,7 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of Issued</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo date('d MM Y'); ?><br></td>
+							<td class="info-text"><?php echo date('d F Y'); ?><br></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Nomor Order /<span class="text-en">Received Order Number</span></td>
@@ -319,12 +320,12 @@
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $kl_name_standart; ?><br></td>
 						</tr>
-						<!-- <tr>		    
+						<tr>		    
 							<td width="40%" class="info-text info-text-left">Acuan /<span class="text-en">References</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">
-								<?php //echo $kl_val_standart; ?><br><br></td>
-						</tr> -->
+								<?php echo $acuan; ?></td>
+						</tr>
 
 						<tr><td colspan="3"><br></td></tr>
 						<tr>		    
@@ -334,7 +335,26 @@
 									<?php $info = '';
 									foreach($param as $p)
 									{
-										$info = $info.', '.$p->kriteria_uji;
+										if($pengajuan->tarif_baru == 'tidak'){
+											$param2 = explode('->', $p->kriteria_uji);
+										}else{
+	
+											$param2 = explode('|', $p->kriteria_uji);
+										}
+										$jml = count($param2);
+
+										if($jml == 4){
+											$param3 = $param2[3];
+										}elseif($jml == 3){
+											$param3 = $param2[2];
+										}elseif($jml == 2)
+										{
+											$param3 = $param2[1];	
+										}
+										else{
+											$param3 = $param2[4];
+										}
+										$info = $info.', '.$param3;
 									}
 									echo substr($info, 2);
 									?>

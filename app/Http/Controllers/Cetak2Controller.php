@@ -121,20 +121,22 @@ class Cetak2Controller extends Controller
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan 
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
 			(SELECT tbl_inbox.updated_at 
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
 		")
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
@@ -314,20 +316,22 @@ class Cetak2Controller extends Controller
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan 
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
 			(SELECT tbl_inbox.updated_at 
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
 		")
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
@@ -580,6 +584,8 @@ class Cetak2Controller extends Controller
 		$kop = 'kop/'.$temp_kop->kop;
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
 		$footer = 'footer/'.$temp_footer->footer;
+		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+		$footnote = $temp_footnote->footnote;
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
@@ -593,13 +599,27 @@ class Cetak2Controller extends Controller
 				// Tambahkan header jika file ada
                 $headerImagePath = public_path($kop); // Ganti dengan path header Anda
                 if (file_exists($headerImagePath)) {
-                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($headerImagePath, 0, 0, 210,35); // Sesuaikan posisi dan ukuran
                 }
+
+				// Tentukan posisi Y untuk nomor halaman (di atas footer)
+				$footerY = 270; // Y position of the footer
+				$pageNumberY = $footerY - 10; // Y position for page number (10 points above footer)
+		
+				// Tambahkan nomor halaman di atas footer
+				$fpdi->SetY($pageNumberY); // Pindah ke posisi Y untuk nomor halaman
+				$fpdi->SetFont('Arial', 'I', 8); // Set font untuk nomor halaman
+				$fpdi->Cell(0, 10, 'Halaman ' . $pageNo . ' dari '. $pageCount, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
+
+				
+				// Tambahkan footnote di sebelah kanan
+				$fpdi->SetX(190); // Pindah ke posisi X untuk footnote (sejajar dengan kanan)
+				$fpdi->Cell(0, 10, $footnote, 0, 0, 'R'); // Tambahkan footnote di sebelah kanan
 
                 // Tambahkan footer jika file ada
                 $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
                 if (file_exists($footerImagePath)) {
-                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($footerImagePath, 0, $footerY, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
                 }
 			}
 		}

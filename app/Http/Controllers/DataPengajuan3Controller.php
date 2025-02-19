@@ -1308,7 +1308,7 @@ class DataPengajuan3Controller extends Controller
 		if($pattern == null){
 			// Cari atau buat auto increment berdasarkan pola dan kode_satker di database
 			$inc = DB::table('tbl_setting_lhu_kalibrasi')->insertGetId(
-				['pattern' => 'autoincr/SKAL/kode_balai/tahun/bulan', 'kode_satker' => $kodeSatker,'inc' => '-1']
+				['pattern' => 'autoincr/SKAL/kode_balai/tahun/bulan', 'kode_satker' => $kodeSatker,'inc' => '0']
 			);
 			
 			$autoIncrement = DB::table('tbl_setting_lhu_kalibrasi')->where('id', $inc)->first();
@@ -1331,6 +1331,7 @@ class DataPengajuan3Controller extends Controller
 		$kodeSatker = Session::get('_ID_SATKER');
 		$id_pengajuan 	= !empty($request->id_pengajuan)? $request->id_pengajuan:0;
 		$id_sample 	= !empty($request->id_sample)? $request->id_sample:0;
+		$satker = DB::table('tbl_satuankerja')->where('id_satker', $kodeSatker)->first();
 		$settingSertifikat = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
 		// Mendapatkan tahun dan bulan saat ini
         $year = date('y');
@@ -1339,7 +1340,7 @@ class DataPengajuan3Controller extends Controller
 		// Mengganti pola dengan nilai yang sesuai
         $formattedString = str_replace(
             ['autoincr', 'kode_balai', 'tahun', 'bulan'],
-            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $kodeSatker, $year, $month],
+            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $satker->kode_satker, $year, $month],
             $settingSertifikat->pattern
         );
 

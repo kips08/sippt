@@ -1022,6 +1022,24 @@
                                                         @endif
                                                     </td>
                                                 </tr>
+                                                <tr>
+                                                    <td colspan="3">
+                                                        <div class="row">
+                                                            <div class="col">
+                                                                <label class="form-label">Tanggal Mulai Perbaikan</label>
+                                                                <input type="text" id="tgl_mulai_mandays"
+                                                                    value="{{ $pengajuan->grk->start_date_revision }}"
+                                                                    class="form-control" readonly>
+                                                            </div>
+                                                            <div class="col">
+                                                                <label>Tanggal Selesai Perbaikan</label>
+                                                                <input type="text" id="tgl_selesai_mandays"
+                                                                    value="{{ $pengajuan->grk->end_date_revision }}"
+                                                                    class="form-control" readonly>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td colspan="3" align="right" class="form-control-label">
                                                         <!-- Tabel 1 -->

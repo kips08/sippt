@@ -1336,11 +1336,36 @@ class DataPengajuan3Controller extends Controller
 		// Mendapatkan tahun dan bulan saat ini
         $year = date('y');
         $month = date('m');
+		if($month == 1){
+			$bulan = 'I';
+		}else if($month == 2){
+			$bulan = 'II';
+		}else if($month == 3){
+			$bulan = 'III';
+		}else if($month == 4){
+			$bulan = 'IV';
+		}else if($month == 5){
+			$bulan = 'V';
+		}else if($month == 6){
+			$bulan = 'VI';
+		}else if($month == 7){
+			$bulan = 'VII';
+		}else if($month == 8){
+			$bulan = 'VIII';
+		}else if($month == 9){
+			$bulan = 'IX';
+		}else if($month == 10){
+			$bulan = 'X';
+		}else if($month == 11){
+			$bulan = 'XI';
+		}else {
+			$bulan = 'XII';
+		}
 		
 		// Mengganti pola dengan nilai yang sesuai
         $formattedString = str_replace(
             ['autoincr', 'kode_balai', 'tahun', 'bulan'],
-            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $satker->kode_satker, $year, $month],
+            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $satker->kode_satker, $year, $bulan],
             $settingSertifikat->pattern
         );
 

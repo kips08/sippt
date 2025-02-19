@@ -735,7 +735,14 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
 						</td>
 					</tr>
-						<tr style="vertical-align:middle;">
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Penerima Alat</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->penerima_contoh; ?></label>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="100%" align="right" colspan="3" class="form-control-label">
 							<div class="table-responsive">
 								<table id="example88" class="table table-bordered table-striped">
@@ -2202,10 +2209,12 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 		   else
@@ -2214,14 +2223,18 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 
 		});		
+
+
 
 		$('.loadlhu').click(function(){
 			var template = '{{ $template_lhu }}';
@@ -2237,7 +2250,9 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			$('#tembusan').val(pisa_template[7]).trigger('change');			
 		});
 
-
+		$('#confirm_printlhu').on('hidden.bs.modal', function () {
+			window.location.reload();
+		})
 		$('#upload2').click(function() {
 			var id_pengajuan = "{{@$id_pengajuan}}";
 			$('#no_berita_acara').val(id_pengajuan);

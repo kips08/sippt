@@ -1037,7 +1037,7 @@
                                             @endif
 
 
-                                            @if ($pengajuan->next_urutan == 13 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan >= 13)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-request-perbaikan') }}"
                                                     enctype="multipart/form-data">
@@ -1109,6 +1109,8 @@
                                                             </div>
                                                         </div>
                                                     @endif
+
+                                                    @if($pengjuan->next_urutan == 13 && $inbox->status < 3)
                                                     <table class="table table-bordered mt-3">
                                                         <thead>
                                                             <tr>
@@ -1154,6 +1156,7 @@
                                                         <button type="button"
                                                             class="btn btn-primary upload-perbaikan">Upload</button>
                                                     </div>
+                                                    @endif
                                                 </form>
                                             @endif
                                         </div>

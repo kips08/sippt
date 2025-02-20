@@ -1,6 +1,7 @@
 <!-- salinan elektronik -->
 <html>
     <head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
         <style>
             /** 
                 Set the margins of the page to 0, so the footer and the header

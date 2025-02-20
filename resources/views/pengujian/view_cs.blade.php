@@ -2946,10 +2946,20 @@ $('#updateBA').click(function() {
 					alert('Upload LHU yang sudah di tanda tangan');
 					return false;
 				} else {
-					if(cek_tte == 2){
-						alert('Silakan Tunggu TTE selesai');
-						return false;
-					}else{						
+					if(file_lhu == 'TTE'){
+						if(cek_tte == 2){
+							alert('Silakan Tunggu TTE selesai');
+							return false;
+						}else{	
+							$('#confirm_appr').modal({
+								backdrop: 'static',
+								keyboard: false
+							});
+							$('.next_approver_error').text('');
+							$("#confirm_appr").modal('show');
+							//alert(file_lhu);
+						}
+					}else{
 						$('#confirm_appr').modal({
 							backdrop: 'static',
 							keyboard: false

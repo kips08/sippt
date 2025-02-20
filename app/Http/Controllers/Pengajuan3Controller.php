@@ -115,6 +115,7 @@ class Pengajuan3Controller extends Controller
 		$biaya_nama = !empty($request->biaya_nama) ? $request->biaya_nama : '';
 		$alamat_biaya = !empty($request->alamat_biaya) ? $request->alamat_biaya : '';
 		$laporan_nama = !empty($request->laporan_nama) ? $request->laporan_nama : '';
+		$laporan_alamat = !empty($request->laporan_alamat) ? $request->laporan_alamat : '';
 		$tos1 = !empty($request->tos1) ? 1 : 0;
 		$bahasa = !empty($request->bahasa) ? (int)$request->bahasa : '';
 		$sisa = !empty($request->sisa) ? (int)$request->sisa : '';
@@ -180,6 +181,7 @@ class Pengajuan3Controller extends Controller
 			'company_biaya'				=> $biaya_nama,
 			'alamat_company_biaya'		=> $alamat_biaya,
 			'company_laporan'			=> $laporan_nama,
+			'alamat_company_laporan'	=> $laporan_alamat,
 			'pernyataan_perubahan'		=> $tos1,
 			'bahasa'					=> $bahasa,
 			'sisa_sample'				=> $sisa,

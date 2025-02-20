@@ -497,9 +497,9 @@ class Cetak2Controller extends Controller
 		$total_halaman = 0;
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
-			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 				$total_halaman += $fpdi->setSourceFile($pdf_file);
-			}
+			// }
 		}
 
 		$totalPageNumber = 1; // Inisialisasi nomor halaman total
@@ -620,11 +620,11 @@ class Cetak2Controller extends Controller
 		$total_halaman = 0;
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
-			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 				$total_halaman += $fpdi->setSourceFile($pdf_file);
-			}
+			// }
 		}
-
+		// dd($total_halaman);
 		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);

@@ -108,13 +108,15 @@
 		<?php 
 			$no_pengajuan				= !empty($pengajuan->id_pengajuan)? $pengajuan->id_pengajuan : 0;
 			$company_pengusul 			= !empty($pengajuan->nama_kontak_pengusul)? $pengajuan->nama_kontak_pengusul: ''; 	
+			$alamat_company_pengusul 	= !empty($pengajuan->alamat_kontak_pengusul)? $pengajuan->alamat_kontak_pengusul: '';
+			$company_laporan 			= !empty($pengajuan->company_laporan)? $pengajuan->company_laporan: ''; 	
+			$alamat_company_laporan 			= !empty($pengajuan->alamat_company_laporan)? $pengajuan->alamat_company_laporan: ''; 	
 			$id_satker		 			= !empty($pengajuan->id_satker)? $pengajuan->id_satker: ''; 
 			$nama 			            =  strtoupper($datasatker->nama_satker); 
 			$singkatan 			        =  !empty($datasatker->singkatan)? $datasatker->singkatan: ''; 
 			$alamat 			        =  strtoupper($datasatker->alamat); 
 			$email 			            = !empty($pengajuan->email)? $pengajuan->email: ''; 
 			$website 			        = !empty($pengajuan->website)? $pengajuan->website: ''; 
-			$alamat_company_pengusul 	= !empty($pengajuan->alamat_kontak_pengusul)? $pengajuan->alamat_kontak_pengusul: '';
 		
 			$no_berita_acara			= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: '';
 			$ket_pengujian 			   = !empty($pengajuan->ket_pengujian)? $pengajuan->ket_pengujian : '';
@@ -290,12 +292,12 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $company_pengusul; ?></td>
+							<td class="info-text"><?php echo $company_laporan; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Alamat /<span class="text-en">Address</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $alamat_company_pengusul; ?></td>
+							<td class="info-text"><?php echo $alamat_company_laporan; ?></td>
 						</tr>		
 
 						

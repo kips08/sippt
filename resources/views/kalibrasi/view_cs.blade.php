@@ -1482,18 +1482,23 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 									$data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->get();
 									if($data_sample){
 										foreach ($data_sample as $rows) {
-											if($rows->status_tte_kanan > 0 ){
-												$file = URL('/LHU/sign/'.$rows->lhu_tte);
-												$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-												//$no_billing
-												echo "File LHU TTE :" . $link.'<br>';	
-											}else{
-												if($file_lhu2 == 'TTE'){
-													echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											if($rows->lhu_tte_user_kanan != null ){		
+												if($rows->status_tte_kanan == 0){
+													echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE</i><br>";	
 												}else{
-													
+													$file = URL('/LHU/sign/'.$rows->lhu_tte);
+													$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+													//$no_billing
+													echo "File LHU TTE :" . $link.'<br>';													
 												}
 											}
+											// }else{
+											// 	if($file_lhu2 == 'TTE'){
+											// 		echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											// 	}else{
+													
+											// 	}
+											// }
 										}
 									}else{
 										// echo "File LHU : Belum Di Tanda Tangan";	

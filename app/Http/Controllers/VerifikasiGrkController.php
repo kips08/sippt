@@ -1816,8 +1816,10 @@ class VerifikasiGrkController extends Controller
                     'grk_id' => $id,
                     'filename' => $value['filename'] ?? null,
                     'ext' => null,
-                    'keterangan' => $value['keterangan'] ?? null,
                 ];
+                if(isset($value['keterangan']) && !empty($value['keterangan'])){
+                    $body['keterangan'] = $value['keterangan'];
+                }
 
                 if ($request->hasFile('documents.' . $key . '.file')) {
                     if (!empty($value['filename']) && file_exists(public_path('files/' . $value['filename']))) {

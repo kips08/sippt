@@ -27,24 +27,24 @@
 										</p>
 									</td>
 								</tr>
-								<!-- <tr>
+								<tr>
 									<td>
-										<b class="text-primary">{MONTH}</b>
+										<b class="text-primary">{bulan}</b>
 										<p class="m-0">
 											Menampilkan urutan bulan dalam format romawi. <br />
 											<small class="text-muted">Contoh: I, II, III, etc...</small>
 										</p>
 									</td>
-								</tr> -->
-								<tr>
+								</tr>
+								<!-- <tr>
 									<td>
-										<b class="text-primary">{bulan}</b>
+										<b class="text-primary">{MONTH}</b>
 										<p class="m-0">
 											Menampilkan urutan bulan dalam format nomor. <br />
 											<small class="text-muted">Contoh: 1, 2, 3, etc...</small>
 										</p>
 									</td>
-								</tr>
+								</tr> -->
 								<!-- <tr>
 									<td>
 										<b class="text-primary">{YEAR}</b>

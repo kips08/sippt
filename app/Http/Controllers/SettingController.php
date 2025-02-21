@@ -163,4 +163,48 @@ class SettingController extends Controller
 			echo json_encode(array('status' => false, 'data' => 'Terjadi kesalahan ketika menyimpan data.'));
 		};
 	}
+
+	public function settingSurveyBalai()
+	{
+		$idUnor = Session::get('_ID_SATKER');
+		$satuanKerja = DB::table('tbl_satuankerja')->where('id_satker', $idUnor)->first();
+
+		return view(
+			'setting/format_survey_balai',
+			[
+				'id_unor' => $idUnor,
+				'satuan_kerja' => $satuanKerja,
+			]
+		);
+	}
+
+	public function save_settingSurveyBalai(Request $request)
+	{
+		try {
+			$id_unor = $request->id_unor;
+			$survey = $request->survey;
+
+			$isExist = DB::table('tbl_satuankerja')->where('id_satker', $id_unor)->first();
+
+			if($survey == '') {
+				$sur = null;
+			}else{
+				$sur = $survey;
+			}
+
+			$payload = array(
+				'survey' => $sur
+			);
+
+			if (is_null($isExist)) {
+				DB::table('tbl_satuankerja')->insert($payload);
+			} else {
+				DB::table('tbl_satuankerja')->where('id_satker', $id_unor)->update($payload);
+			};
+
+			echo json_encode(array('status' => true, 'data' => 'Data berhasil disimpan.'));
+		} catch (\Throwable $th) {
+			echo json_encode(array('status' => false, 'data' => 'Terjadi kesalahan ketika menyimpan data.'));
+		};
+	}
 }

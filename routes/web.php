@@ -1035,6 +1035,9 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	
 	Route::get('/setting/lhu-kalibrasi', 'SettingController@settingLHUKalibrasi');
 	Route::post('/setting/save-lhu-kalibrasi', 'SettingController@save_settingLHUKalibrasi');
+	
+	Route::get('/setting/survey-balai', 'SettingController@settingSurveyBalai');
+	Route::post('/setting/save-survey-balai', 'SettingController@save_settingSurveyBalai');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

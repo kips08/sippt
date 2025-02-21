@@ -1800,6 +1800,14 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li
+                                            class="nav-item {{ Request::is('setting/survey-balai*') ? 'active' : '' }}">
+                                            <a href="{{ url('/setting/survey-balai') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Format Survey Balai</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                     </ul>
                                 </div>
                                 <b class="sub-arrow"></b>

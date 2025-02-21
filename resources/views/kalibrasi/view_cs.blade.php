@@ -630,6 +630,25 @@ $val_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as coun
 $jmlkode_samplek = $jmlkode_samplek->count;
 
 $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('kode_sample')->first();
+
+$cek_tte = DB::table('tbl_uji_sample')
+			->select(DB::raw("
+				case when
+					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
+				then 
+					'0'
+				else
+					case when 
+						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
+					then 
+						'1'
+					ELSE 
+						'2'
+					end
+				end as cek
+			"))
+			->where('id_pengajuan', $id_pengajuan)->first();
+
 ?>
 <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
 	<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
@@ -735,7 +754,14 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
 						</td>
 					</tr>
-						<tr style="vertical-align:middle;">
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Penerima Alat</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->penerima_contoh; ?></label>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="100%" align="right" colspan="3" class="form-control-label">
 							<div class="table-responsive">
 								<table id="example88" class="table table-bordered table-striped">
@@ -1475,18 +1501,23 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 									$data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->get();
 									if($data_sample){
 										foreach ($data_sample as $rows) {
-											if($rows->status_tte_kanan > 0 ){
-												$file = URL('/LHU/sign/'.$rows->lhu_tte);
-												$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-												//$no_billing
-												echo "File LHU TTE :" . $link.'<br>';	
-											}else{
-												if($file_lhu2 == 'TTE'){
-													echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											if($rows->lhu_tte_user_kanan != null ){		
+												if($rows->status_tte_kanan == 0){
+													echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE</i><br>";	
 												}else{
-													
+													$file = URL('/LHU/sign/'.$rows->lhu_tte);
+													$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+													//$no_billing
+													echo "File LHU TTE :" . $link.'<br>';													
 												}
 											}
+											// }else{
+											// 	if($file_lhu2 == 'TTE'){
+											// 		echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											// 	}else{
+													
+											// 	}
+											// }
 										}
 									}else{
 										// echo "File LHU : Belum Di Tanda Tangan";	
@@ -2202,10 +2233,12 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 		   else
@@ -2214,14 +2247,18 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 
 		});		
+
+
 
 		$('.loadlhu').click(function(){
 			var template = '{{ $template_lhu }}';
@@ -2237,7 +2274,9 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			$('#tembusan').val(pisa_template[7]).trigger('change');			
 		});
 
-
+		$('#confirm_printlhu').on('hidden.bs.modal', function () {
+			window.location.reload();
+		})
 		$('#upload2').click(function() {
 			var id_pengajuan = "{{@$id_pengajuan}}";
 			$('#no_berita_acara').val(id_pengajuan);
@@ -2509,20 +2548,34 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			$('.btn_appr').click(function() {
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = '<?php echo $file_lhu2; ?>';
+			var cek_tte = '<?php echo $cek_tte->cek; ?>';
 
 			if (urutan == 14 && (file_lhu == null || file_lhu == '')) {
 				alert('Upload LHU yang sudah di tanda tangan');
 				return false;
 			} else {
-
-
-				$('#confirm_appr').modal({
-					backdrop: 'static',
-					keyboard: false
-				});
-				$('.next_approver_error').text('');
-				$("#confirm_appr").modal('show');
-				//alert(file_lhu);
+				if(file_lhu == 'TTE'){
+					if(cek_tte == 2){
+						alert('Silakan Tunggu TTE selesai');
+						return false;
+					}else{	
+						$('#confirm_appr').modal({
+							backdrop: 'static',
+							keyboard: false
+						});
+						$('.next_approver_error').text('');
+						$("#confirm_appr").modal('show');
+						//alert(file_lhu);
+					}
+				}else{
+					$('#confirm_appr').modal({
+						backdrop: 'static',
+						keyboard: false
+					});
+					$('.next_approver_error').text('');
+					$("#confirm_appr").modal('show');
+					//alert(file_lhu);
+				}
 			}
 			//$("#yes_app").attr("disabled", true);
 

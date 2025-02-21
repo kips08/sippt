@@ -83,7 +83,7 @@
             <tr>
                 <td style="width: 40%; border: none;">Dari</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ Str::title($grk->from_name) }}</td>
+                <td style="border: none;">{{ Str::title($grk->from_name) }} - Koordinator Lembagai Validasi Verifikasi</td>
             </tr>
             <tr>
                 <td style="width: 40%; border: none;">Kepada</td>
@@ -132,7 +132,7 @@
             <tr>
                 <td style="width: 40%; border: none;">Waktu Pelaksanaan</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ $grk->tanggal }}</td>
+                <td style="border: none;">{{ $grk->tgl_mulai_perbaikan }} s/d {{$grk->tgl_selesai_perbaikan}}</td>
             </tr>
         </table>
     </div>

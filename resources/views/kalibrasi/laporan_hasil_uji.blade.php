@@ -1,13 +1,14 @@
 <!-- asli cap basah -->
 <html>
     <head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
         <style>
             /** 
                 Set the margins of the page to 0, so the footer and the header
                 can be of the full height and width !
              **/
 			* {
-				font-family: Verdana, Arial, sans-serif;
+				font-family: DejaVu Sans, Verdana, Arial, sans-serif;
 			}
             @page {
                 margin: 0cm 0cm;
@@ -74,13 +75,13 @@
 			}
 			
 			table tr td{
-				font-size: 8pt;
+				font-size: 7.5pt;
 				font-weight: bold;
 				padding-left:5px;
 				padding-right: 2px;
 			}
 			table tr th{
-				font-size: 8pt;
+				font-size: 7.5pt;
 				vertical-align: middle;
 				text-align: center;
 			}
@@ -108,13 +109,15 @@
 		<?php 
 			$no_pengajuan				= !empty($pengajuan->id_pengajuan)? $pengajuan->id_pengajuan : 0;
 			$company_pengusul 			= !empty($pengajuan->nama_kontak_pengusul)? $pengajuan->nama_kontak_pengusul: ''; 	
+			$alamat_company_pengusul 	= !empty($pengajuan->alamat_kontak_pengusul)? $pengajuan->alamat_kontak_pengusul: '';
+			$company_laporan 			= !empty($pengajuan->company_laporan)? $pengajuan->company_laporan: ''; 	
+			$alamat_company_laporan 			= !empty($pengajuan->alamat_company_laporan)? $pengajuan->alamat_company_laporan: ''; 	
 			$id_satker		 			= !empty($pengajuan->id_satker)? $pengajuan->id_satker: ''; 
 			$nama 			            =  strtoupper($datasatker->nama_satker); 
 			$singkatan 			        =  !empty($datasatker->singkatan)? $datasatker->singkatan: ''; 
 			$alamat 			        =  strtoupper($datasatker->alamat); 
 			$email 			            = !empty($pengajuan->email)? $pengajuan->email: ''; 
 			$website 			        = !empty($pengajuan->website)? $pengajuan->website: ''; 
-			$alamat_company_pengusul 	= !empty($pengajuan->alamat_kontak_pengusul)? $pengajuan->alamat_kontak_pengusul: '';
 		
 			$no_berita_acara			= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: '';
 			$ket_pengujian 			   = !empty($pengajuan->ket_pengujian)? $pengajuan->ket_pengujian : '';
@@ -143,6 +146,7 @@
 			$kl_val_standart		   = !empty($sample->kl_val_standart)? $sample->kl_val_standart: ''; 
 			$kl_name_metode			   = !empty($sample->kl_name_metode)? $sample->kl_name_metode: ''; 
 			$kl_val_metode			  = !empty($sample->kl_val_metode)? $sample->kl_val_metode: ''; 
+			$acuan			  = !empty($sample->acuan)? $sample->acuan: ''; 
 			$keterangan			  = !empty($sample->keterangan)? $sample->keterangan: ''; 
 
 			$kode_lhu					= DB::table('tbl_uji_sample')->where('sample_satker',  $id_satker)->whereNotNull('kode_lhu')->latest()->first();
@@ -166,14 +170,14 @@
         </header> -->
 
         <footer>
-			<p style="font-size: 8pt;float: right;margin-top: -45px;margin-right: 10px;">{{ $footnote }}</p>
+			<!-- <p style="font-size: 8pt;float: right;margin-top: -45px;margin-right: 10px;">{{ $footnote }}</p> -->
 			<hr style="margin-top: -20px;height: 3px;">
 			
 			<?php if (@getimagesize(asset($footer))) {  ?>
-				<div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div>
+				<!-- <div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div> -->
 				<!-- <img alt="" src="<?php //echo public_path($footer); ?>" style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
 			<?php }else{ ?>
-				<div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div>
+				<!-- <div style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;">&nbsp;</div> -->
 				<!-- <img alt="" src="<?php //echo asset('blank.png'); ?>" style="width: 100%; height: 100px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
 			<?php } ?>
 			
@@ -225,108 +229,108 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nomor /<span class="text-en">Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $lhuno;?><br></td>
+							<td class="info-text"><?php echo $lhuno;?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of Issued</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo date('d MM Y'); ?><br></td>
+							<td class="info-text"><?php echo date('d F Y'); ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Nomor Order /<span class="text-en">Received Order Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $no_berita_acara; ?><br></td>
+							<td class="info-text"><?php echo $no_berita_acara; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Kode Alat /<span class="text-en">Equipment Code</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $sampleno; ?><br></td>
+							<td class="info-text"><?php echo $sampleno; ?></td>
 						</tr>
 
-						<tr><td colspan="3">&nbsp;</p></td></tr>
+						
 						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS ALAT,<span class="text-en">Equipment Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $merk_sample; ?><br></td>
+							<td class="info-text"><?php echo $merk_sample; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Pabrik Pembuat /<span class="text-en">Manufacture</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_pabrik; ?><br></td>
+							<td class="info-text"><?php echo $kl_pabrik; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tipe /<span class="text-en">Type</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_tipe; ?><br></td>
+							<td class="info-text"><?php echo $kl_tipe; ?></td>
 						</tr>
 						<tr>		    
 						<td width="40%" class="info-text info-text-left ">Nomor Seri /<span class="text-en">Serial Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_seri;?><br></td>
+							<td class="info-text"><?php echo $kl_seri;?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Kapasitas /<span class="text-en">Capacity</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_kapasitas; ?><br></td>
+							<td class="info-text"><?php echo $kl_kapasitas; ?></td>
 						</tr>	
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Resolusi /<span class="text-en">Resolution</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_resolusi; ?><br></td>
+							<td class="info-text"><?php echo $kl_resolusi; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tanggal Diterima Alat /<span class="text-en">Date of Acceptance</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $tgl_terima_sample; ?><br></td>
+							<td class="info-text"><?php echo $tgl_terima_sample; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Tanggal Kalibrasi /<span class="text-en">Date of Calibration</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $tgl_kalibrasi; ?><br></td>
+							<td class="info-text"><?php echo $tgl_kalibrasi; ?></td>
 						</tr>
 
-						<tr><td colspan="3">&nbsp;</p></td></tr>
+						
 						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS PEMILIK,<span class="text-en">Owner Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $company_pengusul; ?><br></td>
+							<td class="info-text"><?php echo $company_laporan; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Alamat /<span class="text-en">Address</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $alamat_company_pengusul; ?><br></td>
+							<td class="info-text"><?php echo $alamat_company_laporan; ?></td>
 						</tr>		
 
-						<tr><td colspan="3">&nbsp;</p></td></tr>
+						
 						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS STANDART,<span class="text-en">Standart Identity</span></p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_name_metode; ?><br></td>
+							<td class="info-text"><?php echo $kl_name_metode; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Ketelusuran /<span class="text-en">Traceability</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_val_standart; ?><br></td>
+							<td class="info-text"><?php echo $kl_val_standart; ?></td>
 						</tr>
 
-						<tr><td colspan="3">&nbsp;</p></td></tr>
+						
 						<tr><td colspan="3"><p style="text-decoration: underline;">METODE KALIBRASI,<span class="text-en">Calibration Method</span></p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_name_standart; ?><br></td>
+							<td class="info-text"><?php echo $kl_name_standart; ?></td>
 						</tr>
-						<!-- <tr>		    
+						<tr>		    
 							<td width="40%" class="info-text info-text-left">Acuan /<span class="text-en">References</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">
-								<?php //echo $kl_val_standart; ?><br><br></td>
-						</tr> -->
+								<?php echo $acuan; ?></td>
+						</tr>
 
-						<tr><td colspan="3"><br></td></tr>
+						<tr><td colspan="3"></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">PARAMETER KALIBRASI,<span class="text-en">Item of Calibrations</span> </td>
 							<td width="2%" class="info-text">:</td>
@@ -334,49 +338,68 @@
 									<?php $info = '';
 									foreach($param as $p)
 									{
-										$info = $info.', '.$p->kriteria_uji;
+										if($pengajuan->tarif_baru == 'tidak'){
+											$param2 = explode('->', $p->kriteria_uji);
+										}else{
+	
+											$param2 = explode('|', $p->kriteria_uji);
+										}
+										$jml = count($param2);
+
+										if($jml == 4){
+											$param3 = $param2[3];
+										}elseif($jml == 3){
+											$param3 = $param2[2];
+										}elseif($jml == 2)
+										{
+											$param3 = $param2[1];	
+										}
+										else{
+											$param3 = $param2[4];
+										}
+										$info = $info.', '.$param3;
 									}
 									echo substr($info, 2);
 									?>
 							</td>							
 						</tr>	
 						
-						<tr><td colspan="3">&nbsp;</p></td></tr>
-						<tr>			    
+						
+						<tr>		    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">HASIL KALIBRASI,<span class="text-en">Result of Calibrations</span> </td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text">Pada Halaman ke-2<br></td>
+							<td class="info-text">Pada Halaman ke-2</td>
 						</tr>
 						<tr>
 							<td colspan="3">
-							<p style="text-align:left; font-size: 8pt; font-weight: bold;">
+							<p style="text-align:left; font-size: 7.5pt; font-weight: bold;">
 							KETERANGAN : {{ $keterangan }}</p>
 							</td>
 						</tr>	
 						<tr>
 							<td>	
 								<?php if($jabatan_kiri != null){ ?>
-									<div style="text-align: center; font-size: 10pt; font-weight: bold;">{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+									<div style="text-align: center; font-size: 9pt; font-weight: bold;">{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 								<?php } ?>
 							</td>
 							<td ></td>
 							<td>
-								<div style="text-align: center; font-size: 10pt; font-weight: bold;">{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+								<div style="text-align: center; font-size: 9pt; font-weight: bold;">{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 							</td>
 						</tr>
 						<tr>
 							<td>	
 								<?php if($nama_kiri != null){ ?>
 									
-									<p style="font-size: 10pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
-									<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+									<p style="font-size: 9pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
+									<div style="font-size: 9pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
 								<?php } ?>
 							</td>
 							<td ></td>	
 							<td>	  
 								
-									<p style="font-size: 10pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
-								<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+									<p style="font-size: 9pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
+								<div style="font-size: 9pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
 							</td>
 						</tr>   	
 					</table>

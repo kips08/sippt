@@ -723,6 +723,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 											</tr>
 
 											<tr style="vertical-align:middle;">
+												<td width="25%" align="right" class="form-control-label"><label>Berita Acara Pengambilan Contoh Uji</label> </td>
+												<td width="2%" class="form-control-label"><label> :</label></td>
+												<td class="form-control-label">
+													@if($pengajuan->file_ba != null)
+														<a href="{{ asset('BA/'.$pengajuan->file_ba)}}" target="_blank" rel="noopener noreferrer">File BA</a>
+													@endif
+												</td>
+											</tr>
+
+											<tr style="vertical-align:middle;">
 												<td colspan="3" class="form-control-label">
 													@if($oto->analis == 1)
 														<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#allParam" id="btn_tambah_param_analis">

@@ -60,11 +60,12 @@
        <table  align="center">
 			<tr style="border-left: 1px;height=200px">
 			<td>
-              <p>&nbsp;</p>
-			  <p>&nbsp;</p>
-			  <p>&nbsp;</p>
-			  <p>&nbsp;</p>
-			  <p>&nbsp;</p>
+              
+	<div id="header" style="height:100px;">
+	@if($kop)
+		<img alt="logo" src="<?php echo URL($kop); ?>" style="width: 790px; height: 150px;margin-left:0px; background-color: white; vertical-align: middle;">
+	@endif
+   </div> 
 	        </td>
 	        </tr>
      <tr>

@@ -162,11 +162,17 @@ class CetakController extends Controller
 				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$param, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=> $sample,'kop'=>$kop]);
 				$pdf->setPaper('A4');
 				$filename = str_replace(array("/", "\\", ":", "*", "?", "«", "<", ">", "|"), "-", $form).'.pdf';
-                ;
+                
 				return $pdf->download($filename);			
 			}
 			else{
-				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+				$kop_surat = DB::table('tbl_kop_surat')->where('id_satker', $satker)->where('nama','kop billing')->first();	
+				if($kop_surat){
+					$kop = 'kop/'.$kop_surat->kop;
+				}else{
+					$kop = null;
+				}
+				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop'=>$kop]);
 			}
         }
     }

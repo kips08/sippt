@@ -177,32 +177,65 @@
 		}
 		?>
     </table>
-	<table style="margin-top: -1px;width: 100%;border: 0px solid;">
-    <tr>
-	<td style="margin-top: -1px;width: 60%;border: 0px solid;">	
-	<p style="text-align:right; font-size: 10pt; font-weight: bold;">
-    </p>
-	</td>    
-	 <td style="margin-top: -1px;width: 40%;border: 0px solid;">
-	<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>Customer Service,</div>
-	
-	</td>
-   </tr>
-      <tr>
-    <td style="margin-top: -1px;width: 60%;border: 0px solid;">	
-     <br>
-     <br>
-	  <br>
-     <br>
-	 <p></p>
-	</td>
-	 <td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
-	 <p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
-	</td>
-   </tr>
-   
-   
- </table>
+	@if($pengajuan->kode_uji == '05')
+		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA SS,</div>
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
+				</td>
+			</tr>
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
+				</td>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
+				</td>
+			</tr>
+		
+		
+		</table>
+	@else
+		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA PKIV,</div>
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
+				</td>
+			</tr>
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
+				</td>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
+				</td>
+			</tr>
+		
+		
+		</table>
+	@endif
 
 </body>
 </html>

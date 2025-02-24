@@ -156,8 +156,8 @@
             <th width="30%"  style="text-align: left;"> PARAMETER UJI</th>			
 			<th width="10%"  style="text-align: left;"> METODE</th>
 			<th width="10%"  style="text-align: left;"> STANDART</th>	
-			<th width="18%"  style="text-align: center;"> HASIL UJI</th>	
-			<th width="10%"  style="text-align: left;"> ANALIS</th>				
+			<!-- <th width="18%"  style="text-align: center;"> HASIL UJI</th>	
+			<th width="10%"  style="text-align: left;"> ANALIS</th>				 -->
 		</tr>
 		<?PHP
 		$no = 1;
@@ -169,10 +169,8 @@
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->kode_sample).'<b></td>	   
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->ket_sample).'<b></td>
                 <td width="30%" style="text-align: left;"><b>'.ucwords($p->kriteria_uji).'<b></td>
+                <td width="9%" style="text-align: left;"><b>'.ucwords($p->kl_name_metode).'<b></td>
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->acuan).'<b></td>
-                <td width="9%" style="text-align: left;">&nbsp;</td>
-                <td width="10%" style="text-align: left;"></td>
-                <td width="10%" style="text-align: left;"></td>
          	</tr>';
 		}
 		?>

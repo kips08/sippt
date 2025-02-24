@@ -131,6 +131,7 @@ class SampleController extends Controller
 		$lokasi 			= !empty($request->input('lokasi'))? $request->input('lokasi') : '';
 		$latlot 			= !empty($request->input('latlot'))? $request->input('latlot') : '';	
 		$latlot2 			= !empty($request->input('latlot2'))? $request->input('latlot2'): '';
+		$kl_name_metode 			= !empty($request->input('kl_name_metode'))? $request->input('kl_name_metode'): '';
 
 		$save 			= 0;	    
 		if(empty($satuan))
@@ -147,6 +148,7 @@ class SampleController extends Controller
 							'acuan'				    => $acuan,
 							'latlot'				=> $latlot,
 							'latlot2'				=> $latlot2,	
+							'kl_name_metode'				=> $kl_name_metode,	
 							//'ket_standart'			=> $ket_standart,							
 							'created_at' 			=> date('Y-m-d H:i:s'),
 							'created_by'			=> Auth::user()->id,
@@ -227,6 +229,7 @@ class SampleController extends Controller
 		$lokasi 	= $request->input('lokasi');
 		$latlot 	= $request->input('latlot');
 		$latlot2 	= $request->input('latlot2');
+		$kl_name_metode 	= $request->input('kl_name_metode');
 		$data 	= array(
 				'ket_sample' => $ket_sample,
 				'acuan'	   => $acuan,
@@ -234,6 +237,7 @@ class SampleController extends Controller
 				'lokasi'	   => $lokasi,
 				'latlot'	   => $latlot,
 				'latlot2'	   => $latlot2,
+				'kl_name_metode'	   => $kl_name_metode,
 		);		
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data);
 		echo $save;
@@ -248,6 +252,7 @@ class SampleController extends Controller
 		$latlot2 	= $request->input('latlot2');
 		$lokasi 	= $request->input('lokasi');
 		$ket_standart 			= !empty($request->input('ket_standart'))? $request->input('ket_standart'): '';
+		$kl_name_metode 			= !empty($request->input('kl_name_metode'))? $request->input('kl_name_metode'): '';
 		//dd($id_sample);
 		$data 	= array(
 				'ket_sample' => $ket_sample,
@@ -256,7 +261,8 @@ class SampleController extends Controller
 				'latlot'	   => $latlot,
 				'latlot2'	   => $latlot2,
 				'lokasi'	   => $lokasi,
-				'ket_standart'=> $ket_standart
+				'ket_standart'=> $ket_standart,
+				'kl_name_metode'	   => $kl_name_metode
 		);		
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data);
 		echo $save;

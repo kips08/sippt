@@ -64,6 +64,15 @@
 						
 						<div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Metode Pengujian</label><span class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="kl_name_metode2" name="kl_name_metode2" class="form-control">
+                            </div>
+                        </div>
+						
+						<div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Keterangan Lainnya</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
@@ -276,6 +285,15 @@ $jml_sample = $ceksample->count;
 						
 						<div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Metode Pengujian</label><span class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
+                            </div>
+                        </div>
+						
+						<div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Keterangan Lainnya</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
@@ -338,6 +356,7 @@ $jml_sample = $ceksample->count;
 													<th style="text-align:center; width:20%">Jenis Sample.</th>
 													<th style="text-align:center; width:20%">Keterangan Sample</th>
 													<th style="text-align:center; width:10%">Acuan</th>
+													<th style="text-align:center; width:10%">Metode Pengujian</th>
 													<th style="text-align:center; width:10%">Keterangan Lainnya</th>
 													<th style="text-align:center; width:12%">Lokasi </th>
 													<th style="text-align:center; width:10%">Lat </th>									
@@ -354,12 +373,13 @@ $jml_sample = $ceksample->count;
 										foreach($param as $n){
 
 										$info = '';
-										$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->acuan.'Þ'.$n->ket_sample.'Þ'.$n->keterangan.'Þ'.$n->lokasi.'Þ'.$n->latlot.'Þ'.$n->latlot2;
+										$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->acuan.'Þ'.$n->ket_sample.'Þ'.$n->keterangan.'Þ'.$n->lokasi.'Þ'.$n->latlot.'Þ'.$n->latlot2.'Þ'.$n->kl_name_metode;
 										echo '<tr>';
 										echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 										echo '<td style="vertical-align: middle;">'.$n->nama_bahan.'</td>';
 										echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>';
 										echo '<td style="vertical-align: middle;">'.$n->acuan.'</td>';
+										echo '<td style="vertical-align: middle;">'.$n->kl_name_metode.'</td>';
 										echo '<td style="vertical-align: middle;">'.$n->keterangan.'</td>';	
 										echo '<td style="vertical-align: middle;">'.$n->lokasi.'</td>';		
 										
@@ -547,6 +567,7 @@ $('.edit_user').click(function(){
 	$('#lokasi2').val(dt[5]);
 	$('#latlot').val(dt[6]);
 	$('#latlot2').val(dt[7]);
+	$('#kl_name_metode2').val(dt[8]);
 	$('#confirm_edit').modal({
 		backdrop: 'static',
 		keyboard: false
@@ -559,11 +580,12 @@ $('.yes_edit').click(function(){
 	var ket_sample	= $('#ket_sample2').val();
 	var keterangan	= $('#keterangan2').val();
 	var acuan	= $('#txtacuan2').val();
+	var kl_name_metode	= $('#kl_name_metode2').val();
 	var lokasi	= $('#lokasi2').val();
 	var latlot	= $('#latlot').val();
 	var latlot2	= $('#latlot2').val();
 	$.ajax({
-		data : {id_sample: id_sample, acuan : acuan,ket_sample : ket_sample,keterangan : keterangan,lokasi : lokasi,latlot : latlot,latlot2 : latlot2, _token: "{{ csrf_token() }}",},
+		data : {id_sample: id_sample, acuan : acuan,ket_sample : ket_sample,keterangan : keterangan,lokasi : lokasi,latlot : latlot,latlot2 : latlot2,kl_name_metode:kl_name_metode, _token: "{{ csrf_token() }}",},
 		url : url,
 		type : "POST",
 		success:function(response){
@@ -610,6 +632,7 @@ $('.yes_save').click(function(){
 	var latlot 		= $('#latlot').val();
 	var lokasi 		= $('#lokasi').val();
 	var acuan 		= $('#txtacuan').val();
+	var kl_name_metode 		= $('#kl_name_metode').val();
 	///alert(dt);
 	if (nama_bahan == '')
 	{

@@ -171,7 +171,12 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
                                 <label>Jenis Sample</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="nama_bahan" name="nama_bahan" class="form-control">
+								<select id="nama_bahan" name="nama_bahan" class="form-control" >
+                                    <option value="" disabled>Jenis Sample</option>
+                                    <option value="cair">cair</option>
+                                    <option value="padat">padat</option>
+                                    <option value="gas">gas</option>
+                                </select>
                             </div>
                         </div>        
 
@@ -189,6 +194,14 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
                             </div>
                             <div class="col-8">
                                 <input type="text" id="acuan" name="acuan" class="form-control">
+                            </div>
+                        </div>	
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Metode Pengujian</label><span class="label label-danger pull-right kl_titik_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>						
 						<div class="row align-items-center" style="margin-top: 20px;">
@@ -1074,7 +1087,7 @@ $total = 0;
 if(!empty($sample)){
 foreach($sample as $n){
 $info = '';
-$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->lokasi.'Þ'.$n->acuan.'Þ'.$n->keterangan.'Þ'.$h->ket_standart;
+$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->lokasi.'Þ'.$n->acuan.'Þ'.$n->keterangan.'Þ'.$h->ket_standart.'Þ'.$h->kl_name_metode;
 echo '<tr>';
 echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 echo '<td style="vertical-align: middle;">'.$n->nama_bahan.'</td>';
@@ -2425,12 +2438,13 @@ $(document).ready(function() {
 			var lot = $('#lot-'+dt[0]).text();
 
 			$('#id_sample2').val(dt[0]);			
-			$('#nama_bahan').val(dt[1]);
+			$('#nama_bahan').val(dt[1]).change();
 			$('#ket_sample').val(dt[2]);
 			$('#lokasi').val(dt[3]);
 			$('#latlot').val(lat);
 			$('#latlot2').val(lot);
 			$('#acuan').val(dt[4]);	
+			$('#kl_name_metode').val(dt[7]);	
             $('#keterangan').val(dt[5]);				
             $('#ket_standart').val(dt[6]);				
 			$('#modal_param').modal({

@@ -1778,7 +1778,7 @@ echo '</tr>';
 							<select name="kodesample" id="kodesample" class="form-control">
 								@if(!empty($sample_adendum))
 								@foreach($sample_adendum as $l2)
-								<option id="{{$l2->id_sample}}" value="{{$l2->id_sample}}">{{$l2->kode_sample}} | {{$l2->ket_sample}}</option>
+								<option id="{{$l2->id_sample_adendum}}" value="{{$l2->id_sample_adendum}}">{{$l2->kode_sample}} | {{$l2->ket_sample}}</option>
 								@endforeach
 								@endif
 							</select>

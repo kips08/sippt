@@ -111,10 +111,10 @@ class CetakController extends Controller
 				case 'penerimaan2_adendum':				   
                     $form = 'pengujian/penawaran2_adendum';				
                     break;	
-			     case 'ik':
-                    $form = 'sample/spk';
-                    break;
-				 case 'cetakalat':
+				case 'ik':
+				$form = 'sample/spk';
+				break;
+				case 'cetakalat':
                     $form = 'sample/cetakalat';
                     break;
 				case 'ppc':
@@ -597,7 +597,7 @@ class CetakController extends Controller
 		//dd('SALINAN');	   
 	    $pengajuan  = DB::table('tbl_uji_sample_adendum')
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample_adendum.id_pengajuan')
-		->where('tbl_uji_sample_adendum.id_sample', $id)
+		->where('tbl_uji_sample_adendum.id_sample_adendum', $id)
 		->first();
 
 		$satker     = $pengajuan->id_satker;
@@ -605,7 +605,7 @@ class CetakController extends Controller
 
 		$tampung_temp = explode("&",$temp);
 
-        // dd($pengajuan);
+        //dd($pengajuan);
         if (!empty($pengajuan)) {
 		    $select2 = array('tbl_jadwaladendum.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2','tbl_jadwaladendum.akreditasi','tbl_jadwaladendum.subkon','tbl_uji_parameter.jenis');
 		    $parameter = DB::table('tbl_jadwaladendum')
@@ -618,7 +618,7 @@ class CetakController extends Controller
 			->orderBy('tbl_jadwaladendum.catatan_analis', 'ASC')
 			->get();	
        
-			$sample = DB::table('tbl_uji_sample_adendum')->selectRaw("*,concat(kode_lhu,'') as kode_lhu")->where('id_sample',$id)->first();
+			$sample = DB::table('tbl_uji_sample_adendum')->selectRaw("*,concat(kode_lhu,'') as kode_lhu")->where('id_sample_adendum',$id)->first();
 			// dd($sample);
             $form = '';
 				// dd($pengajuan->kode_uji);
@@ -871,7 +871,7 @@ class CetakController extends Controller
 					if($tampung_temp[0] == 't1'){
 						if($sample->jml_print_elektro == 0){
 							//salinan elektronik
-							DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan));
+							DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan));
 							DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu_adendum'=>'TTE'));
 
 							//simpan

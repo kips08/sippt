@@ -1517,6 +1517,7 @@ class DataPengajuan3Controller extends Controller
 		$kl_seri	= !empty($request->kl_seri)? $request->kl_seri:0;
 		$kl_kapasitas	= !empty($request->kl_kapasitas)? $request->kl_kapasitas:0;
 		$keterangan 	= !empty($request->keterangan)? $request->keterangan:'';
+		$kl_titik 	= !empty($request->kl_titik)? $request->kl_titik:'';
 
 
 		$result_kl_name_standart = implode(", ", $kl_name_standart);
@@ -1532,7 +1533,8 @@ class DataPengajuan3Controller extends Controller
 				'kl_tipe'=> $kl_tipe,
 				'kl_seri'=> $kl_seri,
 				'kl_kapasitas'=> $kl_kapasitas,
-				'keterangan' => $keterangan
+				'keterangan' => $keterangan,
+				'kl_titik' => $kl_titik
 		);
     //    dd($data);
 		$update = DB::table('tbl_uji_sample')->where('id_sample',$id_prm)->update($data);

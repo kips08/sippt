@@ -153,7 +153,9 @@
 					<span class="input-group-btn">
 							<button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="kl_kapasitas">Simbol</button>
 						</span>
-				</div>
+				</div>			 
+				  <label>Titik Kalibrasi</label>
+				 <input type="text" class="form-control" id="kl_titik" name="kl_titik">
 				 <label>Keterangan</label>
 				 <input type="text" class="form-control" id="keterangan" name="keterangan">
 				 
@@ -775,7 +777,7 @@ $nomor_final_internal = '';
 														$info4 = '';
 														$info4 = $stu->id_sample .'Þ'. $s->kl_resolusi;
 														$info = $s->id_tr .'Þ'. $kodesamp;
-														$info2 = $stu->id_sample.'Þ'.$stu->kl_name_standart.'Þ'. $stu->kl_val_standart.'Þ'.$stu->kl_name_metode.'Þ'.$stu->kl_val_metode.'Þ'. $stu->kl_pabrik.'Þ'. $stu->kl_tipe.'Þ'. $stu->kl_seri.'Þ'. $stu->kl_kapasitas.'Þ'. $stu->kl_resolusi.'Þ'. $stu->keterangan;
+														$info2 = $stu->id_sample.'Þ'.$stu->kl_name_standart.'Þ'. $stu->kl_val_standart.'Þ'.$stu->kl_name_metode.'Þ'.$stu->kl_val_metode.'Þ'. $stu->kl_pabrik.'Þ'. $stu->kl_tipe.'Þ'. $stu->kl_seri.'Þ'. $stu->kl_kapasitas.'Þ'. $stu->kl_resolusi.'Þ'. $stu->keterangan.'Þ'. $stu->kl_titik;
 														
 														$info3 = $s->id_tr.'Þ'.$s->kl_metode.'Þ'.$s->kl_acuan.'Þ'. $s->kl_nilai_alat.'Þ'.$s->kl_nilai_acuan.'Þ'.$s->kl_nilai_koreksi.'Þ'.$s->kl_resolusi.'Þ'. $s->kl_nilai_tidak_pasti.'Þ'. $s->kl_cmc.'Þ'.$s->kl_tipe;										
 													
@@ -1186,6 +1188,7 @@ $('.inputcatat').click(function(){
 	$('#kl_seri').val(dt[7]);	
 	$('#kl_kapasitas').val(dt[8]);	
 	$('#keterangan').val(dt[10]);	
+	$('#kl_titik').val(dt[11]);	
 	// $('#id_prm3').val(val);
 	$('#modalcatat').modal({
 		backdrop: 'static',
@@ -1236,6 +1239,7 @@ $('.tbh_catat').click(function(){
 	 var kl_seri	= $('#kl_seri').val(); 
 	 var kl_kapasitas	= $('#kl_kapasitas').val(); 
 	 var keterangan = $('#keterangan').val();
+	 var kl_titik = $('#kl_titik').val();
 
 	 // Ambil semua nilai dari dropdown kl_name_standart[]
 	 var kl_name_standart = [];
@@ -1270,7 +1274,7 @@ $('.tbh_catat').click(function(){
 		var url 	= "{{ URL('pengajuan3/HASIL31') }}";
 		$("#tbh_uji").attr("disabled", true);
 		$.ajax({
-			data : {id_prm : id_prm,kl_name_standart: kl_name_standart, kl_val_standart: kl_val_standart,kl_name_metode:kl_name_metode,kl_val_metode: kl_val_metode,kl_pabrik: kl_pabrik,kl_tipe: kl_tipe,kl_seri: kl_seri,kl_kapasitas: kl_kapasitas,keterangan:keterangan, _token: "{{ csrf_token() }}"},
+			data : {id_prm : id_prm,kl_name_standart: kl_name_standart, kl_val_standart: kl_val_standart,kl_name_metode:kl_name_metode,kl_val_metode: kl_val_metode,kl_pabrik: kl_pabrik,kl_tipe: kl_tipe,kl_seri: kl_seri,kl_kapasitas: kl_kapasitas,keterangan:keterangan,kl_titik:kl_titik, _token: "{{ csrf_token() }}"},
 			url : url,
 			type:'POST',
 			url : url,

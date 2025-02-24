@@ -44,21 +44,21 @@ class CetakController extends Controller
         ->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
         ->join('tbl_jenis_alat_dan_mesin','c.id_jenis_alat_dan_mesin','=','tbl_jenis_alat_dan_mesin.id')
 		->get();
-		    $total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
-		    $total_bayar = $total_bayar->jml;
+		$total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
+		$total_bayar = $total_bayar->jml;
 
-            $select = array('tbl_jadwalppc.*','users.*');
-			$ppc = DB::table('tbl_jadwalppc')->select($select)
-			->where('tbl_jadwalppc.id_pengajuan', $pengajuan->id_pengajuan)
-			->LeftJoin('users', 'tbl_jadwalppc.id_ppc', '=', 'users.id')
-			->get();
+		$select = array('tbl_jadwalppc.*','users.*');
+		$ppc = DB::table('tbl_jadwalppc')->select($select)
+		->where('tbl_jadwalppc.id_pengajuan', $pengajuan->id_pengajuan)
+		->LeftJoin('users', 'tbl_jadwalppc.id_ppc', '=', 'users.id')
+		->get();
 
-			$select = array('tbl_jadwal.*','users.*');
-			$jdw = DB::table('tbl_jadwal')->select($select)
-			->where('tbl_jadwal.id_pengajuan', $pengajuan->id_pengajuan)
-			->LeftJoin('users', 'tbl_jadwal.id_koor', '=', 'users.id')
-            ->Orderby('tbl_jadwal.id_jdw', 'desc')->limit(1)
-			->first();
+		$select = array('tbl_jadwal.*','users.*');
+		$jdw = DB::table('tbl_jadwal')->select($select)
+		->where('tbl_jadwal.id_pengajuan', $pengajuan->id_pengajuan)
+		->LeftJoin('users', 'tbl_jadwal.id_koor', '=', 'users.id')
+		->Orderby('tbl_jadwal.id_jdw', 'desc')->limit(1)
+		->first();
 
 
         if (!empty($pengajuan)) {
@@ -69,7 +69,7 @@ class CetakController extends Controller
 			->join('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
 			->where('tbl_jadwalkomite.id_pengajuan', $id)
 			->get();
-           $select = array('tbl_uji_parameter.*','tbl_uji_sample.*');	
+           	$select = array('tbl_uji_parameter.*','tbl_uji_sample.*');	
 			$param = DB::table('tbl_uji_parameter')
 			->select($select)	
             ->join('tbl_uji_sample','tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')			
@@ -162,11 +162,17 @@ class CetakController extends Controller
 				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$param, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=> $sample,'kop'=>$kop]);
 				$pdf->setPaper('A4');
 				$filename = str_replace(array("/", "\\", ":", "*", "?", "«", "<", ">", "|"), "-", $form).'.pdf';
-                ;
+                
 				return $pdf->download($filename);			
 			}
 			else{
-				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
+				$kop_surat = DB::table('tbl_kop_surat')->where('id_satker', $satker)->where('nama','kop billing')->first();	
+				if($kop_surat){
+					$kop = 'kop/'.$kop_surat->kop;
+				}else{
+					$kop = null;
+				}
+				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop'=>$kop]);
 			}
         }
     }

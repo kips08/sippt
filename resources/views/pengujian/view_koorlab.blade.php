@@ -723,6 +723,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 											</tr>
 
 											<tr style="vertical-align:middle;">
+												<td width="25%" align="right" class="form-control-label"><label>Berita Acara Pengambilan Contoh Uji</label> </td>
+												<td width="2%" class="form-control-label"><label> :</label></td>
+												<td class="form-control-label">
+													@if($pengajuan->file_ba != null)
+														<a href="{{ asset('BA/'.$pengajuan->file_ba)}}" target="_blank" rel="noopener noreferrer">File BA</a>
+													@endif
+												</td>
+											</tr>
+
+											<tr style="vertical-align:middle;">
 												<td colspan="3" class="form-control-label">
 													@if($oto->analis == 1)
 														<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#allParam" id="btn_tambah_param_analis">
@@ -1118,6 +1128,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																		<th style="text-align:center; width:27%">Jenis Sample</th>
 																		<th style="text-align:center; width:27%">Nama Sample</th>
 																		<th style="text-align:center; width:35%">Acuan</th>
+																		<th style="text-align:center; width:35%">Metode Pengujian</th>
 																		<th style="text-align:center; width:20%">Keterangan Sample</th>
 																		<th style="text-align:center; width:20%">Keterangan LHU</th>
 																		<th style="text-align:center; width:20%">Aksi</th>
@@ -1130,7 +1141,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																		foreach ($sample as $h) {
 																			$tgl = date("d-M-y H:i", strtotime($h->created_at));
 																			$info = '';
-																			$info = $h->id_sample.'Þ'.$h->nama_bahan.'Þ'.$h->ket_sample.'Þ'.$h->lokasi.'Þ'.$h->acuan.'Þ'.$h->ket_standart.'Þ'.$h->keterangan;
+																			$info = $h->id_sample.'Þ'.$h->nama_bahan.'Þ'.$h->ket_sample.'Þ'.$h->lokasi.'Þ'.$h->acuan.'Þ'.$h->ket_standart.'Þ'.$h->keterangan.'Þ'.$h->kl_name_metode;
 																			$lat = '';
 																			$lot = '';
 																			if($h->latlot != '-' && $h->latlot != null && $h->latlot != ''){
@@ -1149,7 +1160,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';								
 																			echo '<td style="vertical-align: middle;">' . $h->ket_sample .'<br>'.$lat.$lot.' </td>';
 																			echo '<td style="vertical-align: middle;">' . $h->acuan . '</td>';
-																			
+																			echo '<td style="vertical-align: middle;">' . $h->kl_name_metode . '</td>';																	
 																			echo '<td style="vertical-align: middle;">' . $h->keterangan . "</td>";
 																			echo '<td style="vertical-align: middle;">' . $h->ket_standart . "</td>";
 																			echo '<td style="vertical-align: middle;">'."<button type='button' id='".$info."' class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button></td>";
@@ -1556,7 +1567,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
                                 <label>Jenis Sample</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="nama_bahan" name="nama_bahan" class="form-control">
+                                <!-- <input type="text" id="nama_bahan" name="nama_bahan" class="form-control"> -->
+								<select id="nama_bahan" name="nama_bahan" class="form-control" >
+                                    <option value="" disabled>Jenis Sample</option>
+                                    <option value="cair">cair</option>
+                                    <option value="padat">padat</option>
+                                    <option value="gas">gas</option>
+                                </select>
                             </div>
                         </div>        
 
@@ -1574,6 +1591,14 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
                             </div>
                             <div class="col-8">
                                 <input type="text" id="acuan" name="acuan" class="form-control">
+                            </div>
+                        </div>	
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Metode Pengujian</label><span class="label label-danger pull-right kl_titik_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>						
 						<div class="row align-items-center" style="margin-top: 20px;">
@@ -2058,12 +2083,13 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			var latlot2 = $('#latlot2-'+dt[0]).text();			
 			// console.log(latlot)
 			$('#id_sample2').val(dt[0]);			
-			$('#nama_bahan').val(dt[1]);
+			$('#nama_bahan').val(dt[1]).change();
 			$('#ket_sample').val(dt[2]);
 			$('#lokasi').val(dt[3]);
 			$('#latlot').val(latlot);
 			$('#latlot2').val(latlot2);
 			$('#acuan').val(dt[4]);
+			$('#kl_name_metode').val(dt[7]);
 			$('#ket_standart').val(dt[5]);		
 			$('#keterangan').val(dt[6]);		
 			$('#modalres2').modal({

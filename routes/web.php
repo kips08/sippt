@@ -750,6 +750,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/pengajuan/gen_sample_all', 'DataPengajuanController@gensampleall');
 
 	Route::post('/pengajuan/gen_lhu', 'DataPengajuanController@genlhu2');
+	Route::post('/kalibrasi/gen_lhu', 'DataPengajuan3Controller@genlhu2');
 	Route::get('/jns_uji', 'DataPengajuanController@jns_uji')->name('jns_uji');
 	Route::get('/jns_uji2', 'DataPengajuanController@jns_uji2')->name('jns_uji2');
 	Route::post('/jns_uji/store', 'DataPengajuanController@simpan');
@@ -1006,6 +1007,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/grk/verifikasi/{id}/remove-peninjau', 'VerifikasiGrkController@removePeninjau');
 	Route::post('/grk/verifikasi/{id}/insert-verifikator', 'VerifikasiGrkController@insertVerifikator');
 	Route::get('/grk/verifikasi/{id}/set-ketua-verifikator', 'VerifikasiGrkController@setKetuaVerifikator');
+	Route::put('/grk/verifikasi/{id}/set-role-verificator', 'VerifikasiGrkController@setRoleVerificator');
+	Route::post('/grk/verifikasi/{id}/add-witness', 'VerifikasiGrkController@addWitness');
+	Route::get('/grk/verifikasi/{id}/surat-penugasan-verificator', 'VerifikasiGrkController@generateSuratTugasVerificator');
+	Route::put('/grk/verifikasi/{id}/update-terms-verification', 'VerifikasiGrkController@updateTermsVerification');
 	Route::get('/grk/verifikasi/{id}/remove-document', 'VerifikasiGrkController@removeDocument');
 	Route::get('/grk/verifikasi/{id}/set-ketua-peninjau', 'VerifikasiGrkController@setKetuaPeninjau');
 	Route::post('/grk/verifikasi/{id}/upload-request-perbaikan', 'VerifikasiGrkController@uploadReqPerbaikan');
@@ -1027,6 +1032,12 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('grk/view/{id}', 'GrkController@view');
 
 	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
+	
+	Route::get('/setting/lhu-kalibrasi', 'SettingController@settingLHUKalibrasi');
+	Route::post('/setting/save-lhu-kalibrasi', 'SettingController@save_settingLHUKalibrasi');
+	
+	Route::get('/setting/survey-balai', 'SettingController@settingSurveyBalai');
+	Route::post('/setting/save-survey-balai', 'SettingController@save_settingSurveyBalai');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

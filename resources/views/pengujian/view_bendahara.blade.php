@@ -535,21 +535,31 @@ $cek_simponi3 = $cekbayar3->count;
 					foreach($parameter_uji as $p)
 					{
 						if($pengajuan->tarif_baru == 'tidak'){
-							$param = explode('->', $p->kriteria_uji);
+							$param2 = explode('->', $p->kriteria_uji);
 						}else{
 
-							$param = explode('|', $p->kriteria_uji);
+							$param2 = explode('|', $p->kriteria_uji);
 						}
 
-						$jml = count($param);
-						if($jml == 3){
-							$param = $param[2];
-						}elseif($jml == 2)
-						{
-							$param = $param[1];	
-						}
-						else{
-							$param = $param[3];
+						$jml = count($param2);
+						if($jml == 2){
+							$param = $param2[0].'->'.$param2[1];	
+						}elseif($jml == 3){
+							$param = $param2[1].'->'.$param2[2];
+						}elseif($jml == 4){
+							$param = $param2[2].'->'.$param2[3];
+						}elseif($jml == 5){
+							$param = $param2[3].'->'.$param2[4];
+						}elseif($jml == 6){
+							$param = $param2[4].'->'.$param2[5];
+						}elseif($jml == 7){
+							$param = $param2[5].'->'.$param2[6];
+						}elseif($jml == 8){
+							$param = $param2[6].'->'.$param2[7];
+						}elseif($jml == 9){
+							$param = $param2[7].'->'.$param2[8];
+						}else{
+							$param = $param2[8].'->'.$param2[9];
 						}
 						$info = $info.', '.$param;
 					}
@@ -579,20 +589,30 @@ $cek_simponi3 = $cekbayar3->count;
 								foreach($parameter_uji as $n){
 									if($pengajuan->tarif_baru == 'tidak'){
 									  $param2 = explode('->', $n->kriteria_uji);
-								  }else{
+									}else{
 
-									  $param2 = explode('|', $n->kriteria_uji);
-								  }
-								   $jml = count($param2);
-								   if($jml == 3){
-									  $param = $param2[2];
-									  }elseif($jml == 2)
-									  {
-									   $param = $param2[1];	
-									  }
-									  else{
-									   $param = $param2[3];
-									   }
+										$param2 = explode('|', $n->kriteria_uji);
+									}
+									$jml = count($param2);
+									if($jml == 2){
+										$param = $param2[0].'->'.$param2[1];	
+									}elseif($jml == 3){
+										$param = $param2[1].'->'.$param2[2];
+									}elseif($jml == 4){
+										$param = $param2[2].'->'.$param2[3];
+									}elseif($jml == 5){
+										$param = $param2[3].'->'.$param2[4];
+									}elseif($jml == 6){
+										$param = $param2[4].'->'.$param2[5];
+									}elseif($jml == 7){
+										$param = $param2[5].'->'.$param2[6];
+									}elseif($jml == 8){
+										$param = $param2[6].'->'.$param2[7];
+									}elseif($jml == 9){
+										$param = $param2[7].'->'.$param2[8];
+									}else{
+										$param = $param2[8].'->'.$param2[9];
+									}
                                     						
                                    $lab = DB::table('tbl_laboratorium')
 									->where('id_lab',$n->id_lab)->first();		
@@ -693,10 +713,17 @@ $cek_simponi3 = $cekbayar3->count;
 						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve Kontrak</button>
 					</div>
 				@elseif($type_bayar == "06")
-					<div class="box-footer" style="height:30px; float:right;">
-						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
-						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-					</div>
+					@if($oto->bayar == 1)
+						<div class="box-footer" style="height:30px; float:right;">
+							<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Lanjut Pengujian</button>
+						</div>
+					@else
+						<div class="box-footer" style="height:30px; float:right;">
+							<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+						</div>
+					@endif
 				@else
 					@if($oto->bayar == 1)
 						@if($lunas != 0)
@@ -847,12 +874,12 @@ $cek_simponi3 = $cekbayar3->count;
 			<td style='text-align:center;vertical-align:left'>
 			<div  style='text-align:center;vertical-align:left'>
 				@if (Session::get('_WFTERIMA') > 0 )
-					<button type="button" class="btn btn-success pull-left" id="print" style="margin-left:10px;">Print Form</button>
+					<!-- <button type="button" class="btn btn-success pull-left" id="print" style="margin-left:10px;">Print Form</button> -->
 				@endif
 
 
 				@if (Session::get('_WLHU') > 0 && $oto->lhu == 1)
-				<button type="button" class="btn btn-success pull-left" id="printlhu" style="margin-left:10px;">Print Hasil</button>
+				<!-- <button type="button" class="btn btn-success pull-left" id="printlhu" style="margin-left:10px;">Print Hasil</button> -->
 				@endif
 				</div>
 			</td>
@@ -866,7 +893,7 @@ $cek_simponi3 = $cekbayar3->count;
 		 <button type="button" class="btn btn-success pull-left" id="status" style="margin-left:1px;" disabled>KONTRAKTUAL</button>
 	   @else
 				   @if($lunas == 0)
-			       @if (Session::get('_WBAYAR') > 0 && $oto->bayar == 1)
+			       @if ( $oto->bayar == 1)
 						@if($bukti_bayar)
 						<button type="button" class="btn btn-danger pull-left" id="bayar" style="margin-left:10px;">TERIMA BAYAR</button>
 						@else
@@ -1541,6 +1568,9 @@ $('#upload2b').click(function(){
 			processData: false,
 			success:function(data)
 			{
+				if(data.status == 'error'){
+					alert('Gagal Generate');
+				}
 				window.location = lk;
 			},
 			error:function(XMLHttpRequest)

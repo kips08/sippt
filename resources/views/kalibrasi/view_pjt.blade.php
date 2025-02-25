@@ -551,14 +551,24 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 										$param2 = explode('|', $h->kriteria_uji);
 									}
 									$jml = count($param2);
-									if($jml == 3){
-									$param = $param2[2];
-									}elseif($jml == 2)
-									{
-									$param = $param2[1];	
-									}
-									else{
-									$param = $param2[3];
+									if($jml == 2){
+										$param = $param2[0].'->'.$param2[1];	
+									}elseif($jml == 3){
+										$param = $param2[1].'->'.$param2[2];
+									}elseif($jml == 4){
+										$param = $param2[2].'->'.$param2[3];
+									}elseif($jml == 5){
+										$param = $param2[3].'->'.$param2[4];
+									}elseif($jml == 6){
+										$param = $param2[4].'->'.$param2[5];
+									}elseif($jml == 7){
+										$param = $param2[5].'->'.$param2[6];
+									}elseif($jml == 8){
+										$param = $param2[6].'->'.$param2[7];
+									}elseif($jml == 9){
+										$param = $param2[7].'->'.$param2[8];
+									}else{
+										$param = $param2[8].'->'.$param2[9];
 									}
 									echo '<tr>';
 									echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
@@ -1249,7 +1259,7 @@ $('.x_lhu').click(function(){
 	blne = "XII";
 	}
         var kode_satker = "{{$kode_satker}}";
-		var url 	= "{{ URL('pengajuan/gen_lhu') }}";
+		var url 	= "{{ URL('kalibrasi/gen_lhu') }}";
 		$.ajax({
 			data : {kode_satker:kode_satker,id_sample:id_sample,id_pengajuan : id_pengajuan,bln:blne,year:year, _token: "{{ csrf_token() }}"},
 			url : url,

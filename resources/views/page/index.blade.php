@@ -19,6 +19,8 @@
         <div class="tracking_box text-center">
             <div class="beranda-layanan-box">
                 <h4><strong>Cek No Order</strong></h4><br>
+                
+                <br><br>
                 <div class="layanan-divider"></div>
                 <form action="{{ url('/trackingstore') }} " method="POST">
                     {{ csrf_field() }}

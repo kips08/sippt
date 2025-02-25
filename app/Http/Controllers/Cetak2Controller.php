@@ -121,20 +121,22 @@ class Cetak2Controller extends Controller
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan 
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
 			(SELECT tbl_inbox.updated_at 
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
 		")
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
@@ -314,20 +316,22 @@ class Cetak2Controller extends Controller
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan 
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
 			(SELECT tbl_inbox.updated_at 
 			FROM tbl_inbox 
 			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
 			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND tbl_approval.role_id = 73 
+			AND substr(nama_level,1,8)= 'Penyelia'
 			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
 		")
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
@@ -444,6 +448,7 @@ class Cetak2Controller extends Controller
 	{
 		// Mengatur waktu eksekusi agar tidak timeout
 		set_time_limit(0);
+		$date_now = date('Y-m-d H:i:s');
 
 		// Buat PDF dari HTML menggunakan dompdf
 		$dompdfPath = $this->GENT2($form_type, $id, $temp);
@@ -479,10 +484,25 @@ class Cetak2Controller extends Controller
 		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[1])->first();
 		$kop = 'kop/'.$temp_kop->kop;
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
-		$footer = 'footer/'.$temp_footer->footer;
+		$footer = 'footer/'.$temp_footer->footer;	
+		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+		$footnote = $temp_footnote->footnote;	
+		$temp_ttd_kiri = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[4])->first();
+		$user_kiri = $temp_ttd_kiri->user_id;
+		$temp_ttd_kanan = DB::table('tbl_ttd')->select('user_id','jabatan','nama','jabatan_inggris')->where('id',$tampung_temp[5])->first();
+		$user_kanan = $temp_ttd_kanan->user_id;
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
+		$total_halaman = 0;
+		foreach ($pdf_files as $pdf_file) {
+			$pageCount = $fpdi->setSourceFile($pdf_file);
+			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+				$total_halaman += $fpdi->setSourceFile($pdf_file);
+			// }
+		}
+
+		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
@@ -493,20 +513,60 @@ class Cetak2Controller extends Controller
 				// Tambahkan header jika file ada
                 $headerImagePath = public_path($kop); // Ganti dengan path header Anda
                 if (file_exists($headerImagePath)) {
-                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($headerImagePath, 0, 0, 210,35); // Sesuaikan posisi dan ukuran
                 }
+
+				// Tentukan posisi Y untuk nomor halaman (di atas footer)
+				$footerY = 270; // Y position of the footer
+				$pageNumberY = $footerY - 10; // Y position for page number (10 points above footer)
+		
+				// Tambahkan nomor halaman di atas footer
+				$fpdi->SetY($pageNumberY); // Pindah ke posisi Y untuk nomor halaman
+				$fpdi->SetFont('Arial', 'I', 8); // Set font untuk nomor halaman
+				$fpdi->Cell(0, 10, 'Halaman ' . $totalPageNumber . ' dari '. $total_halaman, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
+
+				
+				// Tambahkan footnote di sebelah kanan
+				$fpdi->SetX(190); // Pindah ke posisi X untuk footnote (sejajar dengan kanan)
+				$fpdi->Cell(0, 10, $footnote, 0, 0, 'R'); // Tambahkan footnote di sebelah kanan
 
                 // Tambahkan footer jika file ada
                 $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
                 if (file_exists($footerImagePath)) {
-                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($footerImagePath, 0, $footerY, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
                 }
+				// Increment nomor halaman total
+				$totalPageNumber++; // Tambahkan 1 untuk setiap halaman yang ditambahkan
 			}
 		}
 
 		// Output hasil gabungan ke browser untuk diunduh
 		$outputPath = public_path('UJI/' . $filename);
 		$fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
+
+		if($tampung_temp[0] == 't1'){
+			if($sample->jml_print_elektro == 0){
+				//salinan elektronik
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan,'tgl_cetak_lhu' => $date_now));
+				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu'=>'TTE'));
+
+				//simpan
+				// $pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
+				// $pdf_simpan->setPaper('A4');
+				// file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
+				// Storage::put('LHU/ori/'.$filename, $pdf->output());
+				// Output hasil gabungan ke browser untuk diunduh
+				$paath = public_path('LHU/ori/' . $filename);
+				$fpdi->Output($paath, 'F'); // Simpan file gabungan ke disk
+			}else{
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'tgl_cetak_lhu' => $date_now));
+			}
+			
+		}else
+		{
+			//asli cap basah
+			DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1,'tgl_cetak_lhu' => $date_now));
+		}
 
 		// Mengirim file untuk diunduh
 		return response()->download($outputPath)->deleteFileAfterSend(true);
@@ -551,9 +611,21 @@ class Cetak2Controller extends Controller
 		$kop = 'kop/'.$temp_kop->kop;
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id',$tampung_temp[2])->first();
 		$footer = 'footer/'.$temp_footer->footer;
+		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id',$tampung_temp[3])->first();
+		$footnote = $temp_footnote->footnote;
 
 		// Menggabungkan file PDF
 		$fpdi = new Fpdi();
+		
+		$total_halaman = 0;
+		foreach ($pdf_files as $pdf_file) {
+			$pageCount = $fpdi->setSourceFile($pdf_file);
+			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+				$total_halaman += $fpdi->setSourceFile($pdf_file);
+			// }
+		}
+		// dd($total_halaman);
+		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
 			$pageCount = $fpdi->setSourceFile($pdf_file);
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
@@ -564,14 +636,30 @@ class Cetak2Controller extends Controller
 				// Tambahkan header jika file ada
                 $headerImagePath = public_path($kop); // Ganti dengan path header Anda
                 if (file_exists($headerImagePath)) {
-                    $fpdi->Image($headerImagePath, 0, 0, 210); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($headerImagePath, 0, 0, 210,35); // Sesuaikan posisi dan ukuran
                 }
+
+				// Tentukan posisi Y untuk nomor halaman (di atas footer)
+				$footerY = 270; // Y position of the footer
+				$pageNumberY = $footerY - 10; // Y position for page number (10 points above footer)
+		
+				// Tambahkan nomor halaman di atas footer
+				$fpdi->SetY($pageNumberY); // Pindah ke posisi Y untuk nomor halaman
+				$fpdi->SetFont('Arial', 'I', 8); // Set font untuk nomor halaman
+				$fpdi->Cell(0, 10, 'Halaman ' . $totalPageNumber . ' dari '. $total_halaman, 0, 0, 'L'); // Tambahkan nomor halaman di tengah
+
+				
+				// Tambahkan footnote di sebelah kanan
+				$fpdi->SetX(190); // Pindah ke posisi X untuk footnote (sejajar dengan kanan)
+				$fpdi->Cell(0, 10, $footnote, 0, 0, 'R'); // Tambahkan footnote di sebelah kanan
 
                 // Tambahkan footer jika file ada
                 $footerImagePath = public_path($footer); // Ganti dengan path footer Anda
                 if (file_exists($footerImagePath)) {
-                    $fpdi->Image($footerImagePath, 0, 270, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
+                    $fpdi->Image($footerImagePath, 0, $footerY, 210,(100 / 96) * 25.4); // Sesuaikan posisi dan ukuran
                 }
+				// Increment nomor halaman total
+				$totalPageNumber++; // Tambahkan 1 untuk setiap halaman yang ditambahkan
 			}
 		}
 

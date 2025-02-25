@@ -45,7 +45,7 @@
 $jml_sample  = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : 0;
 $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 ?>
-<div class="modal fade" role="dialog" id="modalana">
+<div class="modal fade" role="dialog" id="modalana" style="overflow:hidden;">
 	<div class="modal-dialog" style="width:370px">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -155,6 +155,9 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 				<div class="row">
 					<label></label><span class="label label-danger pull-right next_approver_error"></span>
 				</div>
+				<div>
+					<button type="button" class="btn btn-primary" id="cheked" onclick="chekedAllApprove()">Checked</button>
+				</div>
 				<div class="row">
 					<div class="form-control-label">
 						<?php
@@ -164,14 +167,14 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
-								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"  class="appr"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						} elseif ($next_approver->count() == 1) {
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
 								// echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						}
 
@@ -195,6 +198,37 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 		<!-- /.modal-content -->
 	</div>
 	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" role="dialog" id="modalres">
+          <div class="modal-dialog" style="width:370px">
+            <div class="modal-content">
+              <div class="modal-header">
+			  <h4 class="modal-title"><strong>Input Resolusi Alat</strong></h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span></button>
+
+              </div>
+
+              <div class="modal-body">
+            	<input type="hidden" class="form-control" id="id_prm4" name="id_prm4" value="">
+				 <div id="hs" name="hs" >
+
+				 <div class="input-group">
+				 <input type="text" class="form-control" id="kl_resolusi" name="kl_resolusi">	
+						<span class="input-group-btn">
+							<button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="kl_resolusi">Simbol</button>
+						</span>
+					</div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning tbh_res" id="tbh_res">Update</button>
+              </div>
+            </div>
+          </div>
+
 </div>
 <?php
 $id_pengajuan = !empty($pengajuan->id_pengajuan) ? (int) $pengajuan->id_pengajuan : 0;
@@ -523,14 +557,24 @@ if($pengajuan->tarif_baru == 'tidak'){
 	$param2 = explode('|', $h->kriteria_uji);
 }
 $jml = count($param2);
-if($jml == 3){
-$param = $param2[2];
-}elseif($jml == 2)
-{
-$param = $param2[1];	
-}
-else{
-$param = $param2[3];
+if($jml == 2){
+	$param = $param2[0].'->'.$param2[1];	
+}elseif($jml == 3){
+	$param = $param2[1].'->'.$param2[2];
+}elseif($jml == 4){
+	$param = $param2[2].'->'.$param2[3];
+}elseif($jml == 5){
+	$param = $param2[3].'->'.$param2[4];
+}elseif($jml == 6){
+	$param = $param2[4].'->'.$param2[5];
+}elseif($jml == 7){
+	$param = $param2[5].'->'.$param2[6];
+}elseif($jml == 8){
+	$param = $param2[6].'->'.$param2[7];
+}elseif($jml == 9){
+	$param = $param2[7].'->'.$param2[8];
+}else{
+	$param = $param2[8].'->'.$param2[9];
 }
 if($h->jenis == 0){
 echo '<tr>';
@@ -649,14 +693,24 @@ echo '</tr>';
 																				}
 
 																				$jml = count($param2);
-																				if($jml == 3){
-																					$param = $param2[2];
-																				}elseif($jml == 2)
-																				{
-																					$param = $param2[1];	
-																				}
-																				else{
-																					$param = $param2[3];
+																				if($jml == 2){
+																					$param = $param2[0].'->'.$param2[1];	
+																				}elseif($jml == 3){
+																					$param = $param2[1].'->'.$param2[2];
+																				}elseif($jml == 4){
+																					$param = $param2[2].'->'.$param2[3];
+																				}elseif($jml == 5){
+																					$param = $param2[3].'->'.$param2[4];
+																				}elseif($jml == 6){
+																					$param = $param2[4].'->'.$param2[5];
+																				}elseif($jml == 7){
+																					$param = $param2[5].'->'.$param2[6];
+																				}elseif($jml == 8){
+																					$param = $param2[6].'->'.$param2[7];
+																				}elseif($jml == 9){
+																					$param = $param2[7].'->'.$param2[8];
+																				}else{
+																					$param = $param2[8].'->'.$param2[9];
 																				}
 																				
 																				$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;
@@ -665,14 +719,16 @@ echo '</tr>';
 																				} else {
 																					$st = "Laboratorium";
 																				}
+																				$info4 = $h->id_sample .'Þ'. $h->kl_resolusi;
 
 																				echo '<tr>';
 																				echo '<td align="center" style="vertical-align: middle;">' . $kodesamp . '.</td>';
 																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 50px;">' . $stu->kl_nomor. '</div></td>';
 																				echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $stu->ket_sample. '</div></td>';
 																				echo '<td style="vertical-align: middle;">' . $param . '</td>';
-																				echo '<td style="vertical-align: middle;">' . $stu->kl_resolusi . '</td>';
-																				
+																				echo '<td style="vertical-align: middle;">' . $stu->kl_resolusi ;
+																				echo '<br><button type="button" id="'.$info4.'" class="btn btn-success pull-left inputres"> <i class="fa fa fa-edit"></i></button>';
+																				echo '</td>';
 																				echo '<td style="vertical-align: middle;">
 																					<button type="button" id="'.$h->id_tr.'" class="btn btn-danger pull-left viewlamp"><i class="fa fa-search fa-lg" aria-hidden="true"></i></i></button>
 																					<button type="button" id="'.$info.'" class="btn btn-success pull-left inputlamp"><i class="fa fa-upload fa-lg"></i></button>
@@ -766,14 +822,24 @@ echo '</tr>';
 																				}
 
 																				$jml = count($param2);
-																				if($jml == 3){
-																					$param = $param2[2];
-																				}elseif($jml == 2)
-																				{
+																				if($jml == 2){
 																					$param = $param2[0].'->'.$param2[1];	
-																				}
-																				else{
-																					$param = $param2[2].''.$param2[3];
+																				}elseif($jml == 3){
+																					$param = $param2[1].'->'.$param2[2];
+																				}elseif($jml == 4){
+																					$param = $param2[2].'->'.$param2[3];
+																				}elseif($jml == 5){
+																					$param = $param2[3].'->'.$param2[4];
+																				}elseif($jml == 6){
+																					$param = $param2[4].'->'.$param2[5];
+																				}elseif($jml == 7){
+																					$param = $param2[5].'->'.$param2[6];
+																				}elseif($jml == 8){
+																					$param = $param2[6].'->'.$param2[7];
+																				}elseif($jml == 9){
+																					$param = $param2[7].'->'.$param2[8];
+																				}else{
+																					$param = $param2[8].'->'.$param2[9];
 																				}
 
 																				echo '<tr>';
@@ -2178,5 +2244,57 @@ function simbol(value) {
 	var gabung = hasil+value;
 	$('#'+id).val(gabung);
 }
+
+function chekedAllApprove() {
+	var cek = $('#cheked').text();
+	if(cek == 'Checked'){
+		$('#cheked').text('Unchecked');
+		$(".appr").prop('checked', true);
+	}else{
+		$('#cheked').text('Checked');
+		$(".appr").prop('checked', false);
+	}
+	
+}
+
+$('.inputres').click(function(){
+	var val = $(this).get(0).id;
+	var dt = val.split('Þ');	
+	$('#id_prm4').val(dt[0]);
+	$('#kl_resolusi').val(dt[1]);
+	$('#modalres').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+	$("#modalres").modal('show');
+});
+
+$('.tbh_res').click(function(){
+	var id_prm	= $('#id_prm4').val();
+	var kl_resolusi	= $('#kl_resolusi').val();
+	// alert(id_prm);
+	
+	if(kl_resolusi == '')
+	{
+	alert('isian catatan harus lengkap ?');
+	return false; 
+	}
+	var url 	= "{{ URL('pengajuan3/HASIL32') }}";
+	$("#tbh_uji").attr("disabled", true);
+	$.ajax({
+		data : {id_prm : id_prm,kl_resolusi: kl_resolusi, _token: "{{ csrf_token() }}"},
+		url : url,
+		type:'POST',
+		url : url,
+		error:function(XMLHttpRequest){console.log(XMLHttpRequest)},
+		success:function(response){
+
+			if(response != 'taken'){
+			location.reload();
+
+			}
+		}
+	})
+}); 
 </script>
 @endsection

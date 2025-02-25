@@ -279,6 +279,7 @@ class DataPengajuan3Controller extends Controller
 			->get();
 
 		//dd($listalat);
+		$list_bayar = DB::table('tbl_type_bayar')->where('kode',01)->where('deleted_at', null)->get();
 		$select = array('tbl_jadwalppc.*', 'users.*');
 		$list_ppc = DB::table('tbl_jadwalppc')->select($select)
 			->where('tbl_jadwalppc.id_pengajuan', $id_pengajuan)
@@ -583,7 +584,7 @@ class DataPengajuan3Controller extends Controller
 			} else {
 				$view = 'kalibrasi/view_cs';
 			}
-			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan]);
+			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'list_bayar' => $list_bayar, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan]);
 		} 
 			// else if (Session::get('_AKSES') == 'kasielab') {
 
@@ -1303,48 +1304,76 @@ class DataPengajuan3Controller extends Controller
 
 		echo $update;
 	}
+	private function getAutoIncrement($pattern, $kodeSatker)
+    {
+		if($pattern == null){
+			// Cari atau buat auto increment berdasarkan pola dan kode_satker di database
+			$inc = DB::table('tbl_setting_lhu_kalibrasi')->insertGetId(
+				['pattern' => 'autoincr/SKAL/kode_balai/tahun/bulan', 'kode_satker' => $kodeSatker,'inc' => '0']
+			);
+			
+			$autoIncrement = DB::table('tbl_setting_lhu_kalibrasi')->where('id', $inc)->first();
+		}else{
+			$autoIncrement = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
+		}
+
+		$incrementValue = (int)$autoIncrement->inc + 1;
+		$final_inc = str_pad($incrementValue, 6, '0', STR_PAD_LEFT);
+		// Update nilai increment
+		$tampung = DB::table('tbl_setting_lhu_kalibrasi')
+			->where('kode_satker', $kodeSatker)
+			->update(['inc' => $final_inc]);
+
+        return $final_inc;
+    }
+	
 	public function genlhu2(Request $request)
 	{
-		$satker = Session::get('_KODESATKER');
-		$id_pengajuan	= !empty($request->id_pengajuan) ? $request->id_pengajuan : 0;
-		$year 	= !empty($request->year) ? $request->year : 0;
-		$bln 	= !empty($request->bln) ? $request->bln : 0;
-		$kode_satker = !empty($request->kode_satker) ? $request->kode_satker : 0;
-		$kode_lhu	= DB::table('tbl_uji_sample')
-			->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
-			->where('sample_satker',  $satker)->whereNotNull('kode_lhu')
-			->first();
-		///000030/LHU/B021101/21/II
-		$kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
-
-		//dd($kode_lhu);
-
-		if ($kode_lhu == 0) {
-			$kode_lhu = 000001;
-		} else {
-			$kode_lhu = $kode_lhu + 1;
+		$kodeSatker = Session::get('_ID_SATKER');
+		$id_pengajuan 	= !empty($request->id_pengajuan)? $request->id_pengajuan:0;
+		$id_sample 	= !empty($request->id_sample)? $request->id_sample:0;
+		$satker = DB::table('tbl_satuankerja')->where('id_satker', $kodeSatker)->first();
+		$settingSertifikat = DB::table('tbl_setting_lhu_kalibrasi')->where('kode_satker', $kodeSatker)->first();
+		// Mendapatkan tahun dan bulan saat ini
+        $year = date('y');
+        $month = date('m');
+		if($month == 1){
+			$bulan = 'I';
+		}else if($month == 2){
+			$bulan = 'II';
+		}else if($month == 3){
+			$bulan = 'III';
+		}else if($month == 4){
+			$bulan = 'IV';
+		}else if($month == 5){
+			$bulan = 'V';
+		}else if($month == 6){
+			$bulan = 'VI';
+		}else if($month == 7){
+			$bulan = 'VII';
+		}else if($month == 8){
+			$bulan = 'VIII';
+		}else if($month == 9){
+			$bulan = 'IX';
+		}else if($month == 10){
+			$bulan = 'X';
+		}else if($month == 11){
+			$bulan = 'XI';
+		}else {
+			$bulan = 'XII';
 		}
+		
+		// Mengganti pola dengan nilai yang sesuai
+        $formattedString = str_replace(
+            ['autoincr', 'kode_balai', 'tahun', 'bulan'],
+            [$this->getAutoIncrement($settingSertifikat->pattern, $kodeSatker), $satker->kode_satker, $year, $bulan],
+            $settingSertifikat->pattern
+        );
 
-		//dd($kode_lhu);
-		$pjg = strlen($kode_lhu);
-		if ($pjg == 1) {
-			$kode_lhu = "00000" . $kode_lhu;
-		} else if ($pjg == 2) {
-			$kode_lhu = "0000" . $kode_lhu;
-		} else if ($pjg == 3) {
-			$kode_lhu = "000" . $kode_lhu;
-		} else if ($pjg == 4) {
-			$kode_lhu = "00" . $kode_lhu;
-		} else if ($pjg == 5) {
-			$kode_lhu = "0" . $kode_lhu;
-		} else {
-			$kode_lhu =  $kode_lhu;
-		}
 		$cek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as jml'))
-			->where('kode_lhu', $kode_lhu)->first();
+			->where('kode_lhu', $formattedString)->first();
 		if ($cek->jml == 0) {
-			$nomor_lhu = $kode_lhu . '/LHU' . '/' . $kode_satker . '/' . $year . '/' . $bln;
-			$update = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->update(array('kode_lhu' => $nomor_lhu));
+			$update = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update(array('kode_lhu' => $formattedString));
 		}
 		echo $update;
 	}
@@ -1489,6 +1518,7 @@ class DataPengajuan3Controller extends Controller
 		$kl_seri	= !empty($request->kl_seri)? $request->kl_seri:0;
 		$kl_kapasitas	= !empty($request->kl_kapasitas)? $request->kl_kapasitas:0;
 		$keterangan 	= !empty($request->keterangan)? $request->keterangan:'';
+		$kl_titik 	= !empty($request->kl_titik)? $request->kl_titik:'';
 
 
 		$result_kl_name_standart = implode(", ", $kl_name_standart);
@@ -1504,7 +1534,8 @@ class DataPengajuan3Controller extends Controller
 				'kl_tipe'=> $kl_tipe,
 				'kl_seri'=> $kl_seri,
 				'kl_kapasitas'=> $kl_kapasitas,
-				'keterangan' => $keterangan
+				'keterangan' => $keterangan,
+				'kl_titik' => $kl_titik
 		);
     //    dd($data);
 		$update = DB::table('tbl_uji_sample')->where('id_sample',$id_prm)->update($data);

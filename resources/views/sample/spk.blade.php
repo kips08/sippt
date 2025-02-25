@@ -154,10 +154,10 @@
 			<th width="10%"  style="text-align: left;"> KODE SAMPLE</th>	
 			<th width="10%"  style="text-align: left;"> KETERANGAN SAMPLE</th>
             <th width="30%"  style="text-align: left;"> PARAMETER UJI</th>			
-			<th width="10%"  style="text-align: left;"> STANDART</th>	
-			<th width="18%"  style="text-align: center;" colspan="2"> HASIL UJI</th>	
 			<th width="10%"  style="text-align: left;"> METODE</th>
-			<th width="10%"  style="text-align: left;"> ANALIS</th>				
+			<th width="10%"  style="text-align: left;"> STANDART</th>	
+			<!-- <th width="18%"  style="text-align: center;"> HASIL UJI</th>	
+			<th width="10%"  style="text-align: left;"> ANALIS</th>				 -->
 		</tr>
 		<?PHP
 		$no = 1;
@@ -169,41 +169,71 @@
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->kode_sample).'<b></td>	   
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->ket_sample).'<b></td>
                 <td width="30%" style="text-align: left;"><b>'.ucwords($p->kriteria_uji).'<b></td>
-                <td width="10%" style="text-align: left;"></td>
-                <td width="9%" style="text-align: left;">&nbsp;</td>
-                <td width="9%" style="text-align: left;">&nbsp;</td>
-                <td width="10%" style="text-align: left;"></td>
-                <td width="10%" style="text-align: left;"></td>
+                <td width="9%" style="text-align: left;"><b>'.ucwords($p->kl_name_metode).'<b></td>
+                <td width="10%" style="text-align: left;"><b>'.ucwords($p->acuan).'<b></td>
          	</tr>';
 		}
 		?>
     </table>
-	<table style="margin-top: -1px;width: 100%;border: 0px solid;">
-    <tr>
-	<td style="margin-top: -1px;width: 60%;border: 0px solid;">	
-	<p style="text-align:right; font-size: 10pt; font-weight: bold;">
-    </p>
-	</td>    
-	 <td style="margin-top: -1px;width: 40%;border: 0px solid;">
-	<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>Customer Service,</div>
-	
-	</td>
-   </tr>
-      <tr>
-    <td style="margin-top: -1px;width: 60%;border: 0px solid;">	
-     <br>
-     <br>
-	  <br>
-     <br>
-	 <p></p>
-	</td>
-	 <td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
-	 <p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
-	</td>
-   </tr>
-   
-   
- </table>
+	@if($pengajuan->kode_uji == '05')
+		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA SS,</div>
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
+				</td>
+			</tr>
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
+				</td>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
+				</td>
+			</tr>
+		
+		
+		</table>
+	@else
+		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA PKIV,</div>
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
+				</td>
+			</tr>
+			<tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
+				</td>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+					<br>
+					<br>
+					<br>
+					<br>
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
+				</td>
+			</tr>
+		
+		
+		</table>
+	@endif
 
 </body>
 </html>

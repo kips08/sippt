@@ -630,6 +630,25 @@ $val_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as coun
 $jmlkode_samplek = $jmlkode_samplek->count;
 
 $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('kode_sample')->first();
+
+$cek_tte = DB::table('tbl_uji_sample')
+			->select(DB::raw("
+				case when
+					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
+				then 
+					'0'
+				else
+					case when 
+						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
+					then 
+						'1'
+					ELSE 
+						'2'
+					end
+				end as cek
+			"))
+			->where('id_pengajuan', $id_pengajuan)->first();
+
 ?>
 <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
 	<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
@@ -640,9 +659,9 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 <div class="col-lg-9">
 	<div class="card">
 		<div class="card-body">
-			<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
 			<div class="table-responsive">	
 				<table class="table table-bordered table-reponsive table-putih-parent">
+				<form id="form_usere" enctype="multipart/form-data">
 					<tr class="header_kolom">
 
 						<th colspan="3" style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
@@ -665,15 +684,15 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 						<td width="25%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $nama_kontak_pengusul; ?></label>
+						 <input type="text" name="nama_kontak_pengusul" id="nama_kontak_pengusul" class="form-control" value="<?php echo $pengajuan->nama_kontak_pengusul; ?>"readonly>						
 						</td>
 
 					</tr>
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
-						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_kontak_pengusul; ?></label>
+						<td class="form-control-label">							
+							<input type="text" name="alamat_kontak_pengusul" id="alamat_kontak_pengusul" class="form-control" value="<?php echo $pengajuan->alamat_kontak_pengusul; ?>"readonly>
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
@@ -695,14 +714,16 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 						<td width="25%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $company_pengusul; ?></label>
+						 <input type="text" name="company_pengusul" id="company_pengusul" class="form-control" value="<?php echo $pengajuan->company_pengusul; ?>" readonly> 
+							
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Alamat Perusahaan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_company_pengusul; ?></label>
+						<input type="text" name="alamat_company_pengusul" id="alamat_company_pengusul" class="form-control" value="<?php echo $pengajuan->alamat_company_pengusul; ?>" readonly>			
+							
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
@@ -729,13 +750,122 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<select class="form-control jns_pembayaran" name="type_bayar" id="type_bayar">
+								<option value="" disabled selected>--Pilih Tipe Bayar--</option>
+									@if(!empty($list_bayar))
+										@foreach($list_bayar as $s)
+											<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+												<option value="{{$s->kode_bayar}}" selected>{{$s->kode_bayar}} - {{$s->nama_bayar}}</option>
+											<?php }else{ ?>
+												<option value="{{$s->kode_bayar}}">{{$s->kode_bayar}} - {{$s->nama_bayar}}</option>
+											<?php } ?>
+										@endforeach
+									@endif
+							</select>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Jenis Pelanggan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
+						   <input type="text" name="nama_jp" id="nama_jp" class="form-control" value="<?php echo$pengajuan->nama_jp; ?>" readonly>
+							
 						</td>
 					</tr>
-						<tr style="vertical-align:middle;">
+					
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Merek Contoh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="merek_sample2" id="merek_sample2" class="form-control" value="<?php echo $pengajuan->merek_sample; ?>" >
+						</td>
+					</tr>
+					
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Penerima Contoh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="penerima_contoh" id="penerima_contoh" class="form-control" value="<?php echo $pengajuan->penerima_contoh; ?>" >
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Keterangan Order</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<textarea name="ket_pen" id="ket_pen" class="form-control" cols="30" rows="10"><?php echo $pengajuan->ket_pengujian; ?></textarea>							
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Biaya Pengujian di Tanggung Oleh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_biaya" id="company_biaya" class="form-control" value="<?php echo $pengajuan->company_biaya; ?>" placeholder="Nama" >
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_biaya" id="alamat_company_biaya" class="form-control" value="<?php echo $pengajuan->alamat_company_biaya; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Laporan dibuat untuk</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_laporan" id="company_laporan" class="form-control" value="<?php echo $pengajuan->company_laporan; ?>" placeholder="Nama" >
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_laporan" id="alamat_company_laporan" class="form-control" value="<?php echo $pengajuan->alamat_company_laporan; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Uraian Pengujian</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="uraian_pengujian" id="uraian_pengujian" class="form-control" value="<?php echo $pengajuan->uraian_pengujian; ?>" >
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Berita Acara Pengambilan Contoh Uji</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_ba" id="file_ba" class="form-control" >
+							@if($pengajuan->file_ba != null)
+								<a href="{{ asset('BA/'.$pengajuan->file_ba)}}" target="_blank" rel="noopener noreferrer">File BA</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >
+							@if($pengajuan->file_kaji_ulang != null)
+								<a href="{{ asset('kaji_ulang/'.$pengajuan->file_kaji_ulang)}}" target="_blank" rel="noopener noreferrer">File Kaji Ulang</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"></td>
+						<td width="2%" class="form-control-label"><label></label></td>
+						<td class="form-control-label">
+							<?php //if($next_urutan == 1){ ?>
+								<a href="#" title="Edit" id="{{@$id_pengajuan}}" class="edit_param2"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Ubah data</button></a>					
+							<?php //}else{ ?>
+								
+							<?php //} ?>
+						</td>
+					</tr>
+				</form>
+					<tr style="vertical-align:middle;">
 						<td width="100%" align="right" colspan="3" class="form-control-label">
 							<div class="table-responsive">
 								<table id="example88" class="table table-bordered table-striped">
@@ -1129,14 +1259,24 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 														$param2 = explode('|', $h->kriteria_uji);
 													}
 													$jml = count($param2);
-													if($jml == 3){
-													$param = $param2[2];
-													}elseif($jml == 2)
-													{
-													$param = $param2[1];	
-													}
-													else{
-													$param = $param2[3];
+													if($jml == 2){
+														$param = $param2[0].'->'.$param2[1];	
+													}elseif($jml == 3){
+														$param = $param2[1].'->'.$param2[2];
+													}elseif($jml == 4){
+														$param = $param2[2].'->'.$param2[3];
+													}elseif($jml == 5){
+														$param = $param2[3].'->'.$param2[4];
+													}elseif($jml == 6){
+														$param = $param2[4].'->'.$param2[5];
+													}elseif($jml == 7){
+														$param = $param2[5].'->'.$param2[6];
+													}elseif($jml == 8){
+														$param = $param2[6].'->'.$param2[7];
+													}elseif($jml == 9){
+														$param = $param2[7].'->'.$param2[8];
+													}else{
+														$param = $param2[8].'->'.$param2[9];
 													}
 													$info3 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;
 													if (
@@ -1298,7 +1438,7 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 					</tr>
 				</table>
 			</div>
-			</form>
+			
 		</div>
 	</div>
 </div>
@@ -1475,18 +1615,23 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 									$data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->get();
 									if($data_sample){
 										foreach ($data_sample as $rows) {
-											if($rows->status_tte_kanan > 0 ){
-												$file = URL('/LHU/sign/'.$rows->lhu_tte);
-												$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-												//$no_billing
-												echo "File LHU TTE :" . $link.'<br>';	
-											}else{
-												if($file_lhu2 == 'TTE'){
-													echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											if($rows->lhu_tte_user_kanan != null ){		
+												if($rows->status_tte_kanan == 0){
+													echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE</i><br>";	
 												}else{
-													
+													$file = URL('/LHU/sign/'.$rows->lhu_tte);
+													$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+													//$no_billing
+													echo "File LHU TTE :" . $link.'<br>';													
 												}
 											}
+											// }else{
+											// 	if($file_lhu2 == 'TTE'){
+											// 		echo "<i>File LHU sudah terkirim dan akan dilakukan TTE</i><br>";	
+											// 	}else{
+													
+											// 	}
+											// }
 										}
 									}else{
 										// echo "File LHU : Belum Di Tanda Tangan";	
@@ -1754,6 +1899,7 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				 <table id="example88" class="table table-bordered table-striped">
 			     <thead><tr>
 						<th style="text-align:center; width:4%">No.</th>
+						<th style="text-align:center; width:20%">Parameter</th>
 						<th style="text-align:center; width:20%">Nama File</th>
 						<th style="text-align:center; width:10%">Action </th>                       
 					</tr>
@@ -2171,6 +2317,71 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			});
 			//});
 		});
+
+		$('.edit_param2').click(function() {
+		var id = $(this).get(0).id;
+        var sample  = $('#merek_sample2').val();
+		var data_contoh = $('#penerima_contoh').val();
+		
+		var nama_kontak_pengusul = $('#nama_kontak_pengusul').val();
+		var alamat_kontak_pengusul = $('#alamat_kontak_pengusul').val();
+		var company_pengusul = $('#company_pengusul').val();
+		var alamat_company_pengusul = $('#alamat_company_pengusul').val();	
+		var nama_jp = $('#nama_jp').val();
+		var type_bayar = $('#type_bayar').val();
+		var ket_pen = $('#ket_pen').val();
+		var penerima_contoh = $('#penerima_contoh').val();
+
+		var company_biaya = $('#company_biaya').val();
+		var alamat_company_biaya = $('#alamat_company_biaya').val();
+		var company_laporan = $('#company_laporan').val();
+		var alamat_company_laporan = $('#alamat_company_laporan').val();
+
+		var uraian_pengujian = $('#uraian_pengujian').val();
+
+		var formData = new FormData();
+		formData.append('file_ba', $('#file_ba')[0].files[0]);
+		formData.append('file_kaji_ulang', $('#file_kaji_ulang')[0].files[0]);
+
+		formData.append('id',  id,);
+		formData.append('type_bayar', type_bayar,);
+		formData.append('ket_pen', ket_pen,);
+		formData.append('nama_jp', nama_jp,);
+		formData.append('sample',  sample,);
+		formData.append('contoh', data_contoh,);
+		formData.append('nama_kontak_pengusul', nama_kontak_pengusul,);
+		formData.append('alamat_kontak_pengusul', alamat_kontak_pengusul,);
+		formData.append('company_pengusul', company_pengusul,);
+		formData.append('alamat_company_pengusul', alamat_company_pengusul,);
+		formData.append('penerima_contoh', penerima_contoh, );
+		formData.append('company_biaya', company_biaya, );
+		formData.append('alamat_company_biaya', alamat_company_biaya, );
+		formData.append('company_laporan', company_laporan, );
+		formData.append('alamat_company_laporan', alamat_company_laporan, );
+		formData.append('uraian_pengujian', uraian_pengujian, );
+		formData.append('_token', "{{ csrf_token() }}");
+		
+		$("#edit_param2").attr("disabled", true);			
+		var url = "{{ URL('pengujian/updatedata')}}";
+		//alert(sample);
+			$.ajax({
+				data : formData,				
+				url: url,
+				type: 'POST',
+				url: url,
+				method: 'post',
+				processData: false,
+				contentType: false,
+				enctype: 'multipart/form-data',
+				error: function(XMLHttpRequest) {
+					console.log(XMLHttpRequest)
+				},
+				success: function(response) {					
+					location.reload();
+		
+				}
+			})      		
+		});
 		
 		$('#printlhu').click(function(){
 			//alert('dev');
@@ -2201,10 +2412,12 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform51/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 		   else
@@ -2213,14 +2426,18 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 				if(template == 't1'){
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');
+				$('#confirm_printlhu').modal('hide');
 				}else
 				{
 				var url 	= "{{ URL('gabunganform52/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
 				window.open(url, '_blank');	
+				$('#confirm_printlhu').modal('hide');
 				}
 		   }
 
 		});		
+
+
 
 		$('.loadlhu').click(function(){
 			var template = '{{ $template_lhu }}';
@@ -2236,7 +2453,9 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			$('#tembusan').val(pisa_template[7]).trigger('change');			
 		});
 
-
+		$('#confirm_printlhu').on('hidden.bs.modal', function () {
+			window.location.reload();
+		})
 		$('#upload2').click(function() {
 			var id_pengajuan = "{{@$id_pengajuan}}";
 			$('#no_berita_acara').val(id_pengajuan);
@@ -2508,20 +2727,34 @@ $val_sample_lab = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) 
 			$('.btn_appr').click(function() {
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = '<?php echo $file_lhu2; ?>';
+			var cek_tte = '<?php echo $cek_tte->cek; ?>';
 
 			if (urutan == 14 && (file_lhu == null || file_lhu == '')) {
 				alert('Upload LHU yang sudah di tanda tangan');
 				return false;
 			} else {
-
-
-				$('#confirm_appr').modal({
-					backdrop: 'static',
-					keyboard: false
-				});
-				$('.next_approver_error').text('');
-				$("#confirm_appr").modal('show');
-				//alert(file_lhu);
+				if(file_lhu == 'TTE'){
+					if(cek_tte == 2){
+						alert('Silakan Tunggu TTE selesai');
+						return false;
+					}else{	
+						$('#confirm_appr').modal({
+							backdrop: 'static',
+							keyboard: false
+						});
+						$('.next_approver_error').text('');
+						$("#confirm_appr").modal('show');
+						//alert(file_lhu);
+					}
+				}else{
+					$('#confirm_appr').modal({
+						backdrop: 'static',
+						keyboard: false
+					});
+					$('.next_approver_error').text('');
+					$("#confirm_appr").modal('show');
+					//alert(file_lhu);
+				}
 			}
 			//$("#yes_app").attr("disabled", true);
 

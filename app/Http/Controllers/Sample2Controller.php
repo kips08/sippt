@@ -135,6 +135,7 @@ class Sample2Controller extends Controller
 		$kl_resolusi 	= $request->input('kl_resolusi');
 		$kl_titik 	= $request->input('kl_titik');
 		$kl_name_metode 	= $request->input('kl_name_metode');
+		$acuan 		    = $request->input('txtacuan');	
 		//dd($kl_pabrik);
 		$save 			= 0;
 	    
@@ -157,24 +158,24 @@ class Sample2Controller extends Controller
 	     
 	
 		$data = array(
-		
-							'id_pengajuan'			=> $id_pengajuan,
-							'nama_bahan'	    	=> $nama_bahan,
-							'ket_sample'	    	=> $ket_sample,
-							'sample_satker'	    	=> $sample_satker,
-							'qty'					=> $qty,
-							'lokasi'				=> $lokasi,	
-							'latlot'				=> $latlot,				
-							'created_at' 			=> date('Y-m-d H:i:s'),
-							'created_by'			=> Auth::user()->id,
-							'kl_pabrik'				=> $kl_pabrik,
-							'kl_tipe'				=> $kl_tipe,
-							'kl_seri'				=> $kl_seri,
-							'kl_kapasitas'			=> $kl_kapasitas,
-							'kl_titik'			=> $kl_titik,
-							'kl_name_metode'			=> $kl_name_metode,
-							'kl_resolusi'			=> $kl_resolusi,
-							);
+			'id_pengajuan'			=> $id_pengajuan,
+			'nama_bahan'	    	=> $nama_bahan,
+			'ket_sample'	    	=> $ket_sample,
+			'sample_satker'	    	=> $sample_satker,
+			'qty'					=> $qty,
+			'lokasi'				=> $lokasi,	
+			'latlot'				=> $latlot,				
+			'created_at' 			=> date('Y-m-d H:i:s'),
+			'created_by'			=> Auth::user()->id,
+			'kl_pabrik'				=> $kl_pabrik,
+			'kl_tipe'				=> $kl_tipe,
+			'kl_seri'				=> $kl_seri,
+			'kl_kapasitas'			=> $kl_kapasitas,
+			'kl_titik'			=> $kl_titik,
+			'kl_name_metode'			=> $kl_name_metode,
+			'kl_resolusi'			=> $kl_resolusi,
+			'acuan'				    => $acuan
+			);
 
 		$save = DB::table('tbl_uji_sample')->insert($data);
 	  
@@ -194,6 +195,7 @@ class Sample2Controller extends Controller
 		$kl_name_metode 	= $request->input('kl_name_metode');
 		$kl_titik 	= $request->input('kl_titik');
 		$kl_kapasitas 	= $request->input('kl_kapasitas');
+		$acuan 		    = $request->input('acuan');	
 		//dd($id_sample);
 		$save 			= 0;  	
 		$data = array(
@@ -203,6 +205,7 @@ class Sample2Controller extends Controller
 							'kl_titik'			    => $kl_titik,
 							'kl_kapasitas'			    => $kl_kapasitas,
 							'kl_name_metode'			=> $kl_name_metode,
+							'acuan'				    => $acuan
 		);
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data); 
 		echo $save;

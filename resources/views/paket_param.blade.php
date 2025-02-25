@@ -55,7 +55,7 @@
           <!-- /.modal-dialog -->
 </div>
 
-<div class="modal fade" role="dialog" id="frm_user">
+<div class="modal fade" role="dialog" id="frm_user" style="overflow:hidden;">
           <div class="modal-dialog modal-xl">
             <div class="modal-content">
               <div class="modal-header">
@@ -95,7 +95,7 @@
 						<div class="form-group">
 							<label>Kategori Peraturan</label><span class="label label-danger pull-right sample_uji_error"></span>
 							<!-- <select name="kategori_peraturan" id="kategori_peraturan" class="form-control" data-dependent="kategori_lvl1"> -->
-							<select name="kategori_peraturan" id="kategori_peraturan" class="form-control" data-dependent="kategori">
+							<select name="kategori_peraturan" id="kategori_peraturan" class="form-control select2" data-dependent="kategori">
 									@if(!empty($kategori_peraturan))
 										<option selected value="">--Pilih Peraturan --</option>
 										@foreach($kategori_peraturan as $l3)
@@ -107,7 +107,7 @@
 
 						<div class="form-group">
 							<label>Kategori Parameter</label><span class="label label-danger pull-right sample_uji_error"></span>
-							<select name="kategori" id="kategori" class="form-control">
+							<select name="kategori" id="kategori" class="form-control select2">
 									<option value="" disabled selected>Pilih Kategori</option>
 							</select>
 		                </div>

@@ -333,39 +333,40 @@
 								<?php echo $acuan; ?></td>
 						</tr>
 
-						<tr><td colspan="3"></td></tr>
+						<!-- <tr><td colspan="3"></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">PARAMETER KALIBRASI,<span class="text-en">Item of Calibrations</span> </td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">
-									<?php $info = '';
-									foreach($param as $p)
-									{
-										if($pengajuan->tarif_baru == 'tidak'){
-											$param2 = explode('->', $p->kriteria_uji);
-										}else{
+									<?php 
+									// $info = '';
+									// foreach($param as $p)
+									// {
+									// 	if($pengajuan->tarif_baru == 'tidak'){
+									// 		$param2 = explode('->', $p->kriteria_uji);
+									// 	}else{
 	
-											$param2 = explode('|', $p->kriteria_uji);
-										}
-										$jml = count($param2);
+									// 		$param2 = explode('|', $p->kriteria_uji);
+									// 	}
+									// 	$jml = count($param2);
 
-										if($jml == 4){
-											$param3 = $param2[3];
-										}elseif($jml == 3){
-											$param3 = $param2[2];
-										}elseif($jml == 2)
-										{
-											$param3 = $param2[1];	
-										}
-										else{
-											$param3 = $param2[4];
-										}
-										$info = $info.', '.$param3;
-									}
-									echo substr($info, 2);
+									// 	if($jml == 4){
+									// 		$param3 = $param2[3];
+									// 	}elseif($jml == 3){
+									// 		$param3 = $param2[2];
+									// 	}elseif($jml == 2)
+									// 	{
+									// 		$param3 = $param2[1];	
+									// 	}
+									// 	else{
+									// 		$param3 = $param2[4];
+									// 	}
+									// 	$info = $info.', '.$param3;
+									// }
+									// echo substr($info, 2);
 									?>
 							</td>							
-						</tr>	
+						</tr>	 -->
 						
 						
 						<tr>		    

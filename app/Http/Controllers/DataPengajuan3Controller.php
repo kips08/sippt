@@ -279,6 +279,7 @@ class DataPengajuan3Controller extends Controller
 			->get();
 
 		//dd($listalat);
+		$list_bayar = DB::table('tbl_type_bayar')->where('kode',01)->where('deleted_at', null)->get();
 		$select = array('tbl_jadwalppc.*', 'users.*');
 		$list_ppc = DB::table('tbl_jadwalppc')->select($select)
 			->where('tbl_jadwalppc.id_pengajuan', $id_pengajuan)
@@ -583,7 +584,7 @@ class DataPengajuan3Controller extends Controller
 			} else {
 				$view = 'kalibrasi/view_cs';
 			}
-			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan]);
+			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'list_bayar' => $list_bayar, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan]);
 		} 
 			// else if (Session::get('_AKSES') == 'kasielab') {
 

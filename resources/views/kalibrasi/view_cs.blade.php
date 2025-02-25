@@ -659,9 +659,9 @@ $cek_tte = DB::table('tbl_uji_sample')
 <div class="col-lg-9">
 	<div class="card">
 		<div class="card-body">
-			<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
 			<div class="table-responsive">	
 				<table class="table table-bordered table-reponsive table-putih-parent">
+				<form id="form_usere" enctype="multipart/form-data">
 					<tr class="header_kolom">
 
 						<th colspan="3" style="vertical-align: middle; text-align:center"> RINGKASAN ORDER </th>
@@ -684,15 +684,15 @@ $cek_tte = DB::table('tbl_uji_sample')
 						<td width="25%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $nama_kontak_pengusul; ?></label>
+						 <input type="text" name="nama_kontak_pengusul" id="nama_kontak_pengusul" class="form-control" value="<?php echo $pengajuan->nama_kontak_pengusul; ?>"readonly>						
 						</td>
 
 					</tr>
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
-						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_kontak_pengusul; ?></label>
+						<td class="form-control-label">							
+							<input type="text" name="alamat_kontak_pengusul" id="alamat_kontak_pengusul" class="form-control" value="<?php echo $pengajuan->alamat_kontak_pengusul; ?>"readonly>
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
@@ -714,14 +714,16 @@ $cek_tte = DB::table('tbl_uji_sample')
 						<td width="25%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $company_pengusul; ?></label>
+						 <input type="text" name="company_pengusul" id="company_pengusul" class="form-control" value="<?php echo $pengajuan->company_pengusul; ?>" readonly> 
+							
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Alamat Perusahaan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_company_pengusul; ?></label>
+						<input type="text" name="alamat_company_pengusul" id="alamat_company_pengusul" class="form-control" value="<?php echo $pengajuan->alamat_company_pengusul; ?>" readonly>			
+							
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
@@ -748,19 +750,121 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
-						<td width="25%" align="right" class="form-control-label"><label>Jenis Pelanggan</label> </td>
+						<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->nama_jp; ?></label>
+							<select class="form-control jns_pembayaran" name="type_bayar" id="type_bayar">
+								<option value="" disabled selected>--Pilih Tipe Bayar--</option>
+									@if(!empty($list_bayar))
+										@foreach($list_bayar as $s)
+											<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+												<option value="{{$s->kode_bayar}}" selected>{{$s->kode_bayar}} - {{$s->nama_bayar}}</option>
+											<?php }else{ ?>
+												<option value="{{$s->kode_bayar}}">{{$s->kode_bayar}} - {{$s->nama_bayar}}</option>
+											<?php } ?>
+										@endforeach
+									@endif
+							</select>
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
-						<td width="25%" align="right" class="form-control-label"><label>Penerima Alat</label> </td>
+						<td width="25%" align="right" class="form-control-label"><label>Jenis Pelanggan</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<label style="color:#3A3838; font-weight:500;"><?php echo $pengajuan->penerima_contoh; ?></label>
+						   <input type="text" name="nama_jp" id="nama_jp" class="form-control" value="<?php echo$pengajuan->nama_jp; ?>" readonly>
+							
 						</td>
 					</tr>
+					
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Merek Contoh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="merek_sample2" id="merek_sample2" class="form-control" value="<?php echo $pengajuan->merek_sample; ?>" >
+						</td>
+					</tr>
+					
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Penerima Contoh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="penerima_contoh" id="penerima_contoh" class="form-control" value="<?php echo $pengajuan->penerima_contoh; ?>" >
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Keterangan Order</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<textarea name="ket_pen" id="ket_pen" class="form-control" cols="30" rows="10"><?php echo $pengajuan->ket_pengujian; ?></textarea>							
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Biaya Pengujian di Tanggung Oleh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_biaya" id="company_biaya" class="form-control" value="<?php echo $pengajuan->company_biaya; ?>" placeholder="Nama" >
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_biaya" id="alamat_company_biaya" class="form-control" value="<?php echo $pengajuan->alamat_company_biaya; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Laporan dibuat untuk</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_laporan" id="company_laporan" class="form-control" value="<?php echo $pengajuan->company_laporan; ?>" placeholder="Nama" >
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_laporan" id="alamat_company_laporan" class="form-control" value="<?php echo $pengajuan->alamat_company_laporan; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Uraian Pengujian</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="text" name="uraian_pengujian" id="uraian_pengujian" class="form-control" value="<?php echo $pengajuan->uraian_pengujian; ?>" >
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Berita Acara Pengambilan Contoh Uji</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_ba" id="file_ba" class="form-control" >
+							@if($pengajuan->file_ba != null)
+								<a href="{{ asset('BA/'.$pengajuan->file_ba)}}" target="_blank" rel="noopener noreferrer">File BA</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >
+							@if($pengajuan->file_kaji_ulang != null)
+								<a href="{{ asset('kaji_ulang/'.$pengajuan->file_kaji_ulang)}}" target="_blank" rel="noopener noreferrer">File Kaji Ulang</a>
+							@endif
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"></td>
+						<td width="2%" class="form-control-label"><label></label></td>
+						<td class="form-control-label">
+							<?php //if($next_urutan == 1){ ?>
+								<a href="#" title="Edit" id="{{@$id_pengajuan}}" class="edit_param2"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Ubah data</button></a>					
+							<?php //}else{ ?>
+								
+							<?php //} ?>
+						</td>
+					</tr>
+				</form>
 					<tr style="vertical-align:middle;">
 						<td width="100%" align="right" colspan="3" class="form-control-label">
 							<div class="table-responsive">
@@ -1334,7 +1438,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 					</tr>
 				</table>
 			</div>
-			</form>
+			
 		</div>
 	</div>
 </div>
@@ -2212,6 +2316,71 @@ $cek_tte = DB::table('tbl_uji_sample')
 				}
 			});
 			//});
+		});
+
+		$('.edit_param2').click(function() {
+		var id = $(this).get(0).id;
+        var sample  = $('#merek_sample2').val();
+		var data_contoh = $('#penerima_contoh').val();
+		
+		var nama_kontak_pengusul = $('#nama_kontak_pengusul').val();
+		var alamat_kontak_pengusul = $('#alamat_kontak_pengusul').val();
+		var company_pengusul = $('#company_pengusul').val();
+		var alamat_company_pengusul = $('#alamat_company_pengusul').val();	
+		var nama_jp = $('#nama_jp').val();
+		var type_bayar = $('#type_bayar').val();
+		var ket_pen = $('#ket_pen').val();
+		var penerima_contoh = $('#penerima_contoh').val();
+
+		var company_biaya = $('#company_biaya').val();
+		var alamat_company_biaya = $('#alamat_company_biaya').val();
+		var company_laporan = $('#company_laporan').val();
+		var alamat_company_laporan = $('#alamat_company_laporan').val();
+
+		var uraian_pengujian = $('#uraian_pengujian').val();
+
+		var formData = new FormData();
+		formData.append('file_ba', $('#file_ba')[0].files[0]);
+		formData.append('file_kaji_ulang', $('#file_kaji_ulang')[0].files[0]);
+
+		formData.append('id',  id,);
+		formData.append('type_bayar', type_bayar,);
+		formData.append('ket_pen', ket_pen,);
+		formData.append('nama_jp', nama_jp,);
+		formData.append('sample',  sample,);
+		formData.append('contoh', data_contoh,);
+		formData.append('nama_kontak_pengusul', nama_kontak_pengusul,);
+		formData.append('alamat_kontak_pengusul', alamat_kontak_pengusul,);
+		formData.append('company_pengusul', company_pengusul,);
+		formData.append('alamat_company_pengusul', alamat_company_pengusul,);
+		formData.append('penerima_contoh', penerima_contoh, );
+		formData.append('company_biaya', company_biaya, );
+		formData.append('alamat_company_biaya', alamat_company_biaya, );
+		formData.append('company_laporan', company_laporan, );
+		formData.append('alamat_company_laporan', alamat_company_laporan, );
+		formData.append('uraian_pengujian', uraian_pengujian, );
+		formData.append('_token', "{{ csrf_token() }}");
+		
+		$("#edit_param2").attr("disabled", true);			
+		var url = "{{ URL('pengujian/updatedata')}}";
+		//alert(sample);
+			$.ajax({
+				data : formData,				
+				url: url,
+				type: 'POST',
+				url: url,
+				method: 'post',
+				processData: false,
+				contentType: false,
+				enctype: 'multipart/form-data',
+				error: function(XMLHttpRequest) {
+					console.log(XMLHttpRequest)
+				},
+				success: function(response) {					
+					location.reload();
+		
+				}
+			})      		
 		});
 		
 		$('#printlhu').click(function(){

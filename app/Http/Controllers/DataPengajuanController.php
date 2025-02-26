@@ -3650,6 +3650,7 @@ class DataPengajuanController extends Controller
 	}		  
 	public function resetlhu(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
+		dd($ipAddress);
 		 
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
@@ -3678,6 +3679,7 @@ class DataPengajuanController extends Controller
 	}
 	public function resetlhuelektronik(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
+		dd($ipAddress);
 		 
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
@@ -3706,6 +3708,7 @@ class DataPengajuanController extends Controller
 	}
 	public function resetlhuadendum(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
+		dd($ipAddress);
 		 
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
@@ -3734,6 +3737,7 @@ class DataPengajuanController extends Controller
 	}
 	public function resetlhuadendumelektronik(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
+		dd($ipAddress);
 		 
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')

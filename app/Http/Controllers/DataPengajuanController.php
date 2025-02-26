@@ -3654,11 +3654,11 @@ class DataPengajuanController extends Controller
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 						->join('tbl_uji_kalibrasi','tbl_uji_sample.id_pengajuan','=','tbl_uji_kalibrasi.id_pengajuan')	
-						->where('id_sample',$id)->first();
+						->where('id_sample',$request->id_sample)->first();
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-		$del =  DB::table("tbl_uji_sample")->where("id_sample",$request->id_sample)->update(array('jml_print'=>0));
+			$del =  DB::table("tbl_uji_sample")->where("id_sample",$request->id_sample)->update(array('jml_print'=>0));
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -3673,8 +3673,8 @@ class DataPengajuanController extends Controller
 				'created_by' => $user_id
 			];
 			$save_tte = DB::table('tbl_tte')->insert($data_tte);			
-			echo $save_tte;
 		DB::commit();
+		echo $save_tte;
 	}
 	public function resetlhuelektronik(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
@@ -3682,11 +3682,11 @@ class DataPengajuanController extends Controller
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 						->join('tbl_uji_kalibrasi','tbl_uji_sample.id_pengajuan','=','tbl_uji_kalibrasi.id_pengajuan')	
-						->where('id_sample',$id)->first();
+						->where('id_sample',$request->id_sample)->first();
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-		$del =  DB::table("tbl_uji_sample")->where("id_sample",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));		
+			$del =  DB::table("tbl_uji_sample")->where("id_sample",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));		
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -3701,8 +3701,8 @@ class DataPengajuanController extends Controller
 				'created_by' => $user_id
 			];
 			$save_tte = DB::table('tbl_tte')->insert($data_tte);			
-			echo $save_tte;		
 		DB::commit();
+		echo $save_tte;		
 	}
 	public function resetlhuadendum(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
@@ -3710,11 +3710,11 @@ class DataPengajuanController extends Controller
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 						->join('tbl_uji_kalibrasi','tbl_uji_sample.id_pengajuan','=','tbl_uji_kalibrasi.id_pengajuan')	
-						->where('id_sample',$id)->first();
+						->where('id_sample',$request->id_sample)->first();
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-		$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample",$request->id_sample)->update(array('jml_print'=>0));
+			$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample",$request->id_sample)->update(array('jml_print'=>0));
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -3729,8 +3729,8 @@ class DataPengajuanController extends Controller
 				'created_by' => $user_id
 			];
 			$save_tte = DB::table('tbl_tte')->insert($data_tte);			
-			echo $save_tte;	
 		DB::commit();
+		echo $save_tte;	
 	}
 	public function resetlhuadendumelektronik(Request $request){
 		$ipAddress = $request->ip() ?: 'Alamat IP tidak dapat diambil';
@@ -3738,11 +3738,11 @@ class DataPengajuanController extends Controller
 		$sample = DB::table('tbl_uji_sample')
 						->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 						->join('tbl_uji_kalibrasi','tbl_uji_sample.id_pengajuan','=','tbl_uji_kalibrasi.id_pengajuan')	
-						->where('id_sample',$id)->first();
+						->where('id_sample',$request->id_sample)->first();
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-		$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));
+			$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,
@@ -3757,8 +3757,8 @@ class DataPengajuanController extends Controller
 				'created_by' => $user_id
 			];
 			$save_tte = DB::table('tbl_tte')->insert($data_tte);			
-			echo $save_tte;	
 		DB::commit();
+		echo $save_tte;	
 	}
 	public function genlhu(Request $request){
 		$id_sample 	= !empty($request->id_sample)? $request->id_sample:0;

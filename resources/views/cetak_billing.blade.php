@@ -132,8 +132,9 @@ $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
 
 //dd($tbl_bayar);
 
-$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : '';
-$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
+$bayar_bayar = DB::table('tbl_bayar')->where('no_billing',$pengajuan->no_billing)->first();
+$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : $bayar_bayar->NTPN;
+$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : $bayar_bayar->NTB;
 $bank_persepsi = !empty($pengajuan->bank_persepsi) ? $pengajuan->bank_persepsi : '';
 $channel_pembayaran = !empty($pengajuan->channel_pembayaran) ? $pengajuan->channel_pembayaran : '';
 //dd($tbl_bayar);

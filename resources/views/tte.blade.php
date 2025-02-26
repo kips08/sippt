@@ -310,7 +310,7 @@
 
 									
 
-									$filePath = base_path('LHU/sign/'.$n->lhu_tte);
+									$filePath = URL('LHU/sign/'.$n->lhu_tte);
 									if (file_exists($filePath)) {
 										$fileSize = filesize($filePath); // Hanya jika file ada
 										$isFileSmall = $fileSize < 1 * 1024 * 1024; // Cek apakah ukuran file di bawah 1MB

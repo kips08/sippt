@@ -1748,12 +1748,16 @@ echo '</tr>';
 								//$no_billing
 								if ($file_lhu2) {
 									// if($file_lhu2 == 'TTE'){
-										$data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->get();
+										$data_sample = DB::table('tbl_uji_sample')
+														->select('tbl_uji_sample.*','users.name as nama_user')
+														->join('users','tbl_uji_sample.lhu_tte_user_kanan','=','users.id')
+														->where('id_pengajuan',$id_pengajuan)
+														->get();
 										if($data_sample){
 											foreach ($data_sample as $rows) {
 												if($rows->lhu_tte_user_kanan != null ){												
 													if($rows->status_tte_kanan == 0){
-														echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE</i><br>";	
+														echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE oleh ". $rows->nama_user ."</i><br>";	
 													}else{
 														$file = URL('/LHU/sign/'.$rows->lhu_tte);
 														$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';

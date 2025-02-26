@@ -357,8 +357,9 @@ if($cekurutan->urutan < $next_urutan)
 DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('next_urutan'=>$cekurutan->urutan));
 }
 }
-$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : '';
-$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
+$bayar_bayar = DB::table('tbl_bayar')->where('no_billing',$pengajuan->no_billing)->first();
+$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : $bayar_bayar->NTPN;
+$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : $bayar_bayar->NTB;
 $cekbayar = DB::table('tbl_uji_parameter')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('KODE_PARAM')->first();
 $cek_simponi = $cekbayar->count;
 

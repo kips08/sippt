@@ -3286,177 +3286,69 @@ class DataPengajuanController extends Controller
 
 	public function HASILSAMPLEALLADENDUM(Request $request){
 		$satker = Session::get('_KODESATKER');
-		$id = !empty($request->id)? $request->id:0;
-		$select = array('tbl_uji_sample.*', 'tbl_laboratorium.nama_lab', 'tbl_laboratorium.kode_lab', 'tbl_laboratorium.id_koorlab');
+		// $id = !empty($request->id)? $request->id:0;
+		// $select = array('tbl_uji_sample.*', 'tbl_laboratorium.nama_lab', 'tbl_laboratorium.kode_lab', 'tbl_laboratorium.id_koorlab');
 
-		$kode	   = DB::table('tbl_satuankerja')->where('id_satker',  $satker)->first();
-		$kode_satker = $kode->kode_satker;
+		// $kode	   = DB::table('tbl_satuankerja')->where('id_satker',  $satker)->first();
+		// $kode_satker = $kode->kode_satker;
 
-		$sample = DB::table('tbl_uji_sample')->select($select)
-			->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
-			->leftjoin('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
-			->groupBy('tbl_uji_sample.id_sample')
-			->where('tbl_uji_sample.id_pengajuan', $id)
-			->get();
+		// $sample = DB::table('tbl_uji_sample_adendum')->select($select)
+		// 	->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
+		// 	->leftjoin('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+		// 	->groupBy('tbl_uji_sample.id_sample')
+		// 	->where('tbl_uji_sample.id_pengajuan', $id)
+		// 	->get();
 		$tampung = '';
-		foreach ($sample as $value) {
+		// foreach ($sample as $value) {
 			// $explode = explode('/', $value->kode_lhu);
 			// $bln = $explode[4];
-			$date = date('Y-m-d');
-			$bln_date = date('m', strtotime($date));
-			$year = date('Y', strtotime($date));
-			if($bln_date == 1) {
-				$bln = "I";
-			}else if($bln_date == 2){
-				$bln = "II";
-			}else if($bln_date == 3){
-				$bln = "III";
-			}else if($bln_date == 4){
-				$bln = "IV";
-			}else if($bln_date == 5){
-				$bln = "V";
-			}else if($bln_date == 6){
-				$bln = "VI";
-			}else if($bln_date == 7){
-				$bln = "VII";
-			}else if($bln_date == 8){
-				$bln = "VIII";
-			}else if($bln_date == 9){
-				$bln = "IX";
-			}else if($bln_date == 10){
-				$bln = "X";
-			}else if($bln_date == 11){
-				$bln = "XI";
-			}else{
-				$bln = "XII";
-			}	
-
-			if($bln == 'I'){
-				$bulan_lhu = '-1';
-				$tahun_lhu = '-4,2';
-			}else if($bln == 'II'){
-				$bulan_lhu = '-2';
-				$tahun_lhu = '-5,2';
-			}else if($bln == 'III'){
-				$bulan_lhu = '-3';
-				$tahun_lhu = '-6,2';
-			}else if($bln == 'IV'){
-				$bulan_lhu = '-2';
-				$tahun_lhu = '-5,2';
-			}else if($bln == 'V'){
-				$bulan_lhu = '-1';
-				$tahun_lhu = '-4,2';
-			}else if($bln == 'VI'){
-				$bulan_lhu = '-2';
-				$tahun_lhu = '-5,2';
-			}else if($bln == 'VII'){
-				$bulan_lhu = '-3';
-				$tahun_lhu = '-6,2';
-			}else if($bln == 'VIII'){
-				$bulan_lhu = '-4';
-				$tahun_lhu = '-7,2';
-			}else if($bln == 'IX'){
-				$bulan_lhu = '-2';
-				$tahun_lhu = '-5,2';
-			}else if($bln == 'X'){
-				$bulan_lhu = '-1';
-				$tahun_lhu = '-4,2';
-			}else if($bln == 'XI'){
-				$bulan_lhu = '-2';
-				$tahun_lhu = '-5,2';
-			}else{
-				$bulan_lhu = '-3';
-				$tahun_lhu = '-6,2';
-			}
-	
-			$kode_lhu	= DB::table('tbl_uji_sample')
-						->select(DB::raw('max(substr(kode_lhu,1,6)) as kode_lhu'))
-						->where('sample_satker', $satker)
-						// ->whereRaw("substring(kode_lhu,$bulan_lhu) = '$bln' ")
-						->whereRaw("substring(kode_lhu,$tahun_lhu) = DATE_FORMAT(NOW(), '%y') ")
-						->whereNotNull('kode_lhu')
-						->first();
-			///000030/LHU/B021101/21/II
-			$kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
-	
-			if($kode_lhu == 0){
-				$kode_lhu = 000001;
-			}else{
-				$kode_lhu = $kode_lhu+1;
-			}
-	
-			//dd($kode_lhu);
-			$pjg = strlen($kode_lhu);
-			if($pjg == 1)
-			{
-				$kode_lhu = "00000".$kode_lhu;
-			}else if($pjg == 2)
-			{
-				$kode_lhu = "0000".$kode_lhu;
-			}else if($pjg == 3)
-			{
-				$kode_lhu = "000".$kode_lhu;
-			}else if($pjg == 4)
-			{
-				$kode_lhu = "00".$kode_lhu;
-			}else if($pjg == 5)
-			{
-				$kode_lhu = "0".$kode_lhu;
-			}
-			else
-			{
-				$kode_lhu =  $kode_lhu;
-			}
 			
-			$nomor_lhu = $kode_lhu.'.A/LHU'.'/'.$kode_satker.'/'.$year.'/'.$bln;
-
-			$sub_awal = substr($value->kode_lhu, 0, 6);
-			$sub_akhir = substr($value->kode_lhu, 6);
 			$data = array(
-				'id_pengajuan'			=> $id,
-				'kode_sample' 			=> $value->kode_sample,
-				'acuan' 				=> $value->acuan,
-				'keterangan' 			=> $value->keterangan,
-				// 'kode_lhu' 				=> $sub_awal.'.A'.$sub_akhir,
-				'kode_lhu' 				=> $nomor_lhu,
-				'nama_bahan' 			=> $value->nama_bahan,
-				'ket_sample' 			=> $value->ket_sample,
-				'qty' 					=> $value->qty,
-				'lokasi' 				=> $value->lokasi,
-				'satuan' 				=> $value->satuan,
-				'sample_satker' 		=> $value->sample_satker,				
-				'created_at' 			=> date('Y-m-d H:i:s'),				
-				'created_by'			=> Auth::user()->id,
-				'id_paket' 				=> $value->id_paket,
-				'id_lab' 				=> $value->id_lab,
-				'latlot' 				=> $value->latlot,
-				'ket_standart' 			=> $value->ket_standart,
-				'latlot2' 				=> $value->latlot2,
-				'namattd' 				=> $value->namattd,
-				'tglttd' 				=> $value->tglttd,
-				'kl_pabrik' 			=> $value->kl_pabrik,
-				'kl_tipe' 				=> $value->kl_tipe,
-				'kl_seri' 				=> $value->kl_seri,
-				'kl_kapasitas' 			=> $value->kl_kapasitas,
-				'kl_resolusi' 			=> $value->kl_resolusi,
-				'tgl_terima' 			=> $value->tgl_terima,
-				'kl_name_standart' 		=> $value->kl_name_standart,
-				'kl_val_standart' 		=> $value->kl_val_standart,
-				'kl_name_metode' 		=> $value->kl_name_metode,
-				'kl_val_metode' 		=> $value->kl_val_metode,
-				'kl_titik' 				=> $value->kl_titik,
-				'kl_nomor' 				=> $value->kl_nomor,
-				'id_sample_adendum' 	=> $value->id_sample
+				'nama_bahan' 			=> $request->nama_bahan,
+				'ket_sample' 			=> $request->ket_sample,
+				'acuan' 				=> $request->acuan,
+				'lokasi' 				=> $request->lokasi,
+				'latlot' 				=> $request->latlot,
+				'latlot2' 				=> $request->latlot2,
+				'ket_standart' 			=> $request->ket_standart,
+				'keterangan' 			=> $request->keterangan,
+
+				// 'id_pengajuan'			=> $id,
+				// 'kode_sample' 			=> $value->kode_sample,
+				// // 'kode_lhu' 				=> $sub_awal.'.A'.$sub_akhir,
+				// 'kode_lhu' 				=> $nomor_lhu,
+				// 'qty' 					=> $value->qty,
+				// 'satuan' 				=> $value->satuan,
+				// 'sample_satker' 		=> $value->sample_satker,				
+				// 'created_at' 			=> date('Y-m-d H:i:s'),				
+				// 'created_by'			=> Auth::user()->id,
+				// 'id_paket' 				=> $value->id_paket,
+				// 'id_lab' 				=> $value->id_lab,
+				// 'namattd' 				=> $value->namattd,
+				// 'tglttd' 				=> $value->tglttd,
+				// 'kl_pabrik' 			=> $value->kl_pabrik,
+				// 'kl_tipe' 				=> $value->kl_tipe,
+				// 'kl_seri' 				=> $value->kl_seri,
+				// 'kl_kapasitas' 			=> $value->kl_kapasitas,
+				// 'kl_resolusi' 			=> $value->kl_resolusi,
+				// 'tgl_terima' 			=> $value->tgl_terima,
+				// 'kl_name_standart' 		=> $value->kl_name_standart,
+				// 'kl_val_standart' 		=> $value->kl_val_standart,
+				// 'kl_name_metode' 		=> $value->kl_name_metode,
+				// 'kl_val_metode' 		=> $value->kl_val_metode,
+				// 'kl_titik' 				=> $value->kl_titik,
+				// 'kl_nomor' 				=> $value->kl_nomor,
+				// 'id_sample_adendum' 	=> $value->id_sample
 			);
 			//dd($id_prm);
-			$update = DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum',$value->id_sample);
+			$update = DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum',$request->id_sample_adendum);
 			
-			if($update->first() == null){
-				$tampung = $update->insert($data);
-			}else{
+			// if($update->first() == null){
+			// 	$tampung = $update->insert($data);
+			// }else{
 				$tampung = $update->update($data);
-			}
-		}
+			// }
+		// }
 		
 		// dd($selected_param);
 		return redirect()->back()->with('status', 'Data Berhasil');

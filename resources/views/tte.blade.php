@@ -474,6 +474,7 @@
 						<th style="text-align:center; width:5%">No.</th>
 						<th style="text-align:center; width:20%">Nama.</th>
 						<th style="text-align:center; width:20%">Tanggal Order</th>
+						<th style="text-align:center; width:20%">Tanggal Aksi</th>
 						<th style="text-align:center; width:20%">Tanggal TTE</th>
 						<th style="text-align:center; width:20%">No Order</th>
 						<th style="text-align:center; width:20%">Kode Sample</th>
@@ -504,6 +505,7 @@
 									echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 									echo '<td style="vertical-align: middle;">'.$n->name.'</td>';
 									echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->tgl_order)).'</td>';
+									echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->created_at)).'</td>';
 									echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->no_order.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';

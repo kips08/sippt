@@ -844,7 +844,14 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
-						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="25%" align="right" class="form-control-label">
+							<label style="margin-bottom: 0px;">Kaji Ulang</label><br>
+							<small>
+								<label for="">
+									<a href="{{ URL('form/kaji/'.$id_pengajuan) }}" target="_blank" rel="noopener noreferrer">Unduh Kaji Ulang</a>
+								</label>
+							</small>
+						</td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
 							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >

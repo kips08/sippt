@@ -311,7 +311,7 @@
 									
 
 									$filePath = base_path('LHU/sign/'.$n->lhu_tte);
-									if (@getimagesize($filePath)) {
+									if (getimagesize($filePath)) {
 										$fileSize = 1;
 										$rowColor = 'style="vertical-align: middle;"';
 									} else {
@@ -404,7 +404,7 @@
 
 									$filePath = URL('LHU/sign/'.$n->lhu_tte);
 
-									if (@getimagesize($filePath)) {
+									if (getimagesize($filePath)) {
 										$fileSize = filesize($filePath); // Hanya jika file ada
 										$isFileSmall = $fileSize < 1 * 1024 * 1024; // Cek apakah ukuran file di bawah 1MB
 										$rowColor = $isFileSmall ? 'style="vertical-align: middle;background-color: yellow;"' : 'style="vertical-align: middle;"';

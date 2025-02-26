@@ -1741,7 +1741,7 @@ $(document).ready(function () {
 			// alert(dt);
 			$(".yes_param").attr("disabled", true);
 			$(".yes_param").text("Loading...");
-			var url = "{{ URL('pengajuan/HASILSAMPLEADENDUM') }}";
+			var url = "{{ URL('pengajuan/HASILSAMPLEALLADENDUM') }}";
 			$.ajax({
 				data: dt,
 				type:'POST',

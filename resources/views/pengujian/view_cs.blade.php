@@ -1104,7 +1104,14 @@ echo '<td style="vertical-align: middle;"><p id="lat-'.$n->id_sample.'">'.$n->la
 echo '<td style="vertical-align: middle;"><p id="lot-'.$n->id_sample.'">'.$n->latlot2.'</p></td>';
 echo '<td style="vertical-align: middle;">'.$n->keterangan.'</td>';
 echo '<td style="vertical-align: middle;">'.$n->ket_standart.'</td>';
-echo '<td align="center" style="vertical-align: middle;">					<a href="#" title="Delete" id="'.$info.'" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a></td>';
+if($next_urutan < 14 && $next_urutan > 0){
+echo '<td align="center" style="vertical-align: middle;">					
+	<a href="#" title="Delete" id="'.$info.'" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a>
+	</td>';
+}else{
+echo '<td align="center" style="vertical-align: middle;">					
+	</td>';
+}
 echo '</tr>';
 }
 }

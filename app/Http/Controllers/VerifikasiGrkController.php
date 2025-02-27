@@ -150,6 +150,8 @@ class VerifikasiGrkController extends Controller
         $next_urutan = 1;
         $next_role = !empty($approval->role_id) ? (int) $approval->role_id : 0;
         $pelanggan = DB::table('tbl_pelanggan')
+            ->select('tbl_pelanggan.*', 'users.id as user_id')
+            ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
             ->where('emails', $email)
             ->first();
         $id_kontak = $pelanggan->id_pelanggan ?? 0;
@@ -187,7 +189,7 @@ class VerifikasiGrkController extends Controller
             'type_bayar' => $type_bayar,
             'jml_approver' => $jml_approver,
             'created_at' => Carbon::now(),
-            'created_by' => $id_pelanggan,
+            'created_by' => $pelanggan->user_id,
             'created_pic' => $user->id,
             "id_kontrak" => $id_kontrak,
             "tarif_baru" => $tarif_baru,
@@ -562,6 +564,8 @@ class VerifikasiGrkController extends Controller
         $next_urutan = 1;
         $next_role = !empty($approval->role_id) ? (int) $approval->role_id : 0;
         $pelanggan = DB::table('tbl_pelanggan')
+            ->select('tbl_pelanggan.*', 'users.id as user_id')
+            ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
             ->where('emails', $email)
             ->first();
         $id_kontak = $pelanggan->id_pelanggan ?? 0;
@@ -599,7 +603,7 @@ class VerifikasiGrkController extends Controller
             'type_bayar' => $type_bayar,
             'jml_approver' => $jml_approver,
             'created_at' => Carbon::now(),
-            'created_by' => $id_pelanggan,
+            'created_by' => $pelanggan->user_id,
             'created_pic' => $user->id,
             "id_kontrak" => $id_kontrak,
             "tarif_baru" => $tarif_baru,
@@ -1060,7 +1064,7 @@ class VerifikasiGrkController extends Controller
             ->sortBy(function ($item) {
                 return !in_array($item->jabatan, ['ketua', 'anggota']);
             })
-            ->map(function ($item) use($role_map) {
+            ->map(function ($item) use ($role_map) {
                 $item->jabatan = $role_map[$item->jabatan];
                 return $item;
             });
@@ -1817,7 +1821,7 @@ class VerifikasiGrkController extends Controller
                     'filename' => $value['filename'] ?? null,
                     'ext' => null,
                 ];
-                if(isset($value['keterangan']) && !empty($value['keterangan'])){
+                if (isset($value['keterangan']) && !empty($value['keterangan'])) {
                     $body['keterangan'] = $value['keterangan'];
                 }
 

@@ -1164,9 +1164,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																			echo '<td style="vertical-align: middle;">' . $h->keterangan . "</td>";
 																			echo '<td style="vertical-align: middle;">' . $h->ket_standart . "</td>";
 																			if($next_urutan < 14 && $next_urutan > 0){
-																			echo '<td align="center" style="vertical-align: middle;">					
-																				<a href="#" title="Delete" id="'.$info.'" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a>
-																				</td>';
+																				echo '<td style="vertical-align: middle;">'."<button type='button' id='".$info."' class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button></td>";
 																			}else{
 																			echo '<td align="center" style="vertical-align: middle;">					
 																				</td>';

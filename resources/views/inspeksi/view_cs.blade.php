@@ -1422,12 +1422,12 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 													
 													<div class="row">
 														<div class="col-sm-12 mb-1"></div>
-														<label class="col-sm-3 col-form-label" required>Tanggal Pelatihan</label>
+														<label class="col-sm-3 col-form-label" required>Tanggal Inspeksi Teknis</label>
 														<div class="col-sm-9">
 															<input type="text" name="sertifikat_tanggal_pelatihan" class="form-control pelatihan_sertifikat-tanggal_pelatihan" value="<?= isset($sertifikat_tanggal_pelatihan) ? $sertifikat_tanggal_pelatihan : '-' ?>" style="color:#51575d;" readonly />
 														</div>
 														<div class="col-sm-12 mb-1"></div>
-														<label class="col-sm-3 col-form-label" required>Nama Pelatihan</label>
+														<label class="col-sm-3 col-form-label" required>Nama Inspeksi Teknis</label>
 														<div class="col-sm-9">
 															<select name="sertifikat_nama_pelatihan" id="sertifikat_nama_pelatihan" class="form-control pelatihan_sertifikat-nama_pelatihan">
 																<option value="">-- Pilih --</option>
@@ -1447,7 +1447,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																<thead>
 																	<tr>
 																		<th>Sertifikat</th>
-																		<th>Pelatihan</th>
+																		<th>Inspeksi Teknis</th>
 																		<th width="220">Status Team Pengajar</th>
 																		<th width="180">Action</th>
 																	</tr>
@@ -1814,7 +1814,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 
 								@if ($pengajuan->next_urutan == 18 && (is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan)))
 									<div class="form-group row mt-3">
-										<label class="col-sm-2 col-form-label" required>Draft Laporan Penyelenggaraan Pelatihan</label>
+										<label class="col-sm-2 col-form-label" required>Draft Laporan Penyelenggaraan Inspeksi Teknis</label>
 										<div class="col-sm-10">
 											<input type="file" name="file_draft_laporan_penyelenggaraan" id="he-file_draft_laporan_penyelenggaraan" class="form-control" />
 											@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
@@ -1839,7 +1839,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 									<div class="mt-1">
 										@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
 										<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan}}" target="_blank" class="btn btn-info">
-											<i class="fa fa-download"></i> Draft Laporan Penyelenggaraan Pelatihan
+											<i class="fa fa-download"></i> Draft Laporan Penyelenggaraan Inspeksi Teknis
 										</a>
 										@endif
 									</div>
@@ -2187,7 +2187,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 	<div class="modal-dialog" style="width:370px">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h4 class="modal-title"><strong>Input Hasil Pelatihan</strong></h4>
+				<h4 class="modal-title"><strong>Input Hasil Inspeksi Teknis</strong></h4>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">×</span></button>
 
@@ -2196,7 +2196,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			<div class="modal-body">
 				<input type="hidden" class="form-control" id="id_prm" name="id_prm" value="">
 				<div id="hs" name="hs">
-					<label>Hasil Pelatihan</label>
+					<label>Hasil Inspeksi Teknis</label>
 					<input type="text" class="form-control" id="hasiluji" name="hasiluji">
 					<label>Baku Mutu</label>
 					<input type="text" class="form-control" id="bakumutu" name="bakumutu">
@@ -2815,52 +2815,97 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		$('.action-save-hasil_evaluasi_2').click(function() {
 			var url = "{{ URL('DataPengajuan5/uploadhasilevaluasi2') }}";
 			var nextUrutan = <?= isset($pengajuan->next_urutan) ? $pengajuan->next_urutan : null ?>;
-			var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;
+			if(nextUrutan == 18){
+				var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;
 
-			if (count_laporanPenyelenggaraan == 0 && nextUrutan == 18) {
-				swal({
-					title: "Peringatan!",
-					text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
-					type: "warning",
-					showCancelButton: false,
-					confirmButtonColor: '#DD6B55',
-					confirmButtonText: "Oke",
-				});
-				return false;
-			} else {
-				// var file_final_sertifikat = $("#he-file_final_sertifikat").prop("files")[0];
-				var file_draft_laporan_penyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan").prop("files")[0];
-	
-				var formData = new FormData();
-				formData.append("_token", "{{ csrf_token() }}");
-				formData.append("id_uji", "{{@$id_pengajuan}}");
-				// formData.append("file_final_sertifikat", file_final_sertifikat);
-				formData.append("file_draft_laporan_penyelenggaraan", file_draft_laporan_penyelenggaraan);
-	
-				$.ajax({
-					type: "POST",
-					url: url,
-					data: formData,
-					dataType: "json",
-					cache: false,
-					contentType: false,
-					processData: false,
-					success: function(response) {
-						if (response.status == true) {
-							$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
-							$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-								$("#success-alert").alert('close');
-								location.reload();
-							});
-						} else {
-							alert(response.data);
-						};
-					},
-					error: function(XMLHttpRequest) {
-						console.log(XMLHttpRequest);
-					}
-				});
-			};
+				if (count_laporanPenyelenggaraan == 0) {
+					swal({
+						title: "Peringatan!",
+						text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
+						type: "warning",
+						showCancelButton: false,
+						confirmButtonColor: '#DD6B55',
+						confirmButtonText: "Oke",
+					});
+					return false;
+				} else {
+					var file_draft_laporan_penyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan").prop("files")[0];
+		
+					var formData = new FormData();
+					formData.append("_token", "{{ csrf_token() }}");
+					formData.append("id_uji", "{{$id_pengajuan}}");
+					formData.append("file_draft_laporan_penyelenggaraan", file_draft_laporan_penyelenggaraan);
+		
+					$.ajax({
+						type: "POST",
+						url: url,
+						data: formData,
+						dataType: "json",
+						cache: false,
+						contentType: false,
+						processData: false,
+						success: function(response) {
+							if (response.status == true) {
+								$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
+								$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+									$("#success-alert").alert('close');
+									location.reload();
+								});
+							} else {
+								alert(response.data);
+							};
+						},
+						error: function(XMLHttpRequest) {
+							console.log(XMLHttpRequest);
+						}
+					});
+				};
+			}else{
+				var count_laporanPenyelenggaraan = $("#he-file_final_sertifikat")[0].files.length;
+
+				if (count_laporanPenyelenggaraan == 0) {
+					swal({
+						title: "Peringatan!",
+						text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
+						type: "warning",
+						showCancelButton: false,
+						confirmButtonColor: '#DD6B55',
+						confirmButtonText: "Oke",
+					});
+					return false;
+				} else {
+					var file_final_sertifikat = $("#he-file_final_sertifikat").prop("files")[0];
+		
+					var formData = new FormData();
+					formData.append("_token", "{{ csrf_token() }}");
+					formData.append("id_uji", "{{$id_pengajuan}}");
+					formData.append("file_final_sertifikat", file_final_sertifikat);
+		
+					$.ajax({
+						type: "POST",
+						url: url,
+						data: formData,
+						dataType: "json",
+						cache: false,
+						contentType: false,
+						processData: false,
+						success: function(response) {
+							if (response.status == true) {
+								$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
+								$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+									$("#success-alert").alert('close');
+									location.reload();
+								});
+							} else {
+								alert(response.data);
+							};
+						},
+						error: function(XMLHttpRequest) {
+							console.log(XMLHttpRequest);
+						}
+					});
+				};
+			}
 		});
 		
 		$('.x_sample').click(function() {
@@ -3112,23 +3157,56 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		$('.btn_appr').click(function() {
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = <?php echo $file_lhu; ?>;
+			var nextUrutan = <?= isset($pengajuan->next_urutan) ? $pengajuan->next_urutan : null ?>;
 
-			// if (urutan == 15 && file_lhu == 0) {
-			// 	alert('Upload LHU yang sudah di tanda tangan');
-			// 	return false;
-			// } else {
+			// Validation
+			var count_jadwalKegiatan = $(".cx__jadwalKegiatan-item").length;
+			var count_dokumenKegiatan = $(".cx__dokumenPelaksanaan-item").length;
+			var count_hasilEvaluasi = $(".he-file_hasil_evaluasi-exist").length;
 
-
-				$('#confirm_appr').modal({
-					backdrop: 'static',
-					keyboard: false
+			if (count_jadwalKegiatan == 0) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input jadwal kegiatan terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
 				});
-				$('.next_approver_error').text('');
-				$("#confirm_appr").modal('show');
-				//alert(file_lhu);
-			// }
-			//$("#yes_app").attr("disabled", true);
-
+				return false;
+			} else if (count_dokumenKegiatan == 0 && nextUrutan == 13) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input dokumen kegiatan terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
+				});
+				return false;
+			} else if (count_hasilEvaluasi == 0 && nextUrutan == 15) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input hasil evaluasi terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
+				});
+				return false;
+			} else {
+				if (urutan == 23 && file_lhu == 0) {
+					alert('Upload LHU yang sudah di tanda tangan');
+					return false;
+				} else {
+					$('#confirm_appr').modal({
+						backdrop: 'static',
+						keyboard: false
+					});
+					$('.next_approver_error').text('');
+					$("#confirm_appr").modal('show');
+				};
+			};
 		});
 
 		$('.btn_updateba').click(function() {

@@ -771,7 +771,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Aduit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
 																			echo '</tr>';
 																		}
 																	}
@@ -841,7 +841,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Aduit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
 																			echo '</tr>';
 																		}
 																	}

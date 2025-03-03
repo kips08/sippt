@@ -311,7 +311,7 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_name_metode; ?></td>
+							<td class="info-text"><?php echo $kl_name_standart; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Ketelusuran /<span class="text-en">Traceability</span></td>
@@ -324,13 +324,13 @@
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><?php echo $kl_name_standart; ?></td>
+							<td class="info-text"><?php echo $kl_name_metode; ?></td>
 						</tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Acuan /<span class="text-en">References</span></td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text">
-								<?php echo $acuan; ?></td>
+								<?php echo $kl_val_metode; ?></td>
 						</tr>
 
 						<!-- <tr><td colspan="3"></td></tr>

@@ -598,15 +598,15 @@ class TteController extends Controller
 			];
 
 			if($sample->lhu_tte_user_kanan != null && $sample->lhu_tte_user_kiri != null){
-				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}elseif($sample->lhu_tte_user_kanan != null){
-				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kanan'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}elseif($sample->lhu_tte_user_kiri != null) {
-				$save = DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
+				$save = DB::table('tbl_uji_sample_adendum')->where('id_sample', $id)->update(array('status_tte_kiri'=>1,'lhu_tte'=>$sample->lhu_original));
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				// file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $result);
 			}else{

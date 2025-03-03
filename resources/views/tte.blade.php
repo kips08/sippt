@@ -309,11 +309,10 @@
 									// }
 
 									
-
-									$filePath = URL('LHU/sign/'.$n->lhu_tte);
-									if (file_exists($filePath)) {
+									$filePath = public_path('LHU/sign/'.$n->lhu_tte);
+									if (File::exists($filePath)) {
 										$fileSize = filesize($filePath); // Hanya jika file ada
-										$isFileSmall = $fileSize < 1 * 1024 * 1024; // Cek apakah ukuran file di bawah 1MB
+										$isFileSmall = $fileSize < 1 * 50 * 1024; // Cek apakah ukuran file di bawah 1MB
 										$rowColor = $isFileSmall ? 'style="vertical-align: middle;background-color: yellow;"' : 'style="vertical-align: middle;"';
 									} else {
 										// Jika file tidak ada, set warna default atau beri pesan kesalahan
@@ -408,11 +407,10 @@
 									$file = URL('LHU/ori/'.$n->lhu_original);
 									$file_tte = URL('LHU/sign/'.$n->lhu_tte);
 
-									$filePath = URL('LHU/sign/'.$n->lhu_tte);
-
-									if (file_exists($filePath)) {
+									$filePath = public_path('LHU/sign/'.$n->lhu_tte);
+									if (File::exists($filePath)) {
 										$fileSize = filesize($filePath); // Hanya jika file ada
-										$isFileSmall = $fileSize < 1 * 1024 * 1024; // Cek apakah ukuran file di bawah 1MB
+										$isFileSmall = $fileSize < 1 * 50 * 1024; // Cek apakah ukuran file di bawah 1MB
 										$rowColor = $isFileSmall ? 'style="vertical-align: middle;background-color: yellow;"' : 'style="vertical-align: middle;"';
 									} else {
 										// Jika file tidak ada, set warna default atau beri pesan kesalahan

@@ -228,7 +228,7 @@
 					</div>	 -->
 
 					<table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 10px; margin-left: 25px;width: 95%;">
-						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS SERTIFIKAT,<span class="text-en">Certificate Identity</span> </p></td></tr>
+						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS SERTIFIKAT,<span class="text-en">Certificate Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nomor /<span class="text-en">Number</span></td>
 							<td width="2%" class="info-text">:</td>
@@ -251,7 +251,7 @@
 						</tr>
 
 						
-						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS ALAT,<span class="text-en">Equipment Identity</span> </p></td></tr>
+						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS ALAT,<span class="text-en">Equipment Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left ">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
@@ -294,7 +294,7 @@
 						</tr>
 
 						
-						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS PEMILIK,<span class="text-en">Owner Identity</span> </p></td></tr>
+						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS PEMILIK,<span class="text-en">Owner Identity</span> </p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
@@ -307,7 +307,7 @@
 						</tr>		
 
 						
-						<tr><td colspan="3"><p style="text-decoration: underline;">IDENTITAS STANDART,<span class="text-en">Standart Identity</span></p></td></tr>
+						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS STANDART,<span class="text-en">Standart Identity</span></p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
@@ -320,7 +320,7 @@
 						</tr>
 
 						
-						<tr><td colspan="3"><p style="text-decoration: underline;">METODE KALIBRASI,<span class="text-en">Calibration Method</span></p></td></tr>
+						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">METODE KALIBRASI,<span class="text-en">Calibration Method</span></p></td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 							<td width="2%" class="info-text">:</td>
@@ -368,7 +368,7 @@
 							</td>							
 						</tr>	 -->
 						
-						
+						<tr><td colspan="3">&nbsp;</td></tr>
 						<tr>		    
 							<td width="40%" class="info-text info-text-left " style="text-decoration: underline;">HASIL KALIBRASI,<span class="text-en">Result of Calibrations</span> </td>
 							<td width="2%" class="info-text">:</td>

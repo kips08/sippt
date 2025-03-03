@@ -328,7 +328,11 @@
 										</td>';
 									echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 									echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->tgl_order)).'</td>';
-									echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
+									if($n->lhu_tte != null && $n->lhu_tte != ''){
+										echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
+									}else{
+										echo '<td style="vertical-align: middle;"></td>';
+									}
 									echo '<td style="vertical-align: middle;">'.$n->no_berita_acara.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kode_lhu.'</td>';
@@ -422,7 +426,11 @@
 										</td>';
 									echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 									echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->tgl_order)).'</td>';
-									echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
+									if($n->lhu_tte != null && $n->lhu_tte != ''){
+										echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
+									}else{
+										echo '<td style="vertical-align: middle;"></td>';
+									}
 									echo '<td style="vertical-align: middle;">'.$n->no_berita_acara.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kode_lhu.'</td>';

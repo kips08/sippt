@@ -937,6 +937,7 @@ class DataPengajuanController extends Controller
 				$footer = DB::table('tbl_footer')->where('tbl_footer.id_satker', $pengajuan->id_satker)->get();
 				$footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
 				$ttd = DB::table('tbl_ttd')
+						->select('tbl_ttd.*','users.name','tbl_level.nama_level')
 						->join('users', 'tbl_ttd.user_id', '=', 'users.id')
 						->join('tbl_level','users.level','=','tbl_level.id')
 						->where('tbl_ttd.id_satker', $pengajuan->id_satker)
@@ -1582,6 +1583,7 @@ class DataPengajuanController extends Controller
 		$footer = DB::table('tbl_footer')->where('tbl_footer.id_satker', $pengajuan->id_satker)->get();
 		$footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
 		$ttd = DB::table('tbl_ttd')
+				->select('tbl_ttd.*','users.name','tbl_level.nama_level')
 				->join('users', 'tbl_ttd.user_id', '=', 'users.id')
 				->join('tbl_level','users.level','=','tbl_level.id')
 				->where('tbl_ttd.id_satker', $pengajuan->id_satker)

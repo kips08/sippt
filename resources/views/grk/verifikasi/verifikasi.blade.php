@@ -598,7 +598,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Nama Penanggungjawab Program</label>
+                                                    <label>Nama Penanggung Jawab Program</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -607,7 +607,7 @@
                                                     <div class="form-group">
                                                         <div class="form-line">
                                                             <input type="text" name="nama_pj" id="nama_pj"
-                                                                class="form-control" placeholder="Nama Penanggungjawab"
+                                                                class="form-control" placeholder="Nama Penanggung Jawab"
                                                                 required="">
 
                                                         </div>

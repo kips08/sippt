@@ -112,7 +112,10 @@ class CetakController extends Controller
                     $form = 'pengujian/penawaran2_adendum';				
                     break;	
 				case 'ik':
-				$form = 'sample/spk';
+					$form = 'sample/spk';
+				break;
+				case 'kaji':
+					$form = 'sample/kaji';
 				break;
 				case 'cetakalat':
                     $form = 'sample/cetakalat';
@@ -149,7 +152,7 @@ class CetakController extends Controller
                 $filename = str_replace(array("/", "\\", ":", "*", "?", "«", "<", ">", "|"), "-", $form).'.pdf';
                 ;
 				return $pdf->download($filename);
-			}elseif($form_type == "ik" || $form_type == "penerimaan2" || $form_type == "penerimaan2_adendum")
+			}elseif($form_type == "ik" || $form_type == "kaji" || $form_type == "penerimaan2" || $form_type == "penerimaan2_adendum")
 			{
 				$kop_surat = DB::table('tbl_kop_surat')->where('id_satker', $satker)->where('nama','kop billing')->first();	
 				if($kop_surat){

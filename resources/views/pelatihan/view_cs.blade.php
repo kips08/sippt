@@ -1784,118 +1784,81 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 																		</thead>
 																		<tbody>
 																				<!-- Generate Peserta -->
-																				@if ($pengajuan->is_perusahaan == 1)
-																					<!-- Perusahaan -->
-																					<?php if (!is_null($daftar_peserta_exist) && !empty($daftar_peserta_exist) && count($daftar_peserta_exist) > 0) : ?>
-																						<?php if(count($sertifikat_exist) == 0){ ?>
-    <?php foreach ($daftar_peserta_exist as $index => $item) : ?>
-        <?php $pesertaPerusahaan_refId = 'P' . $item->id ?>
-        <?php foreach ($sample as $sampleRow) { ?>
-            <tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
-                <td>
-                    Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
-                    Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
-                    <input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
-                    <input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
-                </td>
-                <td><?= $sampleRow->ket_sample ?></td>
-                <td>Peserta</td>
-                <td>
-                    <button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
-                        Generate Sertifikat
-                    </button>
-                    <div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
-                </td>
-            </tr>
-        <?php } ?>
-    <?php endforeach ?>
-<?php } else { ?>
-    <?php 
-        $processedCombinations = [];
-
-        // Menyimpan kombinasi nama, tipe, dan ket_sample dari sertifikat yang sudah ada
-        foreach ($sertifikat_exist as $row) {
-			$existingName = $row->nama_peserta;
-			$existingTipe = $row->tipe;
-			$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
-			$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
-		}
-		
-
-        // Cek setiap peserta dan sample untuk memastikan apakah sudah ada kombinasi yang cocok
-        foreach ($daftar_peserta_exist as $index => $item) {
-            $pesertaPerusahaan_refId = 'P' . $item->id;
-            foreach ($sample as $sampleRow) {
-                $combinationToCheck = $item->nama_lengkap . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
-
-                // Jika kombinasi belum ada, tampilkan
-                if (!in_array($combinationToCheck, $processedCombinations)): ?>
-                    <tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
-                        <td>
-                            Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
-                            Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
-                            <input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
-                            <input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
-                        </td>
-                        <td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
-                        <td>Peserta</td>
-                        <td>
-                            <button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
-                                Generate Sertifikat
-                            </button>
-                            <div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
-                        </td>
-                    </tr>
-                <?php endif;
-            }
-        }
-    ?>
-<?php } ?>
-
-																					<?php endif ?>
-																				@else
-																					<!-- individu -->
-																						<?php if($datas->nama_peserta != $pengajuan->nama_lengkap_ijazah) : ?>
+																					@if ($pengajuan->is_perusahaan == 1)
+																						<!-- Perusahaan -->
+																						<?php if (!is_null($daftar_peserta_exist) && !empty($daftar_peserta_exist) && count($daftar_peserta_exist) > 0) : ?>
 																							<?php if(count($sertifikat_exist) == 0){ ?>
-																								<!-- Jika belum ada sertifikat, tampilkan semua sample -->
-																								<?php foreach ($sample as $sampleRow) { ?>
-																								<tr class="sertifikat-item-0">
-																									<td>
-																										Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
-																										Nama: <?= !is_null($pengajuan->nama_lengkap_ijazah) ? $pengajuan->nama_lengkap_ijazah : '-' ?>
-																										<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_lengkap_ijazah) ? $pengajuan->nama_lengkap_ijazah : '' ?>" readonly />
-																										<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
-																									</td>
-																									<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
-																									<td>Peserta</td>
-																									<td>
-																										<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-0" ref-id="0">
-																											Generate Sertifikat
-																										</button>
-																										<div class="sertifikat-item-link-0"></div>
-																									</td>
-																								</tr>
-																								<?php } ?>
+																								<?php foreach ($daftar_peserta_exist as $index => $item) : ?>
+																									<?php $pesertaPerusahaan_refId = 'P' . $item->id ?>
+																									<?php foreach ($sample as $sampleRow) { ?>
+																										<tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
+																											<td>
+																												Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
+																												Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
+																												<input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
+																												<input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
+																											</td>
+																											<td><?= $sampleRow->ket_sample ?></td>
+																											<td>Peserta</td>
+																											<td>
+																												<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
+																													Generate Sertifikat
+																												</button>
+																												<div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
+																											</td>
+																										</tr>
+																									<?php } ?>
+																								<?php endforeach ?>
 																							<?php } else { ?>
-																								<!-- Jika sudah ada sertifikat, cek kombinasi yang sudah ada -->
 																								<?php 
 																									$processedCombinations = [];
 
-																									// Menyimpan kombinasi nama, tipe, dan pelatihan dari sertifikat yang sudah ada
+																									// Menyimpan kombinasi nama, tipe, dan ket_sample dari sertifikat yang sudah ada
 																									foreach ($sertifikat_exist as $row) {
 																										$existingName = $row->nama_peserta;
 																										$existingTipe = $row->tipe;
 																										$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
 																										$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
 																									}
+																									
 
-																									// Cek setiap sampleRow untuk memastikan apakah sudah ada kombinasi yang cocok
-																									foreach ($sample as $sampleRow) {
-																										$combinationToCheck = $pengajuan->nama_lengkap_ijazah . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
+																									// Cek setiap peserta dan sample untuk memastikan apakah sudah ada kombinasi yang cocok
+																									foreach ($daftar_peserta_exist as $index => $item) {
+																										$pesertaPerusahaan_refId = 'P' . $item->id;
+																										foreach ($sample as $sampleRow) {
+																											$combinationToCheck = $item->nama_lengkap . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
 
-																										// Jika kombinasi belum ada, tampilkan
-																										if (!in_array($combinationToCheck, $processedCombinations)):
+																											// Jika kombinasi belum ada, tampilkan
+																											if (!in_array($combinationToCheck, $processedCombinations)): ?>
+																												<tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
+																													<td>
+																														Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
+																														Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
+																														<input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
+																														<input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
+																													</td>
+																													<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
+																													<td>Peserta</td>
+																													<td>
+																														<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
+																															Generate Sertifikat
+																														</button>
+																														<div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
+																													</td>
+																												</tr>
+																											<?php endif;
+																										}
+																									}
 																								?>
+																							<?php } ?>
+
+																						<?php endif ?>
+																					@else
+																						<!-- individu -->
+																							<?php if($datas->nama_peserta != $pengajuan->nama_lengkap_ijazah) : ?>
+																								<?php if(count($sertifikat_exist) == 0){ ?>
+																									<!-- Jika belum ada sertifikat, tampilkan semua sample -->
+																									<?php foreach ($sample as $sampleRow) { ?>
 																									<tr class="sertifikat-item-0">
 																										<td>
 																											Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
@@ -1912,11 +1875,48 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 																											<div class="sertifikat-item-link-0"></div>
 																										</td>
 																									</tr>
-																								<?php endif; } ?>
-																							<?php } ?>
-																						<?php else: ?>
-																						<?php endif ?>
-																				@endif
+																									<?php } ?>
+																								<?php } else { ?>
+																									<!-- Jika sudah ada sertifikat, cek kombinasi yang sudah ada -->
+																									<?php 
+																										$processedCombinations = [];
+
+																										// Menyimpan kombinasi nama, tipe, dan pelatihan dari sertifikat yang sudah ada
+																										foreach ($sertifikat_exist as $row) {
+																											$existingName = $row->nama_peserta;
+																											$existingTipe = $row->tipe;
+																											$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
+																											$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
+																										}
+
+																										// Cek setiap sampleRow untuk memastikan apakah sudah ada kombinasi yang cocok
+																										foreach ($sample as $sampleRow) {
+																											$combinationToCheck = $pengajuan->nama_lengkap_ijazah . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
+
+																											// Jika kombinasi belum ada, tampilkan
+																											if (!in_array($combinationToCheck, $processedCombinations)):
+																									?>
+																										<tr class="sertifikat-item-0">
+																											<td>
+																												Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
+																												Nama: <?= !is_null($pengajuan->nama_lengkap_ijazah) ? $pengajuan->nama_lengkap_ijazah : '-' ?>
+																												<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_lengkap_ijazah) ? $pengajuan->nama_lengkap_ijazah : '' ?>" readonly />
+																												<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
+																											</td>
+																											<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
+																											<td>Peserta</td>
+																											<td>
+																												<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-0" ref-id="0">
+																													Generate Sertifikat
+																												</button>
+																												<div class="sertifikat-item-link-0"></div>
+																											</td>
+																										</tr>
+																									<?php endif; } ?>
+																								<?php } ?>
+																							<?php else: ?>
+																							<?php endif ?>
+																					@endif
 																				<!-- Generate Pengajar -->
 																					<?php if (!is_null($pic_ppc) && !empty($pic_ppc)) : ?>
 																						<?php if(count($sertifikat_exist) == 0){ ?>
@@ -2060,7 +2060,7 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 																							</td>
 																						</tr>
 																					<?php endforeach ?>
-																			
+																				<!-- END Generate Pengajar -->
 																		</tbody>
 																	</table>
 																</div>

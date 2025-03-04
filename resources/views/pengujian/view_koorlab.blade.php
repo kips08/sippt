@@ -1299,6 +1299,12 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										@endif
 									</td>
 								</tr>
+								<tr>
+									<td colspan= "3">
+										<button type="button" class="btn btn-success" id="printk" style="margin-left:10px; width: 200px;"> <i class="fa fa-download"> </i>Unduh SPK</button>
+									</td>	
+								
+								</tr>
 							</table><!--table-->
 						</div>
 					</form> <!--form-->
@@ -2626,6 +2632,14 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			//var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;
 			window.open(url, '_blank');
 		});
+		
+		$('#printk').click(function() {
+		  var akses = "{{$akses}}";
+		  var id_pengajuan = "{{@$id_pengajuan}}";
+		  var form = '';
+		  var url = "{{ URL('form/ik') }}/" + id_pengajuan;
+		  window.open(url, '_blank');
+	  });
 
 		$('#printlhu').click(function(){
 			//alert('dev');

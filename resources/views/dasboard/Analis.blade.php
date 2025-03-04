@@ -193,7 +193,7 @@
                                 }					    
                                 else
                                 {
-                                    $status = $n->aktivitas;	
+                                    $status = $n->aktivitas;
                                     if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis')
                                     {
                                         $info = '';	

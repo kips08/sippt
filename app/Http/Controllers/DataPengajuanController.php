@@ -936,7 +936,13 @@ class DataPengajuanController extends Controller
 				$kop = DB::table('tbl_kop_surat')->where('tbl_kop_surat.id_satker', $pengajuan->id_satker)->get();
 				$footer = DB::table('tbl_footer')->where('tbl_footer.id_satker', $pengajuan->id_satker)->get();
 				$footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
-				$ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
+				$ttd = DB::table('tbl_ttd')
+						->select('tbl_ttd.*','users.name','tbl_level.nama_level')
+						->join('users', 'tbl_ttd.user_id', '=', 'users.id')
+						->join('tbl_level','users.level','=','tbl_level.id')
+						->where('tbl_ttd.id_satker', $pengajuan->id_satker)
+    					->orderByRaw("CASE WHEN SUBSTRING(nama_level,1,12) = 'Kepala Balai' THEN 0 ELSE 1 END")
+						->get();
 				$watermark = DB::table('tbl_watermark')->where('tbl_watermark.id_satker', $pengajuan->id_satker)->get();
 				$judul = DB::table('tbl_judul')->where('tbl_judul.id_satker', $pengajuan->id_satker)->get();
 				$simbol = DB::table('tbl_simbol')->get();
@@ -1576,7 +1582,13 @@ class DataPengajuanController extends Controller
 		$kop = DB::table('tbl_kop_surat')->where('tbl_kop_surat.id_satker', $pengajuan->id_satker)->get();
 		$footer = DB::table('tbl_footer')->where('tbl_footer.id_satker', $pengajuan->id_satker)->get();
 		$footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
-		$ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
+		$ttd = DB::table('tbl_ttd')
+				->select('tbl_ttd.*','users.name','tbl_level.nama_level')
+				->join('users', 'tbl_ttd.user_id', '=', 'users.id')
+				->join('tbl_level','users.level','=','tbl_level.id')
+				->where('tbl_ttd.id_satker', $pengajuan->id_satker)
+				->orderByRaw("CASE WHEN SUBSTRING(nama_level,1,12) = 'Kepala Balai' THEN 0 ELSE 1 END")
+				->get();
 		$watermark = DB::table('tbl_watermark')->where('tbl_watermark.id_satker', $pengajuan->id_satker)->get();
 		$judul = DB::table('tbl_judul')->where('tbl_judul.id_satker', $pengajuan->id_satker)->get();
 		$simbol = DB::table('tbl_simbol')->get();

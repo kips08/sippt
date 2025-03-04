@@ -38,3 +38,29 @@
         </td>
     </tr>
 @endforeach
+
+<script>
+    $(".btn_delete_attach").click(function(){
+        var id = $(this).attr('id');
+        if(confirm('Apakah anda yakin akan menghapus data ini?')){
+            //alert(id);
+            
+            var url = "{{ url('analis/deleteattach') }}";
+            $.ajax({
+                data : {id : id, _token : "{{ csrf_token() }}"},
+                url : url,
+                type : "POST",
+                success : function(response){
+                    if(response.status == 200){
+                        window.location.reload();
+                    
+                    }else{                
+                        window.location.reload();
+                        
+                    }
+                }
+            });
+        }
+    });
+        //alert(id);
+</script>

@@ -173,7 +173,6 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
-								// echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						}
@@ -895,11 +894,48 @@ echo '</tr>';
 									   ?>
 										@if(!empty($role_urutan))
 										@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara !='' ) 
+										<?php
 											
-										<div class="box-footer" style="height:30px; float:right;">
-											<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-											<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-										</div>
+											$analis_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)->get();
+											$parameter_cek = DB::table('tbl_uji_parameter')->selectRaw('distinct tbl_uji_parameter.id')
+																->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
+																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
+																->whereNull('tbl_uji_parameter.deleted_at')
+																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
+																->where('tbl_uji_parameter.jenis', '0')
+																->get();
+											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->where('tbl_jadwalkomite.st','2')->get();
+
+											if($oto->huji == 1){
+												if(count($analis_cek) == count($terima_cek)){
+										?>	
+													<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+													</div>		
+										<?php	
+												}else{
+										?>
+													<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+														<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+													</div>		
+										<?php
+												}
+											}else{
+										?>
+													<div class="box-footer" style="height:30px; float:right;">
+														<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+														<?php if(count($parameter_cek) == count($analis_cek)){ ?>
+															<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+														<?php } ?>
+													</div>
+										<?php } ?>
 										@else
 										<div class="box-footer" style="height:30px; float:right;">
 											<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject
@@ -909,6 +945,12 @@ echo '</tr>';
 										@endif
 										@endif
 									</td>
+								</tr>
+								<tr>
+									<td colspan= "3">
+										<button type="button" class="btn btn-success" id="printk" style="margin-left:10px; width: 200px;"> <i class="fa fa-download"> </i>Unduh SPK</button>
+									</td>	
+								
 								</tr>
 							</table><!--table-->
 						</div>
@@ -1756,6 +1798,14 @@ echo '</tr>';
 			//var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;
 			window.open(url, '_blank');
 		});
+		
+		$('#printk').click(function() {
+		  var akses = "{{$akses}}";
+		  var id_pengajuan = "{{@$id_pengajuan}}";
+		  var form = '';
+		  var url = "{{ URL('form/ik') }}/" + id_pengajuan;
+		  window.open(url, '_blank');
+	  });
 
 		$('#printlhu').click(function() {
 			$('#confirm_printlhu').modal({

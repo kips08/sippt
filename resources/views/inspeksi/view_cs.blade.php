@@ -560,7 +560,7 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
-								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						} elseif ($next_approver->count() == 1) {
 							foreach ($next_approver as $key => $n) {
@@ -1386,306 +1386,501 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 					<!-- END ## Dokumen Pelaksanaan -->
 								
 					<!-- Hasil Evaluasi -->
-					<tr style="background-color:#ddd!important">
-						<td colspan="3" align="left" class="form-control-label">
-							Hasil Evaluasi
-						</td>
-					</tr>
-					<tr style="vertical-align:middle;">
-						<td width="100%" colspan="3">
-							@if ($pengajuan->next_urutan == 15 && is_null($hasil_evaluasi_exist))
-							<div class="form-group row">
-								<label class="col-sm-2 col-form-label" required>Hasil Evaluasi</label>
-								<div class="col-sm-10">
-									<input type="file" name="file_hasil_evaluasi" id="he-file_hasil_evaluasi" class="form-control" accept=".jpeg, .png, .pdf, .jpg"/>
-									<!-- Jangan di hapus biar gk error -->
-									<input type="file" name="file_draft_sertifikat" id="he-file_draft_sertifikat" class="form-control" style="display: none;" accept=".jpeg, .png, .pdf, .jpg"/>
-									<!-- END ## Jangan di hapus biar gk error -->
-									@if (!is_null($hasil_evaluasi_exist->file_hasil_evaluasi))
-									<div class="mt-1">
-										<small>
-											<a href="#" target="_blank" class="he-file_hasil_evaluasi-exist">
-												<i class="fa fa-download"></i>
-												{{ $hasil_evaluasi_exist->file_hasil_evaluasi }}
-											</a>
-										</small>
+						<tr style="background-color:#ddd!important">
+							<td colspan="3" align="left" class="form-control-label">
+								Hasil Evaluasi
+							</td>
+						</tr>
+						<tr style="vertical-align:middle;">
+							<td width="100%" colspan="3">
+								@if ($pengajuan->next_urutan == 15 && is_null($hasil_evaluasi_exist))
+								<div class="form-group row">
+									<label class="col-sm-2 col-form-label" required>Hasil Evaluasi</label>
+									<div class="col-sm-10">
+										<input type="file" name="file_hasil_evaluasi" id="he-file_hasil_evaluasi" class="form-control" />
+										<!-- Jangan di hapus biar gk error -->
+										<input type="file" name="file_draft_sertifikat" id="he-file_draft_sertifikat" class="form-control" style="display: none;" />
+										<!-- END ## Jangan di hapus biar gk error -->
+										@if (!is_null($hasil_evaluasi_exist->file_hasil_evaluasi))
+										<div class="mt-1">
+											<small>
+												<a href="#" target="_blank" class="he-file_hasil_evaluasi-exist">
+													<i class="fa fa-download"></i>
+													{{ $hasil_evaluasi_exist->file_hasil_evaluasi }}
+												</a>
+											</small>
+										</div>
+										@endif
 									</div>
-									@endif
 								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-sm-2 col-form-label">Sertifikat</label>
-								<div class="col-sm-10">
-									<div class="row">
-										<div class="col-sm-12">
-											<div class="p-2" style="border: 1px solid #ccc;">
-												@if (!is_null($setting_sertifikat_exist))
-												<div class="row">
-													<div class="col-sm-12 mb-1"></div>
-													<label class="col-sm-3 col-form-label" required>Tanggal Pelatihan</label>
-													<div class="col-sm-9">
-														<input type="text" name="sertifikat_tanggal_pelatihan" class="form-control pelatihan_sertifikat-tanggal_pelatihan" value="<?= isset($sertifikat_tanggal_pelatihan) ? $sertifikat_tanggal_pelatihan : '-' ?>" style="color:#51575d;" readonly />
-													</div>
-													<div class="col-sm-12 mb-1"></div>
-													<label class="col-sm-3 col-form-label" required>Nama Pelatihan</label>
-													<div class="col-sm-9">
-														<input type="text" name="sertifikat_nama_pelatihan" class="form-control pelatihan_sertifikat-nama_pelatihan" value="<?= (count($sertifikat_exist) > 0) ? $sertifikat_exist[0]->nama_pelatihan : '' ?>" <?= (count($sertifikat_exist) > 0) && isset($sertifikat_exist[0]->nama_pelatihan) ? 'readonly' : '' ?> style="color:#51575d;" />
-													</div>
-													<div class="col-sm-12 mb-1"></div>
-													<label class="col-sm-3 col-form-label" required>Tanggal Pengesahan</label>
-													<div class="col-sm-9">
-														<input type="text" name="sertifikat_tanggal_pengesahan" class="form-control pelatihan_sertifikat-tanggal_pengesahan date-picker" value="<?= (count($sertifikat_exist) > 0) ? $sertifikat_exist[0]->tanggal_pengesahan : '' ?>" <?= (count($sertifikat_exist) > 0) && isset($sertifikat_exist[0]->tanggal_pengesahan) ? 'readonly' : '' ?> style="color:#51575d;" />
-													</div>
-													<div class="col-sm-12 mt-3">
-														<table class="table table-sm table-bordered table-hover">
-															<thead>
-																<tr>
-																	<th>Sertifikat</th>
-																	<th width="220">Status Team Pengajar</th>
-																	<th width="180">Action</th>
-																</tr>
-															</thead>
-															<tbody>
-																@if ((count($sertifikat_exist) == 0))
-																<!-- Generate Peserta -->
-																@if ($pengajuan->is_perusahaan == 1)
-																<!-- Perusahaan -->
-																<?php if (!is_null($daftar_peserta_exist) && !empty($daftar_peserta_exist) && count($daftar_peserta_exist) > 0) : ?>
-																	<?php foreach ($daftar_peserta_exist as $index => $item) : ?>
-																		<?php $pesertaPerusahaan_refId = 'P' . $item->id ?>
-																		<tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
-																			<td>
-																				Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
-																				Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : 'Peserta' ?>
-																				<input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : 'Peserta' ?>" readonly />
-																				<input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
-																			</td>
-																			<td>Peserta</td>
-																			<td>
-																				<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
-																					Generate Sertifikat
-																				</button>
-																				<div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
-																			</td>
-																		</tr>
-																	<?php endforeach ?>
-																<?php endif ?>
-																@else
-																<!-- individu -->
-																<tr class="sertifikat-item-0">
-																	<td>
-																		Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
-																		Nama : <?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : 'Peserta' ?>
-																		<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : 'Peserta' ?>" readonly />
-																		<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
-																	</td>
-																	<td>Peserta</td>
-																	<td>
-																		<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-0" ref-id="0">
-																			Generate Sertifikat
-																		</button>
-																		<div class="sertifikat-item-link-0"></div>
-																	</td>
-																</tr>
-																@endif
-																<!-- Generate Pengajar -->
-																<?php if (!is_null($pic_ppc) && !empty($pic_ppc)) : ?>
-																	<?php foreach ($pic_ppc as $index => $item) : ?>
-																		<tr class="sertifikat-item-<?= $item->id ?>">
-																			<td>
-																				<?php if (!is_null($item->external_user_id)) : ?>
-																					<!-- External -->
-																					Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
-																					Nama : <?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : 'Peserta' ?>
-																					<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : 'Peserta' ?>" readonly />
-																					<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
-																				<?php else : ?>
-																					<!-- Internal -->
-																					Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
-																					Nama : <?= (!is_null($item->name) && !empty($item->name)) ? $item->name : 'Peserta' ?>
-																					<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->name) && !empty($item->name)) ? $item->name : 'Peserta' ?>" readonly />
-																					<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
-																				<?php endif ?>
-																			</td>
-																			<td>
-																				<div class="cx__sertifikat-tipe-displayed" style="display: none;">
-																					<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
-																				</div>
-																				<div class="cx__sertifikat-tipe-editable">
-																					<a href="javascript:;" class="cx__sertifikat-tipe-label cx__sertifikat-tipe-label-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>">
-																						<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
-																						<i class="fa fa-edit" style="font-size: 11px;"></i>
-																					</a>
-																					<div class="cx__sertifikat-tipe-input-wrapper-<?= $item->id_tr ?>" style="display: none;">
-																						<input type="text" class="form-control cx__sertifikat-tipe-input cx__sertifikat-tipe-input-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>" value="<?= $item->tipe ?>" />
-																						<small>*Tekan <b>Enter</b> untuk menyimpan.</small>
-																					</div>
-																				</div>
-																			</td>
-																			<td>
-																				<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $item->id ?>" ref-id="<?= $item->id ?>">
-																					Generate Sertifikat
-																				</button>
-																				<div class="sertifikat-item-link-<?= $item->id ?>"></div>
-																			</td>
-																		</tr>
-																	<?php endforeach ?>
-																<?php endif ?>
-																@else
-																<?php foreach ($sertifikat_exist as $index => $item) : ?>
-																	<tr class="sertifikat-item-<?= $item->id ?>">
-																		<td>
-																			Nomor: <?= $item->nomor ?> <br>
-																			Nama: <?= $item->nama_peserta ?>
-																		</td>
-																		<td><?= $item->tipe ?></td>
-																		<td>
-																			<a href="{{URL::to('/')}}/templates/_temp_sertifikat_pelatihan/{{$item->file_name}}" target="_blank" class="btn btn-sm btn-pink">
-																				Download Sertifikat
-																			</a>
-																		</td>
+								<div class="form-group row">
+									<label class="col-sm-2 col-form-label">Sertifikat</label>
+									<div class="col-sm-10">
+										<div class="row">
+											<div class="col-sm-12">
+												<div class="p-2" style="border: 1px solid #ccc;">
+													
+													<div class="row">
+														<div class="col-sm-12 mb-1"></div>
+														<label class="col-sm-3 col-form-label" required>Tanggal Inspeksi Teknis</label>
+														<div class="col-sm-9">
+															<input type="text" name="sertifikat_tanggal_pelatihan" class="form-control pelatihan_sertifikat-tanggal_pelatihan" value="<?= isset($sertifikat_tanggal_pelatihan) ? $sertifikat_tanggal_pelatihan : '-' ?>" style="color:#51575d;" readonly />
+														</div>
+														<div class="col-sm-12 mb-1"></div>
+														<label class="col-sm-3 col-form-label" required>Nama Inspeksi Teknis</label>
+														<div class="col-sm-9">
+															<select name="sertifikat_nama_pelatihan" id="sertifikat_nama_pelatihan" class="form-control pelatihan_sertifikat-nama_pelatihan">
+																<option value="">-- Pilih --</option>
+																@foreach($sample as $row)
+																	<option value="<?= $row->ket_sample ?>"><?= $row->ket_sample ?></option>
+																@endforeach
+															</select>
+															<!-- <input type="text" name="sertifikat_nama_pelatihan" class="form-control pelatihan_sertifikat-nama_pelatihan" value="<?php //(count($sertifikat_exist) > 0) ? $sertifikat_exist[0]->nama_pelatihan : '' ?>" <?php //(count($sertifikat_exist) > 0) && isset($sertifikat_exist[0]->nama_pelatihan) ? 'readonly' : '' ?> style="color:#51575d;" /> -->
+														</div>
+														<div class="col-sm-12 mb-1"></div>
+														<label class="col-sm-3 col-form-label" required>Tanggal Pengesahan</label>
+														<div class="col-sm-9">
+															<input type="text" name="sertifikat_tanggal_pengesahan" class="form-control pelatihan_sertifikat-tanggal_pengesahan date-picker" value="<?= (count($sertifikat_exist) > 0) ? $sertifikat_exist[0]->tanggal_pengesahan : '' ?>" <?php //(count($sertifikat_exist) > 0) && isset($sertifikat_exist[0]->tanggal_pengesahan) ? 'readonly' : '' ?> style="color:#51575d;" />
+														</div>
+														<div class="col-sm-12 mt-3">
+															<table class="table table-sm table-bordered table-hover">
+																<thead>
+																	<tr>
+																		<th>Sertifikat</th>
+																		<th>Inspeksi Teknis</th>
+																		<th width="220">Status Team Pengajar</th>
+																		<th width="180">Action</th>
 																	</tr>
-																<?php endforeach ?>
-																@endif
-															</tbody>
-														</table>
+																</thead>
+																<tbody>
+																		<!-- Generate Peserta -->
+																			@if ($pengajuan->is_perusahaan == 1)
+																				<!-- Perusahaan -->
+																				<?php if (!is_null($daftar_peserta_exist) && !empty($daftar_peserta_exist) && count($daftar_peserta_exist) > 0) : ?>
+																					<?php if(count($sertifikat_exist) == 0){ ?>
+																						<?php foreach ($daftar_peserta_exist as $index => $item) : ?>
+																							<?php $pesertaPerusahaan_refId = 'P' . $item->id ?>
+																							<?php foreach ($sample as $sampleRow) { ?>
+																								<tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
+																									<td>
+																										Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
+																										Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
+																										<input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
+																										<input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
+																									</td>
+																									<td><?= $sampleRow->ket_sample ?></td>
+																									<td>Peserta</td>
+																									<td>
+																										<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
+																											Generate Sertifikat
+																										</button>
+																										<div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
+																									</td>
+																								</tr>
+																							<?php } ?>
+																						<?php endforeach ?>
+																					<?php } else { ?>
+																						<?php 
+																							$processedCombinations = [];
+
+																							// Menyimpan kombinasi nama, tipe, dan ket_sample dari sertifikat yang sudah ada
+																							foreach ($sertifikat_exist as $row) {
+																								$existingName = $row->nama_peserta;
+																								$existingTipe = $row->tipe;
+																								$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
+																								$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
+																							}
+																							
+
+																							// Cek setiap peserta dan sample untuk memastikan apakah sudah ada kombinasi yang cocok
+																							foreach ($daftar_peserta_exist as $index => $item) {
+																								$pesertaPerusahaan_refId = 'P' . $item->id;
+																								foreach ($sample as $sampleRow) {
+																									$combinationToCheck = $item->nama_lengkap . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
+
+																									// Jika kombinasi belum ada, tampilkan
+																									if (!in_array($combinationToCheck, $processedCombinations)): ?>
+																										<tr class="sertifikat-item-<?= $pesertaPerusahaan_refId ?>">
+																											<td>
+																												Nomor: <span class="sertifikat-item-nomor-<?= $pesertaPerusahaan_refId ?>">-</span> <br>
+																												Nama : <?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '-' ?>
+																												<input type="hidden" name="sertifikat_item_nama[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-nama-<?= $pesertaPerusahaan_refId ?>" value="<?= (!is_null($item->nama_lengkap) && !empty($item->nama_lengkap)) ? $item->nama_lengkap : '' ?>" readonly />
+																												<input type="hidden" name="sertifikat_item_tipe[<?= $pesertaPerusahaan_refId ?>]" class="sertifikat-item-tipe-<?= $pesertaPerusahaan_refId ?>" value="Peserta" readonly />
+																											</td>
+																											<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
+																											<td>Peserta</td>
+																											<td>
+																												<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $pesertaPerusahaan_refId ?>" ref-id="<?= $pesertaPerusahaan_refId ?>">
+																													Generate Sertifikat
+																												</button>
+																												<div class="sertifikat-item-link-<?= $pesertaPerusahaan_refId ?>"></div>
+																											</td>
+																										</tr>
+																									<?php endif;
+																								}
+																							}
+																						?>
+																					<?php } ?>
+
+																				<?php endif ?>
+																			@else
+																				<!-- individu -->
+																						<?php if(count($sertifikat_exist) == 0){ ?>
+																							<!-- Jika belum ada sertifikat, tampilkan semua sample -->
+																							<?php foreach ($sample as $sampleRow) { ?>
+																							<tr class="sertifikat-item-0">
+																								<td>
+																									Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
+																									Nama: <?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '-' ?>
+																									<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '' ?>" readonly />
+																									<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
+																								</td>
+																								<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
+																								<td>Peserta</td>
+																								<td>
+																									<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-0" ref-id="0">
+																										Generate Sertifikat
+																									</button>
+																									<div class="sertifikat-item-link-0"></div>
+																								</td>
+																							</tr>
+																							<?php } ?>
+																						<?php } else { ?>
+																							<!-- Jika sudah ada sertifikat, cek kombinasi yang sudah ada -->
+																							<?php 
+																								$processedCombinations = [];
+
+																								// Menyimpan kombinasi nama, tipe, dan pelatihan dari sertifikat yang sudah ada
+																								foreach ($sertifikat_exist as $row) {
+																									$existingName = $row->nama_peserta;
+																									$existingTipe = $row->tipe;
+																									$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
+																									$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
+																								}
+
+																								// Cek setiap sampleRow untuk memastikan apakah sudah ada kombinasi yang cocok
+																								foreach ($sample as $sampleRow) {
+																									$combinationToCheck = $pengajuan->nama_kontak_pengusul . '-' . 'Peserta' . '-' . $sampleRow->ket_sample;
+
+																									// Jika kombinasi belum ada, tampilkan
+																									if (!in_array($combinationToCheck, $processedCombinations)):
+																							?>
+																								<tr class="sertifikat-item-0">
+																									<td>
+																										Nomor: <span class="sertifikat-item-nomor-0">-</span> <br>
+																										Nama: <?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '-' ?>
+																										<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '' ?>" readonly />
+																										<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
+																									</td>
+																									<td><?= $sampleRow->ket_sample ?></td> <!-- Menampilkan ket_sample -->
+																									<td>Peserta</td>
+																									<td>
+																										<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-0" ref-id="0">
+																											Generate Sertifikat
+																										</button>
+																										<div class="sertifikat-item-link-0"></div>
+																									</td>
+																								</tr>
+																							<?php endif; } ?>
+																						<?php } ?>
+																					
+																			@endif
+																		<!-- Generate Pengajar -->
+																			<?php if (!is_null($pic_ppc) && !empty($pic_ppc)) : ?>
+																				<?php if(count($sertifikat_exist) == 0){ ?>
+																					<?php foreach ($pic_ppc as $index => $item) : ?>
+																						<?php if($datas->nama_peserta != $item->name && is_null($item->external_user_id) || $datas->nama_peserta != $item->external_nama_lengkap && !is_null($item->external_user_id)) : ?>
+																							<?php foreach ($sample as $sampleRow) { ?>
+																								<tr class="sertifikat-item-<?= $item->id ?>">
+																									<td>
+																										<?php if (!is_null($item->external_user_id)) : ?>
+																											<!-- External -->
+																											Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
+																											Nama : <?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : '-' ?>
+																											<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : '' ?>" readonly />
+																											<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
+																										<?php else : ?>
+																											<!-- Internal -->
+																											Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
+																											Nama : <?= (!is_null($item->name) && !empty($item->name)) ? $item->name : '-' ?>
+																											<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->name) && !empty($item->name)) ? $item->name : '' ?>" readonly />
+																											<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
+																										<?php endif ?>
+																									</td>
+																									<td><?= $sampleRow->ket_sample ?></td>
+																									<td>
+																										<div class="cx__sertifikat-tipe-displayed" style="display: none;">
+																											<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
+																										</div>
+																										<div class="cx__sertifikat-tipe-editable">
+																											<a href="javascript:;" class="cx__sertifikat-tipe-label cx__sertifikat-tipe-label-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>">
+																												<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
+																												<i class="fa fa-edit" style="font-size: 11px;"></i>
+																											</a>
+																											<div class="cx__sertifikat-tipe-input-wrapper-<?= $item->id_tr ?>" style="display: none;">
+																												<input type="text" class="form-control cx__sertifikat-tipe-input cx__sertifikat-tipe-input-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>" value="<?= $item->tipe ?>" />
+																												<small>*Tekan <b>Enter</b> untuk menyimpan.</small>
+																											</div>
+																										</div>
+																									</td>
+																									<td>
+																										<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $item->id ?>" ref-id="<?= $item->id ?>">
+																											Generate Sertifikat
+																										</button>
+																										<div class="sertifikat-item-link-<?= $item->id ?>"></div>
+																									</td>
+																								</tr>
+																							<?php } ?>
+																						<?php endif ?>
+																					<?php endforeach ?>
+																				<?php }else{ ?>
+																					<?php 
+																						// Inisialisasi array untuk melacak kombinasi nama, tipe, dan pelatihan yang sudah diproses
+																						$processedCombinations = [];
+																						
+																						// Menyimpan kombinasi nama, tipe, dan pelatihan dari sertifikat yang sudah ada
+																						foreach ($sertifikat_exist as $row) {
+																							$existingName = $row->nama_peserta;
+																							$existingTipe = $row->tipe;
+																							$existingPelatihan = $row->nama_pelatihan;  // Pastikan ini merujuk ke pelatihan yang benar
+																							$processedCombinations[] = $existingName . '-' . $existingTipe . '-' . $existingPelatihan;
+																						}
+																					?>
+
+																					<?php foreach ($pic_ppc as $index => $item) : ?>
+																						<?php 
+																							// Tentukan nama dan tipe yang digunakan untuk pengecekan
+																							$nameToCheck = !is_null($item->external_user_id) ? $item->external_nama_lengkap : $item->name;
+																							$tipeToCheck = $item->tipe;
+																							
+																							// Cek setiap item dari $sample untuk mendapatkan ket_sample
+																							foreach ($sample as $sampleRow) {
+																								$combinationToCheck = $nameToCheck . '-' . $tipeToCheck . '-' . $sampleRow->ket_sample;
+
+																								// Cek jika kombinasi nama, tipe, dan pelatihan belum ada dalam sertifikat yang sudah ada
+																								if (!in_array($combinationToCheck, $processedCombinations)) :
+																									// Jika belum ada, maka tampilkan data ini dan tambahkan kombinasi ke dalam array yang sudah diproses
+																									$processedCombinations[] = $combinationToCheck;
+																						?>
+																									<tr class="sertifikat-item-<?= $item->id ?>">
+																										<td>
+																											<?php if (!is_null($item->external_user_id)) : ?>
+																												<!-- External -->
+																												Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
+																												Nama : <?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : '-' ?>
+																												<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->external_nama_lengkap) && !empty($item->external_nama_lengkap)) ? $item->external_nama_lengkap : '' ?>" readonly />
+																												<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
+																											<?php else : ?>
+																												<!-- Internal -->
+																												Nomor: <span class="sertifikat-item-nomor-<?= $item->id ?>">-</span> <br>
+																												Nama : <?= (!is_null($item->name) && !empty($item->name)) ? $item->name : '-' ?>
+																												<input type="hidden" name="sertifikat_item_nama[<?= $item->id ?>]" class="sertifikat-item-nama-<?= $item->id ?>" value="<?= (!is_null($item->name) && !empty($item->name)) ? $item->name : '' ?>" readonly />
+																												<input type="hidden" name="sertifikat_item_tipe[<?= $item->id ?>]" class="sertifikat-item-tipe-<?= $item->id ?>" value="<?= $item->tipe ?>" readonly />
+																											<?php endif ?>
+																										</td>
+																										<td><?= $sampleRow->ket_sample ?></td>
+																										<td>
+																											<div class="cx__sertifikat-tipe-displayed" style="display: none;">
+																												<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
+																											</div>
+																											<div class="cx__sertifikat-tipe-editable">
+																												<a href="javascript:;" class="cx__sertifikat-tipe-label cx__sertifikat-tipe-label-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>">
+																													<span class="cx__sertifikat-tipe-label-temp-<?= $item->id_tr ?>"><?= $item->tipe ?></span>
+																													<i class="fa fa-edit" style="font-size: 11px;"></i>
+																												</a>
+																												<div class="cx__sertifikat-tipe-input-wrapper-<?= $item->id_tr ?>" style="display: none;">
+																													<input type="text" class="form-control cx__sertifikat-tipe-input cx__sertifikat-tipe-input-<?= $item->id_tr ?>" ref-id="<?= $item->id_tr ?>" value="<?= $item->tipe ?>" />
+																													<small>*Tekan <b>Enter</b> untuk menyimpan.</small>
+																												</div>
+																											</div>
+																										</td>
+																										<td>
+																											<button class="btn btn-primary btn-sm action-generate-sertifikat action-generate-sertifikat-<?= $item->id ?>" ref-id="<?= $item->id ?>">
+																												Generate Sertifikat
+																											</button>
+																											<div class="sertifikat-item-link-<?= $item->id ?>"></div>
+																										</td>
+																									</tr>
+																								<?php endif; ?>
+																							<?php } ?>
+																					<?php endforeach; ?>
+																				<?php } ?>
+
+																			<?php endif ?>
+																		
+																			<?php foreach ($sertifikat_exist as $index => $item) : ?>
+																				<tr class="sertifikat-item-<?= $item->id ?>">
+																					<td>
+																						Nomor: <?= $item->nomor ?> <br>
+																						Nama: <?= $item->nama_peserta ?>
+																					</td>
+																					<td><?= $item->nama_pelatihan ?></td>
+																					<td><?= $item->tipe ?></td>
+																					<td>
+																						<a href="{{URL::to('/')}}/templates/_temp_sertifikat_pelatihan/{{$item->file_name}}" target="_blank" class="btn btn-sm btn-pink">
+																							Download Sertifikat
+																						</a>
+																						<input type="hidden" name="sertifikat_item_nama[0]" class="sertifikat-item-nama-0" value="<?= !is_null($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '' ?>" readonly />
+																						<input type="hidden" name="sertifikat_item_tipe[0]" class="sertifikat-item-tipe-0" value="Peserta" readonly />
+																						<button class="btn btn-primary btn-sm action-generate-sertifikat-ulang action-generate-sertifikat-ulang-0" ref-id="0">
+																							Generate Ulang Sertifikat
+																						</button>
+																					</td>
+																				</tr>
+																			<?php endforeach ?>
+																		<!-- END Generate Pengajar -->
+																</tbody>
+															</table>
+														</div>
 													</div>
+													
+													<b>Silakan Tambah Pengaturan Sertifikat Terlebih Dahulu</b>
+													<a href="<?= URL::to('/setting/sertifikat-pelatihan/'.$pengajuan->id_pengajuan) ?>" target="_blank">Klik Disini</a>
+													
 												</div>
-												@else
-												Pengaturan sertifikat belum di buat!
-												<a href="<?= URL::to('/setting/sertifikat-pelatihan') ?>">Klik Disini</a>
-												@endif
 											</div>
 										</div>
 									</div>
 								</div>
-							</div>
-							<div class="form-group row">
-								<label class="col-sm-2 col-form-label">Sertifikat Lembar Ke-2</label>
-								<div class="col-sm-10">
-									<input type="file" name="file_sertifikat_lembar2" id="he-file_sertifikat_lembar2" class="form-control" accept=".jpeg, .png, .pdf, .jpg"/>
-									<!-- END ## Jangan di hapus biar gk error -->
-									@if (!is_null($hasil_evaluasi_exist->file_sertifikat_lembar2))
-									<div class="mt-1">
-										<small>
-											<a href="#" target="_blank">
-												<i class="fa fa-download"></i>
-												{{ $hasil_evaluasi_exist->file_sertifikat_lembar2 }}
-											</a>
-										</small>
-									</div>
-									@endif
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-sm-2">&nbsp;</div>
-								<div class="col-sm-10">
-									<button type="button" class="btn btn-warning action-save-hasil_evaluasi" <?= ((count($sertifikat_exist) == 0)) ? 'disabled' : '' ?>>Simpan Hasil Evaluasi</button>
-								</div>
-							</div>
-							@else
-							@if (!is_null($hasil_evaluasi_exist->file_hasil_evaluasi))
-							<a href="{{URL::to('/')}}/hasil_evaluasi/{{$hasil_evaluasi_exist->file_hasil_evaluasi}}" target="_blank" class="btn btn-default he-file_hasil_evaluasi-exist">
-								<i class="fa fa-download"></i> Hasil Evaluasi
-							</a>
-							@endif
-							@if (!is_null($hasil_evaluasi_exist->file_draft_sertifikat))
-							<a href="{{URL::to('/')}}/hasil_evaluasi/{{$hasil_evaluasi_exist->file_draft_sertifikat}}" target="_blank" class="btn btn-info">
-								<i class="fa fa-download"></i> Draft Sertifikat
-							</a>
-							@endif
-							<!-- Download sertifikat by generate -->
-							@if ((count($sertifikat_exist) > 0))
-							<table class="table table-sm table-bordered table-hover mt-2">
-								<thead>
-									<tr>
-										<th>Sertifikat</th>
-										<th>Status Team Pengajar</th>
-										<th width="180">Action</th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php foreach ($sertifikat_exist as $index => $item) : ?>
-										<tr class="sertifikat-item-<?= $item->id ?>">
-											<td>
-												Nomor: <?= $item->nomor ?> <br>
-												Nama: <?= $item->nama_peserta ?>
-											</td>
-											<td><?= $item->tipe ?></td>
-											<td>
-												<a href="{{URL::to('/')}}/templates/_temp_sertifikat_pelatihan/{{$item->file_name}}" target="_blank" class="btn btn-sm btn-pink">
-													Download Sertifikat
+								<div class="form-group row">
+									<label class="col-sm-2 col-form-label">Sertifikat Lembar Ke-2</label>
+									<div class="col-sm-10">
+										<input type="file" name="file_sertifikat_lembar2" id="he-file_sertifikat_lembar2" class="form-control" />
+										<!-- END ## Jangan di hapus biar gk error -->
+										@if (!is_null($hasil_evaluasi_exist->file_sertifikat_lembar2))
+										<div class="mt-1">
+											<small>
+												<a href="#" target="_blank">
+													<i class="fa fa-download"></i>
+													{{ $hasil_evaluasi_exist->file_sertifikat_lembar2 }}
 												</a>
-											</td>
+											</small>
+										</div>
+										@endif
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-2">&nbsp;</div>
+									<div class="col-sm-10">
+										<button type="button" class="btn btn-warning action-save-hasil_evaluasi" <?= ((count($sertifikat_exist) == 0)) ? 'disabled' : '' ?>>Simpan Hasil Evaluasi</button>
+									</div>
+								</div>
+								@else
+								@if (!is_null($hasil_evaluasi_exist->file_hasil_evaluasi))
+								<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_hasil_evaluasi}}" target="_blank" class="btn btn-default he-file_hasil_evaluasi-exist">
+									<i class="fa fa-download"></i> Hasil Evaluasi
+								</a>
+								@endif
+								@if (!is_null($hasil_evaluasi_exist->file_draft_sertifikat))
+								<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_draft_sertifikat}}" target="_blank" class="btn btn-info">
+									<i class="fa fa-download"></i> Draft Sertifikat
+								</a>
+								@endif
+								<!-- Download sertifikat by generate -->
+								@if ((count($sertifikat_exist) > 0))
+								<table class="table table-sm table-bordered table-hover mt-2">
+									<thead>
+										<tr>
+											<th>Sertifikat</th>
+											<th>Status Team Pengajar</th>
+											<th width="180">Action</th>
 										</tr>
-									<?php endforeach ?>
-								</tbody>
-							</table>
-							@endif
-							<!-- END ## Download sertifikat by generate -->
-							@if (!is_null($hasil_evaluasi_exist->file_sertifikat_lembar2))
-							<a href="{{URL::to('/')}}/hasil_evaluasi/{{$hasil_evaluasi_exist->file_sertifikat_lembar2}}" target="_blank" class="btn btn-default">
-								<i class="fa fa-download"></i> Sertifikat Lembar Ke-2
-							</a>
-							@endif
-							@endif
+									</thead>
+									<tbody>
+										<?php foreach ($sertifikat_exist as $index => $item) : ?>
+											<tr class="sertifikat-item-<?= $item->id ?>">
+												<td>
+													Nomor: <?= $item->nomor ?> <br>
+													Nama: <?= $item->nama_peserta ?>
+												</td>
+												<td><?= $item->tipe ?></td>
+												<td>
+													<a href="{{URL::to('/')}}/templates/_temp_sertifikat_pelatihan/{{$item->file_name}}" target="_blank" class="btn btn-sm btn-pink">
+														Download Sertifikat
+													</a>
+												</td>
+											</tr>
+										<?php endforeach ?>
+									</tbody>
+								</table>
+								@endif
+								<!-- END ## Download sertifikat by generate -->
+								@if (!is_null($hasil_evaluasi_exist->file_sertifikat_lembar2))
+								<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_sertifikat_lembar2}}" target="_blank" class="btn btn-default">
+									<i class="fa fa-download"></i> Sertifikat Lembar Ke-2
+								</a>
+								@endif
+								@endif
 
-							@if ($pengajuan->next_urutan == 18 && (is_null($hasil_evaluasi_exist->file_final_sertifikat) && is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan)))
-							<!-- <div class="mt-4"></div> -->
-							<!-- <div class="form-group row">
-								<label class="col-sm-2 col-form-label">Sertifikat Final</label>
-								<div class="col-sm-10">
-									<input type="file" name="file_final_sertifikat" id="he-file_final_sertifikat" class="form-control" />
-									@if (!is_null($hasil_evaluasi_exist->file_final_sertifikat))
-									<div class="mt-1">
-										<small>
-											<a href="#" target="_blank">
-												<i class="fa fa-download"></i>
-												{{ $hasil_evaluasi_exist->file_final_sertifikat }}
-											</a>
-										</small>
+								@if ($pengajuan->next_urutan == 18 && (is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan)))
+									<div class="form-group row mt-3">
+										<label class="col-sm-2 col-form-label" required>Draft Laporan Penyelenggaraan Inspeksi Teknis</label>
+										<div class="col-sm-10">
+											<input type="file" name="file_draft_laporan_penyelenggaraan" id="he-file_draft_laporan_penyelenggaraan" class="form-control" />
+											@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
+											<div class="mt-1">
+												<small>
+													<a href="#" target="_blank">
+														<i class="fa fa-download"></i>
+														{{ $hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan }}
+													</a>
+												</small>
+											</div>
+											@endif
+										</div>
 									</div>
-									@endif
-								</div>
-							</div> -->
-							<div class="form-group row mt-3">
-								<label class="col-sm-2 col-form-label" required>Draft Laporan Penyelenggaraan Pelatihan</label>
-								<div class="col-sm-10">
-									<input type="file" name="file_draft_laporan_penyelenggaraan" id="he-file_draft_laporan_penyelenggaraan" class="form-control" accept=".jpeg, .png, .pdf, .jpg" />
-									@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
-									<div class="mt-1">
-										<small>
-											<a href="#" target="_blank">
-												<i class="fa fa-download"></i>
-												{{ $hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan }}
-											</a>
-										</small>
+									<div class="row">
+										<div class="col-sm-2">&nbsp;</div>
+										<div class="col-sm-10">
+											<button type="button" class="btn btn-warning action-save-hasil_evaluasi_2">Simpan Hasil Evaluasi</button>
+										</div>
 									</div>
-									@endif
-								</div>
-							</div>
-							<div class="row">
-								<div class="col-sm-2">&nbsp;</div>
-								<div class="col-sm-10">
-									<button type="button" class="btn btn-warning action-save-hasil_evaluasi_2">Simpan Hasil Evaluasi</button>
-								</div>
-							</div>
-							@else
-							<div class="mt-1">
-								@if (!is_null($hasil_evaluasi_exist->file_final_sertifikat))
-								<a href="{{URL::to('/')}}/hasil_evaluasi/{{$hasil_evaluasi_exist->file_final_sertifikat}}" target="_blank" class="btn btn-default">
-									<i class="fa fa-download"></i> Sertifikat Final
-								</a>
+								@else
+									<div class="mt-1">
+										@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
+										<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan}}" target="_blank" class="btn btn-info">
+											<i class="fa fa-download"></i> Draft Laporan Penyelenggaraan Inspeksi Teknis
+										</a>
+										@endif
+									</div>
 								@endif
-								@if (!is_null($hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan))
-								<a href="{{URL::to('/')}}/hasil_evaluasi/{{$hasil_evaluasi_exist->file_draft_laporan_penyelenggaraan}}" target="_blank" class="btn btn-info">
-									<i class="fa fa-download"></i> Draft Laporan Penyelenggaraan Pelatihan
-								</a>
+								
+								@if ($pengajuan->next_urutan == 21 && (is_null($hasil_evaluasi_exist->file_final_sertifikat)))
+									<div class="form-group row mt-3">
+										<label class="col-sm-2 col-form-label">Sertifikat Final</label>
+										<div class="col-sm-10">
+											<input type="file" name="file_final_sertifikat" id="he-file_final_sertifikat" class="form-control" />
+											@if (!is_null($hasil_evaluasi_exist->file_final_sertifikat))
+											<div class="mt-1">
+												<small>
+													<a href="#" target="_blank">
+														<i class="fa fa-download"></i>
+														{{ $hasil_evaluasi_exist->file_final_sertifikat }}
+													</a>
+												</small>
+											</div>
+											@endif
+										</div>
+									</div>
+									
+									<div class="row">
+										<div class="col-sm-2">&nbsp;</div>
+										<div class="col-sm-10">
+											<button type="button" class="btn btn-warning action-save-hasil_evaluasi_2">Simpan Hasil Evaluasi</button>
+										</div>
+									</div>
+								@else
+									<div class="mt-1">
+										@if (!is_null($hasil_evaluasi_exist->file_final_sertifikat))
+										<a href="{{URL::to('hasil_evaluasi')}}/{{$hasil_evaluasi_exist->file_final_sertifikat}}" target="_blank" class="btn btn-default">
+											<i class="fa fa-download"></i> Sertifikat Final
+										</a>
+										@endif
+									</div>
 								@endif
-							</div>
-							@endif
-						</td>
-					</tr>
+								
+							</td>
+						</tr>
 					<!-- END ## Hasil Evaluasi -->
 
 					<tr style="vertical-align:middle;">
@@ -1992,7 +2187,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 	<div class="modal-dialog" style="width:370px">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h4 class="modal-title"><strong>Input Hasil Pelatihan</strong></h4>
+				<h4 class="modal-title"><strong>Input Hasil Inspeksi Teknis</strong></h4>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">×</span></button>
 
@@ -2001,7 +2196,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			<div class="modal-body">
 				<input type="hidden" class="form-control" id="id_prm" name="id_prm" value="">
 				<div id="hs" name="hs">
-					<label>Hasil Pelatihan</label>
+					<label>Hasil Inspeksi Teknis</label>
 					<input type="text" class="form-control" id="hasiluji" name="hasiluji">
 					<label>Baku Mutu</label>
 					<input type="text" class="form-control" id="bakumutu" name="bakumutu">
@@ -2620,52 +2815,97 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		$('.action-save-hasil_evaluasi_2').click(function() {
 			var url = "{{ URL('DataPengajuan5/uploadhasilevaluasi2') }}";
 			var nextUrutan = <?= isset($pengajuan->next_urutan) ? $pengajuan->next_urutan : null ?>;
-			var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;
+			if(nextUrutan == 18){
+				var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;
 
-			if (count_laporanPenyelenggaraan == 0 && nextUrutan == 18) {
-				swal({
-					title: "Peringatan!",
-					text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
-					type: "warning",
-					showCancelButton: false,
-					confirmButtonColor: '#DD6B55',
-					confirmButtonText: "Oke",
-				});
-				return false;
-			} else {
-				// var file_final_sertifikat = $("#he-file_final_sertifikat").prop("files")[0];
-				var file_draft_laporan_penyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan").prop("files")[0];
-	
-				var formData = new FormData();
-				formData.append("_token", "{{ csrf_token() }}");
-				formData.append("id_uji", "{{@$id_pengajuan}}");
-				// formData.append("file_final_sertifikat", file_final_sertifikat);
-				formData.append("file_draft_laporan_penyelenggaraan", file_draft_laporan_penyelenggaraan);
-	
-				$.ajax({
-					type: "POST",
-					url: url,
-					data: formData,
-					dataType: "json",
-					cache: false,
-					contentType: false,
-					processData: false,
-					success: function(response) {
-						if (response.status == true) {
-							$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
-							$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-								$("#success-alert").alert('close');
-								location.reload();
-							});
-						} else {
-							alert(response.data);
-						};
-					},
-					error: function(XMLHttpRequest) {
-						console.log(XMLHttpRequest);
-					}
-				});
-			};
+				if (count_laporanPenyelenggaraan == 0) {
+					swal({
+						title: "Peringatan!",
+						text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
+						type: "warning",
+						showCancelButton: false,
+						confirmButtonColor: '#DD6B55',
+						confirmButtonText: "Oke",
+					});
+					return false;
+				} else {
+					var file_draft_laporan_penyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan").prop("files")[0];
+		
+					var formData = new FormData();
+					formData.append("_token", "{{ csrf_token() }}");
+					formData.append("id_uji", "{{$id_pengajuan}}");
+					formData.append("file_draft_laporan_penyelenggaraan", file_draft_laporan_penyelenggaraan);
+		
+					$.ajax({
+						type: "POST",
+						url: url,
+						data: formData,
+						dataType: "json",
+						cache: false,
+						contentType: false,
+						processData: false,
+						success: function(response) {
+							if (response.status == true) {
+								$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
+								$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+									$("#success-alert").alert('close');
+									location.reload();
+								});
+							} else {
+								alert(response.data);
+							};
+						},
+						error: function(XMLHttpRequest) {
+							console.log(XMLHttpRequest);
+						}
+					});
+				};
+			}else{
+				var count_laporanPenyelenggaraan = $("#he-file_final_sertifikat")[0].files.length;
+
+				if (count_laporanPenyelenggaraan == 0) {
+					swal({
+						title: "Peringatan!",
+						text: "Silahkan input laporan penyelenggaraan terlebih dahulu!",
+						type: "warning",
+						showCancelButton: false,
+						confirmButtonColor: '#DD6B55',
+						confirmButtonText: "Oke",
+					});
+					return false;
+				} else {
+					var file_final_sertifikat = $("#he-file_final_sertifikat").prop("files")[0];
+		
+					var formData = new FormData();
+					formData.append("_token", "{{ csrf_token() }}");
+					formData.append("id_uji", "{{$id_pengajuan}}");
+					formData.append("file_final_sertifikat", file_final_sertifikat);
+		
+					$.ajax({
+						type: "POST",
+						url: url,
+						data: formData,
+						dataType: "json",
+						cache: false,
+						contentType: false,
+						processData: false,
+						success: function(response) {
+							if (response.status == true) {
+								$("#id_text").html('<b>Success,</b>hasil evaluasi berhasil disimpan.');
+								$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+									$("#success-alert").alert('close');
+									location.reload();
+								});
+							} else {
+								alert(response.data);
+							};
+						},
+						error: function(XMLHttpRequest) {
+							console.log(XMLHttpRequest);
+						}
+					});
+				};
+			}
 		});
 		
 		$('.x_sample').click(function() {
@@ -2917,23 +3157,56 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		$('.btn_appr').click(function() {
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = <?php echo $file_lhu; ?>;
+			var nextUrutan = <?= isset($pengajuan->next_urutan) ? $pengajuan->next_urutan : null ?>;
 
-			// if (urutan == 15 && file_lhu == 0) {
-			// 	alert('Upload LHU yang sudah di tanda tangan');
-			// 	return false;
-			// } else {
+			// Validation
+			var count_jadwalKegiatan = $(".cx__jadwalKegiatan-item").length;
+			var count_dokumenKegiatan = $(".cx__dokumenPelaksanaan-item").length;
+			var count_hasilEvaluasi = $(".he-file_hasil_evaluasi-exist").length;
 
-
-				$('#confirm_appr').modal({
-					backdrop: 'static',
-					keyboard: false
+			if (count_jadwalKegiatan == 0) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input jadwal kegiatan terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
 				});
-				$('.next_approver_error').text('');
-				$("#confirm_appr").modal('show');
-				//alert(file_lhu);
-			// }
-			//$("#yes_app").attr("disabled", true);
-
+				return false;
+			} else if (count_dokumenKegiatan == 0 && nextUrutan == 13) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input dokumen kegiatan terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
+				});
+				return false;
+			} else if (count_hasilEvaluasi == 0 && nextUrutan == 15) {
+				swal({
+					title: "Peringatan!",
+					text: "Silahkan input hasil evaluasi terlebih dahulu!",
+					type: "warning",
+					showCancelButton: false,
+					confirmButtonColor: '#DD6B55',
+					confirmButtonText: "Oke",
+				});
+				return false;
+			} else {
+				if (urutan == 23 && file_lhu == 0) {
+					alert('Upload LHU yang sudah di tanda tangan');
+					return false;
+				} else {
+					$('#confirm_appr').modal({
+						backdrop: 'static',
+						keyboard: false
+					});
+					$('.next_approver_error').text('');
+					$("#confirm_appr").modal('show');
+				};
+			};
 		});
 
 		$('.btn_updateba').click(function() {

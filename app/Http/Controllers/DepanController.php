@@ -319,6 +319,7 @@ class DepanController extends Controller
 				'tbl_inbox.status as stat',
 				'tbl_inbox.updated_at as end',
 				'tbl_jns_uji.jns_pengujian',
+				'tbl_approval.*',
 				'tbl_grk.start_date_deskreview',
 				'tbl_grk.end_date_deskreview',
 				'tbl_grk.start_date_revision',
@@ -328,10 +329,10 @@ class DepanController extends Controller
 				//->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-				// ->join("tbl_approval", function ($join) {
-				// 	$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-				// 		->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-				// })
+				->join("tbl_approval", function ($join) {
+					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+				})
 				->leftjoin("tbl_grk", function ($join) {
 					$join->on("tbl_grk.tbl_uji_kalibrasi_id", "=", "tbl_uji_kalibrasi.id_pengajuan");
 				})

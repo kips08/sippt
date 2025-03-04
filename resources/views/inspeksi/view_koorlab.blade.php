@@ -195,7 +195,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
-								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						} elseif ($next_approver->count() == 1) {
 							foreach ($next_approver as $key => $n) {
@@ -450,7 +450,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Aduit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
 																			echo '</tr>';
 																		}
 																	}
@@ -568,7 +568,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Aduit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
 																			echo '</tr>';
 																		}
 																	}

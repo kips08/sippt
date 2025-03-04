@@ -776,13 +776,13 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					
-					<tr style="vertical-align:middle;">
+					<!-- <tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Merek Contoh</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
 							<input type="text" name="merek_sample2" id="merek_sample2" class="form-control" value="<?php echo $pengajuan->merek_sample; ?>" >
 						</td>
-					</tr>
+					</tr> -->
 					
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Penerima Contoh</label> </td>
@@ -844,7 +844,14 @@ $cek_tte = DB::table('tbl_uji_sample')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
-						<td width="25%" align="right" class="form-control-label"><label>Kaji Ulang</label> </td>
+						<td width="25%" align="right" class="form-control-label">
+							<label style="margin-bottom: 0px;">Kaji Ulang</label><br>
+							<small>
+								<label for="">
+									<a href="{{ URL('form/kaji/'.$id_pengajuan) }}" target="_blank" rel="noopener noreferrer">Unduh Kaji Ulang</a>
+								</label>
+							</small>
+						</td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
 							<input type="file" name="file_kaji_ulang" id="file_kaji_ulang" class="form-control" >
@@ -1612,12 +1619,16 @@ $cek_tte = DB::table('tbl_uji_sample')
 							//$no_billing
 							if ($file_lhu2) {
 								// if($file_lhu2 == 'TTE'){
-									$data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->get();
+										$data_sample = DB::table('tbl_uji_sample')
+										->select('tbl_uji_sample.*','users.name as nama_user')
+										->join('users','tbl_uji_sample.lhu_tte_user_kanan','=','users.id')
+										->where('id_pengajuan',$id_pengajuan)
+										->get();
 									if($data_sample){
 										foreach ($data_sample as $rows) {
 											if($rows->lhu_tte_user_kanan != null ){		
 												if($rows->status_tte_kanan == 0){
-													echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE</i><br>";	
+													echo "<i>File LHU dengan nomer sample ".$rows->kode_sample." sudah terkirim dan akan dilakukan TTE oleh ". $rows->nama_user ."</i><br>";	
 												}else{
 													$file = URL('/LHU/sign/'.$rows->lhu_tte);
 													$link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';

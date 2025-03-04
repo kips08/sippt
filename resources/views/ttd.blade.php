@@ -455,7 +455,9 @@ $('.edit_user').click(function(){
 });
 
 $("#user_id").on("change",function(){
-	$('#nama').val($(this).find('option:selected').text());
+	var tampung = $(this).find('option:selected').text();
+	var split = tampung.split(' - ');
+	$('#nama').val(split[0]);
 });
 </script>
 @endsection

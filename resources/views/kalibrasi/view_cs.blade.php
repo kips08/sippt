@@ -907,7 +907,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 													echo '<td style="vertical-align: middle;">'.$n->kl_titik.'</td>';	
 													echo '<td style="vertical-align: middle;">'.$n->kl_name_metode.'</td>';					
 									
-													if($next_urutan == 1){
+													if($next_urutan < 14 && $next_urutan > 0){
 														echo '<td align="center" style="vertical-align: middle;">
 														<a href="#" title="Delete" id="'.$info.'" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a></td>';
 													}else{

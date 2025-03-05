@@ -379,7 +379,7 @@ class UploadController extends Controller
                     'id_satker' => $idsatker,
                     'tanggal' => date("Y-m-d H:i:s"),
                     'activity' => "Generate Simponi",
-                    'keterangan' => $array
+                    'keterangan' => $hasil
                 ];
                 LogModel::create($data);
 				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
@@ -392,7 +392,7 @@ class UploadController extends Controller
 				'id_satker' => $idsatker,
 				'tanggal' => date("Y-m-d H:i:s"),
 				'activity' => "Generate Simponi",
-				'keterangan' => $array
+				'keterangan' => $hasil
 			];
 			LogModel::create($data);
 			return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
@@ -442,7 +442,7 @@ class UploadController extends Controller
 			'id_satker' => $idsatker,
 			'tanggal' => date("Y-m-d H:i:s"),
 			'activity' => "Generate Simponi",
-			'keterangan' => $validator->errors()->all()
+			'keterangan' => json_encode($validator->errors()->all())
 		];
 		LogModel::create($data);
 		return response()->json(['status' => 'error', 'pesan'=>$validator->errors()->all()]);

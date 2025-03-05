@@ -371,14 +371,44 @@ class UploadController extends Controller
 				$data_file = array('trx_id' => $array->response->data[0],'id_pengajuan'=>$id_pengajuan,'kode_billing'=>$array->response->data[1],'total_bayar' => $total,'tgl_jam_billing'=>$array->response->data[2],'tgl_jam_expired_billing' => $array->response->data[3],'created_by' => Auth::user()->id,'file' => $hasil);
 				DB::table('tbl_billing')->insert($data_file); 
 			}else{
+				//buat log
+                $user_login = Auth::user();
+                $data = [
+                    'user_name' => $user_login->username,
+                    'id_satker' => $idsatker,
+                    'tanggal' => date("Y-m-d H:i:s"),
+                    'activity' => "Generate Simponi",
+                    'keterangan' => $array
+                ];
+                LogModel::create($data);
 				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 			}		
 		}else{
+			//buat log
+			$user_login = Auth::user();
+			$data = [
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi",
+				'keterangan' => $array
+			];
+			LogModel::create($data);
 			return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
 		}
 		
 		//dd(is_null($request->file('gambar')));
-		if (is_null($request->file('gambar'))) {		
+		if (is_null($request->file('gambar'))) {	
+			//buat log
+			$user_login = Auth::user();
+			$data = [
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi",
+				'keterangan' => 'Berhasil'
+			];
+			LogModel::create($data);	
 			return response()->json(['status'=>'success','message'=>'Berhasil']);		
 		}else
 		{
@@ -390,8 +420,30 @@ class UploadController extends Controller
 			$filename = time().$id_pengajuan.'.'.$ext;
 			$uploadedFile->move($destinationPath,$filename);				
 			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('file_billing'=>$filename));   
+			
+			//buat log
+			$user_login = Auth::user();
+			$data = [
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi",
+				'keterangan' => 'Berhasil'
+			];
+			LogModel::create($data);
 			return response()->json(['status'=>'success','message'=>'Berhasil']);
 		}		   
+		
+		//buat log
+		$user_login = Auth::user();
+		$data = [
+			'user_name' => $user_login->username,
+			'id_satker' => $idsatker,
+			'tanggal' => date("Y-m-d H:i:s"),
+			'activity' => "Generate Simponi",
+			'keterangan' => $validator->errors()->all()
+		];
+		LogModel::create($data);
 		return response()->json(['status' => 'error', 'pesan'=>$validator->errors()->all()]);
      
     }	  

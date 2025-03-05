@@ -245,7 +245,7 @@ class Sample2Controller extends Controller
 		
 							'nama_bahan'	    	=> $nama_bahan,
 							'ket_sample'	    	=> $ket_sample,
-							'sample_satker'	    	=> $sample_satker,		
+							// 'sample_satker'	    	=> $sample_satker,		
 							'kl_pabrik'				=> $kl_pabrik,
 							'kl_tipe'				=> $kl_tipe,
 							'kl_seri'				=> $kl_seri,
@@ -278,7 +278,7 @@ class Sample2Controller extends Controller
 		
 							'nama_bahan'	    	=> $nama_bahan,
 							'ket_sample'	    	=> $ket_sample,
-							'sample_satker'	    	=> $sample_satker,		
+							// 'sample_satker'	    	=> $sample_satker,		
 							'kl_pabrik'				=> $kl_pabrik,
 							'kl_tipe'				=> $kl_tipe,
 							'kl_seri'				=> $kl_seri,

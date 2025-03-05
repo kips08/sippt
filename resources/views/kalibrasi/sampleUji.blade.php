@@ -42,95 +42,95 @@
 </div>
 
 <div class="modal fade" role="dialog" id="confirm_edit">
-          <div class="modal-dialog" style="width:400px">
-            <div class="modal-content">
-              <div class="modal-header">
-			   <h4 class="modal-title"><strong>Edit Data</strong></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>
-              </div>
+  <div class="modal-dialog" style="width:400px">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><strong>Edit Data</strong></h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+      </div>
 
-              <div class="modal-body">
-				<form role="form" id="form_users2" autocomplete="off">
-				{{ csrf_field() }}
-                <!-- text input -->
+      <div class="modal-body">
+        <form role="form" id="form_users2" autocomplete="off">
+          {{ csrf_field() }}
+                  <!-- text input -->
 
-				<div class="row">
-				<div class="form-group">
-				
-				        <div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Jenis Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <select id="nama_bahan2" name="nama_bahan2" class="form-control" >
-                                    <option value="" disabled>Jenis Kalibrasi</option>
-                                    <option value="awal">Kalibrasi Awal</option>
-                                    <option value="ulang">Kalibrasi Ulang</option>
-                                    <option value="tambah">Penambahan Ruang Lingkup</option>
-                                </select>				
-                            </div>
-                        </div>
-                       <div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Nama Alat</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <input type="text" id="ket_sample2" name="ket_sample2" class="form-control">
-								<input type="hidden" id="id_sample2" name="id_sample2" class="form-control">
-                            </div>
-                        </div>
-						
-						<div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Metode Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <input type="text" id="kl_name_metode2" name="kl_name_metode2" class="form-control">
-                            </div>
-                        </div>
-						
-						<div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <input type="text" id="txtacuan2" name="txtacuan2" class="form-control">
-                            </div>
-                        </div>
-						
-						<div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Titik Kalibrasi / Rentang Ukur</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <input type="text" id="kl_titik2" name="kl_titik2" class="form-control">
-                            </div>
-                        </div>		
-						
-						<div class="row align-items-center" style="margin-top: 20px;">
-                            <div class="col-4">
-                                <label>Kapasitas</label><span class="label label-danger pull-right total_tarif_error"></span>
-                            </div>
-                            <div class="col-8">
-                                <input type="text" id="kl_kapasitas2" name="kl_kapasitas2" class="form-control">
-                            </div>
-                        </div>		
-						
-                  
+          <div class="row">
+            <div class="form-group">
+              <div class="row align-items-center" style="margin-top: 20px;">
+                <div class="col-4">
+                    <label>Jenis Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
                 </div>
+                <div class="col-8">
+                    <select id="nama_bahan2" name="nama_bahan2" class="form-control" >
+                        <option value="" disabled>Jenis Kalibrasi</option>
+                        <option value="awal">Kalibrasi Awal</option>
+                        <option value="ulang">Kalibrasi Ulang</option>
+                        <option value="tambah">Penambahan Ruang Lingkup</option>
+                    </select>				
                 </div>
+              </div>
 
-				</form>
+              <div class="row align-items-center" style="margin-top: 20px;">
+                <div class="col-4">
+                    <label>Nama Alat</label><span class="label label-danger pull-right total_tarif_error"></span>
+                </div>
+                <div class="col-8">
+                    <input type="text" id="ket_sample2" name="ket_sample2" class="form-control">
+                    <input type="hidden" id="id_sample2" name="id_sample2" class="form-control">
+                </div>
               </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-success yes_edit">Simpan</button>
+    
+              <div class="row align-items-center" style="margin-top: 20px;">
+                  <div class="col-4">
+                      <label>Metode Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
+                  </div>
+                  <div class="col-8">
+                      <input type="text" id="kl_name_metode2" name="kl_name_metode2" class="form-control">
+                  </div>
               </div>
+    
+              <div class="row align-items-center" style="margin-top: 20px;">
+                  <div class="col-4">
+                      <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
+                  </div>
+                  <div class="col-8">
+                      <input type="text" id="txtacuan2" name="txtacuan2" class="form-control">
+                  </div>
+              </div>
+    
+              <div class="row align-items-center" style="margin-top: 20px;">
+                  <div class="col-4">
+                      <label>Titik Kalibrasi / Rentang Ukur</label><span class="label label-danger pull-right total_tarif_error"></span>
+                  </div>
+                  <div class="col-8">
+                      <input type="text" id="kl_titik2" name="kl_titik2" class="form-control">
+                  </div>
+              </div>		
+    
+              <div class="row align-items-center" style="margin-top: 20px;">
+                  <div class="col-4">
+                      <label>Kapasitas</label><span class="label label-danger pull-right total_tarif_error"></span>
+                  </div>
+                  <div class="col-8">
+                      <input type="text" id="kl_kapasitas2" name="kl_kapasitas2" class="form-control">
+                  </div>
+              </div>		
+
             </div>
-            <!-- /.modal-content -->
           </div>
-          <!-- /.modal-dialog -->
+
+        </form>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-success yes_edit">Simpan</button>
+      </div>
+
+    </div>
+  </div>
 </div>
 <?php
 $ceksample = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))->where('id_pengajuan', $id_pengajuan)->first();

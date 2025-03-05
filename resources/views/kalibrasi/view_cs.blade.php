@@ -1962,10 +1962,10 @@ $cek_tte = DB::table('tbl_uji_sample')
 
 			<div class="modal-body">
 			
-            <form role="form" id="form_usere">
+            <form role="form" id="form_useres">
 				{{ csrf_field() }}
                 <!-- text input -->
-			           <input type="hidden" class="form-control" id="id_sample2" name="id_sample2" value="">	     
+			           <input type="hidden" class="form-control" id="id_sample2" name="id_sample" value="">	     
 					   <span class="label label-danger pull-right al_prs_error"></span>
                        <div class="row align-items-center">
                             <div class="col-4">
@@ -2047,7 +2047,16 @@ $cek_tte = DB::table('tbl_uji_sample')
                             <div class="col-8">
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
-                        </div>				
+                        </div>		
+						
+						<div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Acuan</label><span class="label label-danger pull-right acuan"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="acuan" name="acuan" class="form-control">
+                            </div>
+                        </div>			
 						
 						<span class="label label-danger pull-right al_prs_error"></span>
 			  </div>  
@@ -2788,7 +2797,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 		});
 		
 	$('.yes_param').click(function(){
-		  var dt = $('#form_usere').serialize();
+		  var dt = $('#form_useres').serialize();
 			var id_sample	    = $('#id_sample').val();
 			var nama_bahan 		= $('#nama_bahan').val();
 			var ket_sample 		= $('#ket_sample').val();
@@ -2804,7 +2813,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 
 		//	alert(dt);
 
-			var url = "{{ URL('kalibrasi/editstore4') }}";
+			var url = "{{ URL('sample/edit3') }}";
 			$(".yes_param").text("Loading...");
 			$(".yes_param").attr("disabled", true);
 			$.ajax({

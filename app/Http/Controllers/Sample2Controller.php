@@ -110,11 +110,12 @@ class Sample2Controller extends Controller
 		$opsi 			= !empty($pengajuan->opsi_paket)? $pengajuan->opsi_paket : '';
 		$id_satker 		= !empty($pengajuan->id_satker)? $pengajuan->id_satker : '';
 		$simbol = DB::table('tbl_simbol')->get();
+		$acuan = DB::table('tbl_acuan')->where('tbl_acuan.id_satker', $id_satker)->get();
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan','=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
         //dd($pengajuan);sample/view_koorlab		
-		return view('kalibrasi/sampleUji', ['param'=>$selected_param, 'id_pengajuan'=>$id_pengajuan,'pengajuan'=>$pengajuan,'satker'=>$id_satker,'simbol' => $simbol]);
+		return view('kalibrasi/sampleUji', ['param'=>$selected_param, 'id_pengajuan'=>$id_pengajuan,'pengajuan'=>$pengajuan,'satker'=>$id_satker,'simbol' => $simbol, 'acuan' => $acuan]);
 	}
 	public function storeSelectedParam(Request $request){
 		$data 			= array();
@@ -174,7 +175,7 @@ class Sample2Controller extends Controller
 			'kl_titik'			=> $kl_titik,
 			'kl_name_metode'			=> $kl_name_metode,
 			'kl_resolusi'			=> $kl_resolusi,
-			'acuan'				    => $acuan
+			'kl_val_metode'				    => $acuan
 			);
 
 		$save = DB::table('tbl_uji_sample')->insert($data);
@@ -205,7 +206,7 @@ class Sample2Controller extends Controller
 							'kl_titik'			    => $kl_titik,
 							'kl_kapasitas'			    => $kl_kapasitas,
 							'kl_name_metode'			=> $kl_name_metode,
-							'acuan'				    => $acuan
+							'kl_val_metode'				    => $acuan
 		);
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data); 
 		echo $save;

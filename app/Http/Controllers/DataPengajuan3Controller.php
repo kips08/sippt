@@ -590,7 +590,7 @@ class DataPengajuan3Controller extends Controller
 			} else {
 				$view = 'kalibrasi/view_cs';
 			}
-			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'list_bayar' => $list_bayar, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan]);
+			return view($view, ['pengajuan' => $pengajuan, 'statuse' => $status, 'sample2' => $sample, 'sample' => $sample, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'lab' => $lab, 'list_bayar' => $list_bayar, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan,'acuan' => $acuan]);
 		} 
 			// else if (Session::get('_AKSES') == 'kasielab') {
 
@@ -601,7 +601,7 @@ class DataPengajuan3Controller extends Controller
 
 			$view = 'kalibrasi/view_koorlab';
 			//dd($pic_ppc);     
-			return view($view, ['pengajuan' => $pengajuan, 'pic_ppc' => $pic_ppc, 'statuse' => $status, 'sample' => $sample, 'hasiluji' => $hasil_param2, 'history' => $history, 'files' => $files, 'analis' => $analis, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan,'file_hasil' => $file_hasil,'simbol' => $simbol]);
+			return view($view, ['pengajuan' => $pengajuan, 'pic_ppc' => $pic_ppc, 'statuse' => $status, 'sample' => $sample, 'hasiluji' => $hasil_param2, 'history' => $history, 'files' => $files, 'analis' => $analis, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan,'file_hasil' => $file_hasil,'simbol' => $simbol,'acuan' => $acuan]);
 		} else if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 
 			return view('sample/view_kalab', ['pengajuan' => $pengajuan, 'statuse' => $status, 'pic_ppc' => $pic_ppc, 'list_ppc' => $list_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'idjadwal' => $idjadwal, 'lab' => $lab, 'alat' => $alat, 'sample' => $sample, 'sample2' => $sample, 'hasiluji' => $hasil_param2, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);

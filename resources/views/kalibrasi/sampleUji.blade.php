@@ -96,7 +96,13 @@
                       <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
                   </div>
                   <div class="col-8">
-                      <input type="text" id="txtacuan2" name="txtacuan2" class="form-control">
+                      <!-- <input type="text" id="txtacuan2" name="txtacuan2" class="form-control"> -->
+                      <select id="txtacuan2" name="txtacuan2" class="form-control" >
+                          <option value="-" >-- Pilih Acuan --</option>
+                          @foreach($acuan as $acu)
+                            <option value="{{$acu->acuan}}">{{$acu->acuan}}</option>
+                          @endforeach
+                      </select>
                   </div>
               </div>
     
@@ -287,7 +293,13 @@ $jml_sample = $ceksample->count;
                                 <label>Acuan</label><span class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="txtacuan" name="txtacuan" class="form-control">
+                                <!-- <input type="text" id="txtacuan" name="txtacuan" class="form-control"> -->
+                                <select id="txtacuan" name="txtacuan" class="form-control" >
+                                    <option value="-">-- Pilih Acuan --</option>
+                                    @foreach($acuan as $acu)
+                                      <option value="{{$acu->acuan}}">{{$acu->acuan}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
 						
@@ -417,7 +429,7 @@ $jml_sample = $ceksample->count;
 										foreach($param as $n){
 
 											$info = '';
-											$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_titik.'Þ'.$n->kl_kapasitas.'Þ'.$n->acuan;
+											$info = $n->id_sample.'Þ'.$n->id_pengajuan.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_titik.'Þ'.$n->kl_kapasitas.'Þ'.$n->kl_val_metode;
 											
 																echo '<tr>';
 																echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
@@ -724,7 +736,7 @@ $('.edit_user').click(function(){
 	$('#kl_name_metode2').val(dt[4]);
 	$('#kl_titik2').val(dt[5]);
 	$('#kl_kapasitas2').val(dt[6]);
-	$('#txtacuan2').val(dt[7]);
+	$('#txtacuan2').val(dt[7]).change();
 	$('#confirm_edit').modal({
 		backdrop: 'static',
 		keyboard: false

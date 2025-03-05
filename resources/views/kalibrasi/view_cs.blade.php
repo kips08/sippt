@@ -896,7 +896,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 												foreach($sample as $n){
 
 													$info = '';
-													$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_pabrik.'Þ'.$n->kl_tipe.'Þ'.$n->kl_seri.'Þ'.$n->kl_resolusi.'Þ'.$n->kl_kapasitas.'Þ'.$n->kl_titik.'Þ'.$n->kl_name_metode;
+													$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_pabrik.'Þ'.$n->kl_tipe.'Þ'.$n->kl_seri.'Þ'.$n->kl_resolusi.'Þ'.$n->kl_kapasitas.'Þ'.$n->kl_titik.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_val_metode;
 													
 													echo '<tr>';
 													echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
@@ -1954,7 +1954,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 	<div class="modal-dialog" style="width:800px">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h4 class="modal-title"><strong>Edit Deskrisi Alat</strong></h4>
+				<h4 class="modal-title"><strong>Edit Deskripsi Alat</strong></h4>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">×</span></button>
 
@@ -2054,7 +2054,13 @@ $cek_tte = DB::table('tbl_uji_sample')
                                 <label>Acuan</label><span class="label label-danger pull-right acuan"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="acuan" name="acuan" class="form-control">
+                                <!-- <input type="text" id="acuan" name="acuan" class="form-control"> -->
+								<select id="acuan" name="acuan" class="form-control" >
+                                    <option value="-">-- Pilih Acuan --</option>
+                                    @foreach($acuan as $acu)
+                                      <option value="{{$acu->acuan}}">{{$acu->acuan}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>			
 						
@@ -2174,7 +2180,7 @@ $cek_tte = DB::table('tbl_uji_sample')
 			$('#kl_pabrik').val(dt[3]);
 			$('#kl_tipe').val(dt[4]);
 			$('#kl_seri').val(dt[5]);	 
-			$('#acuan').val(dt[6]);
+			$('#acuan').val(dt[10]).change();
 			$('#kl_resolusi').val(dt[7]);
 			$('#kl_kapasitas').val(dt[7]);
 			$('#kl_titik').val(dt[8]);	

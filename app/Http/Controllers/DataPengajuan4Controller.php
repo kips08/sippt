@@ -328,27 +328,32 @@ class DataPengajuan4Controller extends Controller
 			$ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
 			$simbol = DB::table('tbl_simbol')->get();
 
-			$select = array('users.*');
+			$select = array('users.*','tbl_level.nama_level');
 		    $analis = DB::table('users')->select($select)
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.kode_satker', $pengajuan->id_satker)
-			->whereRaw("SUBSTRING(nama_level,1,6) = 'Analis'")
 			->where('users.status', '1')
 			->whereNull('users.deleted_at')
 			->where(function($q){
-				$q->where('tbl_level.nama_level', 'like', '%Tim Penilai%')->orwhere('tbl_level.nama_level', 'like', '%Auditor%');
+				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
+				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
+				->orwhereRaw("SUBSTRING(nama_level,1,6) = 'Lead Auditor'");
 			})
 			->get();
 
-            $select = array('users.*');
+            $select = array('users.*','tbl_level.nama_level');
 		    $ppc = DB::table('users')->select($select)
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.kode_satker', $pengajuan->id_satker)
-			->whereRaw("SUBSTRING(nama_level,1,6) = 'Analis'")
 			->where('users.status', '1')
 			->whereNull('users.deleted_at')
+			->where(function($q){
+				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
+				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
+				->orwhereRaw("SUBSTRING(nama_level,1,6) = 'Lead Auditor'");
+			})
 			->get();
 
 			$alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();

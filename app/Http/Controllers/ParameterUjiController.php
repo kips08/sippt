@@ -168,9 +168,9 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 3) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 3) ");
 								})
 								->get();
 
@@ -237,9 +237,9 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 3) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 3) ");
 								})
 								->get();
 
@@ -299,9 +299,9 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 3) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 3) ");
 								})
 								->get();
 
@@ -367,9 +367,9 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 3) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 3) ");
 								})
 								->get();
 
@@ -431,7 +431,7 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 1) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 1) ");
 								})
 								->get();
 
@@ -491,8 +491,8 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ");
 								})
 								->get();
 
@@ -552,8 +552,8 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 								->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 								->where(function ($query) {
-									$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'V.JASAPELAYANANINSPEKSITEKNIS' and kdlevel = 1) ")
-									->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 1) ");
+									$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'V.JASAPELAYANANINSPEKSITEKNIS' and kdlevel = 1) ")
+									->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 1) ");
 								})
 								->get();
 
@@ -613,8 +613,8 @@ class ParameterUjiController extends Controller
 			$kategori_peraturan = DB::table('t_simponi')
 									->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 									->where(function ($query) {
-										$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'VI.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 1) ")
-										->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 1) ");
+										$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VI.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 1) ")
+										->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 1) ");
 									})
 									->get();
 
@@ -673,7 +673,7 @@ class ParameterUjiController extends Controller
 		$kategori_peraturan = DB::table('t_simponi')
 		->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 		->where(function ($query) {
-			$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 1) ");
+			$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 1) ");
 		})
 		->get();
 
@@ -841,15 +841,15 @@ class ParameterUjiController extends Controller
 			$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
-				$query->whereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'IX.JASAPENGGUNAANSARANADANPRASARANASESUAITUGASDANFUNGSI' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'X.DENDAADMINISTRATIFSISTEMINFORMASIINDUSTRINASIONAL' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'XI.JASAPELAYANANYANGBERASALDARIKERJASAMADENGANPIHAKLAIN' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'XII.DENDAADMINISTRATIFUNTUKPELANGGARAN' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'VI.HASILKEGIATANPRAKTEKPENDIDIKANVOKASI' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 1) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 3) ")
-				->orWhereRaw(" (REPLACE(nmitem, ' ', '') = 'I.JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 3) ");
+				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'IX.JASAPENGGUNAANSARANADANPRASARANASESUAITUGASDANFUNGSI' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'X.DENDAADMINISTRATIFSISTEMINFORMASIINDUSTRINASIONAL' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'XI.JASAPELAYANANYANGBERASALDARIKERJASAMADENGANPIHAKLAIN' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'XII.DENDAADMINISTRATIFUNTUKPELANGGARAN' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VI.HASILKEGIATANPRAKTEKPENDIDIKANVOKASI' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 1) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 3) ")
+				->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANPENYELENGGARAANPENDIDIKAN' and kdlevel = 3) ");
 			})
 			// ->where(function ($query) {
 			// 	$query->whereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'VI. HASIL KEGIATAN PRAKTEK PENDIDIKAN VOKASI' ")

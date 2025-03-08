@@ -338,7 +338,7 @@ class DataPengajuan4Controller extends Controller
 			->where(function($q){
 				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
 				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
-				->orwhereRaw("SUBSTRING(nama_level,1,6) = 'Lead Auditor'");
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
 			->get();
 
@@ -352,7 +352,7 @@ class DataPengajuan4Controller extends Controller
 			->where(function($q){
 				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
 				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
-				->orwhereRaw("SUBSTRING(nama_level,1,6) = 'Lead Auditor'");
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
 			->get();
 

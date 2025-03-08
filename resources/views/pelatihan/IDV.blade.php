@@ -734,7 +734,7 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                            <tr class="wrapper-jenis_pekerjaan-2" style="vertical-align:middle; display: none;">
+                                            <!-- <tr class="wrapper-jenis_pekerjaan-2" style="vertical-align:middle; display: none;">
                                                 <td width="30%" align="right" class="form-control-label"><label required>Uraian Pekerjaan</label> </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -745,7 +745,7 @@
                                                         </div>
                                                     </div>
                                                 </td>
-                                            </tr>
+                                            </tr> -->
                                         </table>
                                     </div>
 

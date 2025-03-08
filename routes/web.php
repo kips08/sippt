@@ -675,8 +675,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 	//untuk view Halal
 	Route::get('/halal/biaya', 'DataPengajuan15Controller@view_biaya');
-	Route::get('/halal/biaya/detail', 'DataPengajuan15Controller@view_biaya_detail');
+	Route::get('/halal/biaya/detail/{id}', 'DataPengajuan15Controller@view_biaya_detail');
 	Route::get('/halal/audit', 'DataPengajuan15Controller@view_audit');
+	Route::get('/halal/audit/detail/{id}', 'DataPengajuan15Controller@view_audit_detail');
+	Route::post('/halal/audit', 'DataPengajuan15Controller@store_jadwal_audit');
+	Route::get('/halal/audit/delete/{id}', 'DataPengajuan15Controller@delete_jadwal_audit');
 	Route::get('/halal/laporan', 'DataPengajuan15Controller@view_laporan');
 	Route::get('/halal/invoice', 'DataPengajuan15Controller@view_invoice');
 	Route::get('/halal/arsip', 'DataPengajuan15Controller@view_arsip');

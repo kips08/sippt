@@ -38,7 +38,7 @@
                                     <div class="col-lg-6">
                                         <div class="imgCaptcha">
                                             <a href="javascript:void(0)" class="refreshCaptcha" title="Klik untuk refresh">
-                                                <img src="{{ url('create-captcha') }}" >
+                                                <img src="{{ url('create-captcha') }}" style="width: 110%">
                                             </a>
                                         </div>
                                     </div>

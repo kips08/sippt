@@ -546,7 +546,7 @@ class DataPengajuan4Controller extends Controller
 				// 	return view('sample/view_kasie',['pengajuan' => $pengajuan,'statuse'=>$status,'pic_ppc'=>$pic_ppc,'list_ppc'=>$list_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'idjadwal'=>$idjadwal,'lab'=>$lab,'alat'=>$alat,'sample'=>$sample,'sample2'=>$sample,'hasiluji'=>$hasil_param2,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
 
 				// }
-            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium'){
+            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi'){
 				$view = 'sertifikasi/view_koorlab';
 				// dd($jdwl);
 				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'hasiluji'=>$hasil_param2,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'pic_ppc'=>$pic_ppc,'history'=>$history,'files'=>$files,'analis'=>$analis, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver, 'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);

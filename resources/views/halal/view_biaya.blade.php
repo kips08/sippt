@@ -36,6 +36,7 @@
 			<table id="example88" class="table table-bordered table-striped" style="width: 100%;">
 				<thead>
 					<tr>           
+					<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 					<th style="text-align:center; width:5%">No.</th>
 					<th style="text-align:center; width:20%">ID Registrasi</th>
 					<th style="text-align:center; width:20%">Nama Pelaku Usaha </th>
@@ -50,7 +51,26 @@
 				</tr>
 				</thead>
 				<tbody class="pos-rel">
-					
+					@foreach($list_data as $key => $row)
+						<tr>
+                       		<td class="td-toggle-details pos-rel">
+								<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+							</td>
+							<td style="text-align:center; width:5%">{{$key+1}}</td>
+							<td style="text-align:center; width:20%">{{$row['id_reg']}}</td>
+							<td style="text-align:center; width:20%">{{$row['nama_pu']}}</td>
+							<td style="text-align:center; width:20%">{{$row['nama_pu_alt']}}</td>							
+							<td style="text-align:center; width:20%">{{$row['no_daftar']}}</td>
+							<td style="text-align:center; width:20%">{{$row['tgl_daftar']}}</td>
+							<td style="text-align:center; width:20%">{{$row['nama_jenis_daftar']}}</td>
+							<td style="text-align:center; width:20%">{{$row['nama_jenis_produk']}}</td>
+							<td style="text-align:center; width:20%">{{$row['nama_status_reg']}}</td>							
+							<td style="text-align:center; width:20%">{{$row['nama_jenis_usaha']}}</td>														
+							<td style="text-align:center; width:15%">
+								<a href="{{url('halal/biaya/detail/'.$row['id_reg'])}}" class="btn btn-primary btn-sm" title="Detail"><i class="fa fa-eye"></i></a>
+							</td>
+						</tr>
+					@endforeach
 				</tbody>
 
 			</table>

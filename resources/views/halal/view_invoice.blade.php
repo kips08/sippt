@@ -36,6 +36,7 @@
 			<table id="tbl_invoice" class="table table-bordered table-striped" style="width: 100%;">
 				<thead>
 					<tr>           
+						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 						<th style="text-align:center; width:5%">No.</th>
 						<th style="text-align:center; width:20%">No. Invoice </th>
 						<th style="text-align:center; width:20%">No. Daftar</th>
@@ -47,7 +48,24 @@
 					</tr>
 				</thead>
 				<tbody class="pos-rel">
-					
+					@foreach($invoice as $key => $data)
+						<tr>
+							<td class="td-toggle-details pos-rel">
+								<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+							</td>
+							<td style="text-align:center;">{{ $key+1 }}</td>
+							<td style="text-align:center;">{{ $data['no_inv'] }}</td>
+							<td style="text-align:center;">{{ $data['no_daftar'] }}</td>
+							<td style="text-align:center;">{{ $data['tgl_inv'] }}</td>
+							<td style="text-align:center;">{{ $data['status_payment'] }}</td>
+							<td style="text-align:center;">{{ $data['nama_pu'] }}</td>
+							<td style="text-align:center;">{{ $data['alamat1'] }}, {{ $data['alamat2'] }}, {{ $data['alamat3'] }}</td>
+							<td style="text-align:center;">
+								<a href="{{ url('invoice/edit/'.$data->id) }}" class="btn btn-primary btn-sm">Edit</a>
+								<a href="{{ url('invoice/delete/'.$data->id) }}" class="btn btn-danger btn-sm">Delete</a>
+							</td>
+						</tr>
+					@endforeach
 				</tbody>
 
 			</table>

@@ -351,6 +351,31 @@
                         </li>
                     @endif
 
+                    @if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+                        <li class="nav-item has-treeview menu-open open">
+                            <a href="#" class="nav-link dropdown-toggle">
+                                <i class="nav-icon fa fa-cube"></i>
+                                <span class="nav-text fadeable">
+                                    <span>Pemeriksaan Halal</span>
+                                </span>
+                                <b class="caret fa fa-angle-left rt-n90"></b>
+                            </a>
+                            <div
+                                class="hideable submenu collapse {{ Request::is('halal/login*') ? 'show' : '' }} {{ Request::is('halal/login*') ? 'show' : '' }} {{ Request::is('halal/audit*') ? 'show' : '' }} {{ Request::is('halal/laporan*') ? 'show' : '' }}  {{ Request::is('halal/invoice*') ? 'show' : '' }} {{ Request::is('halal/arsip*') ? 'show' : '' }}">
+                                <ul class="submenu-inner">
+                                    <li class="nav-item {{ Request::is('halal/login*') ? 'active' : '' }}">
+                                        <a href="{{ url('/halal/login') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Login SIHALAL</span>
+                                                <span></span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    @endif
+
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||

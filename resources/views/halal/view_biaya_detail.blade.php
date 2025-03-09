@@ -30,7 +30,9 @@
 
 <div class="box box-success">
 	<div class="box-header">
-		<button class="btn btn-primary" id="btn_ajukan">Ajukan Permohonan</button>
+		@if (substr(Session::get('_LEVEL_NAME'),0,9) == 'Bendahara')
+			<button class="btn btn-primary" id="btn_ajukan">Ajukan Permohonan</button>
+		@endif
 	</div>
 	<div class="card-body">
 		<ul class="nav nav-tabs">
@@ -55,22 +57,37 @@
 			<div id="home" class="tab-pane active">
 				@if (substr(Session::get('_LEVEL_NAME'),0,9) == 'Bendahara')
 					<button type="button" class="btn btn-success" id="btn_add_biaya"><i class="fa fa-plus"></i></button>	
-					<button type="button" class="btn btn-danger ml-3" id="btn_delete_biaya"><i class="fa fa-trash"></i></button>	
+					<!-- <button type="button" class="btn btn-danger ml-3" id="btn_delete_biaya"><i class="fa fa-trash"></i></button>	 -->
 				@endif
 				<div class="table-responsive">
 					<table id="tbl_biaya" class="table table-bordered table-striped" style="width: 100%;">
 						<thead>
 							<tr>           
-								<th style="text-align:center; width:5%"></th>
+								<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 								<th style="text-align:center; width:5%">No.</th>
 								<th style="text-align:center; width:20%">Keterangan </th>
 								<th style="text-align:center; width:20%">Jumlah </th>
 								<th style="text-align:center; width:20%">Harga (Rp)</th>
 								<th style="text-align:center; width:20%">Total Biaya (Rp) </th>
+								<th style="text-align:center; width:20%">Aksi</th>
 							</tr>
 						</thead>
 						<tbody class="pos-rel">
-							
+							@foreach($biaya as $key => $row)
+								<tr>
+									<td class="td-toggle-details pos-rel">
+										<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+									</td>
+									<td style="text-align:center; width:5%">{{ $key+1 }}</td>
+									<td style="text-align:center; width:20%">{{ $row['keterangan'] }}</td>
+									<td style="text-align:center; width:20%">{{ $row['qty'] }}</td>
+									<td style="text-align:right; width:20%">{{ number_format($row['harga']) }}</td>
+									<td style="text-align:right; width:20%">{{ number_format($row['total']) }}</td>
+									<td style="text-align:center; width:20%">
+										<a href="{{url('halal/biaya/delete/'.$row['id_biaya'])}}" class="btn btn-danger btn-sm" title="Delete" onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')"><i class="fa fa-trash"></i></a>
+									</td>
+								</tr>
+							@endforeach
 						</tbody>
 
 					</table>
@@ -247,8 +264,12 @@
 		<p>Ajukan ke tahap invoice permohoanan dengan no pengajuan ....</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-danger" data-dismiss="modal">Batal</button>
-        <button type="button" class="btn btn-success">Setuju</button>
+		<form method="post" action="{{url('halal/ajuan')}}">
+			@csrf
+			<input type="hidden" name="id_reg" value="{{ $list_data['id_reg'] }}">
+			<button type="button" class="btn btn-danger" data-dismiss="modal">Batal</button>
+			<button type="submit" class="btn btn-success">Setuju</button>
+		</form>
       </div>
     </div>
   </div>
@@ -264,22 +285,23 @@
 					<span aria-hidden="true">×</span>
 				</button>
 			</div>
-			<form id="form_biaya" method="post">
+			<form id="form_biaya" method="post" action="{{url('halal/biaya')}}">
 				@csrf
 				<div class="modal-body">
 					<div class="form-group">
 						<div class="input-group mb-3">
-							<input type="text" class="form-control" placeholder="Keterangan" id="Keterangan" name="Keterangan">
+							<input type="text" class="form-control" placeholder="Keterangan" id="Keterangan" name="keterangan">
 						</div>
 						<div class="input-group mb-3">
-							<input type="text" class="form-control" placeholder="Jumlah" id="Jumlah" name="Jumlah">
+							<input type="text" class="form-control" placeholder="Jumlah" id="Jumlah" name="jumlah">
 						</div>
 						<div class="input-group mb-3">
-							<input type="text" class="form-control" placeholder="Harga" id="Harga" name="Harga">
+							<input type="text" class="form-control" placeholder="Harga" id="Harga" name="biaya">
 						</div>
 					</div>
 				</div>
 				<div class="modal-footer">
+					<input type="hidden" name="id_reg" id="id_reg" value="{{ $list_data['id_reg'] }}">
 					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
 					<button type="submit" class="btn btn-primary">Save changes</button>
 				</div>

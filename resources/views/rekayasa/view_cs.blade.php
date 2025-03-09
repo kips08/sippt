@@ -2768,7 +2768,6 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		$('.action-save-hasil_evaluasi_2').click(function() {
 			var url = "{{ URL('DataPengajuan5/uploadhasilevaluasi2') }}";
 			var nextUrutan = <?= isset($pengajuan->next_urutan) ? $pengajuan->next_urutan : null ?>;
-			var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;
 
 			if(nextUrutan == 18){
 				var count_laporanPenyelenggaraan = $("#he-file_draft_laporan_penyelenggaraan")[0].files.length;

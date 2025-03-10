@@ -18,15 +18,13 @@ use App\Models\User;
 
 class Pengajuan3Controller extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-    }
-    public function index()
+	/**
+	 * Create a new controller instance.
+	 *
+	 * @return void
+	 */
+	public function __construct() {}
+	public function index()
 	{
 		$user_id = Auth::user()->id;
 
@@ -37,73 +35,68 @@ class Pengajuan3Controller extends Controller
 		$jns_uji = DB::table('tbl_jns_uji')->where('deleted_at', null)->get();
 		$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
 		$type = DB::table('tbl_jenis_pelanggan')->where('deleted_at', null)->get();
-		$type_bayar = DB::table('tbl_type_bayar')->where('kode',03)->where('deleted_at', null)->get();
-        //dd('demo');
-		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
-		{
+		$type_bayar = DB::table('tbl_type_bayar')->where('kode', 03)->where('deleted_at', null)->get();
+		//dd('demo');
+		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan') {
 
-            //$kontrak = Kontrak::all();
-            $user = Auth::user();
-            $pelanggan = DB::table("tbl_pelanggan")->where("emails",$user->email)->get();
-            $tanggalSekarang = date("Y-m-d h:i:s");
-            //return $tanggalSekarang;
+			//$kontrak = Kontrak::all();
+			$user = Auth::user();
+			$pelanggan = DB::table("tbl_pelanggan")->where("emails", $user->email)->get();
+			$tanggalSekarang = date("Y-m-d h:i:s");
+			//return $tanggalSekarang;
 
-            $select = ["tbl_kontrak.*","tbl_satuankerja.nama_satker","tbl_pelanggan.nama_pelanggan","users.id","users.email"];
-            $kontrak = DB::table('tbl_kontrak')
-            ->select($select)
-            ->where('tbl_kontrak.id_satker',$satker[0]->id_satker) 
-            ->where('tbl_kontrak.deleted_at',null)
-            ->join("tbl_satuankerja","tbl_satuankerja.id_satker","=","tbl_kontrak.id_satker")
-            ->join("users","users.id","=","tbl_kontrak.kd_lg")
-            ->join("tbl_pelanggan","tbl_pelanggan.emails","=","users.email")
-            ->get();
-	
-        $pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
+			$select = ["tbl_kontrak.*", "tbl_satuankerja.nama_satker", "tbl_pelanggan.nama_pelanggan", "users.id", "users.email"];
+			$kontrak = DB::table('tbl_kontrak')
+				->select($select)
+				->where('tbl_kontrak.id_satker', $satker[0]->id_satker)
+				->where('tbl_kontrak.deleted_at', null)
+				->join("tbl_satuankerja", "tbl_satuankerja.id_satker", "=", "tbl_kontrak.id_satker")
+				->join("users", "users.id", "=", "tbl_kontrak.kd_lg")
+				->join("tbl_pelanggan", "tbl_pelanggan.emails", "=", "users.email")
+				->get();
 
-        return view('kalibrasi/pengajuan',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar, 'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
-		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
-		{
+			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
+
+			return view('kalibrasi/pengajuan', ['jns_uji' => $jns_uji, 'type' => $type, 'type_bayar' => $type_bayar, 'satker' => $satker, 'pelanggan' => $pelanggan, 'kontrak' => $kontrak]);
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 			$pelanggan = DB::table('tbl_pelanggan')
-			->select('tbl_pelanggan.*','users.*','tbl_level.id as id_level')
-			->Join('users','users.email', '=', 'tbl_pelanggan.emails')
-			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
-			->where('users.status', 1)
-			->where('tbl_pelanggan.deleted_at', null)
-			->where('users.deleted_at', null)
-			->get();
-		
+				->select('tbl_pelanggan.*', 'users.*', 'tbl_level.id as id_level')
+				->Join('users', 'users.email', '=', 'tbl_pelanggan.emails')
+				->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+				->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+				->where('users.status', 1)
+				->where('tbl_pelanggan.deleted_at', null)
+				->where('users.deleted_at', null)
+				->get();
 
-        return view('kalibrasi/pengajuancs',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar, 'satker' => $satker, 'pelanggan' => $pelanggan]);
-		}else
-		{
-		return abort(401);
+
+			return view('kalibrasi/pengajuancs', ['jns_uji' => $jns_uji, 'type' => $type, 'type_bayar' => $type_bayar, 'satker' => $satker, 'pelanggan' => $pelanggan]);
+		} else {
+			return abort(401);
 		}
+	}
 
-   }
+	public function simpan(Request $request)
+	{
 
-	public function simpan(Request $request){
-		
-        //dd('01');		
-        $akses = Session::get('_AKSES');
-		if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
-		{
+		//dd('01');		
+		$akses = Session::get('_AKSES');
+		if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 			$id_pelanggan = !empty($request->id_pelanggan) ? $request->id_pelanggan : 0;
-		}else
-		{
+		} else {
 			$id_pelanggan = 	Auth::user()->id;
 		}
 
 		$id_kontak = !empty($request->kode_pelanggan) ? $request->kode_pelanggan : 0;
-        $id_kontrak = !empty($request->kontrak) ? $request->kontrak : 0;
+		$id_kontrak = !empty($request->kontrak) ? $request->kontrak : 0;
 		$kontak = !empty($request->kontak) ? ucwords($request->kontak) : '';
 		$al_kontak = !empty($request->al_kontak) ? $request->al_kontak : 0;
 		$tel_kontak = !empty($request->tel_kontak) ? $request->tel_kontak : '';
 		$email = !empty($request->email) ? $request->email : '';
 		$perusahaan = !empty($request->perusahaan) ? ucwords($request->perusahaan) : '';
-		$negara = !empty($request->negara)?($request->negara):0;
-		$provinsi = !empty($request->provinsi)?($request->provinsi):0;
-		$kabupaten = !empty($request->kabupaten)?($request->kabupaten):0;
+		$negara = !empty($request->negara) ? ($request->negara) : 0;
+		$provinsi = !empty($request->provinsi) ? ($request->provinsi) : 0;
+		$kabupaten = !empty($request->kabupaten) ? ($request->kabupaten) : 0;
 		$al_prs = !empty($request->al_prs) ? $request->al_prs : '';
 		$tel_prs = !empty($request->tel_prs) ? ucwords($request->tel_prs) : '';
 		$tgl_pengujian = !empty($request->tgl_pengujian) ? date('Y-m-d', strtotime($request->tgl_pengujian)) : '';
@@ -119,11 +112,11 @@ class Pengajuan3Controller extends Controller
 		$tos1 = !empty($request->tos1) ? 1 : 0;
 		$bahasa = !empty($request->bahasa) ? (int)$request->bahasa : '';
 		$sisa = !empty($request->sisa) ? (int)$request->sisa : '';
-		$tos2 = !empty($request->tos2) ? 1 : 0;		
+		$tos2 = !empty($request->tos2) ? 1 : 0;
 		$jns_uji = !empty($request->jns_uji) ? $request->jns_uji : '';
 		$val 	= explode('Þ', $jns_uji);
 		$jns_uji = $val[0];
-		$kode_uji = $val[1];		
+		$kode_uji = $val[1];
 		$kode_satker = !empty($request->satker) ? $request->satker : '';
 		$type_bayar = !empty($request->type_bayar) ? $request->type_bayar : 0;
 		//Input::get('result');
@@ -142,7 +135,7 @@ class Pengajuan3Controller extends Controller
 		$this->validate($request, [
 			'userfile.*' => 'nullable|mimes:xls,jpeg,png,jpg,pdf|max:5000'
 		]);
-		
+
 		$penerima_contoh = !empty($request->penerima_contoh) ? $request->penerima_contoh : '';
 
 		$select = array(DB::raw('min(urutan) as urutan'));
@@ -157,7 +150,7 @@ class Pengajuan3Controller extends Controller
 		$next_urutan = 1;
 		$next_role = !empty($approval->role_id) ? (int)$approval->role_id : 0;
 		$pelanggan = DB::table('tbl_pelanggan')->where('emails', $email)->first();
-		$id_kontak = !empty($pelanggan->id_pelanggan)? $pelanggan->id_pelanggan:0;
+		$id_kontak = !empty($pelanggan->id_pelanggan) ? $pelanggan->id_pelanggan : 0;
 
 		$data = array(
 			'id_kontak_pengusul'		=> $id_kontak,
@@ -197,49 +190,52 @@ class Pengajuan3Controller extends Controller
 			'jml_approver'				=> $jml_approver,
 			'created_at'				=> date('Y-m-d H:i:s'),
 			'created_by'				=> $id_pelanggan,
-            'created_pic'				=> Auth::user()->id,
-            "id_kontrak"                => $id_kontrak,
+			'created_pic'				=> Auth::user()->id,
+			"id_kontrak"                => $id_kontrak,
 			"ket_jns_pengujian"         => $ket_jns_pengujian,
-			"tarif_baru"				=> $tarif_baru
+			"tarif_baru"				=> $tarif_baru,
 		);
+
+		if ($penerima_contoh == 'Kalibrasi di perusahaan') {
+			$data['tempat_kalibrasi'] = $request->tempat_kalibrasi;
+		}
 
 		$save = 0;
 		$save = DB::table('tbl_uji_kalibrasi')->insertGetId($data);
 		$data_file = array();
 		// $destinationPath = 'public/files';
-        $destinationPath = 'files';
-		if(!empty($uploadedFile) && $save > 0){
-			foreach($uploadedFile as $uf){
+		$destinationPath = 'files';
+		if (!empty($uploadedFile) && $save > 0) {
+			foreach ($uploadedFile as $uf) {
 				$nama_file = $uf->getClientOriginalName();
 				$ext = $uf->getClientOriginalExtension();
-				$filename = time().$nama_file;
-				$uf->move($destinationPath,$filename);
-				$data_file = array('file' => $filename,'file_name' => $nama_file,'ext' => $ext,'id_pengajuan'=>$save,'created_at' => date('Y-m-d H:i:s'));
+				$filename = time() . $nama_file;
+				$uf->move($destinationPath, $filename);
+				$data_file = array('file' => $filename, 'file_name' => $nama_file, 'ext' => $ext, 'id_pengajuan' => $save, 'created_at' => date('Y-m-d H:i:s'));
 				DB::table('tbl_file_ujikalibrasi')->insert($data_file);
 			}
 		}
 
 		$data_history = array();
-		if($save > 0){
-			$data_history = array('id_pengajuan'=>$save,'status' => 1,'created_at' => date('Y-m-d H:i:s'),'urutan'=>0);
+		if ($save > 0) {
+			$data_history = array('id_pengajuan' => $save, 'status' => 1, 'created_at' => date('Y-m-d H:i:s'), 'urutan' => 0);
 			DB::table('tbl_history_pengajuan')->insert($data_history);
 		}
 
 		//workflow inbox
 		foreach ($approval as $a) {
 			$data_inbox = array(
-			'id_pengajuan'	=> $save,
-			'approval_by' 	=> '',
-			'role' 			=> $a->role_id,
-			'status' 		=> $data_history['status'],
-			'urutan' 		=> $data['next_urutan'],
-			'created_at'	=> date('Y-m-d H:i:s') );
+				'id_pengajuan'	=> $save,
+				'approval_by' 	=> '',
+				'role' 			=> $a->role_id,
+				'status' 		=> $data_history['status'],
+				'urutan' 		=> $data['next_urutan'],
+				'created_at'	=> date('Y-m-d H:i:s')
+			);
 
 			$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 		}
 
-		return redirect()->action('Sample2Controller@chooseParam', ['id'=>$save]);
-
+		return redirect()->action('Sample2Controller@chooseParam', ['id' => $save]);
 	}
-	
 }

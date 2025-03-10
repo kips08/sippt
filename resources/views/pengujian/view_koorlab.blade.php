@@ -45,7 +45,7 @@
 $jml_sample  = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : 0;
 $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 ?>
-<div class="modal fade" role="dialog" id="modalana" ta>
+<div class="modal fade" role="dialog" id="modalana" style="overflow: hidden;">
 	<div class="modal-dialog" style="margin-right: 50%;">
 		<div class="modal-content" style="width:1000px;">
 			<div class="modal-header">

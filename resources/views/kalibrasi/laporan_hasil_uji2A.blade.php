@@ -287,6 +287,11 @@
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><?php echo $tgl_kalibrasi; ?></td>
 						</tr>
+						<tr>		    
+							<td width="40%" class="info-text info-text-left ">Tempat Kalibrasi /<span class="text-en">Place of Calibration</span></td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text">{{$pengajuan->tempat_kalibrasi}}</td>
+						</tr>
 
 						
 						<tr><td colspan="3"><p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS PEMILIK,<span class="text-en">Owner Identity</span> </p></td></tr>

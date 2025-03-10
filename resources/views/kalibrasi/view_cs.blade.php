@@ -791,6 +791,19 @@ $cek_tte = DB::table('tbl_uji_sample')
 							<input type="text" name="penerima_contoh" id="penerima_contoh" class="form-control" value="<?php echo $pengajuan->penerima_contoh; ?>" >
 						</td>
 					</tr>
+					@if (!empty($pengajuan->tempat_kalibrasi))
+						<tr style="vertical-align:middle;">
+							<td width="15%" align="right" class="form-control-label">
+								<label>
+									Tempat Kalibrasi
+								</label>
+							</td>
+							<td width="2%" class="form-control-label"><label> :</label></td>
+							<td class="form-control-label">
+								<input type="text" name="tempat_kalibrasi" id="tempat_kalibrasi" class="form-control" value="{{ $pengajuan->tempat_kalibrasi }}" >
+							</td>
+						</tr>
+					@endif
 					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Keterangan Order</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>

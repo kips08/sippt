@@ -1403,7 +1403,7 @@ class ParameterUjiController extends Controller
 				
 				$destinationPath = 'pengajar';
 				$file_cv_filename = null;
-				dd($request->all());
+				
 				if($request->hasFile('file_cv')){
 					$uploadedFile = $request->file('file_cv')[$i];
 					// $destinationPath = 'public/surat_tugas';

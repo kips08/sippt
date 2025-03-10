@@ -2714,35 +2714,35 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 			// 		nama_lengkap = nama_lengkap + ((i > 0) ? "Þ " : "") + a.value;
 			// 	}
 
-			// 	var get_nip = document.getElementsByName("#cx__pengajar-nip[]");
+			// 	var get_nip = document.getElementsByName("cx__pengajar-nip[]");
 			// 	var nip = "";
 			// 	for (var i = 0; i < get_nip.length; i++) {
 			// 		var a = get_nip[i];
 			// 		nip = nip + ((i > 0) ? "Þ " : "") + a.value;
 			// 	}
 				
-			// 	var get_npwp = document.getElementsByName("#cx__pengajar-npwp[]");
+			// 	var get_npwp = document.getElementsByName("cx__pengajar-npwp[]");
 			// 	var npwp = "";
 			// 	for (var i = 0; i < get_npwp.length; i++) {
 			// 		var a = get_npwp[i];
 			// 		npwp = npwp + ((i > 0) ? "Þ " : "") + a.value;
 			// 	}
 				
-			// 	var get_no_telp = document.getElementsByName("#cx__pengajar-no_telp[]");
+			// 	var get_no_telp = document.getElementsByName("cx__pengajar-no_telp[]");
 			// 	var no_telp = "";
 			// 	for (var i = 0; i < get_no_telp.length; i++) {
 			// 		var a = get_no_telp[i];
 			// 		no_telp = no_telp + ((i > 0) ? "Þ " : "") + a.value;
 			// 	}
 				
-			// 	var get_email = document.getElementsByName("#cx__pengajar-email[]");
+			// 	var get_email = document.getElementsByName("cx__pengajar-email[]");
 			// 	var email = "";
 			// 	for (var i = 0; i < get_email.length; i++) {
 			// 		var a = get_email[i];
 			// 		email = email + ((i > 0) ? "Þ " : "") + a.value;
 			// 	}
 				
-			// 	var get_tipe = document.getElementsByName("#cx__pengajar-tipe[]");
+			// 	var get_tipe = document.getElementsByName("cx__pengajar-tipe[]");
 			// 	var tipe = "";
 			// 	for (var i = 0; i < get_tipe.length; i++) {
 			// 		var a = get_tipe[i];
@@ -2833,41 +2833,42 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 				// External
 					// var url = "{{ URL('DataPengajuan5/cxstorepengajar') }}";			
 					var get_namaLengkap = document.getElementsByName('cx__pengajar-nama_lengkap[]');
+
 					var nama_lengkap = "";
 					for (var i = 0; i < get_namaLengkap.length; i++) {
 						var a = get_namaLengkap[i];
 						nama_lengkap = nama_lengkap + ((i > 0) ? "Þ " : "") + a.value;
 					}
 
-					var get_nip = document.getElementsByName("#cx__pengajar-nip[]");
+					var get_nip = document.getElementsByName("cx__pengajar-nip[]");
+
 					var nip = "";
 					for (var i = 0; i < get_nip.length; i++) {
 						var a = get_nip[i];
 						nip = nip + ((i > 0) ? "Þ " : "") + a.value;
 					}
-					console.log(get_nip);
-					var get_npwp = document.getElementsByName("#cx__pengajar-npwp[]");
+					var get_npwp = document.getElementsByName("cx__pengajar-npwp[]");
 					var npwp = "";
 					for (var i = 0; i < get_npwp.length; i++) {
 						var a = get_npwp[i];
 						npwp = npwp + ((i > 0) ? "Þ " : "") + a.value;
 					}
 					
-					var get_no_telp = document.getElementsByName("#cx__pengajar-no_telp[]");
+					var get_no_telp = document.getElementsByName("cx__pengajar-no_telp[]");
 					var no_telp = "";
 					for (var i = 0; i < get_no_telp.length; i++) {
 						var a = get_no_telp[i];
 						no_telp = no_telp + ((i > 0) ? "Þ " : "") + a.value;
 					}
 					
-					var get_email = document.getElementsByName("#cx__pengajar-email[]");
+					var get_email = document.getElementsByName("cx__pengajar-email[]");
 					var email = "";
 					for (var i = 0; i < get_email.length; i++) {
 						var a = get_email[i];
 						email = email + ((i > 0) ? "Þ " : "") + a.value;
 					}
 					
-					var get_tipe2 = document.getElementsByName("#cx__pengajar-tipe[]");
+					var get_tipe2 = document.getElementsByName("cx__pengajar-tipe[]");
 					var tipe2 = "";
 					for (var i = 0; i < get_tipe2.length; i++) {
 						var a = get_tipe2[i];

@@ -4404,7 +4404,7 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 		html = incre.trim(); // Never return a space text node as a result
 		para.innerHTML = html;	
 		document.getElementById("div_keterangan").appendChild(para);
-		$(".select2_"+juml).select2();	
+		$(".select2_"+juml).select2({ dropdownParent: $('#modalana') });			
 	});
 
 	function myFunction(juml) {

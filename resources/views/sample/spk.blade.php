@@ -235,5 +235,9 @@
 		</table>
 	@endif
 
+	<div style="position: fixed; bottom: 0; right: 0; font-size: 8pt; margin-right: 64px">
+		{{$pengajuan->footnote->footnote}}
+	</div>
+
 </body>
 </html>

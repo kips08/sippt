@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
@@ -12,41 +13,40 @@ use App\Models\Log as LogModel;
 
 class FootnoteController extends Controller
 {
-    //
-	public function __construct(){
-        $this->middleware('auth');
-    }
-	public function index(){
+	//
+	public function __construct()
+	{
+		$this->middleware('auth');
+	}
+	public function index()
+	{
 
-		 $level = Session::get('_LEVEL_NAME');
-		 $akses = Session::get('_AKSES');
+		$level = Session::get('_LEVEL_NAME');
+		$akses = Session::get('_AKSES');
 
-		 $idsatker = Session::get('_KODESATKER');
-		 if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
-		 {
+		$idsatker = Session::get('_KODESATKER');
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_') {
 			$footnote = DB::table('tbl_footnote')
-			->leftJoin('tbl_satuankerja', 'tbl_footnote.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->where('tbl_footnote.deleted_at', null)
-			->where('tbl_footnote.id_satker', $idsatker)
-			->get();
-			$satker = DB::table('tbl_satuankerja')->where('deleted_at',null)->where('id_satker',$idsatker)->get();
+				->leftJoin('tbl_satuankerja', 'tbl_footnote.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->where('tbl_footnote.deleted_at', null)
+				->where('tbl_footnote.id_satker', $idsatker)
+				->get();
+			$satker = DB::table('tbl_satuankerja')->where('deleted_at', null)->where('id_satker', $idsatker)->get();
 
-			return view('footnote',['footnote' => $footnote, 'satker' => $satker]);
-		}
-		else
-		{
+			return view('footnote', ['footnote' => $footnote, 'satker' => $satker]);
+		} else {
 			$footnote = DB::table('tbl_footnote')
-			->leftJoin('tbl_satuankerja', 'tbl_footnote.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->where('tbl_footnote.deleted_at', null)
-			->get();
-			$satker = DB::table('tbl_satuankerja')->where('deleted_at',null)->get();
+				->leftJoin('tbl_satuankerja', 'tbl_footnote.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->where('tbl_footnote.deleted_at', null)
+				->get();
+			$satker = DB::table('tbl_satuankerja')->where('deleted_at', null)->get();
 
-			return view('footnote',['footnote' => $footnote, 'satker' => $satker]);
+			return view('footnote', ['footnote' => $footnote, 'satker' => $satker]);
 		}
-
 	}
 
-	public function simpan(Request $request){
+	public function simpan(Request $request)
+	{
 		$id 	= !empty($request->id) ? (int)$request->id : 0;
 		$nama 	= !empty($request->nama) ? $request->nama : '';
 		$id_satker 	= !empty($request->id_satker) ? $request->id_satker : '';
@@ -57,52 +57,50 @@ class FootnoteController extends Controller
 			->where('id', '=', $id)
 			->first();
 		$_id = !empty($cek_footnote) ? $cek_footnote->id : 0;
-		if((int)$_id > 0 && (int) $id != $_id){
+		if ((int)$_id > 0 && (int) $id != $_id) {
 			$save = 'taken';
-		}else{
+		} else {
 
 			$data = array();
-			
-			
-				$data = array(
-					'nama'		=> $nama,
-					'footnote'			=> $footnote,
-					'id_satker'		=> $id_satker,
-				);
-			
 
-			if($id > 0){
-				DB::table('tbl_footnote')->where('id',$id)->update($data);
+
+			$data = array(
+				'nama'		=> $nama,
+				'footnote'			=> $footnote,
+				'id_satker'		=> $id_satker,
+			);
+
+
+			if ($id > 0) {
+				DB::table('tbl_footnote')->where('id', $id)->update($data);
 				$save = $id;
 
-                //buat log
-                $user = Auth::user();
-                $idsatker = Session::get('_ID_SATKER');
-                $data = [
-                    'user_name' => $user->username,
-                    'id_satker' => $idsatker,
-                    'tanggal' => date("Y-m-d H:i:s"),
-                    'activity' => "Management footnote surat",
-                    'footnoteerangan' => "update footnote surat dengan id ".$id." : - ".$nama
-                ];
-                LogModel::create($data);
-
-			}else{
-				$data += array('created_at' => date('Y-m-d H:i:s'),'created_by' => Auth::user()->id);
+				//buat log
+				$user = Auth::user();
+				$idsatker = Session::get('_ID_SATKER');
+				$data = [
+					'user_name' => $user->username,
+					'id_satker' => $idsatker,
+					'tanggal' => date("Y-m-d H:i:s"),
+					'activity' => "Management footnote surat",
+					'footnoteerangan' => "update footnote surat dengan id " . $id . " : - " . $nama
+				];
+				LogModel::create($data);
+			} else {
+				$data += array('created_at' => date('Y-m-d H:i:s'), 'created_by' => Auth::user()->id);
 				$save = DB::table('tbl_footnote')->insert($data);
 
-                //buat log
-                $user = Auth::user();
-                $idsatker = Session::get('_ID_SATKER');
-                $data = [
-                    'user_name' => $user->username,
-                    'id_satker' => $idsatker,
-                    'tanggal' => date("Y-m-d H:i:s"),
-                    'activity' => "Management footnote surat",
-                    'footnoteerangan' => "menambah footnote surat : - ".$nama
-                ];
-                LogModel::create($data);
-
+				//buat log
+				$user = Auth::user();
+				$idsatker = Session::get('_ID_SATKER');
+				$data = [
+					'user_name' => $user->username,
+					'id_satker' => $idsatker,
+					'tanggal' => date("Y-m-d H:i:s"),
+					'activity' => "Management footnote surat",
+					'footnoteerangan' => "menambah footnote surat : - " . $nama
+				];
+				LogModel::create($data);
 			}
 		}
 
@@ -110,7 +108,8 @@ class FootnoteController extends Controller
 		echo $save;
 	}
 
-	public function del(Request $request){
+	public function del(Request $request)
+	{
 
 		$id = !empty($request->id_del) ? (int)$request->id_del : 0;
 		$data = array(
@@ -118,23 +117,34 @@ class FootnoteController extends Controller
 		);
 
 
-        $footnote_surat = DB::table('tbl_footnote')->where('id',$id)->first();
-        $user = Auth::user();
-        $idsatker = Session::get('_ID_SATKER');
-        $data = [
-            'user_name' => $user->username,
-            'id_satker' => $idsatker,
-            'tanggal' => date("Y-m-d H:i:s"),
-            'activity' => "Management footnote surat",
-            'footnoteerangan' => "menghapus footnote surat dengan id : ".$id." - ".$footnote_surat->nama
-        ];
-		
-		$delete = DB::table('tbl_footnote')->where('id',$id)->delete();
-        LogModel::create($data);
+		$footnote_surat = DB::table('tbl_footnote')->where('id', $id)->first();
+		$user = Auth::user();
+		$idsatker = Session::get('_ID_SATKER');
+		$data = [
+			'user_name' => $user->username,
+			'id_satker' => $idsatker,
+			'tanggal' => date("Y-m-d H:i:s"),
+			'activity' => "Management footnote surat",
+			'footnoteerangan' => "menghapus footnote surat dengan id : " . $id . " - " . $footnote_surat->nama
+		];
 
-        echo $delete;
+		$delete = DB::table('tbl_footnote')->where('id', $id)->delete();
+		LogModel::create($data);
+
+		echo $delete;
 	}
 
 
+	public function getList(Request $request)
+	{
+		$data = DB::table('tbl_footnote');
 
+		if ($request->id_satker) {
+			$data->where('id_satker', $request->id_satker);
+		}
+
+		$data = $data->get();
+
+		return response()->json(['data' => $data]);
+	}
 }

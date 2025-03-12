@@ -129,6 +129,11 @@ class CetakController extends Controller
             }
 
             // dd($form);
+			$pengajuan->footnote;
+			if(in_array($form_type, ['kaji', 'ik'])){
+				$footnote = DB::table('tbl_footnote')->where('id', $pengajuan->footnote_id)->first();
+				$pengajuan->footnote = $footnote;
+			}
 
 			if($form_type == "penerimaan2"){
 				$tambah = (int)$pengajuan->cetak_tanda_terima + 1;

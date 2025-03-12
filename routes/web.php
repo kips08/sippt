@@ -518,6 +518,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/footers/hapus', 'FootersController@del');
 
 	Route::get('/footnote', 'FootnoteController@index')->name('footnote');
+	Route::get('/footnote/list', 'FootnoteController@getList');
 	Route::post('/footnote/store', 'FootnoteController@simpan');
 	Route::post('/footnote/hapus', 'FootnoteController@del');
 

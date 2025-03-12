@@ -482,7 +482,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 																		foreach($sample as $n){
 
 																			$info = '';
-																			$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_pabrik.'Þ'.$n->kl_tipe.'Þ'.$n->kl_seri.'Þ'.$n->kl_resolusi.'Þ'.$n->kl_kapasitas.'Þ'.$n->kl_titik.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_val_metode;
+																			$info = $n->id_sample.'Þ'.$n->nama_bahan.'Þ'.$n->ket_sample.'Þ'.$n->kl_pabrik.'Þ'.$n->kl_tipe.'Þ'.$n->kl_seri.'Þ'.$n->kl_resolusi.'Þ'.$n->kl_kapasitas.'Þ'.$n->kl_titik.'Þ'.$n->kl_name_metode.'Þ'.$n->kl_val_metode.'Þ'.$n->kl_nomor;
 																			
 																			echo '<tr>';
 																			echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
@@ -1160,6 +1160,15 @@ echo '</tr>';
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
                             </div>
                         </div>
+
+						<div class="row align-items-center" style="margin-top: 20px;">
+							<div class="col-4">
+								<label>Nomor Kalibrasi</label><span class="label label-danger pull-right total_tarif_error"></span>
+							</div>
+							<div class="col-8">
+								<input type="text" id="kl_nomor2" name="kl_nomor2" class="form-control">
+							</div>
+						</div>
 						 <div class="row align-items-center" style="margin-top: 20px;display:none;">
                             <div class="col-4">
                                 <label>Pabrik Pembuat</label><span class="label label-danger pull-right total_tarif_error"></span>
@@ -1544,6 +1553,7 @@ echo '</tr>';
 			$('#kl_resolusi').val(dt[7]);
 			$('#kl_titik').val(dt[8]);	
 			$('#kl_name_metode').val(dt[9]);	
+			$('#kl_nomor2').val(dt[11]);	
 			$('#modal_param').modal({
 				backdrop: 'static',
 				keyboard: false

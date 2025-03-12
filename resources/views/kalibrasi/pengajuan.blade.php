@@ -124,7 +124,8 @@
 
                                                 <tr style="vertical-align: middle; display: none;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Nomor Order</label></td>
+                                                        <label>Nomor Order</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label>:</label></td>
                                                     <td>
                                                         <div class="form-group">
@@ -166,7 +167,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Alamat Kontak (*)</label> </td>
+                                                        <label>Alamat Kontak (*)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         {{ $pelanggan->alamat }}
@@ -182,7 +184,8 @@
                                                 style="width: 100%;">
                                                 <tr style="vertical-align:middle;">
                                                     <td width="35%" align="right" class="form-control-label">
-                                                        <label>No Telepon / HP (*)</label> </td>
+                                                        <label>No Telepon / HP (*)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         {{ $pelanggan->hp }}
@@ -194,7 +197,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Email (*)</label> </td>
+                                                        <label>Email (*)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <input type="hidden" name="email" id="email"
@@ -214,7 +218,8 @@
 
                                                     <tr style="vertical-align:middle;">
                                                         <td width="30%" align="right" class="form-control-label">
-                                                            <label>Nama Perusahaan</label> </td>
+                                                            <label>Nama Perusahaan</label>
+                                                        </td>
                                                         <td width="2%" class="form-control-label"><label> :</label>
                                                         </td>
                                                         <td>
@@ -232,7 +237,8 @@
 
                                                     <tr style="vertical-align:middle;">
                                                         <td width="30%" align="right" class="form-control-label">
-                                                            <label>Nama Kontak Person</label> </td>
+                                                            <label>Nama Kontak Person</label>
+                                                        </td>
                                                         <td width="2%" class="form-control-label"><label> :</label>
                                                         </td>
                                                         <td>
@@ -251,7 +257,8 @@
 
                                                     <tr style="vertical-align:middle;">
                                                         <td width="30%" align="right" class="form-control-label">
-                                                            <label>No Kontak Person </label> </td>
+                                                            <label>No Kontak Person </label>
+                                                        </td>
                                                         <td width="2%" class="form-control-label"><label> :</label>
                                                         </td>
                                                         <td>
@@ -285,7 +292,8 @@
                                             <table class="table table-borderless">
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Tanggal</label> </td>
+                                                        <label>Tanggal</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td width="82%">
                                                         <span
@@ -302,7 +310,8 @@
                                                 </tr>
                                                 <tr style="vertical-align: middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Baristand Tempat Kalibrasi</label></td>
+                                                        <label>Baristand Tempat Kalibrasi</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label>:</label></td>
                                                     <td>
                                                         <span
@@ -327,7 +336,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Jenis Pengajuan</label> </td>
+                                                        <label>Jenis Pengajuan</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -345,7 +355,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Jenis Pembayaran</label> </td>
+                                                        <label>Jenis Pembayaran</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td style="padding-top: 0px;">
                                                         <span
@@ -375,7 +386,8 @@
 
                                                 <tr style="vertical-align: middle;" id="grup_kontrak">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Dokumen Kontrak</label></td>
+                                                        <label>Dokumen Kontrak</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label>:</label></td>
                                                     <td>
                                                         <span
@@ -406,7 +418,8 @@
                                             <table class="table table-borderless">
                                                 <tr style="vertical-align:middle;display:none;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Merek Alat (Kalibrasi)</label> </td>
+                                                        <label>Merek Alat (Kalibrasi)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -423,7 +436,8 @@
                                                 <tr style="vertical-align:middle;display:none;">
                                                     <span class="label label-danger pull-right merk_error"></span>
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Acuan Peraturan</label> </td>
+                                                        <label>Acuan Peraturan</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -442,7 +456,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Keterangan Lainnya</label> </td>
+                                                        <label>Keterangan Lainnya</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -456,7 +471,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Penerima Alat</label> </td>
+                                                        <label>Penerima Alat</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -498,7 +514,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Uraian mengenai penawaran yang dikehendaki</label> </td>
+                                                        <label>Uraian mengenai penawaran yang dikehendaki</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span class="label label-danger pull-right uraian_error"></span>
@@ -506,6 +523,23 @@
                                                             <div class="form-line">
                                                                 <textarea class="form-control" name="uraian" id="uraian" rows="4"
                                                                     placeholder="Description of testing / calibration required"></textarea>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr style="vertical-align: middle;">
+                                                    <td width="30%" align="right" class="form-control-label">
+                                                        <label>Footnote</label>
+                                                    </td>
+                                                    <td width="2%" class="form-control-label"><label>:</label></td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <div class="form-line">
+                                                                <select name="footnote_id" id="footnote"
+                                                                    class="form-control select2">
+                                                                    <option value="0" selected>-Pilih Footnote-
+                                                                    </option>
+                                                                </select>
                                                             </div>
                                                         </div>
                                                     </td>
@@ -524,7 +558,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Dokumen (maksimal 5MB)</label> </td>
+                                                        <label>Dokumen (maksimal 5MB)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -560,7 +595,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Nama Perusahaan / Pribadi</label> </td>
+                                                        <label>Nama Perusahaan / Pribadi</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -578,7 +614,8 @@
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
                                                         <label>Alamat Perusahaan /Pribadi Note : * (nama perusahaan akan
-                                                            tercetak pada invoice)</label> </td>
+                                                            tercetak pada invoice)</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -608,7 +645,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Nama Perusahaan / Proyek / Pribadi</label> </td>
+                                                        <label>Nama Perusahaan / Proyek / Pribadi</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -625,7 +663,8 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Alamat Perusahaan / Proyek</label> </td>
+                                                        <label>Alamat Perusahaan / Proyek</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span
@@ -652,7 +691,8 @@
                                             <table class="table table-bordered">
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Perubahan pada Laporan</label> </td>
+                                                        <label>Perubahan pada Laporan</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span class="label label-danger pull-right tos1_error"></span>
@@ -679,7 +719,8 @@
 
                                                 <tr style="vertical-align:middle;display:none">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Sisa Contoh</label> </td>
+                                                        <label>Sisa Contoh</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span class="label label-danger pull-right sisa_error"></span>
@@ -704,7 +745,8 @@
 
                                                 <tr style="vertical-align:middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Pernyataan Pemohon</label> </td>
+                                                        <label>Pernyataan Pemohon</label>
+                                                    </td>
                                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                                     <td>
                                                         <span class="label label-danger pull-right tos2_error"></span>
@@ -826,10 +868,12 @@
                         showPreviousButton: false, // show/hide a Previous button
                         toolbarExtraButtons: [
                             $(
-                                '<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px"><i class="fa fa-arrow-left mr-15"></i> Sebelumnya </button>'),
+                                '<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px"><i class="fa fa-arrow-left mr-15"></i> Sebelumnya </button>'
+                                ),
 
                             $(
-                                '<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>')
+                                '<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>'
+                                )
                             .on('click', function() {
                                 var email = $('#email').val();
                                 var jns_uji = $('#jns_uji').val();
@@ -874,7 +918,7 @@
                                 }
 
                                 var PerubahanPadaPelaporanData = document.getElementById("tos1")
-                                .checked;
+                                    .checked;
                                 var PernyataanPemohon = document.getElementById("tos2").checked;
 
                                 if (PerubahanPadaPelaporanData == false) {
@@ -905,7 +949,8 @@
                             }),
 
                             $(
-                                '<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>')
+                                '<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>'
+                                )
                             .on('click', function() {
                                 alert('maju');
                             }),
@@ -1079,6 +1124,28 @@
             } else {
                 $('#tempat_kalibrasi_container').addClass('d-none');
             }
+        })
+
+        $('#satker').change(function() {
+            var satkerId = $(this).val();
+            $.ajax({
+                url: '/footnote/list',
+                method: 'GET',
+                data: {
+                    id_satker: satkerId
+                },
+                success: function(response) {
+                    $('#footnote').empty();
+                    $('#footnote').append('<option value="0" selected>-Pilih Footnote-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#footnote').append('<option value="' + value.id + '">' + value
+                            .footnote + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
         })
     </script>
 @endsection

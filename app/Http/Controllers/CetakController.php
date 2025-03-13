@@ -10,7 +10,7 @@ use Storage;
 
 class CetakController extends Controller
 {
-    public function index($form_type, $id){
+    public function index(Request $request, $form_type, $id){
 		
 		//dd($temp);
 		$pengajuan  = DB::table('tbl_uji_kalibrasi')
@@ -131,7 +131,7 @@ class CetakController extends Controller
             // dd($form);
 			$pengajuan->footnote;
 			if(in_array($form_type, ['kaji', 'ik'])){
-				$footnote = DB::table('tbl_footnote')->where('id', $pengajuan->footnote_id)->first();
+				$footnote = DB::table('tbl_footnote')->where('id', $request->footnoteId)->first();
 				$pengajuan->footnote = $footnote;
 			}
 

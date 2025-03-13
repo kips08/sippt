@@ -684,7 +684,7 @@
                                                                 <div class="form-group">
                                                                     <div class="form-line">
                                                                         <select name="footnote_id"
-                                                                            class="form-control select2 footnote">
+                                                                            class="form-control select2 footnote" id="footnote-p">
                                                                             <option value="0" selected>
                                                                                 -Pilih Footnote-
                                                                             </option>
@@ -1324,7 +1324,7 @@
                 $('#print').click(function() {
                     var akses = "{{ $akses }}";
                     var id_pengajuan = "{{ @$id_pengajuan }}";
-                    var footnote_id = $('.footnote').val();
+                    var footnote_id = $('#footnote-p').val();
                     var form = '';
                     var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                     //var url 			= "/sippt-bppi/form/penerimaan/"+id_pengajuan;

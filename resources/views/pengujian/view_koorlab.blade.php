@@ -45,13 +45,82 @@
     $jml_sample = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : 0;
     $rupiah = 'Rp ' . number_format($total_bayar, 0, ',', '.');
     ?>
-    <div class="modal fade" role="dialog" id="modalana" ta>
+    <div class="modal fade" role="dialog" id="modalana" style="overflow: hidden;">
         <div class="modal-dialog" style="margin-right: 50%;">
             <div class="modal-content" style="width:1000px;">
                 <div class="modal-header">
                     <h4 class="modal-title"><strong>Pilih Analis</strong></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">×</span></button>
+
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-2">
+                            <button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>&nbsp;
+                        </div>
+                        <div class="form-group col-md-9">
+                            @if (count($paket) > 0)
+                                <select name="pil_paket" id="pil_paket" class="form-control"
+                                    onChange="pilih_paket(this.value)">
+                                    <option value="0">Pilih Paket</option>
+                                    @foreach ($paket as $data)
+                                        <option value="{{ $data->keterangan }}">{{ $data->nama }}</option>
+                                    @endforeach
+                                </select>
+                            @endif
+                        </div>
+                    </div>
+                    <input type="hidden" name="inc" id="inc" value="0">
+                    <div id="div_keterangan">
+                        <div id="div_tampung_paket"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="hidden" name="id_prm" id="id_prm">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-warning tbh_analis" id="tbh_analis">Pilih Analis</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal fade" role="dialog" id="modallab">
+        <div class="modal-dialog" style="width:500px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"><strong>Cek Ketersedian Alat</strong></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span></button>
+                </div>
+                <div class="modal-body">
+
+                    <table id="example88" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th style="text-align:center; width:4%">No.</th>
+                                <th style="text-align:center; width:20%">Nama alat</th>
+                                <th style="text-align:center; width:15%">Merk</th>
+                                <th style="text-align:center; width:15%">Status</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            if (!empty($alat)) {
+                                $i = 1;
+                                foreach ($alat as $alat) {
+                                    echo '<tr>';
+                                    echo '<td align="center" style="vertical-align: middle;">' . $i++ . '</td>';
+                                    echo '<td style="vertical-align: middle;">' . $alat->merek . '</td>';
+                                    echo '<td style="vertical-align: middle;">' . $alat->lokasi_mesin_atau_peralatan . '</td>';
+                                    echo '<td style="vertical-align: middle;"> Tersedia</td>';
+                                    echo '</tr>';
+                                }
+                            }
+                            ?>
 
                 </div>
 
@@ -698,7 +767,8 @@
 
                                             <tr style="vertical-align:middle; display: none;">
                                                 <td width="20%" align="right" class="form-control-label">
-                                                    <label>Alamat Kontak (*)</label> </td>
+                                                    <label>Alamat Kontak (*)</label>
+                                                </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td class="form-control-label">
                                                     <label
@@ -730,7 +800,8 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="22%" align="right" class="form-control-label">
-                                                    <label>Tanggal Order</label> </td>
+                                                    <label>Tanggal Order</label>
+                                                </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td class="form-control-label">
                                                     <label
@@ -752,12 +823,13 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="25%" align="right" class="form-control-label">
-                                                    <label>Berita Acara Pengambilan Contoh Uji</label> </td>
+                                                    <label>Berita Acara Pengambilan Contoh Uji</label>
+                                                </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td class="form-control-label">
                                                     @if ($pengajuan->file_ba != null)
-                                                        <a href="{{ asset('BA/' . $pengajuan->file_ba) }}" target="_blank"
-                                                            rel="noopener noreferrer">File BA</a>
+                                                        <a href="{{ asset('BA/' . $pengajuan->file_ba) }}"
+                                                            target="_blank" rel="noopener noreferrer">File BA</a>
                                                     @endif
                                                 </td>
                                             </tr>
@@ -999,11 +1071,11 @@
                                                                                 echo '<td style="vertical-align: middle;">' .
                                                                                     $h->catatan_analis .
                                                                                     '									
-                                                                        																				<button type="button" id=' .
+                                                                                                                                                                                                                        																				<button type="button" id=' .
                                                                                     $h->id_tr .
                                                                                     ' class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>
-                                                                        																				
-                                                                        																				</td>';
+                                                                                                                                                                                                                        																				
+                                                                                                                                                                                                                        																				</td>';
                                                                                 if ($oto->analis_app == 1) {
                                                                                     echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
                                                                                 } else {
@@ -1128,7 +1200,7 @@
                                                                             echo '<td style="vertical-align: middle;">' .
                                                                                 $h->name .
                                                                                 '<br>
-                                                                    																					</td>';
+                                                                                                                                                                                                            																					</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $st . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
@@ -1139,10 +1211,10 @@
                                                                     
                                                                             if ($h->st == 1) {
                                                                                 echo '
-                                                                    																					<button type="button" id="' .
+                                                                                                                                                                                                            																					<button type="button" id="' .
                                                                                     $info3 .
                                                                                     '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
-                                                                    																					<button type="button" id="' .
+                                                                                                                                                                                                            																					<button type="button" id="' .
                                                                                     $info3 .
                                                                                     '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
                                                                             } else {
@@ -1151,7 +1223,7 @@
                                                                                     echo $stat;
                                                                                     if ($oto->hasiluji_app == 1) {
                                                                                         echo '
-                                                                    																								<button type="button" id="' .
+                                                                                                                                                                                                            																								<button type="button" id="' .
                                                                                             $info3 .
                                                                                             '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>';
                                                                                     }
@@ -1230,7 +1302,7 @@
                                                                                 echo '<td style="vertical-align: middle;">' . "<button type='button' id='" . $info . "' class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button></td>";
                                                                             } else {
                                                                                 echo '<td align="center" style="vertical-align: middle;">					
-                                                                    																				</td>';
+                                                                                                                                                                                                            																				</td>';
                                                                             }
                                                                             echo '</tr>';
                                                                         }
@@ -1408,7 +1480,7 @@
                                                         <div class="form-group">
                                                             <div class="form-line">
                                                                 <select name="footnote_id"
-                                                                    class="form-control select2 footnote">
+                                                                    class="form-control select2 footnote" id="footnote-spk">
                                                                     <option value="0" selected>
                                                                         -Pilih Footnote-
                                                                     </option>
@@ -1453,17 +1525,17 @@
                                             $date_point = '';
                                             if ($status == 4) {
                                                 echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                            																<span class="text">Completed<br/>' .
+                                                                                                                                    																<span class="text">Completed<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                            															</li>';
+                                                                                                                                    															</li>';
                                             }
                                             if ($status == 2) {
                                                 echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                            																<span class="text">Rejected<br/>' .
+                                                                                                                                    																<span class="text">Rejected<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                            															</li>';
+                                                                                                                                    															</li>';
                                             }
                                             foreach ($history as $ph) {
                                                 $date_point = '';
@@ -1504,10 +1576,10 @@
                                             <?php
                                             if ($status == 4) {
                                                 echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                            														<span class="text">Completed<br/>' .
+                                                                                                                                    														<span class="text">Completed<br/>' .
                                                     $updated_at .
                                                     '</span>
-                                            														</li>';
+                                                                                                                                    														</li>';
                                             } else {
                                                 foreach ($statuse as $ph1) {
                                                     $status_name = 'Menunggu Dari';
@@ -1585,69 +1657,69 @@
                                     <td style='text-align:left;vertical-align:middle'>
 
                                         <?php
-              //$no_billing
-              if ($file_lhu2) {
-                  // if($file_lhu2 == 'TTE'){
-                  $data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->get();
-                  if ($data_sample) {
-                      foreach ($data_sample as $rows) {
-                          if ($rows->lhu_tte_user_kanan != null) {
-                              if ($rows->status_tte_kanan == 0) {
-                                  echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
-                              } else {
-                                  $file = URL('/LHU/sign/' . $rows->lhu_tte);
-                                  $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-                                  //$no_billing
-                                  echo 'File LHU TTE :' . $link . '<br>';
-                              }
-                          } else {
-                          }
-                      }
-                  } else {
-                      // echo "File LHU : Belum Di Tanda Tangan";
-                  }
-                  // }else{
-                  $download = '';
-                  $download = URL('LHU/' . $file_lhu2 . '.pdf');
-                  $explode = explode('.pdf', $file_lhu2);
-                  if (file_exists('LHU/' . $explode[0] . '.pdf')) {
-                      $file_tampung = $explode[0] . '.pdf';
-                      $download = URL('LHU/' . $explode[0] . '.pdf');
-                  } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
-                      $file_tampung = $explode[0] . '.pdf.pdf';
-                      $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
-                  } else {
-                      $file_tampung = $file_lhu2;
-                      $download = URL('LHU/' . $file_lhu2);
-                  }
-
-                  $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
-                  //$no_billing
-                  if ($file_lhu2 != 'TTE') {
-                      echo 'File LHU :' . $link . '</br>';
-                  }
-                  // }
-              } else {
-              }
-              echo '<br>';
-              if ($file_lhu_adendum) {
-                  $download_adendum = '';
-                  $download_adendum = URL('LHU/' . $file_lhu_adendum);
-                  $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
-                  //$no_billing
-                  echo 'File Addendum LHu :' . $link_adendum;
-              }
-              echo '<br>';
-              echo '<br>';
-              if ($file_ttd) {
-                  $download2 = '';
-                  $download2 = URL('LHU/' . $file_ttd);
-                  $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
-                  //$no_billing
-                  echo 'File TANDA TERIMA :' . $link;
-              } else {
-              }
-              ?>
+                                        //$no_billing
+                                        if ($file_lhu2) {
+                                            // if($file_lhu2 == 'TTE'){
+                                            $data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->get();
+                                            if ($data_sample) {
+                                                foreach ($data_sample as $rows) {
+                                                    if ($rows->lhu_tte_user_kanan != null) {
+                                                        if ($rows->status_tte_kanan == 0) {
+                                                            echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                        } else {
+                                                            $file = URL('/LHU/sign/' . $rows->lhu_tte);
+                                                            $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+                                                            //$no_billing
+                                                            echo 'File LHU TTE :' . $link . '<br>';
+                                                        }
+                                                    } else {
+                                                    }
+                                                }
+                                            } else {
+                                                // echo "File LHU : Belum Di Tanda Tangan";
+                                            }
+                                            // }else{
+                                            $download = '';
+                                            $download = URL('LHU/' . $file_lhu2 . '.pdf');
+                                            $explode = explode('.pdf', $file_lhu2);
+                                            if (file_exists('LHU/' . $explode[0] . '.pdf')) {
+                                                $file_tampung = $explode[0] . '.pdf';
+                                                $download = URL('LHU/' . $explode[0] . '.pdf');
+                                            } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
+                                                $file_tampung = $explode[0] . '.pdf.pdf';
+                                                $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
+                                            } else {
+                                                $file_tampung = $file_lhu2;
+                                                $download = URL('LHU/' . $file_lhu2);
+                                            }
+                                        
+                                            $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
+                                            //$no_billing
+                                            if ($file_lhu2 != 'TTE') {
+                                                echo 'File LHU :' . $link . '</br>';
+                                            }
+                                            // }
+                                        } else {
+                                        }
+                                        echo '<br>';
+                                        if ($file_lhu_adendum) {
+                                            $download_adendum = '';
+                                            $download_adendum = URL('LHU/' . $file_lhu_adendum);
+                                            $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
+                                            //$no_billing
+                                            echo 'File Addendum LHu :' . $link_adendum;
+                                        }
+                                        echo '<br>';
+                                        echo '<br>';
+                                        if ($file_ttd) {
+                                            $download2 = '';
+                                            $download2 = URL('LHU/' . $file_ttd);
+                                            $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
+                                            //$no_billing
+                                            echo 'File TANDA TERIMA :' . $link;
+                                        } else {
+                                        }
+                                        ?>
                                     </td>
                                 </tr>
                             </table>
@@ -2392,7 +2464,7 @@
                 $("#no_app").attr("disabled", true);
                 $("#output2").html(
                     '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
-                    );
+                );
                 $.ajax({
                     data: {
                         id: id_prm,
@@ -2853,8 +2925,8 @@
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
-				var footnote_id = $('.footnote').val();
-				var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var footnote_id = $('#footnote-spk').val();
+                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
             });
 
@@ -3058,7 +3130,7 @@
                 $("#yes_app").attr("disabled", true);
                 $("#output").html(
                     '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
-                    );
+                );
 
                 var url = "{{ URL('pengajuan/upd_status') }}";
                 $.ajax({
@@ -3166,7 +3238,7 @@
                 $("#yes_app2").attr("disabled", true);
                 $("#output").html(
                     '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
-                    );
+                );
                 var url = "{{ URL('pengajuan/upd_status') }}";
                 $.ajax({
                     data: {
@@ -3355,8 +3427,15 @@
             });
         }
 
-		$(document).ready(function() {
-			$.ajax({
+        $("#unduh-kaji-ulang").click(function() {
+            var id_pengajuan = "{{ $id_pengajuan }}";
+            var footnote_id = $('.footnote').val();
+            var url = `{{ URL('form/kaji') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+            window.open(url, '_blank');
+        })
+
+        $(document).ready(function() {
+            $.ajax({
                 url: '/footnote/list',
                 method: 'GET',
                 success: function(response) {
@@ -3371,6 +3450,6 @@
                     console.log(XMLHttpRequest);
                 }
             });
-		});
+        });
     </script>
 @endsection

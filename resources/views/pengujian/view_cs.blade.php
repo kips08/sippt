@@ -800,22 +800,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-    							select LENGTH(max(substr(no_berita_acara,15)))  
-    							from `tbl_uji_kalibrasi` 
-    							where `id_satker` = 4 
-    							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-    							and `no_berita_acara` is not null limit 1) = 6 
-    					then
-    						substr(no_berita_acara,15) 
-    					else 
-    						case when 
-    							(LENGTH(substr(no_berita_acara,17))) = 6
-    						then
-    							substr(no_berita_acara,17)
-    						ELSE 
-    							0
-    						end
-    					end) as no_berita_acara",
+        							select LENGTH(max(substr(no_berita_acara,15)))  
+        							from `tbl_uji_kalibrasi` 
+        							where `id_satker` = 4 
+        							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+        							and `no_berita_acara` is not null limit 1) = 6 
+        					then
+        						substr(no_berita_acara,15) 
+        					else 
+        						case when 
+        							(LENGTH(substr(no_berita_acara,17))) = 6
+        						then
+        							substr(no_berita_acara,17)
+        						ELSE 
+        							0
+        						end
+        					end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -858,20 +858,20 @@
     $cek_tte = DB::table('tbl_uji_sample')
         ->select(
             DB::raw("
-    				case when
-    					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
-    				then 
-    					'0'
-    				else
-    					case when 
-    						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
-    					then 
-    						'1'
-    					ELSE 
-    						'2'
-    					end
-    				end as cek
-    			"),
+        				case when
+        					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
+        				then 
+        					'0'
+        				else
+        					case when 
+        						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
+        					then 
+        						'1'
+        					ELSE 
+        						'2'
+        					end
+        				end as cek
+        			"),
         )
         ->where('id_pengajuan', $id_pengajuan)
         ->first();
@@ -1139,7 +1139,7 @@
                                                                 <div class="form-group">
                                                                     <div class="form-line">
                                                                         <select name="footnote_id"
-                                                                            class="form-control select2 footnote">
+                                                                            class="form-control select2 footnote" id="footnote-kaji">
                                                                             <option value="0" selected>-Pilih
                                                                                 Footnote-
                                                                             </option>
@@ -1223,13 +1223,13 @@
                                                         echo '<td style="vertical-align: middle;">' . $n->ket_standart . '</td>';
                                                         if ($next_urutan < 14 && $next_urutan > 0) {
                                                             echo '<td align="center" style="vertical-align: middle;">					
-                                                	<a href="#" title="Delete" id="' .
+                                                                                                	<a href="#" title="Delete" id="' .
                                                                 $info .
                                                                 '" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a>
-                                                	</td>';
+                                                                                                	</td>';
                                                         } else {
                                                             echo '<td align="center" style="vertical-align: middle;">					
-                                                	</td>';
+                                                                                                	</td>';
                                                         }
                                                         echo '</tr>';
                                                     }
@@ -1300,17 +1300,17 @@
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
                                                             if ($oto->param == 1) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                    															<button type="button" id=' .
+                                                                                                        															<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                    															<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .
+                                                                                                        															<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .
                                                                     $n->id .
                                                                     '" data-catatan_cs="' .
                                                                     $n->catatan_cs .
                                                                     '">
-                                                    																<i class="fa fa-edit"></i>
-                                                    															</button>
-                                                    														</td>';
+                                                                                                        																<i class="fa fa-edit"></i>
+                                                                                                        															</button>
+                                                                                                        														</td>';
                                                             } else {
                                                                 echo '<td style="vertical-align: middle;"><button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
@@ -1491,10 +1491,10 @@
                                                 
                                                         if (is_null($lab->kode_sample) && $samplee == 1) {
                                                             echo '<td align="center" style="vertical-align: middle;">
-                                                														<button type="button" id=' .
+                                                                                                														<button type="button" id=' .
                                                                 $info .
                                                                 ' class="btn btn-success pull-left x_sample"><i class="fa fa-barcode"></i> Generate Kode Sample</button>
-                                                														</td>';
+                                                                                                														</td>';
                                                         } else {
                                                             echo '<td align="center" style="vertical-align: middle;">';
                                                 
@@ -1762,7 +1762,8 @@
                                             <div class="modal-body">
                                                 <div class="form-group">
                                                     <div class="form-line">
-                                                        <select name="footnote_id" class="form-control select2 footnote">
+                                                        <select name="footnote_id"
+                                                            class="form-control select2 footnote" id="footnote-p">
                                                             <option value="0" selected>
                                                                 -Pilih Footnote-
                                                             </option>
@@ -1798,7 +1799,7 @@
                                                 <div class="form-group">
                                                     <div class="form-line">
                                                         <select name="footnote_id"
-                                                            class="form-control select2 footnote">
+                                                            class="form-control select2 footnote" id="footnote-spk">
                                                             <option value="0" selected>
                                                                 -Pilih Footnote-
                                                             </option>
@@ -1841,19 +1842,19 @@
                                     $date_point = '';
                                     if ($status == 4) {
                                         echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                    											<span class="text">Completed<br/>' .
+                                                                        											<span class="text">Completed<br/>' .
                                             $updated_at .
                                             '</span>
-                                    
-                                    											</li>';
+                                                                        
+                                                                        											</li>';
                                     }
                                     if ($status == 2) {
                                         echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                    											<span class="text">Rejected<br/>' .
+                                                                        											<span class="text">Rejected<br/>' .
                                             $updated_at .
                                             '</span>
-                                    
-                                    											</li>';
+                                                                        
+                                                                        											</li>';
                                     }
                                     foreach ($history as $ph) {
                                         $date_point = '';
@@ -1896,11 +1897,11 @@
                                     
                                     if ($status == 4) {
                                         echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                    										<span class="text">Completed<br/>' .
+                                                                        										<span class="text">Completed<br/>' .
                                             $updated_at .
                                             '</span>
-                                    
-                                    										</li>';
+                                                                        
+                                                                        										</li>';
                                     } else {
                                         foreach ($statuse as $ph1) {
                                             $status_name = 'Menunggu Dari';
@@ -1955,8 +1956,8 @@
                             </td>
                         </tr>
                         <?
-         $LB = URL('cetak/barcode/'.$id_pengajuan);
-      ?>
+             $LB = URL('cetak/barcode/'.$id_pengajuan);
+          ?>
                         <tr class="header_kolom">
                             <th style="vertical-align: middle; text-align:left">QRCODE Tracking</th>
                         </tr>
@@ -2001,182 +2002,182 @@
                             <td style='text-align:left;vertical-align:middle'>
 
                                 <?php if (($status != 4 && $next_urutan > 13) || ($status != 2 && $next_urutan > 13)) {
-               //$no_billing
-               if ($file_lhu2) {
-                   // if($file_lhu2 == 'TTE'){
-                   $data_sample = DB::table('tbl_uji_sample')->select('tbl_uji_sample.*', 'users.name as nama_user')->join('users', 'tbl_uji_sample.lhu_tte_user_kanan', '=', 'users.id')->where('id_pengajuan', $id_pengajuan)->get();
-                   if ($data_sample) {
-                       foreach ($data_sample as $rows) {
-                           if ($rows->lhu_tte_user_kanan != null) {
-                               if ($rows->status_tte_kanan == 0) {
-                                   echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE oleh ' . $rows->nama_user . '</i><br>';
-                               } else {
-                                   $file = URL('/LHU/sign/' . $rows->lhu_tte);
-                                   $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-                                   //$no_billing
-                                   echo 'File LHU TTE :' . $link . '<br>';
-                               }
-                           } else {
-                           }
-                       }
-                   } else {
-                       // echo "File LHU : Belum Di Tanda Tangan";
-                   }
-                   // }else{
-                   $download = '';
-                   $download = URL('LHU/' . $file_lhu2 . '.pdf');
-                   $explode = explode('.pdf', $file_lhu2);
-                   if (file_exists('LHU/' . $explode[0] . '.pdf')) {
-                       $file_tampung = $explode[0] . '.pdf';
-                       $download = URL('LHU/' . $explode[0] . '.pdf');
-                   } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
-                       $file_tampung = $explode[0] . '.pdf.pdf';
-                       $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
-                   } else {
-                       $file_tampung = $file_lhu2;
-                       $download = URL('LHU/' . $file_lhu2);
-                   }
-
-                   $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
-                   //$no_billing
-                   if ($file_lhu2 != 'TTE') {
-                       echo 'File LHU :' . $link . '</br>';
-                   }
-                   if ($oto->upload == 1) {
-                       echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';
-                   } else {
-                       echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;" disabled>UPDATE LHU </button>';
-                   }
-                   // }
-               } else {
-                   if ($oto->upload == 1) {
-                       echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
-                   } else {
-                       echo '<button type="button" class="btn btn-danger pull-left" disabled style="width: 100%;"><i class="fa fa-upload"></i> UPLOAD LHU </button>';
-                   }
-               }
-               echo '<br>';
-
-               $data_sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_pengajuan', $id_pengajuan)->get();
-               if ($data_sample_adendum) {
-                   foreach ($data_sample_adendum as $rows) {
-                       if ($rows->lhu_tte_user_kanan != null) {
-                           if ($rows->status_tte_kanan == 0) {
-                               echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
-                           } else {
-                               $file = URL('/LHU/sign/' . $rows->lhu_tte);
-                               $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-                               //$no_billing
-                               echo 'File LHU Adendum TTE :' . $link . '<br>';
-                           }
-                       } else {
-                       }
-                   }
-               } else {
-                   // echo "File LHU : Belum Di Tanda Tangan";
-               }
-               echo '<br>';
-               if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
-                   $download_adendum = '';
-                   $download_adendum = URL('LHU/' . $file_lhu_adendum);
-                   $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
-                   //$no_billing
-                   echo 'File Addendum LHu :' . $link_adendum;
-               }
-               echo '<br>';
-               echo '<br>';
-               if ($file_ttd) {
-                   $download2 = '';
-                   $download2 = URL('LHU/' . $file_ttd);
-                   $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
-                   //$no_billing
-                   echo 'File TANDA TERIMA :' . $link;
-               } else {
-                   if ($oto->upload == 1) {
-                       echo '<button type="button" class="btn btn-danger pull-left" id="uploadttd" name="uploadttd" style="margin-left:10px;">UPLOAD TANDA TERIMA </button>';
-                   } else {
-                       echo '<button type="button" class="btn btn-danger pull-left" disabled style="width: 100%;"><i class="fa fa-upload"></i> UPLOAD TANDA TERIMA </button>';
-                   }
-               }
-           } else {
-               $data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->get();
-               if ($data_sample) {
-                   foreach ($data_sample as $rows) {
-                       if ($rows->lhu_tte_user_kanan != null) {
-                           if ($rows->status_tte_kanan == 0) {
-                               echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
-                           } else {
-                               $file = URL('/LHU/sign/' . $rows->lhu_tte);
-                               $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-                               //$no_billing
-                               echo 'File LHU TTE :' . $link . '<br>';
-                           }
-                       } else {
-                       }
-                   }
-               } else {
-                   // echo "File LHU : Belum Di Tanda Tangan";
-               }
-
-               $download = '';
-               $download = URL('LHU/' . $file_lhu2 . '.pdf');
-               $explode = explode('.pdf', $file_lhu2);
-               if (file_exists('LHU/' . $explode[0] . '.pdf')) {
-                   $file_tampung = $explode[0] . '.pdf';
-                   $download = URL('LHU/' . $explode[0] . '.pdf');
-               } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
-                   $file_tampung = $explode[0] . '.pdf.pdf';
-                   $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
-               } else {
-                   $file_tampung = $file_lhu2;
-                   $download = URL('LHU/' . $file_lhu2);
-               }
-
-               $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
-               //$no_billing
-               if ($file_lhu2 != 'TTE') {
-                   echo 'File LHU :' . $link . '</br>';
-               }
-               echo '<br>';
-               $data_sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_pengajuan', $id_pengajuan)->get();
-               if ($data_sample_adendum) {
-                   foreach ($data_sample_adendum as $rows) {
-                       if ($rows->lhu_tte_user_kanan != null) {
-                           if ($rows->status_tte_kanan == 0) {
-                               echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
-                           } else {
-                               $file = URL('/LHU/sign/' . $rows->lhu_tte);
-                               $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
-                               //$no_billing
-                               echo 'File LHU Adendum TTE :' . $link . '<br>';
-                           }
-                       } else {
-                       }
-                   }
-               } else {
-                   // echo "File LHU : Belum Di Tanda Tangan";
-               }
-
-               echo '<br>';
-               //$no_billing
-               if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
-                   $download_adendum = '';
-                   $download_adendum = URL('LHU/' . $file_lhu_adendum);
-                   $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
-                   //$no_billing
-                   echo 'File Addendum LHU :' . $link_adendum;
-               }
-
-               echo '<br>';
-               echo '<br>';
-               if ($file_ttd) {
-                   $download2 = '';
-                   $download2 = URL('LHU/' . $file_ttd);
-                   $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
-                   //$no_billing
-                   echo 'File TANDA TERIMA :' . $link;
-               }
-           } ?>
+                                    //$no_billing
+                                    if ($file_lhu2) {
+                                        // if($file_lhu2 == 'TTE'){
+                                        $data_sample = DB::table('tbl_uji_sample')->select('tbl_uji_sample.*', 'users.name as nama_user')->join('users', 'tbl_uji_sample.lhu_tte_user_kanan', '=', 'users.id')->where('id_pengajuan', $id_pengajuan)->get();
+                                        if ($data_sample) {
+                                            foreach ($data_sample as $rows) {
+                                                if ($rows->lhu_tte_user_kanan != null) {
+                                                    if ($rows->status_tte_kanan == 0) {
+                                                        echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE oleh ' . $rows->nama_user . '</i><br>';
+                                                    } else {
+                                                        $file = URL('/LHU/sign/' . $rows->lhu_tte);
+                                                        $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+                                                        //$no_billing
+                                                        echo 'File LHU TTE :' . $link . '<br>';
+                                                    }
+                                                } else {
+                                                }
+                                            }
+                                        } else {
+                                            // echo "File LHU : Belum Di Tanda Tangan";
+                                        }
+                                        // }else{
+                                        $download = '';
+                                        $download = URL('LHU/' . $file_lhu2 . '.pdf');
+                                        $explode = explode('.pdf', $file_lhu2);
+                                        if (file_exists('LHU/' . $explode[0] . '.pdf')) {
+                                            $file_tampung = $explode[0] . '.pdf';
+                                            $download = URL('LHU/' . $explode[0] . '.pdf');
+                                        } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
+                                            $file_tampung = $explode[0] . '.pdf.pdf';
+                                            $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
+                                        } else {
+                                            $file_tampung = $file_lhu2;
+                                            $download = URL('LHU/' . $file_lhu2);
+                                        }
+                                
+                                        $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
+                                        //$no_billing
+                                        if ($file_lhu2 != 'TTE') {
+                                            echo 'File LHU :' . $link . '</br>';
+                                        }
+                                        if ($oto->upload == 1) {
+                                            echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';
+                                        } else {
+                                            echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;" disabled>UPDATE LHU </button>';
+                                        }
+                                        // }
+                                    } else {
+                                        if ($oto->upload == 1) {
+                                            echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
+                                        } else {
+                                            echo '<button type="button" class="btn btn-danger pull-left" disabled style="width: 100%;"><i class="fa fa-upload"></i> UPLOAD LHU </button>';
+                                        }
+                                    }
+                                    echo '<br>';
+                                
+                                    $data_sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_pengajuan', $id_pengajuan)->get();
+                                    if ($data_sample_adendum) {
+                                        foreach ($data_sample_adendum as $rows) {
+                                            if ($rows->lhu_tte_user_kanan != null) {
+                                                if ($rows->status_tte_kanan == 0) {
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                } else {
+                                                    $file = URL('/LHU/sign/' . $rows->lhu_tte);
+                                                    $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+                                                    //$no_billing
+                                                    echo 'File LHU Adendum TTE :' . $link . '<br>';
+                                                }
+                                            } else {
+                                            }
+                                        }
+                                    } else {
+                                        // echo "File LHU : Belum Di Tanda Tangan";
+                                    }
+                                    echo '<br>';
+                                    if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
+                                        $download_adendum = '';
+                                        $download_adendum = URL('LHU/' . $file_lhu_adendum);
+                                        $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
+                                        //$no_billing
+                                        echo 'File Addendum LHu :' . $link_adendum;
+                                    }
+                                    echo '<br>';
+                                    echo '<br>';
+                                    if ($file_ttd) {
+                                        $download2 = '';
+                                        $download2 = URL('LHU/' . $file_ttd);
+                                        $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
+                                        //$no_billing
+                                        echo 'File TANDA TERIMA :' . $link;
+                                    } else {
+                                        if ($oto->upload == 1) {
+                                            echo '<button type="button" class="btn btn-danger pull-left" id="uploadttd" name="uploadttd" style="margin-left:10px;">UPLOAD TANDA TERIMA </button>';
+                                        } else {
+                                            echo '<button type="button" class="btn btn-danger pull-left" disabled style="width: 100%;"><i class="fa fa-upload"></i> UPLOAD TANDA TERIMA </button>';
+                                        }
+                                    }
+                                } else {
+                                    $data_sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->get();
+                                    if ($data_sample) {
+                                        foreach ($data_sample as $rows) {
+                                            if ($rows->lhu_tte_user_kanan != null) {
+                                                if ($rows->status_tte_kanan == 0) {
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                } else {
+                                                    $file = URL('/LHU/sign/' . $rows->lhu_tte);
+                                                    $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+                                                    //$no_billing
+                                                    echo 'File LHU TTE :' . $link . '<br>';
+                                                }
+                                            } else {
+                                            }
+                                        }
+                                    } else {
+                                        // echo "File LHU : Belum Di Tanda Tangan";
+                                    }
+                                
+                                    $download = '';
+                                    $download = URL('LHU/' . $file_lhu2 . '.pdf');
+                                    $explode = explode('.pdf', $file_lhu2);
+                                    if (file_exists('LHU/' . $explode[0] . '.pdf')) {
+                                        $file_tampung = $explode[0] . '.pdf';
+                                        $download = URL('LHU/' . $explode[0] . '.pdf');
+                                    } elseif (file_exists('LHU/' . $explode[0] . '.pdf.pdf')) {
+                                        $file_tampung = $explode[0] . '.pdf.pdf';
+                                        $download = URL('LHU/' . $explode[0] . '.pdf.pdf');
+                                    } else {
+                                        $file_tampung = $file_lhu2;
+                                        $download = URL('LHU/' . $file_lhu2);
+                                    }
+                                
+                                    $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
+                                    //$no_billing
+                                    if ($file_lhu2 != 'TTE') {
+                                        echo 'File LHU :' . $link . '</br>';
+                                    }
+                                    echo '<br>';
+                                    $data_sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_pengajuan', $id_pengajuan)->get();
+                                    if ($data_sample_adendum) {
+                                        foreach ($data_sample_adendum as $rows) {
+                                            if ($rows->lhu_tte_user_kanan != null) {
+                                                if ($rows->status_tte_kanan == 0) {
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                } else {
+                                                    $file = URL('/LHU/sign/' . $rows->lhu_tte);
+                                                    $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
+                                                    //$no_billing
+                                                    echo 'File LHU Adendum TTE :' . $link . '<br>';
+                                                }
+                                            } else {
+                                            }
+                                        }
+                                    } else {
+                                        // echo "File LHU : Belum Di Tanda Tangan";
+                                    }
+                                
+                                    echo '<br>';
+                                    //$no_billing
+                                    if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
+                                        $download_adendum = '';
+                                        $download_adendum = URL('LHU/' . $file_lhu_adendum);
+                                        $link_adendum = '<a href="' . $download_adendum . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
+                                        //$no_billing
+                                        echo 'File Addendum LHU :' . $link_adendum;
+                                    }
+                                
+                                    echo '<br>';
+                                    echo '<br>';
+                                    if ($file_ttd) {
+                                        $download2 = '';
+                                        $download2 = URL('LHU/' . $file_ttd);
+                                        $link = '<a href="' . $download2 . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_ttd . ' </a>';
+                                        //$no_billing
+                                        echo 'File TANDA TERIMA :' . $link;
+                                    }
+                                } ?>
                             </td>
                         </tr>
                     </table>
@@ -3196,7 +3197,7 @@
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
-                var footnote_id = $('.footnote').val();
+                var footnote_id = $('#footnote-spk').val();
                 var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
             });
@@ -3213,7 +3214,7 @@
             $('#printP').click(function() {
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
-                var footnote_id = $('.footnote').val();
+                var footnote_id = $('#footnote-p').val();
                 var form = '';
                 var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
@@ -3322,7 +3323,7 @@
                 $("#yes_app").attr("disabled", true);
                 $("#output").html(
                     '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
-                    );
+                );
 
                 var url = "{{ URL('pengajuan/upd_status') }}";
                 $.ajax({
@@ -3705,7 +3706,14 @@
         // 	}
         // });
 
-		$(document).ready(function() {
+        $("#unduh-kaji-ulang").click(function() {
+            var id_pengajuan = "{{ $id_pengajuan }}";
+            var footnote_id = $('#footnote-kaji').val();
+            var url = `{{ URL('form/kaji') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+            window.open(url, '_blank');
+        })
+
+        $(document).ready(function() {
             $.ajax({
                 url: '/footnote/list',
                 method: 'GET',

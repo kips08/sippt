@@ -505,7 +505,7 @@
                                                                 if (!empty($sample)) {
                                                                     foreach ($sample as $n) {
                                                                         $info = '';
-                                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode;
+                                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor;
                                                                 
                                                                         echo '<tr>';
                                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
@@ -1025,43 +1025,42 @@
                                             <i class="fa fa-download"></i>
                                             Unduh SPK
                                         </button>
+                                    </td>
 
-										{{-- modal spk --}}
-                                        <div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
-                                            data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
-                                            aria-hidden="true">
-                                            <div class="modal-dialog">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title">
-                                                            Unduh SPK
-                                                        </h5>
-                                                        <button type="button" class="close" data-dismiss="modal"
-                                                            aria-label="Close">
-                                                        </button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <div class="form-group">
-                                                            <div class="form-line">
-                                                                <select name="footnote_id"
-                                                                    class="form-control select2 footnote">
-                                                                    <option value="0" selected>
-                                                                        -Pilih Footnote-
-                                                                    </option>
-                                                                </select>
-                                                            </div>
+                                    <div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
+                                        data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
+                                        aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">
+                                                        Unduh SPK
+                                                    </h5>
+                                                    <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <select name="footnote_id"
+                                                                class="form-control select2 footnote" id="footnote-spk">
+                                                                <option value="0" selected>
+                                                                    -Pilih Footnote-
+                                                                </option>
+                                                            </select>
                                                         </div>
                                                     </div>
-                                                    <div class="modal-footer">
-                                                        <button type="button" class="btn btn-secondary"
-                                                            data-dismiss="modal">Kembali</button>
-                                                        <button type="button" class="btn btn-primary"
-                                                            id="printk">Unduh SPK</button>
-                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Kembali</button>
+                                                    <button type="button" class="btn btn-primary" id="printk">Unduh
+                                                        SPK</button>
                                                 </div>
                                             </div>
                                         </div>
-                                    </td>
+                                    </div>
 
                                 </tr>
                             </table><!--table-->
@@ -1279,6 +1278,16 @@
                             </div>
                             <div class="col-8">
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Nomor Kalibrasi</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="kl_nomor2" name="kl_nomor2" class="form-control">
                             </div>
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;display:none;">
@@ -1689,6 +1698,7 @@
                 $('#kl_resolusi').val(dt[7]);
                 $('#kl_titik').val(dt[8]);
                 $('#kl_name_metode').val(dt[9]);
+                $('#kl_nomor2').val(dt[11]);
                 $('#modal_param').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -1952,8 +1962,8 @@
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
-				var footnote_id = $('.footnote').val();
-				var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var footnote_id = $('#footnote-spk').val();
+                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
             });
 
@@ -2533,8 +2543,8 @@
             })
         });
 
-		$(document).ready(function() {
-			$.ajax({
+        $(document).ready(function() {
+            $.ajax({
                 url: '/footnote/list',
                 method: 'GET',
                 success: function(response) {
@@ -2549,6 +2559,6 @@
                     console.log(XMLHttpRequest);
                 }
             });
-		});
+        });
     </script>
 @endsection

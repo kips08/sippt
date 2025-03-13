@@ -527,23 +527,6 @@
                                                         </div>
                                                     </td>
                                                 </tr>
-                                                <tr style="vertical-align: middle;">
-                                                    <td width="30%" align="right" class="form-control-label">
-                                                        <label>Footnote</label>
-                                                    </td>
-                                                    <td width="2%" class="form-control-label"><label>:</label></td>
-                                                    <td>
-                                                        <div class="form-group">
-                                                            <div class="form-line">
-                                                                <select name="footnote_id" id="footnote"
-                                                                    class="form-control select2">
-                                                                    <option value="0" selected>-Pilih Footnote-
-                                                                    </option>
-                                                                </select>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                </tr>
                                             </table>
                                         </div>
 
@@ -1124,28 +1107,6 @@
             } else {
                 $('#tempat_kalibrasi_container').addClass('d-none');
             }
-        })
-
-        $('#satker').change(function() {
-            var satkerId = $(this).val();
-            $.ajax({
-                url: '/footnote/list',
-                method: 'GET',
-                data: {
-                    id_satker: satkerId
-                },
-                success: function(response) {
-                    $('#footnote').empty();
-                    $('#footnote').append('<option value="0" selected>-Pilih Footnote-</option>');
-                    $.each(response.data, function(key, value) {
-                        $('#footnote').append('<option value="' + value.id + '">' + value
-                            .footnote + '</option>');
-                    });
-                },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                }
-            });
         })
     </script>
 @endsection

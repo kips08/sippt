@@ -199,7 +199,6 @@ class Pengajuan3Controller extends Controller
 		if ($penerima_contoh == 'Kalibrasi di perusahaan') {
 			$data['tempat_kalibrasi'] = $request->tempat_kalibrasi;
 		}
-		$data['footnote_id'] = $request->footnote_id ?? null;
 
 		$save = 0;
 		$save = DB::table('tbl_uji_kalibrasi')->insertGetId($data);

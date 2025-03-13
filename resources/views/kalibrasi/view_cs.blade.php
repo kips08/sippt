@@ -584,22 +584,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-                                							select LENGTH(max(substr(no_berita_acara,15)))  
-                                							from `tbl_uji_kalibrasi` 
-                                							where `id_satker` = 4 
-                                							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-                                							and `no_berita_acara` is not null limit 1) = 6 
-                                					then
-                                						substr(no_berita_acara,15) 
-                                					else 
-                                						case when 
-                                							(LENGTH(substr(no_berita_acara,17))) = 6
-                                						then
-                                							substr(no_berita_acara,17)
-                                						ELSE 
-                                							0
-                                						end
-                                					end) as no_berita_acara",
+                                    							select LENGTH(max(substr(no_berita_acara,15)))  
+                                    							from `tbl_uji_kalibrasi` 
+                                    							where `id_satker` = 4 
+                                    							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+                                    							and `no_berita_acara` is not null limit 1) = 6 
+                                    					then
+                                    						substr(no_berita_acara,15) 
+                                    					else 
+                                    						case when 
+                                    							(LENGTH(substr(no_berita_acara,17))) = 6
+                                    						then
+                                    							substr(no_berita_acara,17)
+                                    						ELSE 
+                                    							0
+                                    						end
+                                    					end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -649,20 +649,20 @@
     $cek_tte = DB::table('tbl_uji_sample')
         ->select(
             DB::raw("
-                                				case when
-                                					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
-                                				then 
-                                					'0'
-                                				else
-                                					case when 
-                                						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
-                                					then 
-                                						'1'
-                                					ELSE 
-                                						'2'
-                                					end
-                                				end as cek
-                                			"),
+                                    				case when
+                                    					(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = 0
+                                    				then 
+                                    					'0'
+                                    				else
+                                    					case when 
+                                    						(select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and lhu_tte_user_kanan is not null) = (select count(*) from tbl_uji_sample WHERE id_pengajuan = $id_pengajuan and status_tte_kanan > 0)
+                                    					then 
+                                    						'1'
+                                    					ELSE 
+                                    						'2'
+                                    					end
+                                    				end as cek
+                                    			"),
         )
         ->where('id_pengajuan', $id_pengajuan)
         ->first();
@@ -818,12 +818,12 @@
                                 </tr>
 
                                 <!-- <tr style="vertical-align:middle;">
-                                      <td width="25%" align="right" class="form-control-label"><label>Merek Contoh</label> </td>
-                                      <td width="2%" class="form-control-label"><label> :</label></td>
-                                      <td class="form-control-label">
-                                       <input type="text" name="merek_sample2" id="merek_sample2" class="form-control" value="<?php echo $pengajuan->merek_sample; ?>" >
-                                      </td>
-                                     </tr> -->
+                                          <td width="25%" align="right" class="form-control-label"><label>Merek Contoh</label> </td>
+                                          <td width="2%" class="form-control-label"><label> :</label></td>
+                                          <td class="form-control-label">
+                                           <input type="text" name="merek_sample2" id="merek_sample2" class="form-control" value="<?php echo $pengajuan->merek_sample; ?>" >
+                                          </td>
+                                         </tr> -->
 
                                 <tr style="vertical-align:middle;">
                                     <td width="25%" align="right" class="form-control-label"><label>Penerima
@@ -1027,7 +1027,7 @@
                                                 
                                                         if ($next_urutan < 14 && $next_urutan > 0) {
                                                             echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                														<a href="#" title="Delete" id="' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                														<a href="#" title="Delete" id="' .
                                                                 $info .
                                                                 '" class="edit_param"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Edit</button></a></td>';
                                                         } else {
@@ -1085,13 +1085,13 @@
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
                                                             if ($oto->param == 1) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
                                                             } else {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
@@ -1108,13 +1108,13 @@
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
                                                             if ($oto->param == 1) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
                                                             } else {
                                                                 echo '<td style="vertical-align: middle;">									
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
@@ -1131,16 +1131,16 @@
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
                                                             if ($oto->param == 1) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
                                                             } else {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												<button type="button" id=' .
                                                                     $n->id .
                                                                     ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button>
-                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                												</td>';
                                                             }
                                                             echo '</tr>';
                                                         }
@@ -1319,10 +1319,10 @@
                                                 
                                                         if (is_null($lab->kode_sample) && $samplee == 1) {
                                                             echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                														<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                														<button type="button" id=' .
                                                                 $info .
                                                                 ' class="btn btn-success pull-left x_sample"><i class="fa fa-barcode"></i> Generate Kode Alat</button>
-                                                                                                                                                                                                                                                                                                                                                                                                														</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                														</td>';
                                                         } else {
                                                             echo '<td align="center" style="vertical-align: middle;">';
                                                             if (is_null($lab->kode_sample)) {
@@ -1493,10 +1493,10 @@
                                     @endif
 
                                     @if ($oto->ik == 1)
-                                        <button type="button" class="btn btn-success modal-lihat-penawaran" id="printP"
+                                        <button type="button" class="btn btn-success" id="modal-lihat-penawaran"
                                             style="margin-left:10px; width: 200px;" data-toggle="modal"
                                             data-target="#unduh-penawaran-modal">
-                                            <i class="fa fa-file-o"></i>
+                                            <i class="fa fa-download"></i>
                                             Lihat Penawaran
                                         </button>
                                     @endif
@@ -1615,10 +1615,10 @@
                                     </button>
 
                                     <button class="btn btn-success" id="unduh_order_excel" style="margin-left: 10px;">
-										<i class="fa fa-download"></i> Unduh Order</button>
+                                        <i class="fa fa-download"></i> Unduh Order</button>
                                 </td>
 
-								{{-- modal penawaran --}}
+                                {{-- modal penawaran --}}
                                 <div class="modal fade" id="unduh-penawaran-modal" data-backdrop="static"
                                     data-keyboard="false" tabindex="-1" aria-labelledby="unduh-penawaran-label"
                                     aria-hidden="true">
@@ -1635,10 +1635,9 @@
                                             <div class="modal-body">
                                                 <div class="form-group">
                                                     <div class="form-line">
-                                                        <select name="footnote_id"
-                                                            class="form-control select2 footnote">
+                                                        <select name="footnote_id" class="form-control select2 footnote">
                                                             <option value="0" selected>
-																-Pilih Footnote-
+                                                                -Pilih Footnote-
                                                             </option>
                                                         </select>
                                                     </div>
@@ -1647,14 +1646,14 @@
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary"
                                                     data-dismiss="modal">Kembali</button>
-                                                <button type="button" class="btn btn-primary"
-                                                    id="printP">Lihat Penawaran</button>
+                                                <button type="button" class="btn btn-primary" id="printP">Lihat
+                                                    Penawaran</button>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-								
-								{{-- modal spk --}}
+
+                                {{-- modal spk --}}
                                 <div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
                                     data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
                                     aria-hidden="true">
@@ -1674,7 +1673,7 @@
                                                         <select name="footnote_id"
                                                             class="form-control select2 footnote">
                                                             <option value="0" selected>
-																-Pilih Footnote-
+                                                                -Pilih Footnote-
                                                             </option>
                                                         </select>
                                                     </div>
@@ -1683,8 +1682,8 @@
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary"
                                                     data-dismiss="modal">Kembali</button>
-                                                <button type="button" class="btn btn-primary"
-                                                    id="printk">Unduh SPK</button>
+                                                <button type="button" class="btn btn-primary" id="printk">Unduh
+                                                    SPK</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1715,19 +1714,19 @@
                                         $date_point = '';
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                											<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                											</li>';
+                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                         }
                                         if ($status == 2) {
                                             echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                											<span class="text">Rejected<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Rejected<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                											</li>';
+                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                         }
                                         foreach ($history as $ph) {
                                             $date_point = '';
@@ -1770,11 +1769,11 @@
                                         
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                										<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                        										<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                                                                                										</li>';
+                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                        										</li>';
                                         } else {
                                             foreach ($statuse as $ph1) {
                                                 $status_name = 'Menunggu Dari';
@@ -1829,8 +1828,8 @@
                                 </td>
                             </tr>
                             <?
-                                     $LB = URL('cetak/barcode/'.$id_pengajuan);
-                                  ?>
+                                         $LB = URL('cetak/barcode/'.$id_pengajuan);
+                                      ?>
                             <tr class="header_kolom">
                                 <th style="vertical-align: middle; text-align:left">QRCODE Tracking</th>
                             </tr>
@@ -3009,14 +3008,14 @@
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
-				var footnote_id = $('#footnote').val();
-				var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var footnote_id = $('.footnote').val();
+                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
             });
             $('#printP').click(function() {
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
-                var footnote_id = $('#footnote').val();
+                var footnote_id = $('.footnote').val();
                 var form = '';
                 var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
                 window.open(url, '_blank');
@@ -3510,13 +3509,13 @@
 
         $("#unduh-kaji-ulang").click(function() {
             var id_pengajuan = "{{ $id_pengajuan }}";
-            var footnote_id = $('#footnote').val();
+            var footnote_id = $('.footnote').val();
             var url = `{{ URL('form/kaji') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
             window.open(url, '_blank');
         })
 
-		$(document).ready(function() {
-			$.ajax({
+        $(document).ready(function() {
+            $.ajax({
                 url: '/footnote/list',
                 method: 'GET',
                 success: function(response) {
@@ -3531,6 +3530,6 @@
                     console.log(XMLHttpRequest);
                 }
             });
-		});
+        });
     </script>
 @endsection

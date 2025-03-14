@@ -2525,22 +2525,25 @@ class DataPengajuanController extends Controller
 			$pesan .= 'Order dengan nomor '.$pengajuan->no_berita_acara.' | '.$nomor_final_internal.' akan dilakukan ';
 			$pesan .= $next[0]->aktivitas;
 			$wa_satker = $satkerNotify->wa_instance;
-			Log::info($pesan);
 			foreach ($req['approver'] as $key => $value) {
+				Log::info($pesan);
 				$val = explode('Þ', $value);
-
+				
 				$data_user = DB::table('users')
-								->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-								->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-								->where('users.id', (int)$val[0])->first();
+				->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
+				->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+				->where('users.id', (int)$val[0])->first();
 				if(substr($data_user->nama_level,0,9) == 'Pelanggan'){
 					$data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
 					$no_hp = $data_pelanggan->hp;
 				}else{
 					$no_hp = $data_user->no_hp;
 				}
-
+				
 				$curl = curl_init();
+				// Log::info($curl);
+				Log::info($wa_satker);
+				Log::info($no_hp);
 				curl_setopt_array($curl, array(
 					CURLOPT_URL => $wa_satker,
 					CURLOPT_RETURNTRANSFER => true,

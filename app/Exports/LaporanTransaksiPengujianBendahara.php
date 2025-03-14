@@ -162,17 +162,17 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         return "Lap-Pengujian-$newDate";
     }
 
-    public function bindValue(Cell $cell, $value)
-    {
-        if ($cell->getColumn() == 'I') {
-            $cell->setValueExplicit($value, DataType::TYPE_STRING);
+    // public function bindValue(Cell $cell, $value)
+    // {
+    //     if ($cell->getColumn() == 'I') {
+    //         $cell->setValueExplicit($value, DataType::TYPE_STRING);
 
-            return true;
-        }
+    //         return true;
+    //     }
 
-        // else return default behavior
-        return parent::bindValue($cell, $value);
-    }
+    //     // else return default behavior
+    //     return bindValue($cell, $value);
+    // }
 
     public function columnFormats(): array
     {

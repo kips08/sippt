@@ -18,236 +18,7 @@ Route::get('getchart3', 'DepanController@getchart3')->name('getchart3');
 Route::get('getchart4', 'DepanController@getchart4')->name('getchart4');
 Route::get('Upload/ktr/{id}', 'UploadController@KTR');
 
-Route::get('Upload/{id}', 'UploadController@index');
-Route::post('Upload/store', 'UploadController@StoreUploadFile')->name('Upload.store');
-Route::post('Upload/storesert', 'UploadController@StoreUploadsert')->name('Upload.storesert');
-Route::post('Upload/storesert2', 'UploadController@StoreUploadsert2')->name('Upload.storesert2');
-Route::post('Upload/storekontrak', 'UploadController@storekontrak')->name('Upload.storekontrak');
-Route::get('Upload/lhu/{id}', 'UploadController@lhu');
-Route::get('Upload2/lhu/{id}', 'UploadController@lhu2');
-Route::get('Upload3/lhu/{id}', 'UploadController@lhu3');
-Route::get('Upload/ttd/{id}', 'UploadController@ttd');
-Route::post('Upload/storettd', 'UploadController@StoreUploadFilettd');
-Route::get('Upload/adendum/{id}', 'UploadController@adendum');
 
-Route::post('Upload/store2', 'UploadController@StoreUploadFile2');
-Route::post('Upload/store21', 'UploadController@StoreUploadFile21');
-Route::post('Upload/store/adendum', 'UploadController@StoreUploadFileAdendum');
-Route::get('photo', 'UploadController@photo')->name('photo');
-Route::get('Upload/bb/{id}', 'UploadController@bb');
-Route::post('Upload/store3', 'UploadController@StoreUploadFile3')->name('Upload.store3');
-Route::post('Upload/store33', 'UploadController@StoreUploadFile33')->name('Upload.store33');
-Route::post('Upload/store4', 'UploadController@StoreUploadFile4')->name('Upload.store4');
-
-Route::post('Upload/store5', 'UploadController@StoreUploadFile5')->name('Upload.store5');
-Route::post('Upload/store6', 'UploadController@StoreUploadFile6')->name('Upload.store6');
-
-Route::post('Upload/store7', 'MigrasiController@upload')->name('Upload.store7');
-
-Route::post('/pengajuan/upload_bill', 'DataPengajuanController@upload_bill');
-
-Route::get('/', 'HomeController@index')->name('home');
-Route::get('notfound/', 'NotFoundController@index')->name('NotFound');
-Route::get('/logout', 'Auth\LoginController@logout');
-
-///Pengajuan Pengujian
-Route::get('/pengajuan', 'PengajuanController@index')->name('pengajuan');
-Route::post('/pengajuan/store', 'PengajuanController@simpan');
-Route::post('/pengujian/updatedata', 'PengajuanController@updatedata');
-Route::post('/pengujian/updatedata2', 'PengajuanController@updatedata2');
-Route::post('/pengujian/updatedata2adendum', 'PengajuanController@updatedataadendum');
-
-Route::post('/pengajuan/getcontrak', 'PengajuanController@kontrakPelanggan');
-Route::post('/pengajuan/areafetch', 'PengajuanController@areaFetch')->name('area');
-Route::post('/pengajuan/layananfetch', 'PengajuanController@layananFetch')->name('layanan_fetch');
-Route::post('/pengajuan/layananfetch2', 'PengajuanController@layananFetch2')->name('layanan_fetch2');
-Route::post('/pengajuan/layananfetch3', 'PengajuanController@layananFetch3')->name('layanan_fetch3');
-Route::post('/pengajuan/kategorifetch', 'PengajuanController@kategoriFetch')->name('kategori_fetch');
-Route::post('/pengajuan/kategorifetch2', 'PengajuanController@kategoriFetchlvl2')->name('kategori_fetch2');
-Route::post('/pengajuan/kategorifetch2single', 'PengajuanController@kategoriFetchlvl2single')->name('kategori_fetch2single');
-Route::get('/getLayanan2/{val}/{id}', 'DataPengajuanController@getLayanan');
-Route::get('/getLayananAdendum/{val}/{id}', 'DataPengajuanController@getLayananAdendum');
-
-///Pengajuan kalibrasi
-Route::get('/kalibrasi', 'Pengajuan3Controller@index')->name('kalibrasi');
-Route::post('/kalibrasi/store', 'Pengajuan3Controller@simpan');
-
-
-///Sertifikasi
-Route::get('/Sni', 'Pengajuan4Controller@sni')->name('Sni');
-Route::get('/Individu', 'Pengajuan4Controller@individu')->name('individu');
-Route::get('/Mutu', 'Pengajuan4Controller@index')->name('Sertifikasi');
-Route::get('/Industri', 'Pengajuan4Controller@industri')->name('industri');
-Route::post('/Sertifikasi/store', 'Pengajuan4Controller@simpan');
-Route::post('/Sertifikasi/store3', 'Pengajuan4Controller@simpan3');
-
-///Pelatihan
-//Route::get('/NTD', 'Pengajuan5Controller@NTD')->name('NTD');
-Route::get('/IDV', 'Pengajuan5Controller@IDV')->name('IDV');
-Route::get('/CPT', 'Pengajuan5Controller@CPT')->name('CPT');
-//Route::get('/LLN', 'Pengajuan5Controller@LLN')->name('LLN');
-Route::get('/Pelatihan', 'Pengajuan5Controller@index')->name('Pelatihan');
-Route::post('/Pelatihan/store', 'Pengajuan5Controller@simpan');
-
-
-///Inspeksi
-Route::get('/Inspeksi', 'Pengajuan6Controller@index')->name('Inspeksi');
-Route::post('/Inspeksi/store', 'Pengajuan6Controller@simpan');
-
-
-///Teknologi
-Route::get('/rekayasa', 'Pengajuan7Controller@index')->name('rekayasa');
-Route::post('/rekayasa/store', 'Pengajuan7Controller@simpan');
-
-
-///Konsultasi
-Route::get('/Konsultasi', 'Pengajuan8Controller@index')->name('Konsultasi');
-Route::post('/Konsultasi/store', 'Pengajuan8Controller@simpan');
-
-
-///Inkubator
-Route::get('/Inkubator', 'Pengajuan9Controller@index')->name('Inkubator');
-Route::post('/Inkubator/store', 'Pengajuan9Controller@simpan');
-
-///rancangbangun
-Route::get('/rancangbangun', 'Pengajuan13Controller@index')->name('Rancangbangun');
-Route::post('/rancangbangun/store', 'Pengajuan13Controller@simpan');
-
-
-///TI
-Route::get('/ti', 'Pengajuan12Controller@index')->name('ti');
-Route::post('/ti/store', 'Pengajuan12Controller@simpan');
-
-
-///jasa lainnya
-Route::get('/LL', 'Pengajuan11Controller@index')->name('LL');
-Route::post('/LL/store', 'Pengajuan11Controller@simpan');
-
-
-// param pengujian 01
-Route::get('/parameteruji/{id}', 'ParameterUjiController@chooseParam');
-Route::get('/parameterujiedit/{id}', 'ParameterUjiController@chooseParamedit');
-Route::get('/parameteruji/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam2');
-Route::get('/getLayanan/{id}/{kat}', 'ParameterUjiController@getLayanan');
-Route::get('/getHasil/{id}/{param}', 'ParameterUjiController@getLayanan2');
-Route::get('/getLayanansimponi/{id}/{kat}', 'ParameterUjiController@getLayanansimponi');
-Route::post('/getLayanansimponiPaket', 'ParameterUjiController@getLayanansimponiPaket');
-Route::post('/getPaket', 'ParameterUjiController@getPaket');
-Route::post('/parameteruji/cs', 'ParameterUjiController@updateCS');
-
-
-// param kalibrasi
-Route::get('/parameteruji3/{id}', 'ParameterUjiController@chooseParam3');
-Route::get('/parameteruji3edit/{id}', 'ParameterUjiController@chooseParam3v1');
-
-Route::get('/parameteruji3/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam4');
-Route::post('/parameteruji3/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji3/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji3/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji3/update', 'ParameterUjiController@updateHasilUji');
-
-
-// param Sertifikasi
-Route::get('/parameteruji4/{id}', 'ParameterUjiController@chooseParam5');
-Route::get('/parameteruji4edit/{id}', 'ParameterUjiController@chooseParam5');
-Route::post('/parameteruji4/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji4/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji4/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji4/update', 'ParameterUjiController@updateHasilUji');
-
-
-// param pelatihan
-Route::get('/parameteruji5/{id}', 'ParameterUjiController@chooseParam6');
-Route::get('/parameteruji5edit/{id}', 'ParameterUjiController@chooseParam6');
-Route::post('/parameteruji5/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji5/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji5/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji5/update', 'ParameterUjiController@updateHasilUji');
-
-//Inspeksi
-Route::get('/parameteruji6/{id}', 'ParameterUjiController@chooseParam7');
-Route::get('/parameteruji6edit/{id}', 'ParameterUjiController@chooseParam7');
-Route::post('/parameteruji6/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji6/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji6/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji6/update', 'ParameterUjiController@updateHasilUji');
-
-//rekayasa -> teknologi proses dan mesin
-Route::get('/parameteruji7/{id}', 'ParameterUjiController@chooseParam8');
-Route::get('/parameteruji7edit/{id}', 'ParameterUjiController@chooseParam8');
-Route::post('/parameteruji7/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji7/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji7/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji7/update', 'ParameterUjiController@updateHasilUji');
-
-//Konsultasi
-Route::get('/parameteruji8/{id}', 'ParameterUjiController@chooseParam9');
-Route::get('/parameteruji8edit/{id}', 'ParameterUjiController@chooseParam9');
-Route::post('/parameteruji8/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji8/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji8/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji8/update', 'ParameterUjiController@updateHasilUji');
-
-
-//Inlubator
-Route::get('/parameteruji9/{id}', 'ParameterUjiController@chooseParam10');
-Route::post('/parameteruji9/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji9/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji9/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji9/update', 'ParameterUjiController@updateHasilUji');
-
-
-//Inlubator
-Route::get('/parameteruji12/{id}', 'ParameterUjiController@chooseParam13');
-Route::post('/parameteruji12/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji12/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji12/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji12/update', 'ParameterUjiController@updateHasilUji');
-
-
-//TI
-Route::get('/parameteruji10/{id}', 'ParameterUjiController@chooseParam11');
-Route::post('/parameteruji10/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji10/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji10/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/parameteruji10/update', 'ParameterUjiController@updateHasilUji');
-
-
-//jasa lainya
-Route::get('/parameteruji11/{id}', 'ParameterUjiController@chooseParam12');
-Route::get('/parameteruji11edit/{id}', 'ParameterUjiController@chooseParam12');
-Route::post('/parameteruji11/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji11/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji11/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/parameteruji11/update', 'ParameterUjiController@updateHasilUji');
-
-
-Route::post('/parameteruji/store', 'ParameterUjiController@storeSelectedParam');
-Route::post('/parameteruji/del', 'ParameterUjiController@delSelectedParam');
-Route::post('/parameteruji/submit', 'ParameterUjiController@submitPengajuan');
-Route::post('/ParameterUji/update', 'ParameterUjiController@updateHasilUji');
-Route::post('/parameterUji/deleteParamByIdParam', 'ParameterUjiController@deleteParamByIdParam');
-Route::post('/parameterUji/volumeParamByIdParam', 'ParameterUjiController@volumeParamByIdParam');
-Route::post('/analis/deleteParamByIdParam', 'ParameterUjiController@delanalis');
-Route::post('/analis/akreditasi', 'ParameterUjiController@akreditasi');
-Route::post('/analis/subkon', 'ParameterUjiController@subkon');
-Route::post('/analis/akreditasi_analis', 'ParameterUjiController@akreditasi_analis');
-Route::post('/analis/subkon_analis', 'ParameterUjiController@subkon_analis');
-Route::post('/parameteruji/storekontrak', 'ParameterUjiController@storekontrak');
-Route::post('/analis/deleteattach', 'ParameterUjiController@delattach');
-
-Route::get('/parameterujis', 'ParameterUjisController@chooseParam');
-Route::get('/parameterujis/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam2');
-Route::post('/parameterujis/store', 'ParameterUjisController@storeSelectedParam');
-Route::post('/parameterujis/del', 'ParameterUjisController@delSelectedParam');
-Route::post('/parameterUjis/deleteParamByIdParam', 'ParameterUjisController@deleteParamByIdParam');
-
-
-//last revisi amiiin 10000X
-Route::post('/DataPengajuan2/store2', 'DataPengajuan2Controller@storeSelectedParam2')->name('store2');
-Route::post('/DataPengajuan2/submit2', 'DataPengajuan2Controller@submitPengajuan2');
-Route::post('/DataPengajuan2/reset', 'DataPengajuan2Controller@reset')->name('reset');
-Route::post('/DataPengajuan2/batal', 'DataPengajuan2Controller@batal')->name('batal_DataPengajuan2');
 
 
 Route::get('/registrasipelanggan', 'RegistrasiPelangganController@register')->name('register.pelanggan');
@@ -270,106 +41,7 @@ Route::post('/trackingstore', 'PageController@trackingstore');
 			// ->subject('Welcome!');
 	// });
 // });
-Route::get('file-upload', 'FileUploadController@index');
-Route::post('file-upload/upload', 'FileUploadController@upload')->name('upload');
-Route::post('/pengajuan/del_sample', 'DataPengajuanController@delSample');
-Route::get('/sample/{id}', 'SampleController@chooseParam');
-Route::post('/sample/store', 'SampleController@storeSelectedParam');
-Route::post('/sample/del', 'SampleController@delSelectedParam');
-Route::post('/sample/submit', 'SampleController@submitPengajuan');
-Route::post('/sample/edit', 'SampleController@editsample');
-Route::post('/sample/editstore2', 'SampleController@editsample2');
-Route::post('/sample/edit3', 'Sample2Controller@editsample');
-Route::post('/pengajuan/del', 'DataPengajuanController@del2');
-Route::post('/pengujian/editstore3', 'SampleController@editSelectedParam2');
-Route::post('/pengujian/editstore4', 'SampleController@editSelectedParam3');
 
-///kalibrasi
-Route::post('/pengajuan3/del_sample', 'DataPengajuan3Controller@delSample');
-Route::get('/kalibrasi/{id}', 'Sample2Controller@chooseParam');
-Route::post('/kalibrasi/store2', 'Sample2Controller@storeSelectedParam');
-Route::post('/kalibrasi/editstore2', 'Sample2Controller@editSelectedParam');
-Route::post('/kalibrasi/editstore3', 'Sample2Controller@editSelectedParam2');
-Route::post('/kalibrasi/editstore4', 'Sample2Controller@editSelectedParamKalibrasi');
-Route::post('/kalibrasi/del', 'Sample2Controller@delSelectedParam');
-Route::post('/kalibrasi/submit', 'Sample2Controller@submitPengajuan');
-Route::get('/lhumanage', 'DataPengajuanController@lhuManage')->name('lhuManage');
-
-//Sertifikasi
-Route::post('/pengajuan4/del_sample', 'DataPengajuan4Controller@delSample');
-Route::get('/Sertifikasi/{id}', 'Sample3Controller@chooseParam');
-Route::post('/Sertifikasi/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/Sertifikasi/del', 'Sample3Controller@delSelectedParam');
-Route::post('/Sertifikasi/submit', 'Sample3Controller@submitPengajuan');
-
-//Pelatihan
-Route::get('/sample5/{id}', 'Sample3Controller@chooseParam6');
-Route::post('/sample5/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample5/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample5/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample5/submit', 'Sample3Controller@submitPengajuan');
-
-//Inspeksi
-Route::get('/sample6/{id}', 'Sample3Controller@chooseParam7');
-Route::post('/sample6/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample6/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample6/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample6/submit', 'Sample3Controller@submitPengajuan');
-
-//Rekayasa
-Route::get('/sample7/{id}', 'Sample3Controller@chooseParam7');
-Route::post('/sample7/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample7/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample7/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample7/submit', 'Sample3Controller@submitPengajuan');
-
-//Konsultasi
-Route::get('/sample7/{id}', 'Sample3Controller@chooseParam8');
-Route::post('/sample7/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample7/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample7/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample7/submit', 'Sample3Controller@submitPengajuan');
-
-//i
-Route::get('/sample8/{id}', 'Sample3Controller@chooseParam9');
-Route::post('/sample8/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample8/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample8/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample8/submit', 'Sample3Controller@submitPengajuan');
-
-//inkubator
-Route::get('/sample9/{id}', 'Sample3Controller@chooseParam10');
-Route::post('/sample9/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample9/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample9/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample9/submit', 'Sample3Controller@submitPengajuan');
-
-
-//TI
-Route::get('/sample11/{id}', 'Sample3Controller@chooseParam11');
-Route::post('/sample11/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample11/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample11/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample11/submit', 'Sample3Controller@submitPengajuan');
-
-//Jasa Lainya
-Route::get('/sample13/{id}', 'Sample3Controller@chooseParam13');
-Route::post('/sample13/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample13/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample13/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample13/submit', 'Sample3Controller@submitPengajuan');
-
-//Jasa Lainya
-Route::get('/sample12/{id}', 'Sample3Controller@chooseParam12');
-Route::post('/sample12/del_sample', 'DataPengajuan4Controller@delSample');
-Route::post('/sample12/store2', 'Sample3Controller@storeSelectedParam');
-Route::post('/sample12/del', 'Sample3Controller@delSelectedParam');
-Route::post('/sample12/submit', 'Sample3Controller@submitPengajuan');
-
-
-Route::get('/sample', 'DataPengajuanController@sample');
-Route::get('/samplein', 'DataPengajuanController@samplein');
-Route::get('/sampleon', 'DataPengajuanController@sampleon');
 
 Route::get('/tte/verif/{id}/{sample}', 'VerifController@verif');
 Route::get('/tte/verif-adendum/{id}/{sample}', 'VerifController@verif_adendum');
@@ -396,6 +68,338 @@ Route::get('/tte/pdf-viewer/{filename}', function ($filename) {
 });
 Auth::routes(['verify' => true]);
 Route::group(['middleware' => ['auth', 'web']], function () {
+	Route::get('Upload/{id}', 'UploadController@index');
+	Route::post('Upload/store', 'UploadController@StoreUploadFile')->name('Upload.store');
+	Route::post('Upload/storesert', 'UploadController@StoreUploadsert')->name('Upload.storesert');
+	Route::post('Upload/storesert2', 'UploadController@StoreUploadsert2')->name('Upload.storesert2');
+	Route::post('Upload/storekontrak', 'UploadController@storekontrak')->name('Upload.storekontrak');
+	Route::get('Upload/lhu/{id}', 'UploadController@lhu');
+	Route::get('Upload2/lhu/{id}', 'UploadController@lhu2');
+	Route::get('Upload3/lhu/{id}', 'UploadController@lhu3');
+	Route::get('Upload/ttd/{id}', 'UploadController@ttd');
+	Route::post('Upload/storettd', 'UploadController@StoreUploadFilettd');
+	Route::get('Upload/adendum/{id}', 'UploadController@adendum');
+
+	Route::post('Upload/store2', 'UploadController@StoreUploadFile2');
+	Route::post('Upload/store21', 'UploadController@StoreUploadFile21');
+	Route::post('Upload/store/adendum', 'UploadController@StoreUploadFileAdendum');
+	Route::get('photo', 'UploadController@photo')->name('photo');
+	Route::get('Upload/bb/{id}', 'UploadController@bb');
+	Route::post('Upload/store3', 'UploadController@StoreUploadFile3')->name('Upload.store3');
+	Route::post('Upload/store33', 'UploadController@StoreUploadFile33')->name('Upload.store33');
+	Route::post('Upload/store4', 'UploadController@StoreUploadFile4')->name('Upload.store4');
+
+	Route::post('Upload/store5', 'UploadController@StoreUploadFile5')->name('Upload.store5');
+	Route::post('Upload/store6', 'UploadController@StoreUploadFile6')->name('Upload.store6');
+
+	Route::post('Upload/store7', 'MigrasiController@upload')->name('Upload.store7');
+
+	Route::post('/pengajuan/upload_bill', 'DataPengajuanController@upload_bill');
+
+	Route::get('/', 'HomeController@index')->name('home');
+	Route::get('notfound/', 'NotFoundController@index')->name('NotFound');
+	Route::get('/logout', 'Auth\LoginController@logout');
+
+	///Pengajuan Pengujian
+	Route::get('/pengajuan', 'PengajuanController@index')->name('pengajuan');
+	Route::post('/pengajuan/store', 'PengajuanController@simpan');
+	Route::post('/pengujian/updatedata', 'PengajuanController@updatedata');
+	Route::post('/pengujian/updatedata2', 'PengajuanController@updatedata2');
+	Route::post('/pengujian/updatedata2adendum', 'PengajuanController@updatedataadendum');
+
+	Route::post('/pengajuan/getcontrak', 'PengajuanController@kontrakPelanggan');
+	Route::post('/pengajuan/areafetch', 'PengajuanController@areaFetch')->name('area');
+	Route::post('/pengajuan/layananfetch', 'PengajuanController@layananFetch')->name('layanan_fetch');
+	Route::post('/pengajuan/layananfetch2', 'PengajuanController@layananFetch2')->name('layanan_fetch2');
+	Route::post('/pengajuan/layananfetch3', 'PengajuanController@layananFetch3')->name('layanan_fetch3');
+	Route::post('/pengajuan/kategorifetch', 'PengajuanController@kategoriFetch')->name('kategori_fetch');
+	Route::post('/pengajuan/kategorifetch2', 'PengajuanController@kategoriFetchlvl2')->name('kategori_fetch2');
+	Route::post('/pengajuan/kategorifetch2single', 'PengajuanController@kategoriFetchlvl2single')->name('kategori_fetch2single');
+	Route::get('/getLayanan2/{val}/{id}', 'DataPengajuanController@getLayanan');
+	Route::get('/getLayananAdendum/{val}/{id}', 'DataPengajuanController@getLayananAdendum');
+
+	///Pengajuan kalibrasi
+	Route::get('/kalibrasi', 'Pengajuan3Controller@index')->name('kalibrasi');
+	Route::post('/kalibrasi/store', 'Pengajuan3Controller@simpan');
+
+
+	///Sertifikasi
+	Route::get('/Sni', 'Pengajuan4Controller@sni')->name('Sni');
+	Route::get('/Individu', 'Pengajuan4Controller@individu')->name('individu');
+	Route::get('/Mutu', 'Pengajuan4Controller@index')->name('Sertifikasi');
+	Route::get('/Industri', 'Pengajuan4Controller@industri')->name('industri');
+	Route::post('/Sertifikasi/store', 'Pengajuan4Controller@simpan');
+	Route::post('/Sertifikasi/store3', 'Pengajuan4Controller@simpan3');
+
+	///Pelatihan
+	//Route::get('/NTD', 'Pengajuan5Controller@NTD')->name('NTD');
+	Route::get('/IDV', 'Pengajuan5Controller@IDV')->name('IDV');
+	Route::get('/CPT', 'Pengajuan5Controller@CPT')->name('CPT');
+	//Route::get('/LLN', 'Pengajuan5Controller@LLN')->name('LLN');
+	Route::get('/Pelatihan', 'Pengajuan5Controller@index')->name('Pelatihan');
+	Route::post('/Pelatihan/store', 'Pengajuan5Controller@simpan');
+
+
+	///Inspeksi
+	Route::get('/Inspeksi', 'Pengajuan6Controller@index')->name('Inspeksi');
+	Route::post('/Inspeksi/store', 'Pengajuan6Controller@simpan');
+
+
+	///Teknologi
+	Route::get('/rekayasa', 'Pengajuan7Controller@index')->name('rekayasa');
+	Route::post('/rekayasa/store', 'Pengajuan7Controller@simpan');
+
+
+	///Konsultasi
+	Route::get('/Konsultasi', 'Pengajuan8Controller@index')->name('Konsultasi');
+	Route::post('/Konsultasi/store', 'Pengajuan8Controller@simpan');
+
+
+	///Inkubator
+	Route::get('/Inkubator', 'Pengajuan9Controller@index')->name('Inkubator');
+	Route::post('/Inkubator/store', 'Pengajuan9Controller@simpan');
+
+	///rancangbangun
+	Route::get('/rancangbangun', 'Pengajuan13Controller@index')->name('Rancangbangun');
+	Route::post('/rancangbangun/store', 'Pengajuan13Controller@simpan');
+
+
+	///TI
+	Route::get('/ti', 'Pengajuan12Controller@index')->name('ti');
+	Route::post('/ti/store', 'Pengajuan12Controller@simpan');
+
+
+	///jasa lainnya
+	Route::get('/LL', 'Pengajuan11Controller@index')->name('LL');
+	Route::post('/LL/store', 'Pengajuan11Controller@simpan');
+
+
+	// param pengujian 01
+	Route::get('/parameteruji/{id}', 'ParameterUjiController@chooseParam');
+	Route::get('/parameterujiedit/{id}', 'ParameterUjiController@chooseParamedit');
+	Route::get('/parameteruji/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam2');
+	Route::get('/getLayanan/{id}/{kat}', 'ParameterUjiController@getLayanan');
+	Route::get('/getHasil/{id}/{param}', 'ParameterUjiController@getLayanan2');
+	Route::get('/getLayanansimponi/{id}/{kat}', 'ParameterUjiController@getLayanansimponi');
+	Route::post('/getLayanansimponiPaket', 'ParameterUjiController@getLayanansimponiPaket');
+	Route::post('/getPaket', 'ParameterUjiController@getPaket');
+	Route::post('/parameteruji/cs', 'ParameterUjiController@updateCS');
+
+
+	// param kalibrasi
+	Route::get('/parameteruji3/{id}', 'ParameterUjiController@chooseParam3');
+	Route::get('/parameteruji3edit/{id}', 'ParameterUjiController@chooseParam3v1');
+
+	Route::get('/parameteruji3/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam4');
+	Route::post('/parameteruji3/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji3/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji3/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji3/update', 'ParameterUjiController@updateHasilUji');
+
+
+	// param Sertifikasi
+	Route::get('/parameteruji4/{id}', 'ParameterUjiController@chooseParam5');
+	Route::get('/parameteruji4edit/{id}', 'ParameterUjiController@chooseParam5');
+	Route::post('/parameteruji4/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji4/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji4/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji4/update', 'ParameterUjiController@updateHasilUji');
+
+
+	// param pelatihan
+	Route::get('/parameteruji5/{id}', 'ParameterUjiController@chooseParam6');
+	Route::get('/parameteruji5edit/{id}', 'ParameterUjiController@chooseParam6');
+	Route::post('/parameteruji5/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji5/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji5/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji5/update', 'ParameterUjiController@updateHasilUji');
+
+	//Inspeksi
+	Route::get('/parameteruji6/{id}', 'ParameterUjiController@chooseParam7');
+	Route::get('/parameteruji6edit/{id}', 'ParameterUjiController@chooseParam7');
+	Route::post('/parameteruji6/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji6/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji6/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji6/update', 'ParameterUjiController@updateHasilUji');
+
+	//rekayasa -> teknologi proses dan mesin
+	Route::get('/parameteruji7/{id}', 'ParameterUjiController@chooseParam8');
+	Route::get('/parameteruji7edit/{id}', 'ParameterUjiController@chooseParam8');
+	Route::post('/parameteruji7/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji7/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji7/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji7/update', 'ParameterUjiController@updateHasilUji');
+
+	//Konsultasi
+	Route::get('/parameteruji8/{id}', 'ParameterUjiController@chooseParam9');
+	Route::get('/parameteruji8edit/{id}', 'ParameterUjiController@chooseParam9');
+	Route::post('/parameteruji8/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji8/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji8/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji8/update', 'ParameterUjiController@updateHasilUji');
+
+
+	//Inlubator
+	Route::get('/parameteruji9/{id}', 'ParameterUjiController@chooseParam10');
+	Route::post('/parameteruji9/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji9/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji9/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji9/update', 'ParameterUjiController@updateHasilUji');
+
+
+	//Inlubator
+	Route::get('/parameteruji12/{id}', 'ParameterUjiController@chooseParam13');
+	Route::post('/parameteruji12/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji12/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji12/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji12/update', 'ParameterUjiController@updateHasilUji');
+
+
+	//TI
+	Route::get('/parameteruji10/{id}', 'ParameterUjiController@chooseParam11');
+	Route::post('/parameteruji10/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji10/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji10/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/parameteruji10/update', 'ParameterUjiController@updateHasilUji');
+
+
+	//jasa lainya
+	Route::get('/parameteruji11/{id}', 'ParameterUjiController@chooseParam12');
+	Route::get('/parameteruji11edit/{id}', 'ParameterUjiController@chooseParam12');
+	Route::post('/parameteruji11/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji11/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji11/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/parameteruji11/update', 'ParameterUjiController@updateHasilUji');
+
+
+	Route::post('/parameteruji/store', 'ParameterUjiController@storeSelectedParam');
+	Route::post('/parameteruji/del', 'ParameterUjiController@delSelectedParam');
+	Route::post('/parameteruji/submit', 'ParameterUjiController@submitPengajuan');
+	Route::post('/ParameterUji/update', 'ParameterUjiController@updateHasilUji');
+	Route::post('/parameterUji/deleteParamByIdParam', 'ParameterUjiController@deleteParamByIdParam');
+	Route::post('/parameterUji/volumeParamByIdParam', 'ParameterUjiController@volumeParamByIdParam');
+	Route::post('/analis/deleteParamByIdParam', 'ParameterUjiController@delanalis');
+	Route::post('/analis/akreditasi', 'ParameterUjiController@akreditasi');
+	Route::post('/analis/subkon', 'ParameterUjiController@subkon');
+	Route::post('/analis/akreditasi_analis', 'ParameterUjiController@akreditasi_analis');
+	Route::post('/analis/subkon_analis', 'ParameterUjiController@subkon_analis');
+	Route::post('/parameteruji/storekontrak', 'ParameterUjiController@storekontrak');
+	Route::post('/analis/deleteattach', 'ParameterUjiController@delattach');
+
+	Route::get('/parameterujis', 'ParameterUjisController@chooseParam');
+	Route::get('/parameterujis/{id}/{kat}/{sample}', 'ParameterUjiController@chooseParam2');
+	Route::post('/parameterujis/store', 'ParameterUjisController@storeSelectedParam');
+	Route::post('/parameterujis/del', 'ParameterUjisController@delSelectedParam');
+	Route::post('/parameterUjis/deleteParamByIdParam', 'ParameterUjisController@deleteParamByIdParam');
+
+
+	//last revisi amiiin 10000X
+	Route::post('/DataPengajuan2/store2', 'DataPengajuan2Controller@storeSelectedParam2')->name('store2');
+	Route::post('/DataPengajuan2/submit2', 'DataPengajuan2Controller@submitPengajuan2');
+	Route::post('/DataPengajuan2/reset', 'DataPengajuan2Controller@reset')->name('reset');
+	Route::post('/DataPengajuan2/batal', 'DataPengajuan2Controller@batal')->name('batal_DataPengajuan2');
+
+	Route::get('file-upload', 'FileUploadController@index');
+	Route::post('file-upload/upload', 'FileUploadController@upload')->name('upload');
+	Route::post('/pengajuan/del_sample', 'DataPengajuanController@delSample');
+	Route::get('/sample/{id}', 'SampleController@chooseParam');
+	Route::post('/sample/store', 'SampleController@storeSelectedParam');
+	Route::post('/sample/del', 'SampleController@delSelectedParam');
+	Route::post('/sample/submit', 'SampleController@submitPengajuan');
+	Route::post('/sample/edit', 'SampleController@editsample');
+	Route::post('/sample/editstore2', 'SampleController@editsample2');
+	Route::post('/sample/edit3', 'Sample2Controller@editsample');
+	Route::post('/pengajuan/del', 'DataPengajuanController@del2');
+	Route::post('/pengujian/editstore3', 'SampleController@editSelectedParam2');
+	Route::post('/pengujian/editstore4', 'SampleController@editSelectedParam3');
+
+	///kalibrasi
+	Route::post('/pengajuan3/del_sample', 'DataPengajuan3Controller@delSample');
+	Route::get('/kalibrasi/{id}', 'Sample2Controller@chooseParam');
+	Route::post('/kalibrasi/store2', 'Sample2Controller@storeSelectedParam');
+	Route::post('/kalibrasi/editstore2', 'Sample2Controller@editSelectedParam');
+	Route::post('/kalibrasi/editstore3', 'Sample2Controller@editSelectedParam2');
+	Route::post('/kalibrasi/editstore4', 'Sample2Controller@editSelectedParamKalibrasi');
+	Route::post('/kalibrasi/del', 'Sample2Controller@delSelectedParam');
+	Route::post('/kalibrasi/submit', 'Sample2Controller@submitPengajuan');
+	Route::get('/lhumanage', 'DataPengajuanController@lhuManage')->name('lhuManage');
+
+	//Sertifikasi
+	Route::post('/pengajuan4/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::get('/Sertifikasi/{id}', 'Sample3Controller@chooseParam');
+	Route::post('/Sertifikasi/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/Sertifikasi/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/Sertifikasi/submit', 'Sample3Controller@submitPengajuan');
+
+	//Pelatihan
+	Route::get('/sample5/{id}', 'Sample3Controller@chooseParam6');
+	Route::post('/sample5/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample5/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample5/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample5/submit', 'Sample3Controller@submitPengajuan');
+
+	//Inspeksi
+	Route::get('/sample6/{id}', 'Sample3Controller@chooseParam7');
+	Route::post('/sample6/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample6/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample6/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample6/submit', 'Sample3Controller@submitPengajuan');
+
+	//Rekayasa
+	Route::get('/sample7/{id}', 'Sample3Controller@chooseParam7');
+	Route::post('/sample7/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample7/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample7/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample7/submit', 'Sample3Controller@submitPengajuan');
+
+	//Konsultasi
+	Route::get('/sample7/{id}', 'Sample3Controller@chooseParam8');
+	Route::post('/sample7/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample7/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample7/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample7/submit', 'Sample3Controller@submitPengajuan');
+
+	//i
+	Route::get('/sample8/{id}', 'Sample3Controller@chooseParam9');
+	Route::post('/sample8/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample8/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample8/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample8/submit', 'Sample3Controller@submitPengajuan');
+
+	//inkubator
+	Route::get('/sample9/{id}', 'Sample3Controller@chooseParam10');
+	Route::post('/sample9/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample9/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample9/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample9/submit', 'Sample3Controller@submitPengajuan');
+
+
+	//TI
+	Route::get('/sample11/{id}', 'Sample3Controller@chooseParam11');
+	Route::post('/sample11/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample11/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample11/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample11/submit', 'Sample3Controller@submitPengajuan');
+
+	//Jasa Lainya
+	Route::get('/sample13/{id}', 'Sample3Controller@chooseParam13');
+	Route::post('/sample13/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample13/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample13/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample13/submit', 'Sample3Controller@submitPengajuan');
+
+	//Jasa Lainya
+	Route::get('/sample12/{id}', 'Sample3Controller@chooseParam12');
+	Route::post('/sample12/del_sample', 'DataPengajuan4Controller@delSample');
+	Route::post('/sample12/store2', 'Sample3Controller@storeSelectedParam');
+	Route::post('/sample12/del', 'Sample3Controller@delSelectedParam');
+	Route::post('/sample12/submit', 'Sample3Controller@submitPengajuan');
+
+
+	Route::get('/sample', 'DataPengajuanController@sample');
+	Route::get('/samplein', 'DataPengajuanController@samplein');
+	Route::get('/sampleon', 'DataPengajuanController@sampleon');
+
 	// Broadcast::routes();
 	Route::get('/billing', 'MappingController@tarif');
 	Route::get('/chekbill', 'MappingController@billing');
@@ -807,6 +811,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 	Route::post('/pengajuan/add/analis_param', 'ParameterUjiController@add_analis_param');
 	Route::post('/pengajuan4/updateanalis', 'ParameterUjiController@updateaudit');
+	Route::post('/pengajuan5/updateanalis', 'ParameterUjiController@updateauditPelatihan');
 	Route::post('/pengajuan5/HASIL2', 'DataPengajuan5Controller@HASIL3');
 	Route::post('/pengajuan11/HASIL3', 'DataPengajuan11Controller@HASIL3');
 
@@ -1051,91 +1056,92 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	
 	Route::get('/setting/survey-balai', 'SettingController@settingSurveyBalai');
 	Route::post('/setting/save-survey-balai', 'SettingController@save_settingSurveyBalai');
+
+	//for dashboard detail sample
+	Route::get("/dashboard/sample-list", "DashboardDetailController@sample");
+	Route::get("/dashboard/order-list", "DashboardDetailController@order");
+	Route::get("/dashboard/pelanggan-list", "DashboardDetailController@Pelanggan");
+	Route::get("/dashboard/nilai-pnbp/{kode}", "DashboardDetailController@NilaiPNBP");
+	Route::get("/dashboard/plan-vs-actual", "DashboardDetailController@PlanVsActual");
+	Route::get("/dashboard/sum-plan-vs-actual", "DashboardDetailController@SummaryPlanVsActual");
+	Route::get("/dashboard/get-pnbp/{idsatker}", "DashboardDetailController@GetPNBP");
+	Route::get("/dashboard/nilai-pnpb-by-satker/{idsatker}", "DashboardDetailController@NilaiPNBPbySatker");
+	Route::get("/destroy-rpt-kalibrasi/{id}", "DashboardDetailController@destroy");
+	Route::get("/order-detail/{kode}", "DashboardDetailController@OrderDetail");
+	Route::get("/plg-detail/{kode}", "DashboardDetailController@OrderDetail3");
+	Route::get("/order-detail", "DashboardDetailController@OrderDetail2");
+	Route::post("/delete-data-api", "DashboardDetailController@delete_data_api");
+	//Master User Role
+	Route::get("/user-role", "UserRoleController@index");
+	Route::get("/user-role-create", "UserRoleController@create");
+	Route::post("/user-role-store", "UserRoleController@store");
+	Route::get("/user-role-read", "UserRoleController@read");
+	Route::get("/user-role-edit/{id}", "UserRoleController@edit");
+	Route::post("/user-role-update/{id}", "UserRoleController@update");
+	Route::get("/user-role-destroy/{id}", "UserRoleController@destroy");
+	//for SSO
+	Route::get("/user-role-list/{userid}", "UserRoleController@GetUserRoleList");
+	Route::get("/do-sso", "UserRoleController@ChangeRole");
+	//end user role
+
+	Route::post('/DataPengajuan5/setdiskon', 'DataPengajuan5Controller@set_diskon');
+	Route::post('/DataPengajuan5/sethasilevaluasi', 'DataPengajuan5Controller@set_hasil_evaluasi');
+
+	// Added by Asmud (temporary)
+	Route::get('/mtarif', 'TarifController@index');
+	Route::get('/mtarifs', 'TarifController@simponi');
+	Route::get('/mtarifall', 'TarifController@allsippt');
+	Route::get('/mtarifaktivasi', 'TarifController@sipptaktivasi');
+	Route::get('/mtarif/status/{id}', 'TarifController@status');
+	Route::post('/mtarif/status', 'TarifController@statuspp');
+	Route::post('/mtarif/update', 'TarifController@update');
+	Route::post('/mtarif/store', 'TarifController@store');
+	Route::post('/mtarif/delete', 'TarifController@delete');
+	Route::post('/mtarif/import_xls', 'TarifController@import_xls');
+	Route::get('/mtarif/activate/{ket}', 'TarifController@activate_tarif');
+
+	Route::get('/mtarif2', 'AsTarifController@index');
+	Route::post('/mtarif2/update', 'AsTarifController@update');
+	Route::post('/mtarif2/store', 'AsTarifController@store');
+	Route::post('/mtarif2/delete', 'AsTarifController@delete');
+	Route::post('/mtarif2/import_xls', 'AsTarifController@import_xls');
+	Route::get('/mtarif2/activate/{ket}', 'AsTarifController@activate_tarif');
+
+
+	Route::post('/DataPengajuan5/setmateri', 'DataPengajuan5Controller@set_materi');
+	Route::post('/DataPengajuan5/deletemateri', 'DataPengajuan5Controller@delete_materi');
+	Route::post('/DataPengajuan5/setrundown', 'DataPengajuan5Controller@set_rundown');
+	Route::post('/DataPengajuan5/deleterundown', 'DataPengajuan5Controller@delete_rundown');
+	Route::post('/DataPengajuan5/setdokpelaksanaan', 'DataPengajuan5Controller@set_dok_pelaksanaan');
+	Route::post('/DataPengajuan5/deletedokpelaksanaan', 'DataPengajuan5Controller@delete_dok_pelaksanaan');
+	Route::post('/DataPengajuan5/uploadhasilevaluasi', 'DataPengajuan5Controller@upload_hasil_evaluasi');
+	Route::post('/DataPengajuan5/uploadhasilevaluasi2', 'DataPengajuan5Controller@upload_hasil_evaluasi_2');
+	Route::post('/DataPengajuan5/previewsertifikat', 'DataPengajuan5Controller@preview_sertifikat');
+
+	Route::post('/DataPengajuan6/setdokpelaksanaan', 'DataPengajuan6Controller@set_dok_pelaksanaan');
+	Route::post('/DataPengajuan7/setdokpelaksanaan', 'DataPengajuan7Controller@set_dok_pelaksanaan');
+
+	Route::post('/DataPengajuan8/uploadhasilkonsultasi', 'DataPengajuan8Controller@upload_hasil_konsultasi');
+	Route::post('/DataPengajuan8/uploadhasilkonsultasi2', 'DataPengajuan8Controller@upload_hasil_konsultasi_2');
+	Route::post('/DataPengajuan5/cxstorepengajar', 'DataPengajuan5Controller@cx_store_pengajar');
+	Route::post('/pengajuan/upd_status_kalab', 'DataPengajuanController@upd_status_kalab');
+	Route::get('/setting/sertifikat-pelatihan/{id}', 'SettingController@sertifikat_pelatihan');
+	Route::post('/setting/save-sertifikat-pelatihan', 'SettingController@save_sertifikat_pelatihan');
+	Route::get('/certificate', 'PageController@check_certificate');
+	Route::post('/DataPengajuan5/cxupdatetipepengajar', 'DataPengajuan5Controller@cx_update_tipe_pengajar');
+	Route::post('/pengajuan/unduhOrderExcelKonsultasi', 'DataPengajuanController@unduhOrderExcell');
+
+	Route::post('/list-materi/store-dok', 'MPelatihanController@store_dok');
+	Route::get('/list-materi/get-dok', 'MPelatihanController@get_dok');
+	Route::post('/list-materi/delete-dok', 'MPelatihanController@delete_dok');
+	Route::post('/list-materi/delete-materi', 'MPelatihanController@delete_materi');
+
+	Route::post('Upload/simponi', 'UploadController@Storesimponi')->name('Upload.simponi');
+	Route::post('cek/simponi', 'UploadController@Checksimponi')->name('Cek.simponi');
+	Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');
 Route::post("/forgetpassword", 'ForgotPasswordController@postEmail');
 Route::get("/resetpassword/{token}", "ResetPasswordController@index");
 Route::post("/resetpassword", "ResetPasswordController@updatePassword");
-//for dashboard detail sample
-Route::get("/dashboard/sample-list", "DashboardDetailController@sample");
-Route::get("/dashboard/order-list", "DashboardDetailController@order");
-Route::get("/dashboard/pelanggan-list", "DashboardDetailController@Pelanggan");
-Route::get("/dashboard/nilai-pnbp/{kode}", "DashboardDetailController@NilaiPNBP");
-Route::get("/dashboard/plan-vs-actual", "DashboardDetailController@PlanVsActual");
-Route::get("/dashboard/sum-plan-vs-actual", "DashboardDetailController@SummaryPlanVsActual");
-Route::get("/dashboard/get-pnbp/{idsatker}", "DashboardDetailController@GetPNBP");
-Route::get("/dashboard/nilai-pnpb-by-satker/{idsatker}", "DashboardDetailController@NilaiPNBPbySatker");
-Route::get("/destroy-rpt-kalibrasi/{id}", "DashboardDetailController@destroy");
-Route::get("/order-detail/{kode}", "DashboardDetailController@OrderDetail");
-Route::get("/plg-detail/{kode}", "DashboardDetailController@OrderDetail3");
-Route::get("/order-detail", "DashboardDetailController@OrderDetail2");
-Route::post("/delete-data-api", "DashboardDetailController@delete_data_api");
-//Master User Role
-Route::get("/user-role", "UserRoleController@index");
-Route::get("/user-role-create", "UserRoleController@create");
-Route::post("/user-role-store", "UserRoleController@store");
-Route::get("/user-role-read", "UserRoleController@read");
-Route::get("/user-role-edit/{id}", "UserRoleController@edit");
-Route::post("/user-role-update/{id}", "UserRoleController@update");
-Route::get("/user-role-destroy/{id}", "UserRoleController@destroy");
-//for SSO
-Route::get("/user-role-list/{userid}", "UserRoleController@GetUserRoleList");
-Route::get("/do-sso", "UserRoleController@ChangeRole");
-//end user role
-
-Route::post('/DataPengajuan5/setdiskon', 'DataPengajuan5Controller@set_diskon');
-Route::post('/DataPengajuan5/sethasilevaluasi', 'DataPengajuan5Controller@set_hasil_evaluasi');
-
-// Added by Asmud (temporary)
-Route::get('/mtarif', 'TarifController@index');
-Route::get('/mtarifs', 'TarifController@simponi');
-Route::get('/mtarifall', 'TarifController@allsippt');
-Route::get('/mtarifaktivasi', 'TarifController@sipptaktivasi');
-Route::get('/mtarif/status/{id}', 'TarifController@status');
-Route::post('/mtarif/status', 'TarifController@statuspp');
-Route::post('/mtarif/update', 'TarifController@update');
-Route::post('/mtarif/store', 'TarifController@store');
-Route::post('/mtarif/delete', 'TarifController@delete');
-Route::post('/mtarif/import_xls', 'TarifController@import_xls');
-Route::get('/mtarif/activate/{ket}', 'TarifController@activate_tarif');
-
-Route::get('/mtarif2', 'AsTarifController@index');
-Route::post('/mtarif2/update', 'AsTarifController@update');
-Route::post('/mtarif2/store', 'AsTarifController@store');
-Route::post('/mtarif2/delete', 'AsTarifController@delete');
-Route::post('/mtarif2/import_xls', 'AsTarifController@import_xls');
-Route::get('/mtarif2/activate/{ket}', 'AsTarifController@activate_tarif');
-
-
-Route::post('/DataPengajuan5/setmateri', 'DataPengajuan5Controller@set_materi');
-Route::post('/DataPengajuan5/deletemateri', 'DataPengajuan5Controller@delete_materi');
-Route::post('/DataPengajuan5/setrundown', 'DataPengajuan5Controller@set_rundown');
-Route::post('/DataPengajuan5/deleterundown', 'DataPengajuan5Controller@delete_rundown');
-Route::post('/DataPengajuan5/setdokpelaksanaan', 'DataPengajuan5Controller@set_dok_pelaksanaan');
-Route::post('/DataPengajuan5/deletedokpelaksanaan', 'DataPengajuan5Controller@delete_dok_pelaksanaan');
-Route::post('/DataPengajuan5/uploadhasilevaluasi', 'DataPengajuan5Controller@upload_hasil_evaluasi');
-Route::post('/DataPengajuan5/uploadhasilevaluasi2', 'DataPengajuan5Controller@upload_hasil_evaluasi_2');
-Route::post('/DataPengajuan5/previewsertifikat', 'DataPengajuan5Controller@preview_sertifikat');
-
-Route::post('/DataPengajuan6/setdokpelaksanaan', 'DataPengajuan6Controller@set_dok_pelaksanaan');
-Route::post('/DataPengajuan7/setdokpelaksanaan', 'DataPengajuan7Controller@set_dok_pelaksanaan');
-
-Route::post('/DataPengajuan8/uploadhasilkonsultasi', 'DataPengajuan8Controller@upload_hasil_konsultasi');
-Route::post('/DataPengajuan8/uploadhasilkonsultasi2', 'DataPengajuan8Controller@upload_hasil_konsultasi_2');
-Route::post('/DataPengajuan5/cxstorepengajar', 'DataPengajuan5Controller@cx_store_pengajar');
-Route::post('/pengajuan/upd_status_kalab', 'DataPengajuanController@upd_status_kalab');
-Route::get('/setting/sertifikat-pelatihan/{id}', 'SettingController@sertifikat_pelatihan');
-Route::post('/setting/save-sertifikat-pelatihan', 'SettingController@save_sertifikat_pelatihan');
-Route::get('/certificate', 'PageController@check_certificate');
-Route::post('/DataPengajuan5/cxupdatetipepengajar', 'DataPengajuan5Controller@cx_update_tipe_pengajar');
-Route::post('/pengajuan/unduhOrderExcelKonsultasi', 'DataPengajuanController@unduhOrderExcell');
-
-Route::post('/list-materi/store-dok', 'MPelatihanController@store_dok');
-Route::get('/list-materi/get-dok', 'MPelatihanController@get_dok');
-Route::post('/list-materi/delete-dok', 'MPelatihanController@delete_dok');
-Route::post('/list-materi/delete-materi', 'MPelatihanController@delete_materi');
-
-Route::post('Upload/simponi', 'UploadController@Storesimponi')->name('Upload.simponi');
-Route::post('cek/simponi', 'UploadController@Checksimponi')->name('Cek.simponi');
-Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');

@@ -290,21 +290,21 @@ $status = "Belum Bayar";
 		<tr><td colspan="3"><p style="padding-right:10 px">Ketentuan pembayaran tagihan :<br>
 		
 		 <ol class="a">
-		 <li>Pembayaran hanya dapat dilakukan sebelum tanggal kedaluwarsa. Jika tanggal kedaluwarsa telah tercapai, billing receipt ini tidak berlaku lagi, dan Anda diminta mengakses SIMPONI untuk melakukan pengisian data pembayaran kembali.</li>
+		 <li>Pembayaran hanya dapat dilakukan sebelum tanggal kedaluwarsa. Jika tanggal kedaluwarsa telah tercapai, billing receipt ini tidak berlaku lagi, dan Anda diminta mengakses SIPPT untuk reject order tersebut agar mendapatkan hasil generate ulang billing dari bendahara.</li>
 		 <li>Cara pembayaran dapat melalui berbagai macam payment channel seperti Over The Counter bank/pos persepsi, ATM,Internet Banking, EDC (sesuai dengan fasilitas yang dimiliki oleh bank/pos persepsi), dan Dompet Elektronik fintech.</li>
-		 <li>Bawalah Bukti Pembuatan Tagihan (Billing Receipt) ini ke tempat-tempat yang telah disebutkan di atas. Kode referensi untuk pembayaran adalah kode billing sesuai yang tertera di dokumen ini</li>
+		 <li>Bawalah Bukti Pembuatan Tagihan (Billing Receipt) ini ke tempat-tempat yang telah disebutkan di atas. Kode referensi untuk pembayaran adalah kode billing sesuai yang tertera di dokumen ini.</li>
 		 <li>Pastikan dokumen ini atau hasil cetakannya dibawa apabila Anda akan melakukan pembayaran.</li>
-		 <li>Pastikan bahwa data detail pembayaran dalam dokumen ini sama dengan data yang tertera/tercantum ketika Anda akan melakukan pembayaran. Apabila terjadi ketidakcocokan data, teliti apakah kode billing yang Anda masukkan sudah sesuai</li>
-		 <li>Apabila pembayaran berhasil, Anda akan menerima Tanda Bukti Setor atau struk dari Bank atau payment channel.Anda juga akan menerima Bukti Penerimaan Negara (BPN) yang akan dikirim ke akun SIMPONI dan email anda</li>
-		 <li>Simpanlah Tanda Bukti Setor/struk/BPN untuk dipergunakan sebagaimana mestinya</li>
-		 <li>Tata cara pembayaran dapat diakses pada website https://penerimaan-negara.info dan http://bit.ly/infobayarMPNG2</li>
-		 <li>Untuk pertanyaan yang berkaitan dengan pembayaran dan status billing dapat menghubungi HAI DJPb di 14090 atau KPPN Khusus Penerimaan di (021) 3840516</li>
-		 <li>Apabila mengalami gangguan pada Aplikasi SIMPONI atau membutuhkan bantuan, hubungi call center Ditjen Anggaran di nomor 14090 Ext. 2 atau melalui email ke sapa.anggaran@kemenkeu.go.id (Billing DJA)</li>
+		 <li>Pastikan bahwa data detail pembayaran dalam dokumen ini sama dengan data yang tertera/tercantum ketika Anda akan melakukan pembayaran. Apabila terjadi ketidakcocokan data, teliti apakah kode billing yang Anda masukkan sudah sesuai.</li>
+		 <li>Apabila pembayaran berhasil, Anda akan menerima informasi Bank/Pos/Fintect Bayar, Status Lunas, NTB dan NTPN di BUKTI PEMBUATAN TAGIHAN PNBP.</li>
+		 <li>Simpanlah Tanda Bukti Setor/struk/BPN untuk dipergunakan sebagaimana mestinya.</li>
+		 <li>Tata cara pembayaran dapat diakses pada website https://penerimaan-negara.info dan http://bit.ly/infobayarMPNG2 .</li>
+		 <li>Untuk pertanyaan yang berkaitan dengan pembayaran dan status billing dapat menghubungi operator SIPPT melalui menu PUSAT BANTUAN.</li>
+		 <li>Apabila mengalami gangguan pada generate billing di Aplikasi SIPPT atau membutuhkan bantuan, dapat menghubungi operator SIPPT melalui menu PUSAT BANTUAN.</li>
 		</ol>
         </p></td></tr>			
 	</table>
 	<table>		
-		<tr><td><p style="padding-right:10 px;text-align: center;">Tanda Bukti Setor/Bukti Penerimaan Negara (BPN) yang di dalamnya tercantum Nomor Transaksi Penerimaan Negara (NTPN) adalah dokumen sah yang merupakan bukti bahwa Anda telah melakukan pembayaran ke Kas Negara<br>Terima kasih atas kepercayaan anda menggunakan SIMPONI
+		<tr><td><p style="padding-right:10 px;text-align: center;">Tanda Bukti Setor/Bukti Penerimaan Negara (BPN) yang di dalamnya tercantum Nomor Transaksi Penerimaan Negara (NTPN) adalah dokumen sah yang merupakan bukti bahwa Anda telah melakukan pembayaran ke Kas Negara<br>Terima kasih atas kepercayaan anda menggunakan SIPPT
         </p></td></tr>
 	</table>	
     </div>

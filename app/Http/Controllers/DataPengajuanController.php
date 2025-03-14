@@ -2525,6 +2525,7 @@ class DataPengajuanController extends Controller
 			$pesan .= 'Order dengan nomor '.$pengajuan->no_berita_acara.' | '.$nomor_final_internal.' akan dilakukan ';
 			$pesan .= $next[0]->aktivitas;
 			$wa_satker = $satkerNotify->wa_instance;
+			Log::info($pesan);
 			foreach ($req['approver'] as $key => $value) {
 				$val = explode('Þ', $value);
 
@@ -2556,7 +2557,6 @@ class DataPengajuanController extends Controller
 				));
 
 				$response = curl_exec($curl);
-				Log::info($response);
 
 				curl_close($curl);
 

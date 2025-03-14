@@ -12,7 +12,7 @@ use setasign\Fpdi\Fpdi;
 
 class Cetak2Controller extends Controller
 {
-    public function index($form_type, $id){
+    public function index(Request $request, $form_type, $id){
 		
 		//dd($temp);
 		$pengajuan  = DB::table('tbl_uji_kalibrasi')
@@ -100,6 +100,12 @@ class Cetak2Controller extends Controller
 					}	
                     break;			    
             }
+			
+		$pengajuan->footnote;
+		if($form_type == 'penerimaan'){
+			$footnote = DB::table('tbl_footnote')->where('id', $request->footnoteId)->first();
+			$pengajuan->footnote = $footnote;
+		}
 			
 		if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
          $pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker,'jdw'=>$jdw,'ppc'=>$ppc, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);

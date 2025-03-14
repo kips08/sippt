@@ -522,6 +522,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/footers/hapus', 'FootersController@del');
 
 	Route::get('/footnote', 'FootnoteController@index')->name('footnote');
+	Route::get('/footnote/list', 'FootnoteController@getList');
 	Route::post('/footnote/store', 'FootnoteController@simpan');
 	Route::post('/footnote/hapus', 'FootnoteController@del');
 
@@ -1140,6 +1141,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');
 });
 
+Route::get("/testWa", 'NotificationController@testNotifWa');
 Route::get("/forgetpassword", 'ForgotPasswordController@index');
 Route::post("/forgetpassword", 'ForgotPasswordController@postEmail');
 Route::get("/resetpassword/{token}", "ResetPasswordController@index");

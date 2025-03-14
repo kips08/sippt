@@ -2485,6 +2485,7 @@ class DataPengajuanController extends Controller
 		}
 
 		$satkerNotify = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
+		Log::info($satkerNotify->wa_instance);
 		if(!empty($satkerNotify->wa_instance)){
 			$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));	 
 			$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));

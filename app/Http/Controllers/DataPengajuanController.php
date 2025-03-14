@@ -2526,7 +2526,6 @@ class DataPengajuanController extends Controller
 			$pesan .= $next[0]->aktivitas;
 			$wa_satker = $satkerNotify->wa_instance;
 			foreach ($req['approver'] as $key => $value) {
-				Log::info($pesan);
 				$val = explode('Þ', $value);
 				
 				$data_user = DB::table('users')
@@ -2541,9 +2540,7 @@ class DataPengajuanController extends Controller
 				}
 				
 				$curl = curl_init();
-				// Log::info($curl);
-				Log::info($wa_satker);
-				Log::info($no_hp);
+
 				curl_setopt_array($curl, array(
 					CURLOPT_URL => $wa_satker,
 					CURLOPT_RETURNTRANSFER => true,

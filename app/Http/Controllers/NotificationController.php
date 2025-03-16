@@ -69,4 +69,18 @@ class NotificationController extends Controller
             return response()->json($th->getMessage());
         }
     }
+
+    public function testNotifWa()
+    {
+        $client = new \GuzzleHttp\Client();
+        $response = $client->post('https://wa-palembang.dev.torche.id/msg', [
+            'form_params' => [
+            'no_ponsel' => '62' . '85156870447',
+            'pesan' => 'test notif'
+            ],
+            'headers' => [
+            'Content-Type' => 'application/x-www-form-urlencoded'
+            ]
+        ]);
+    }
 }

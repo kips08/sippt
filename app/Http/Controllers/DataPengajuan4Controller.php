@@ -328,27 +328,32 @@ class DataPengajuan4Controller extends Controller
 			$ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
 			$simbol = DB::table('tbl_simbol')->get();
 
-			$select = array('users.*');
+			$select = array('users.*','tbl_level.nama_level');
 		    $analis = DB::table('users')->select($select)
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.kode_satker', $pengajuan->id_satker)
-			->whereRaw("SUBSTRING(nama_level,1,6) = 'Analis'")
 			->where('users.status', '1')
 			->whereNull('users.deleted_at')
 			->where(function($q){
-				$q->where('tbl_level.nama_level', 'like', '%Tim Penilai%')->orwhere('tbl_level.nama_level', 'like', '%Auditor%');
+				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
+				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
 			->get();
 
-            $select = array('users.*');
+            $select = array('users.*','tbl_level.nama_level');
 		    $ppc = DB::table('users')->select($select)
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.kode_satker', $pengajuan->id_satker)
-			->whereRaw("SUBSTRING(nama_level,1,6) = 'Analis'")
 			->where('users.status', '1')
 			->whereNull('users.deleted_at')
+			->where(function($q){
+				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
+				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
+			})
 			->get();
 
 			$alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();
@@ -546,7 +551,7 @@ class DataPengajuan4Controller extends Controller
 				// 	return view('sample/view_kasie',['pengajuan' => $pengajuan,'statuse'=>$status,'pic_ppc'=>$pic_ppc,'list_ppc'=>$list_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'idjadwal'=>$idjadwal,'lab'=>$lab,'alat'=>$alat,'sample'=>$sample,'sample2'=>$sample,'hasiluji'=>$hasil_param2,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
 
 				// }
-            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium'){
+            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi'){
 				$view = 'sertifikasi/view_koorlab';
 				// dd($jdwl);
 				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'hasiluji'=>$hasil_param2,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'pic_ppc'=>$pic_ppc,'history'=>$history,'files'=>$files,'analis'=>$analis, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver, 'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);

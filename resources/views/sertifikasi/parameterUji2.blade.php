@@ -638,6 +638,10 @@ $(".btn_volume").click(function(){
 $(".btn_delete_param").click(function(){
     var id = $(this).attr('id');
     //console.log("id is : "+id);
+	if(!confirm("Apakah anda yakin menghapus data ini?")){
+		return false;
+	}
+
     var url = "{{ url('parameterUji/deleteParamByIdParam') }}";
     $.ajax({
         data : {id : id, _token : "{{ csrf_token() }}"},

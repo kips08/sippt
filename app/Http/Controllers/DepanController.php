@@ -1046,7 +1046,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/CS', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') {
 			// dd('kasielab');
 			$select = array(
 				'tbl_uji_kalibrasi.*',

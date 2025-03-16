@@ -170,8 +170,8 @@
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->kode_sample).'<b></td>	   
                 <td width="10%" style="text-align: left;"><b>'.ucwords($p->ket_sample).'<b></td>
                 <td width="30%" style="text-align: left;"><b>'.ucwords($p->kriteria_uji).'<b></td>
+				<td width="10%" style="text-align: left;"><b>'.ucwords($p->acuan).'<b></td>
                 <td width="9%" style="text-align: left;"><b>'.ucwords($p->kl_name_metode).'<b></td>
-                <td width="10%" style="text-align: left;"><b>'.ucwords($p->acuan).'<b></td>
                 <td width="10%" style="text-align: left;"></td>
          	</tr>';
 		}
@@ -236,6 +236,10 @@
 		
 		</table>
 	@endif
+
+	<div style="position: fixed; bottom: 0; right: 0; font-size: 8pt; margin-right: 64px">
+		{{$pengajuan->footnote->footnote}}
+	</div>
 
 </body>
 </html>

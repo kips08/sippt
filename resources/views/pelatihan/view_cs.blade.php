@@ -149,86 +149,21 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 
 <div class="modal fade" role="dialog" id="modalana">
 	<div class="modal-dialog">
-		<div class="modal-content">
+		<div class="modal-content" >
 			<div class="modal-header">
 				<h4 class="modal-title"><strong>Tambah Team Pengajar</strong></h4>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
 			</div>
-			<div class="modal-body">
-				<div class="form-group row">
-					<label class="control-label col-sm-12" required>Pengajar</label>
-					<div class="col-sm-12">
-						<select name="id_analis" id="id_analis" class="form-control cx__pengajar-id" style="width: 100%;">
-							<option selected value="0" disabled>-- Pilih --</option>
-							<option value="f184a4905563118908e739e3cc003466">+ Tambah Baru (External)</option>
-							@if(!empty($analis))
-							@foreach($analis as $analis)
-							<option value="{{$analis->id}}"> {{$analis->id}} - {{$analis->name}}</option>
-							@endforeach
-							@endif
-						</select>
+			<div class="modal-body" >
+				<div class="row">
+					<div class="form-group col-md-2">
+						<button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>&nbsp;
 					</div>
 				</div>
-				<!-- Group 1 -->
-				<div class="cx__pengajar-group1">
-					<div class="form-group row">
-						<label class="control-label col-sm-12" required>Surat Tugas</label>
-						<div class="col-sm-12">
-							<input type="file" name="file_surat_tugas" id="file_surat_tugas" class="form-control" accept=".pdf, .doc, .docx" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12" required>Status Team Pengajar</label>
-						<div class="col-sm-12">
-							<input type="text" name="tipe" id="cx__pengajar-group1-tipe" class="form-control" maxlength="100" />
-						</div>
-					</div>
-				</div>
-				<!-- Group 2 -->
-				<div class="cx__pengajar-group2" style="display: none;">
-					<div class="form-group row">
-						<label class="control-label col-sm-12" required>Nama Lengkap</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[nama_lengkap]" id="cx__pengajar-nama_lengkap" class="form-control" maxlength="255" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12">NIP</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[nip]" id="cx__pengajar-nip" class="form-control" maxlength="20" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12">NPWP</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[npwp]" id="cx__pengajar-npwp" class="form-control" maxlength="20" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12">No. Telepon</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[no_telp]" id="cx__pengajar-no_telp" class="form-control" maxlength="20" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12">Email</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[email]" id="cx__pengajar-email" class="form-control" maxlength="150" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12" required>Status Team Pengajar</label>
-						<div class="col-sm-12">
-							<input type="text" name="cx__pengajar[tipe]" id="cx__pengajar-tipe" class="form-control" maxlength="100" />
-						</div>
-					</div>
-					<div class="form-group row">
-						<label class="control-label col-sm-12">Dokumen CV</label>
-						<div class="col-sm-12">
-							<input type="file" name="cx__pengajar[file_cv]" id="cx__pengajar-file_cv" class="form-control" accept=".pdf, .doc, .docx"/>
-						</div>
-					</div>
-				</div>
+				<input type="hidden" name="inc" id="inc" value="0">
+				<div id="div_keterangan">
+					<div id="div_tampung_paket"></div>
+				</div>				
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" name="id_prm" id="id_prm">
@@ -1178,7 +1113,8 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 													<th style="text-align:center; width:4%">No.</th>
 													<th style="text-align:center; width:10%">Jenis Pelatihan</th>
 													<th style="text-align:center; width:15%">Nama Pelatihan</th>
-													<th style="text-align:center; width:10%">Team Pengajar</th>
+													<th style="text-align:center; width:10%">Team Pengajar (jml)</th>
+													<th style="text-align:center; width:10%">Aksi</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -1194,10 +1130,33 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 														} else {
 															$stat = "Sedang Proses";
 														}
+
+														$val_ana = DB::table('tbl_jadwalkomite')
+																	->select(DB::raw('count(user_id) as count'))
+																	->where('id_param', $h->id)->first();
+														$name_ana = DB::table('tbl_jadwalkomite')
+																	->selectRaw('DISTINCT users.name, tbl_pengajar_external.nama_lengkap as external_nama_lengkap, tbl_jadwalkomite.external_user_id')
+																	->LeftJoin("users","users.id","=","tbl_jadwalkomite.user_id")
+																	->LeftJoin('tbl_pengajar_external', 'tbl_pengajar_external.id', '=', 'tbl_jadwalkomite.external_user_id')
+																	->where('tbl_jadwalkomite.id_param', $h->id)->get();															
+
 														echo '<tr>';
 														echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 														echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 														echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
+														echo '<td style="vertical-align: middle;">';
+															$info3 = '';
+															foreach($name_ana as $p2)
+															{
+																if($p2->external_user_id != null){
+																	$info3 = $info3.', '.$p2->external_nama_lengkap;
+																}else{
+																	$info3 = $info3.', '.$p2->name;
+																}																
+															}
+															echo substr($info3, 2);
+															echo ' <b>('.$val_ana->count.')</b>';			
+														echo '</td>';
 														if($pengajuan->next_urutan == 9){
 															echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Pengajar</button></td>';
 														}else {
@@ -2544,19 +2503,19 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 		var date_now = '<?php echo date('d/m/Y'); ?>';
 
 		// Pengajar
-		$(".cx__pengajar-id").on("change", function() {
-			var value = $(this).val();
-			var inputGroup1 = $(".cx__pengajar-group1");
-			var inputGroup2 = $(".cx__pengajar-group2");
+		// $(".cx__pengajar-id").on("change", function() {
+		// 	var value = $(this).val();
+		// 	var inputGroup1 = $(".cx__pengajar-group1");
+		// 	var inputGroup2 = $(".cx__pengajar-group2");
 
-			if (value === "f184a4905563118908e739e3cc003466") {
-				inputGroup1.hide();
-				inputGroup2.show();
-			} else {
-				inputGroup1.show();
-				inputGroup2.hide();
-			};
-		});
+		// 	if (value === "f184a4905563118908e739e3cc003466") {
+		// 		inputGroup1.hide();
+		// 		inputGroup2.show();
+		// 	} else {
+		// 		inputGroup1.show();
+		// 		inputGroup2.hide();
+		// 	};
+		// });
 		// END ## Pengajar
 
 		// Handle tipe sertifikat
@@ -2741,89 +2700,216 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 
 		});
 		$('.tbh_analis').click(function() {
-			var url = "{{ URL('pengajuan4/updateanalis') }}";
 			var id_pengajuan = "{{@$id_pengajuan}}";
-			var id_analis2 = $("[name='id_analis'] option:selected").val();
-			var file_surat_tugas = $("#file_surat_tugas").prop("files")[0];
 			var id_prm = $('#id_prm').val();
 
-			if (id_analis2 === "f184a4905563118908e739e3cc003466") {
-				// External
-				var url = "{{ URL('DataPengajuan5/cxstorepengajar') }}";
-				var nama_lengkap = $("#cx__pengajar-nama_lengkap").val();
-				var nip = $("#cx__pengajar-nip").val();
-				var npwp = $("#cx__pengajar-npwp").val();
-				var no_telp = $("#cx__pengajar-no_telp").val();
-				var email = $("#cx__pengajar-email").val();
-				var tipe = $("#cx__pengajar-tipe").val();
-				var file_cv = $("#cx__pengajar-file_cv").prop("files")[0];
+			
+			// if (id_analis2 === "f184a4905563118908e739e3cc003466") {
+			// 	// External
+			// 	var url = "{{ URL('DataPengajuan5/cxstorepengajar') }}";			
+			// 	var get_namaLengkap = document.getElementsByName('cx__pengajar-nama_lengkap[]');
+			// 	var nama_lengkap = "";
+			// 	for (var i = 0; i < get_namaLengkap.length; i++) {
+			// 		var a = get_namaLengkap[i];
+			// 		nama_lengkap = nama_lengkap + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}
 
-				if ($.trim(nama_lengkap) == "" || $.trim(tipe) == "") {
-					alert("Silahkan lengkapi data terlebih dahulu !");
-				} else {
+			// 	var get_nip = document.getElementsByName("cx__pengajar-nip[]");
+			// 	var nip = "";
+			// 	for (var i = 0; i < get_nip.length; i++) {
+			// 		var a = get_nip[i];
+			// 		nip = nip + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}
+				
+			// 	var get_npwp = document.getElementsByName("cx__pengajar-npwp[]");
+			// 	var npwp = "";
+			// 	for (var i = 0; i < get_npwp.length; i++) {
+			// 		var a = get_npwp[i];
+			// 		npwp = npwp + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}
+				
+			// 	var get_no_telp = document.getElementsByName("cx__pengajar-no_telp[]");
+			// 	var no_telp = "";
+			// 	for (var i = 0; i < get_no_telp.length; i++) {
+			// 		var a = get_no_telp[i];
+			// 		no_telp = no_telp + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}
+				
+			// 	var get_email = document.getElementsByName("cx__pengajar-email[]");
+			// 	var email = "";
+			// 	for (var i = 0; i < get_email.length; i++) {
+			// 		var a = get_email[i];
+			// 		email = email + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}
+				
+			// 	var get_tipe = document.getElementsByName("cx__pengajar-tipe[]");
+			// 	var tipe = "";
+			// 	for (var i = 0; i < get_tipe.length; i++) {
+			// 		var a = get_tipe[i];
+			// 		tipe = tipe + ((i > 0) ? "Þ " : "") + a.value;
+			// 	}			
+
+			// 	var file_cv = $("#cx__pengajar-file_cv").prop("files");					
+
+			// 	if ($.trim(nama_lengkap) == "" || $.trim(tipe) == "") {
+			// 		alert("Silahkan lengkapi data terlebih dahulu !");
+			// 	} else {
+			// 		var formData = new FormData();
+			// 		formData.append("_token", "{{ csrf_token() }}");
+			// 		formData.append("id_pengajuan", id_pengajuan);
+			// 		formData.append("id_param", id_prm);
+			// 		formData.append("nama_lengkap", nama_lengkap);
+			// 		formData.append("nip", nip);
+			// 		formData.append("npwp", npwp);
+			// 		formData.append("no_telp", no_telp);
+			// 		formData.append("email", email);
+			// 		formData.append("tipe", tipe);
+
+			// 		// formData.append("file_cv", file_cv);
+			// 		// Loop semua input file dengan name "file_surat_tugas[]"
+			// 		$("input[name='cx__pengajar-file_cv[]']").each(function() {
+			// 			$.each(this.files, function(_, file) {
+			// 				formData.append("file_cv[]", file);
+			// 			});
+			// 		});
+
+			// 		$.ajax({
+			// 			type: "POST",
+			// 			url: url,
+			// 			data: formData,
+			// 			dataType: "json",
+			// 			cache: false,
+			// 			contentType: false,
+			// 			processData: false,
+			// 			beforeSend: function() {
+			// 				$(".cx__pengajar-btn_cancel").attr("disabled", true);
+			// 				$(".cx__pengajar-btn_save").attr("disabled", true);
+			// 				$(".cx__pengajar-btn_save").html("Sedang menyimpan...");
+			// 			},
+			// 			success: function(response) {
+			// 				if (response.status) {
+			// 					$('#modalana').modal('hide');
+			// 					var status = 'diterima';
+
+			// 					$("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+			// 					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+			// 						$("#success-alert").alert('close');
+			// 						location.reload();
+			// 					});
+			// 				} else {
+			// 					alert(response.data);
+			// 				};
+			// 			},
+			// 			complete: function() {
+			// 				$(".cx__pengajar-btn_cancel").removeAttr("disabled");
+			// 				$(".cx__pengajar-btn_save").removeAttr("disabled");
+			// 				$(".cx__pengajar-btn_save").html("Tambah Team Pengajar");
+			// 			},
+			// 			error: function(XMLHttpRequest) {
+			// 				console.log(XMLHttpRequest);
+			// 			}
+			// 		});
+			// 	};
+			// } else {
+				// Internal
+					var url = "{{ URL('pengajuan5/updateanalis') }}";
+					var get_tipe = document.getElementsByName('cx__pengajar-group1-tipe[]');
+					var tipe = "";
+					for (var i = 0; i < get_tipe.length; i++) {
+						var a = get_tipe[i];
+						tipe = tipe + ((i > 0) ? "Þ " : "") + a.value;
+					}
+
+					var get_id_analis2 = document.getElementsByName('id_analis[]');
+					var id_analis2 = "";
+					for (var i = 0; i < get_id_analis2.length; i++) {
+						var a = get_id_analis2[i];
+						id_analis2 = id_analis2 + ((i > 0) ? "Þ " : "") + a.value;
+					}				
+
+					var file_surat_tugas = $("#file_surat_tugas").prop("files");
+				// end internal
+
+				// External
+					// var url = "{{ URL('DataPengajuan5/cxstorepengajar') }}";			
+					var get_namaLengkap = document.getElementsByName('cx__pengajar-nama_lengkap[]');
+
+					var nama_lengkap = "";
+					for (var i = 0; i < get_namaLengkap.length; i++) {
+						var a = get_namaLengkap[i];
+						nama_lengkap = nama_lengkap + ((i > 0) ? "Þ " : "") + a.value;
+					}
+
+					var get_nip = document.getElementsByName("cx__pengajar-nip[]");
+
+					var nip = "";
+					for (var i = 0; i < get_nip.length; i++) {
+						var a = get_nip[i];
+						nip = nip + ((i > 0) ? "Þ " : "") + a.value;
+					}
+					var get_npwp = document.getElementsByName("cx__pengajar-npwp[]");
+					var npwp = "";
+					for (var i = 0; i < get_npwp.length; i++) {
+						var a = get_npwp[i];
+						npwp = npwp + ((i > 0) ? "Þ " : "") + a.value;
+					}
+					
+					var get_no_telp = document.getElementsByName("cx__pengajar-no_telp[]");
+					var no_telp = "";
+					for (var i = 0; i < get_no_telp.length; i++) {
+						var a = get_no_telp[i];
+						no_telp = no_telp + ((i > 0) ? "Þ " : "") + a.value;
+					}
+					
+					var get_email = document.getElementsByName("cx__pengajar-email[]");
+					var email = "";
+					for (var i = 0; i < get_email.length; i++) {
+						var a = get_email[i];
+						email = email + ((i > 0) ? "Þ " : "") + a.value;
+					}
+					
+					var get_tipe2 = document.getElementsByName("cx__pengajar-tipe[]");
+					var tipe2 = "";
+					for (var i = 0; i < get_tipe2.length; i++) {
+						var a = get_tipe2[i];
+						tipe2 = tipe2 + ((i > 0) ? "Þ " : "") + a.value;
+					}			
+					
+					var file_cv = $("#cx__pengajar-file_cv").prop("files");		
+				// end external
+
+				// if ($.trim(id_analis2) == "" || $.trim(id_analis2) == "0" || $.trim(tipe) == "" || file_surat_tugas == "" || file_surat_tugas == undefined) {
+				// 	alert("Silahkan lengkapi data terlebih dahulu !");
+				// } else {
 					var formData = new FormData();
 					formData.append("_token", "{{ csrf_token() }}");
+					formData.append("id", id_prm);
+					formData.append("id_analis", id_analis2);
 					formData.append("id_pengajuan", id_pengajuan);
+					formData.append("tipe", tipe);
+					// formData.append("file_surat_tugas", file_surat_tugas);
+					// Loop semua input file dengan name "file_surat_tugas[]"
+					$("input[name='file_surat_tugas[]']").each(function() {
+						$.each(this.files, function(_, file) {
+							formData.append("file_surat_tugas[]", file);
+						});
+					});
+
 					formData.append("id_param", id_prm);
 					formData.append("nama_lengkap", nama_lengkap);
 					formData.append("nip", nip);
 					formData.append("npwp", npwp);
 					formData.append("no_telp", no_telp);
 					formData.append("email", email);
-					formData.append("tipe", tipe);
-					formData.append("file_cv", file_cv);
+					formData.append("tipe2", tipe2);
 
-					$.ajax({
-						type: "POST",
-						url: url,
-						data: formData,
-						dataType: "json",
-						cache: false,
-						contentType: false,
-						processData: false,
-						beforeSend: function() {
-							$(".cx__pengajar-btn_cancel").attr("disabled", true);
-							$(".cx__pengajar-btn_save").attr("disabled", true);
-							$(".cx__pengajar-btn_save").html("Sedang menyimpan...");
-						},
-						success: function(response) {
-							if (response.status) {
-								$('#modalana').modal('hide');
-								var status = 'diterima';
-
-								$("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
-								$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-									$("#success-alert").alert('close');
-									location.reload();
-								});
-							} else {
-								alert(response.data);
-							};
-						},
-						complete: function() {
-							$(".cx__pengajar-btn_cancel").removeAttr("disabled");
-							$(".cx__pengajar-btn_save").removeAttr("disabled");
-							$(".cx__pengajar-btn_save").html("Tambah Team Pengajar");
-						},
-						error: function(XMLHttpRequest) {
-							console.log(XMLHttpRequest);
-						}
+					// formData.append("file_cv", file_cv);
+					// Loop semua input file dengan name "file_surat_tugas[]"
+					$("input[name='cx__pengajar-file_cv[]']").each(function() {
+						$.each(this.files, function(_, file) {
+							formData.append("file_cv[]", file);
+						});
 					});
-				};
-			} else {
-				// Internal
-				var tipe = $("#cx__pengajar-group1-tipe").val();
-
-				if ($.trim(id_analis2) == "" || $.trim(id_analis2) == "0" || $.trim(tipe) == "" || file_surat_tugas == "" || file_surat_tugas == undefined) {
-					alert("Silahkan lengkapi data terlebih dahulu !");
-				} else {
-					var formData = new FormData();
-					formData.append("_token", "{{ csrf_token() }}");
-					formData.append("id", id_prm);
-					formData.append("id_analis", id_analis2);
-					formData.append("id_pengajuan", id_pengajuan);
-					formData.append("file_surat_tugas", file_surat_tugas);
-					formData.append("tipe", tipe);
 
 					$.ajax({
 						type: "POST",
@@ -2847,8 +2933,8 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 							console.log(XMLHttpRequest);
 						}
 					});
-				};
-			};
+				// };
+			// };
 		});
 
 		$('.action-add-materi').click(function() {
@@ -4226,5 +4312,120 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 			},
 		});
 	});
+
+	$('#tbh_keterangan').click(function(){
+		const para = document.createElement("div");
+		let nomerlur = $('#inc').val();
+		var juml = parseInt(nomerlur) + parseInt(1);
+		$('#inc').val(juml);
+		var	keterang = `	<div class="form-group row">
+					<label class="control-label col-sm-12" required>Pengajar</label>
+					<div class="col-sm-12">
+						<select name="id_analis[]" id="id_analis" class="form-control cx__pengajar-id_`+juml+` select2_`+juml+`" style="width: 100%;" onchange="mychange(this.value,`+juml+`)">
+							<option selected value="0" >-- Pilih --</option>
+							<option value="f184a4905563118908e739e3cc003466">+ Tambah Baru (External)</option>`;
+							<?php
+								if(!empty($analis)){
+									foreach($analis as $analis) {
+							?>
+										keterang +=	`<option value="{{$analis->id}}"> {{$analis->id}} - {{$analis->name}}</option>`;
+							<?php 		
+									}
+								}
+							?>
+							
+				keterang +=		`</select>
+					</div>
+				</div>`;
+				
+			keterang +=	`<div class="cx__pengajar-group1_`+juml+`">
+					<div class="form-group row">
+						<label class="control-label col-sm-12" required>Surat Tugas</label>
+						<div class="col-sm-12">
+							<input type="file" name="file_surat_tugas[]" id="file_surat_tugas" class="form-control" accept=".pdf, .doc, .docx" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12" required>Status Team Pengajar</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-group1-tipe[]" id="cx__pengajar-group1-tipe" class="form-control" maxlength="100" />
+						</div>
+					</div>
+				</div>`;
+				
+			keterang +=	`<div class="cx__pengajar-group2_`+juml+`" style="display: none;">
+					<div class="form-group row">
+						<label class="control-label col-sm-12" required>Nama Lengkap</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-nama_lengkap[]" id="cx__pengajar-nama_lengkap" class="form-control" maxlength="255" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12">NIP</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-nip[]" id="cx__pengajar-nip" class="form-control" maxlength="20" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12">NPWP</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-npwp[]" id="cx__pengajar-npwp" class="form-control" maxlength="20" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12">No. Telepon</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-no_telp[]" id="cx__pengajar-no_telp" class="form-control" maxlength="20" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12">Email</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-email[]" id="cx__pengajar-email" class="form-control" maxlength="150" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12" required>Status Team Pengajar</label>
+						<div class="col-sm-12">
+							<input type="text" name="cx__pengajar-tipe[]" id="cx__pengajar-tipe" class="form-control" maxlength="100" />
+						</div>
+					</div>
+					<div class="form-group row">
+						<label class="control-label col-sm-12">Dokumen CV</label>
+						<div class="col-sm-12">
+							<input type="file" name="cx__pengajar-file_cv[]" id="cx__pengajar-file_cv" class="form-control" accept=".pdf, .doc, .docx"/>
+						</div>
+					</div>
+				</div>`;
+
+		var incre = '<div class="row" id="tambah_analis_'+juml+'">';
+		incre += keterang;
+		incre += '<button class="btn btn-danger" onclick="myFunction('+juml+')"><i class="fa fa-times" aria-hidden="true"></i></button> </div></div>';
+		html = incre.trim(); // Never return a space text node as a result
+		para.innerHTML = html;	
+		document.getElementById("div_keterangan").appendChild(para);
+		$(".select2_"+juml).select2({ dropdownParent: $('#modalana') });			
+	});
+
+	function myFunction(juml) {
+		const element = document.getElementById("tambah_analis_"+juml);
+		element.remove()
+	}
+
+	function mychange(value,juml){
+		// $(".cx__pengajar-id_"+juml).on("change", function() {
+			// var value = $(this).val();
+			var inputGroup1 = $(".cx__pengajar-group1_"+juml);
+			var inputGroup2 = $(".cx__pengajar-group2_"+juml);
+
+			if (value === "f184a4905563118908e739e3cc003466") {
+				inputGroup1.hide();
+				inputGroup2.show();
+			} else {
+				inputGroup1.show();
+				inputGroup2.hide();
+			};
+		// });
+	}
 </script>
 @endsection

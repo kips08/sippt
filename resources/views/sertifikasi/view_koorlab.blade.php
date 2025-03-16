@@ -1104,7 +1104,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 		
 		<?php if(!empty($analis)){ ?>
 			<?php foreach($analis as $analisas){ ?>
-				keterang += '<option value="<?= $analisas->id ?>"><?= $analisas->id ?> - <?= $analisas->name ?></option>';
+				keterang += '<option value="<?= $analisas->id ?>"><?= $analisas->name ?> - <?= $analisas->nama_level ?></option>';
 			<?php } ?>
 		<?php } ?>
 

@@ -1441,7 +1441,12 @@ class DepanController extends Controller
 								->join('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
 								->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
 								->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+								->leftjoin("tbl_approval", function ($join) {
+									$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+										->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+								})
 								->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+								->where([['tbl_inbox.role', '=', $role_id],])
 								->where('tbl_uji_kalibrasi.status', '>', 0);
 							if ($based != "") {
 								$pengajuanExcel->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);

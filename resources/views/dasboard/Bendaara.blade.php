@@ -481,7 +481,7 @@ function getJml2(){
 		//	$("#totalbox2").text(rp);
 
 			var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID').format(pnbp);
 			//$('#pnbp').val(pnbp);
 			$("#totalbox2").text(rp);
 			//$("#tahun").text(tahun);

@@ -71,12 +71,12 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $nomer =1;
         foreach($this->listTransaksi as $trasaksi){
 
-            $tglbayar  = DB::table('tbl_bayar')->where('no_billing', $trasaksi-> no_billing)->first();
-		    if (is_null($tglbayar->tgl_bayar)){
-			    $tbl_bayar = "-";	
-			}else{
-			    $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
-		    }	
+            // $tglbayar  = DB::table('tbl_bayar')->where('no_billing', $trasaksi-> no_billing)->first();
+		    // if (is_null($tglbayar->tgl_bayar)){
+			//     $tbl_bayar = "-";	
+			// }else{
+			//     $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
+		    // }	
             
             if ($trasaksi->lunas == 1) {
                 $status = "Lunas";

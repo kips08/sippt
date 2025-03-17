@@ -63,7 +63,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $valueSheet[6] =  ["No","Nomor Order","Tanggal Pengajuan","Jenis Pengajuan","Keterangan Uji","Jenis Tarif","Status Pengajuan"];
                 break;
             default: //based on Bendahara
-                $valueSheet[6] =  ["No","Nomor Order","Kode Sample","ID Pelanggan","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar","Total Order","Total E-Billing","Total Bayar","Diskon","No LHU","Tanggal LHU"];
+                // $valueSheet[6] =  ["No","Nomor Order","Kode Sample","ID Pelanggan","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar","Total Order","Total E-Billing","Total Bayar","Diskon","No LHU","Tanggal LHU"];
+                $valueSheet[6] =  ["No","Nomor Order","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar","Total Order","Total E-Billing","Total Bayar","Diskon"];
                 break;
         }
         
@@ -84,12 +85,12 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $status = "Belum Dibayar";
             }
 
-            $urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji',$trasaksi->id_jenis_pengujian)->where('aktivitas','Upload & Penerbitan Laporan Hasil Uji (LHU)')->first();
-            $tgl_lhu = DB::table('tbl_inbox')->select('updated_at')->where('id_pengajuan',$trasaksi->id_pengajuan)->where('urutan',$urutan->urutan)->where('status','3')->orderBy('updated_at','DESC')->first();
-            $billing = DB::table('tbl_billing')->select('kode_billing')->where('kode_billing',$trasaksi->kode_billing)->get()->count();
-            $id_user 	= $trasaksi->created_by;
-		    $email = DB::table('users')->select('email')->where('id', $id_user )->first();
-		    $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
+            // $urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji',$trasaksi->id_jenis_pengujian)->where('aktivitas','Upload & Penerbitan Laporan Hasil Uji (LHU)')->first();
+            // $tgl_lhu = DB::table('tbl_inbox')->select('updated_at')->where('id_pengajuan',$trasaksi->id_pengajuan)->where('urutan',$urutan->urutan)->where('status','3')->orderBy('updated_at','DESC')->first();
+            // $billing = DB::table('tbl_billing')->select('kode_billing')->where('kode_billing',$trasaksi->kode_billing)->get()->count();
+            // $id_user 	= $trasaksi->created_by;
+		    // $email = DB::table('users')->select('email')->where('id', $id_user )->first();
+		    // $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
 
            //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
@@ -115,8 +116,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $valueSheet[$x] =  
                         [   $nomer,
                             $trasaksi->no_berita_acara,
-                            $trasaksi->kode_sample,
-                            $kode_pelanggan->kode_pelanggan,
+                            // $trasaksi->kode_sample,
+                            // $kode_pelanggan->kode_pelanggan,
 							$trasaksi->nama_kontak_pengusul,
 							$trasaksi->tipe,
 							$trasaksi->jns_pengujian,
@@ -134,9 +135,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$trasaksi->total_bayar.' ',
 							$trasaksi->total_bayar.' ',
 							$trasaksi->total_bayar.' ',
-							$trasaksi->diskon.' %',
-							$trasaksi->kode_lhu,
-                            $tgl_lhu->updated_at
+							$trasaksi->diskon.' %'
+							// $trasaksi->kode_lhu,
+                            // $tgl_lhu->updated_at
                         ];
                     break;
             }

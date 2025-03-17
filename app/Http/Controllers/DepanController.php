@@ -1422,25 +1422,34 @@ class DepanController extends Controller
 							// dd('01');
 							$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
 								->selectRaw("
-									DISTINCT tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.no_billing ,tbl_uji_kalibrasi.file_billing ,tbl_uji_sample.kode_sample, tbl_uji_kalibrasi.nama_kontak_pengusul,tbl_type_bayar.nama_bayar, tbl_jns_uji.jns_pengujian, 
-									tbl_uji_kalibrasi.lunas,tbl_uji_kalibrasi.ntpn,tbl_uji_kalibrasi.ntb ,
-									tbl_uji_kalibrasi.created_at,tbl_uji_kalibrasi.tgl_bayar ,tbl_uji_kalibrasi.total_bayar,tbl_uji_kalibrasi.diskon,tbl_uji_sample.kode_lhu,
-									tbl_uji_kalibrasi.id_jenis_pengujian,tbl_uji_kalibrasi.id_pengajuan,
-									tbl_uji_kalibrasi.created_by,
+									DISTINCT 
+									tbl_uji_kalibrasi.no_berita_acara, 
+									tbl_uji_kalibrasi.nama_kontak_pengusul,
+									tbl_jns_uji.jns_pengujian,
+									tbl_type_bayar.nama_bayar,  
+									tbl_uji_kalibrasi.no_billing,
+									tbl_uji_kalibrasi.lunas,
+									tbl_uji_kalibrasi.ntpn,
+									tbl_uji_kalibrasi.ntb,																		
+									tbl_uji_kalibrasi.created_at,
+									tbl_uji_kalibrasi.tgl_bayar,
+									tbl_uji_kalibrasi.total_bayar,
+									tbl_uji_kalibrasi.diskon,
+									tbl_uji_kalibrasi.id_pengajuan,
 									tbl_uji_kalibrasi.generate_billing,
-									case when (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as kode_billing,
-									case when (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_billing,
-									case when (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_expired_billing,
+									tbl_billing.tgl_jam_billing,
+									tbl_billing.tgl_jam_expired_billing,
 									case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
 									when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
 									when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
 									when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
 									else 'Lain-lain' end as tipe
 								")
-								->join('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
-								->join('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
-								->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-								->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+								->leftJoin('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
+								->leftJoin('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
+								->leftJoin(DB::raw('(SELECT id_pengajuan, MAX(kode_billing) AS kode_billing, MAX(tgl_jam_billing) AS tgl_jam_billing, MAX(tgl_jam_expired_billing) AS tgl_jam_expired_billing FROM tbl_billing GROUP BY id_pengajuan) AS tbl_billing'), 'tbl_billing.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+								// ->leftJoin('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+								->leftJoin('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 								->leftjoin("tbl_approval", function ($join) {
 									$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 										->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");

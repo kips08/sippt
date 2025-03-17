@@ -1413,45 +1413,47 @@ class DepanController extends Controller
 
 			if ($request->has('export')) {
 				if ($request->input('export') == 'xls' || $request->input('export') == 'pdf') {
-					$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
-						->selectRaw("
-							DISTINCT tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.no_billing ,tbl_uji_kalibrasi.file_billing ,tbl_uji_sample.kode_sample, tbl_uji_kalibrasi.nama_kontak_pengusul,tbl_type_bayar.nama_bayar, tbl_jns_uji.jns_pengujian, 
-							tbl_uji_kalibrasi.lunas,tbl_uji_kalibrasi.ntpn,tbl_uji_kalibrasi.ntb ,
-							tbl_uji_kalibrasi.created_at,tbl_uji_kalibrasi.tgl_bayar ,tbl_uji_kalibrasi.total_bayar,tbl_uji_kalibrasi.diskon,tbl_uji_sample.kode_lhu,
-							tbl_uji_kalibrasi.id_jenis_pengujian,tbl_uji_kalibrasi.id_pengajuan,
-							tbl_uji_kalibrasi.created_by,
-							tbl_uji_kalibrasi.generate_billing,
-							case when (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as kode_billing,
-							case when (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_billing,
-							case when (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_expired_billing,
-							case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
-							when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
-							when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
-							when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
-							else 'Lain-lain' end as tipe
-						")
-						->join('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
-						->join('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
-						->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
-						->where('tbl_uji_kalibrasi.status', '>', 0);
-					if ($based != "") {
-						$pengajuanExcel->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-					}
-					if ($jenisPengujian != "All") {
-						$pengajuanExcel->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-					}
-					if ($listuser != "All") {
-						$pengajuanExcel->where('tbl_inbox.approval_by', $listuser);
-					}
-					$pengajuanExcels = $pengajuanExcel->get();
+					
 
 					//return $pengajuan;
 
 					switch ($request->input('export')) {
 						case 'xls':
 							// dd('01');
+							$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
+								->selectRaw("
+									DISTINCT tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.no_billing ,tbl_uji_kalibrasi.file_billing ,tbl_uji_sample.kode_sample, tbl_uji_kalibrasi.nama_kontak_pengusul,tbl_type_bayar.nama_bayar, tbl_jns_uji.jns_pengujian, 
+									tbl_uji_kalibrasi.lunas,tbl_uji_kalibrasi.ntpn,tbl_uji_kalibrasi.ntb ,
+									tbl_uji_kalibrasi.created_at,tbl_uji_kalibrasi.tgl_bayar ,tbl_uji_kalibrasi.total_bayar,tbl_uji_kalibrasi.diskon,tbl_uji_sample.kode_lhu,
+									tbl_uji_kalibrasi.id_jenis_pengujian,tbl_uji_kalibrasi.id_pengajuan,
+									tbl_uji_kalibrasi.created_by,
+									tbl_uji_kalibrasi.generate_billing,
+									case when (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.kode_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as kode_billing,
+									case when (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_billing,
+									case when (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) is not null then (select tbl_billing.tgl_jam_expired_billing from tbl_billing where tbl_billing.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan limit 1) else '' end as tgl_jam_expired_billing,
+									case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
+									when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
+									when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
+									when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
+									else 'Lain-lain' end as tipe
+								")
+								->join('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
+								->join('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
+								->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+								->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+								->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+								->where('tbl_uji_kalibrasi.status', '>', 0);
+							if ($based != "") {
+								$pengajuanExcel->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($jenisPengujian != "All") {
+								$pengajuanExcel->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+							}
+							if ($listuser != "All") {
+								$pengajuanExcel->where('tbl_inbox.approval_by', $listuser);
+							}
+							$pengajuanExcels = $pengajuanExcel->get();
+
 							$namaFile = "Laporan Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 							$user = User::find(Auth::user()->id);
 							$file = Excel::download(new LaporanTransaksiPengujianBendahara($user->name, $request->tgl1, $request->tgl2, $pengajuanExcels, "", array()), $namaFile);

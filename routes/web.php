@@ -18,8 +18,7 @@ Route::get('getchart3', 'DepanController@getchart3')->name('getchart3');
 Route::get('getchart4', 'DepanController@getchart4')->name('getchart4');
 Route::get('Upload/ktr/{id}', 'UploadController@KTR');
 
-
-
+Route::post('/pengajuan/areafetch', 'PengajuanController@areaFetch')->name('area');
 
 Route::get('/registrasipelanggan', 'RegistrasiPelangganController@register')->name('register.pelanggan');
 Route::post('/registrasipelanggan/store', 'RegistrasiPelangganController@store');
@@ -108,7 +107,6 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/pengujian/updatedata2adendum', 'PengajuanController@updatedataadendum');
 
 	Route::post('/pengajuan/getcontrak', 'PengajuanController@kontrakPelanggan');
-	Route::post('/pengajuan/areafetch', 'PengajuanController@areaFetch')->name('area');
 	Route::post('/pengajuan/layananfetch', 'PengajuanController@layananFetch')->name('layanan_fetch');
 	Route::post('/pengajuan/layananfetch2', 'PengajuanController@layananFetch2')->name('layanan_fetch2');
 	Route::post('/pengajuan/layananfetch3', 'PengajuanController@layananFetch3')->name('layanan_fetch3');

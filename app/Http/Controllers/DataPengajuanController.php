@@ -2527,19 +2527,20 @@ class DataPengajuanController extends Controller
 			$wa_satker = $satkerNotify->wa_instance;
 			foreach ($req['approver'] as $key => $value) {
 				$val = explode('Þ', $value);
-
+				
 				$data_user = DB::table('users')
-								->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-								->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-								->where('users.id', (int)$val[0])->first();
+				->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
+				->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+				->where('users.id', (int)$val[0])->first();
 				if(substr($data_user->nama_level,0,9) == 'Pelanggan'){
 					$data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
 					$no_hp = $data_pelanggan->hp;
 				}else{
 					$no_hp = $data_user->no_hp;
 				}
-
+				
 				$curl = curl_init();
+
 				curl_setopt_array($curl, array(
 					CURLOPT_URL => $wa_satker,
 					CURLOPT_RETURNTRANSFER => true,

@@ -1969,8 +1969,8 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title"><strong>Print LHU</strong></h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span></button>
+                    <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span></button> -->
 
                 </div>
 
@@ -2115,7 +2115,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-danger cancellhu" data-dismiss="modal">Cancel</button>
                             <button type="button" class="btn btn-warning printlhu3">Proses Print</button>
                             <button type="button" class="btn btn-primary loadlhu">Terapkan</button>
                         </div>
@@ -2745,13 +2745,29 @@
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
                             "&" + watermark + "&" + judul + "&" + tembusan;
                         window.open(url, '_blank');
-                        $('#confirm_printlhu').modal('hide');
+
+                        $('.cancellhu').attr('disabled', true);
+                        $('.printlhu3').attr('disabled', true);
+
+                        alert('Tunggu proses generate lhu selesai...');
+
+                        setTimeout(function() {
+                            $('#confirm_printlhu').modal('hide');
+                        }, 75000);
                     } else {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
                             "&" + watermark + "&" + judul + "&" + tembusan;
                         window.open(url, '_blank');
-                        $('#confirm_printlhu').modal('hide');
+
+                        $('.cancellhu').attr('disabled', true);
+                        $('.printlhu3').attr('disabled', true);
+
+                        alert('Tunggu proses generate lhu selesai...');
+
+                        setTimeout(function() {
+                            $('#confirm_printlhu').modal('hide');
+                        }, 75000);
                     }
                 }
 

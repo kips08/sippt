@@ -672,6 +672,17 @@
         <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
         <div id="id_text"><b>Welcome</b></div>
     </div>
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissable">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissable">
+            {{ session('error') }}
+        </div>
+    @endif
     <div class="row">
 
         <div class="col-lg-9">

@@ -501,15 +501,25 @@ class Cetak2Controller extends Controller
 		$fpdi = new Fpdi();
 		$total_halaman = 0;
 		foreach ($pdf_files as $pdf_file) {
-			$pageCount = $fpdi->setSourceFile($pdf_file);
-			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
-			$total_halaman += $fpdi->setSourceFile($pdf_file);
-			// }
+			try {
+				// Coba membaca file PDF
+				$pageCount = $fpdi->setSourceFile($pdf_file);
+		
+				// Jika $pageCount null atau false, set ke 0
+				$pageCount = $pageCount ?? 0;
+		
+				// Tambahkan jumlah halaman ke total
+				$total_halaman += $pageCount;
+				
+			} catch (\Exception $e) {
+				\Log::error('Error saat membaca PDF: ' . $e->getMessage());
+				return redirect('DataPengajuan3/view/'.$sample->id_pengajuan)->with('error', 'Terjadi kesalahan saat membaca file PDF. Pastikan format PDF didukung.');
+			}
 		}
 
 		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
-			$pageCount = $fpdi->setSourceFile($pdf_file);
+			$pageCount = $fpdi->setSourceFile($pdf_file) ?? 0;
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 				$templateId = $fpdi->importPage($pageNo);
 				$fpdi->addPage();
@@ -622,15 +632,25 @@ class Cetak2Controller extends Controller
 
 		$total_halaman = 0;
 		foreach ($pdf_files as $pdf_file) {
-			$pageCount = $fpdi->setSourceFile($pdf_file);
-			// for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
-			$total_halaman += $fpdi->setSourceFile($pdf_file);
-			// }
+			try {
+				// Coba membaca file PDF
+				$pageCount = $fpdi->setSourceFile($pdf_file);
+		
+				// Jika $pageCount null atau false, set ke 0
+				$pageCount = $pageCount ?? 0;
+		
+				// Tambahkan jumlah halaman ke total
+				$total_halaman += $pageCount;
+				
+			} catch (\Exception $e) {
+				\Log::error('Error saat membaca PDF: ' . $e->getMessage());
+				return redirect('DataPengajuan3/view/'.$sample->id_pengajuan)->with('error', 'Terjadi kesalahan saat membaca file PDF. Pastikan format PDF didukung.');
+			}
 		}
 		// dd($total_halaman);
 		$totalPageNumber = 1; // Inisialisasi nomor halaman total
 		foreach ($pdf_files as $pdf_file) {
-			$pageCount = $fpdi->setSourceFile($pdf_file);
+			$pageCount = $fpdi->setSourceFile($pdf_file) ?? 0;
 			for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
 				$templateId = $fpdi->importPage($pageNo);
 				$fpdi->addPage();

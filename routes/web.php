@@ -1141,7 +1141,6 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');
 });
 
-Route::get("/testWa", 'NotificationController@testNotifWa');
 Route::get("/forgetpassword", 'ForgotPasswordController@index');
 Route::post("/forgetpassword", 'ForgotPasswordController@postEmail');
 Route::get("/resetpassword/{token}", "ResetPasswordController@index");

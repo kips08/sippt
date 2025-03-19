@@ -117,11 +117,14 @@
            
             $tgl_ana	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',7)->latest()->first();
             $tgl_samp	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',9)->latest()->first();	
+            $tgl_akh	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',12)->latest()->first();	
             
             $tgl_analisis = date_format(date_create($tgl_ana->created_at),'d-m-Y');
             $tgl_analisis = App\Http\Controllers\DataPengajuanController::tglindo($tgl_analisis);
             $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd-m-Y');	
-            $tgl_sampe = App\Http\Controllers\DataPengajuanController::tglindo($tgl_sampe);		
+            $tgl_sampe = App\Http\Controllers\DataPengajuanController::tglindo($tgl_sampe);	
+            $tgl_akhir = date_format(date_create($tgl_akh->created_at), 'd-m-Y');	
+            $tgl_akhir = App\Http\Controllers\DataPengajuanController::tglindo($tgl_akhir);			
             $kan = !empty($pengajuan->kan)? $pengajuan->kan: ''; 
             $noseri = explode('/', $kode_lhu);
             $noseri = $noseri[0];
@@ -299,7 +302,7 @@
 								<span class="text-en">Date of testing</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }} - {{ $tgl_akhir }}</div><br><br></td>
 						</tr>		
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Dengan hasil sebagai berikut<br>

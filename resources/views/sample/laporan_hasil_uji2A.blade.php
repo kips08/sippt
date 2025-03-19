@@ -3943,16 +3943,16 @@
 			<!-- end -->
 
 			<!-- lampiran -->
-				<div style='page-break-before: always;'>
-					<center>
-						<h1>LAMPIRAN</h1>
-					</center>
-					@if($lampiran != null && count($lampiran) > 0 && $lampiran)
-						@foreach($lampiran as $l)
-							<img alt="" src="<?php echo public_path('UJI/'.$l->file_name); ?>" style="width: 300px;margin-left: 25px;"> <br>
-						@endforeach
-					@endif
-				</div>
+				@if($lampiran != null && count($lampiran) > 0 && $lampiran)
+					<div style='page-break-before: always;'>
+						<center>
+							<h1>LAMPIRAN</h1>
+						</center>
+							@foreach($lampiran as $l)
+								<img alt="" src="<?php echo public_path('UJI/'.$l->file_name); ?>" style="width: 300px;margin-left: 25px;"> <br>
+							@endforeach
+					</div>
+				@endif
 			<!-- end -->
 
         </main>

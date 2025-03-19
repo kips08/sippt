@@ -1723,6 +1723,7 @@ class DepanController extends Controller
 	}
 	public function depan_admin(Request $request)
 	{
+		set_time_limit(0);
 		$level = Session::get('_LEVEL_NAME');
 		$user_id = Auth::user()->id;
 		$akses = Session::get('_AKSES');

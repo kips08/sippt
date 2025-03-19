@@ -702,55 +702,79 @@ class DepanController extends Controller
 			if ($request->has('export')) {
 				if ($request->input('export') == 'xls' || $request->input('export') == 'pdf') {
 					$selectExcel = array();
-					$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
-						// ->select('tbl_uji_kalibrasi.no_berita_acara', 'tbl_uji_kalibrasi.nama_kontak_pengusul', 'tbl_type_bayar.nama_bayar', 'tbl_jns_uji.jns_pengujian', 'tbl_uji_kalibrasi.acuan' 
-						// 	, 'tbl_uji_kalibrasi.merek_sample', 'tbl_uji_kalibrasi.penerima_contoh', 'tbl_uji_sample.lokasi', 'tbl_uji_sample.latlot as lat', 'tbl_uji_sample.latlot2 as lot'
-						// 	, 'tbl_uji_sample.keterangan', 'tbl_uji_sample.nama_bahan as jenis_sample', 'tbl_uji_sample.kode_sample', 'tbl_uji_sample.ket_sample', 'tbl_laboratorium.nama_lab' 
-						// 	, 'tbl_uji_sample.kode_lhu as sertifikat', 'tbl_uji_kalibrasi.created_at', 'tbl_uji_kalibrasi.updated_at', 'tbl_uji_kalibrasi.tgl_pengujian', 'tbl_uji_kalibrasi.tgl_ttd' 
-						// 	, 'tbl_uji_kalibrasi.tgl_bayar', 'tbl_uji_parameter.kriteria_uji as parameter', 'tbl_uji_parameter.tarif_kriteria_uji', 'tbl_uji_parameter.diskon_all', 'tbl_uji_kalibrasi.spm' 
-						// )
-						->selectRaw("
-										DISTINCT tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.nama_kontak_pengusul, tbl_type_bayar.nama_bayar, tbl_jns_uji.jns_pengujian, tbl_uji_kalibrasi.acuan 
-										, tbl_uji_kalibrasi.merek_sample, tbl_uji_kalibrasi.penerima_contoh, tbl_uji_sample.lokasi, tbl_uji_sample.latlot as lat, tbl_uji_sample.latlot2 as lot
-										, tbl_uji_sample.keterangan, tbl_uji_sample.nama_bahan as jenis_sample, tbl_uji_sample.kode_sample, tbl_uji_sample.ket_sample, tbl_laboratorium.nama_lab 
-										, tbl_uji_sample.kode_lhu as sertifikat, tbl_uji_kalibrasi.created_at, tbl_uji_kalibrasi.updated_at, tbl_uji_kalibrasi.tgl_pengujian, tbl_uji_kalibrasi.tgl_ttd 
-										, tbl_uji_kalibrasi.tgl_bayar, tbl_uji_parameter.kriteria_uji as parameter, tbl_uji_parameter.tarif_kriteria_uji, tbl_uji_parameter.diskon_all, tbl_uji_kalibrasi.spm 
-										, tbl_approval.aktivitas,tbl_uji_kalibrasi.uraian_pengujian
-										, tbl_uji_kalibrasi.created_by
-										, case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
-										when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
-										when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
-										when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
-										else 'Lain-lain' end as tipe
-										, tbl_jadwalkomite.catatan_analis
-									")
-						->join('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
-						->join('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
-						->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-						->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
-						->join('tbl_uji_parameter', function ($join) {
-							$join->on("tbl_uji_parameter.id_pengajuan", "=", "tbl_uji_kalibrasi.id_pengajuan")
-								->on("tbl_uji_parameter.id_sample", "=", "tbl_uji_sample.id_sample");
+					$pengajuanExcel = DB::table('tbl_uji_kalibrasi as uk')
+						->distinct()
+						->select([
+							'uk.no_berita_acara',
+							'uk.nama_kontak_pengusul',
+							'tb.nama_bayar',
+							'ju.jns_pengujian',
+							'uk.acuan',
+							'uk.merek_sample',
+							'uk.penerima_contoh',
+							'us.lokasi',
+							'us.latlot as lat',
+							'us.latlot2 as lot',
+							'us.keterangan',
+							'us.nama_bahan as jenis_sample',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_sample ORDER BY us.kode_sample SEPARATOR ', ') as kode_sample"),
+							DB::raw("GROUP_CONCAT(DISTINCT us.ket_sample ORDER BY us.ket_sample SEPARATOR ', ') as ket_sample"),
+							'lab.nama_lab',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_lhu ORDER BY us.kode_lhu SEPARATOR ', ') as sertifikat"),
+							'uk.created_at',
+							'uk.updated_at',
+							'uk.tgl_pengujian',
+							'uk.tgl_ttd',
+							'uk.tgl_bayar',
+							'uk.status',
+							DB::raw("GROUP_CONCAT(DISTINCT up.kriteria_uji ORDER BY up.kriteria_uji SEPARATOR ', ') as parameter"),
+							DB::raw("SUM(up.tarif_kriteria_uji) as total_tarif_kriteria_uji"),
+							DB::raw("SUM(up.diskon_all) as total_diskon_all"),
+							'uk.spm',
+							'a.aktivitas',
+							'uk.uraian_pengujian',
+							'uk.created_by',
+							DB::raw("CASE 
+								WHEN uk.type = '01' THEN 'Industri' 
+								WHEN uk.type = '02' THEN 'Pemerintah' 
+								WHEN uk.type = '03' THEN 'WNI/Perorangan' 
+								WHEN uk.type = '04' THEN 'Mahasiswa' 
+								ELSE 'Lain-lain' 
+							END as tipe"),
+							DB::raw("GROUP_CONCAT(DISTINCT jk.catatan_analis ORDER BY jk.catatan_analis SEPARATOR ', ') as catatan_analis")
+						])
+						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
+						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
+						->join('tbl_uji_sample as us', 'us.id_pengajuan', '=', 'uk.id_pengajuan')
+						->leftJoin('tbl_laboratorium as lab', 'lab.id_lab', '=', 'us.id_lab')
+						->join('tbl_uji_parameter as up', function ($join) {
+							$join->on('up.id_pengajuan', '=', 'uk.id_pengajuan')
+								->on('up.id_sample', '=', 'us.id_sample');
 						})
-						->leftjoin("tbl_approval", function ($join) {
-							$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-								->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+						->leftJoin('tbl_approval as a', function ($join) {
+							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
+								->on('a.urutan', '=', 'uk.next_urutan');
 						})
-						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-						->join('tbl_jadwalkomite', 'tbl_jadwalkomite.id_param', '=', 'tbl_uji_parameter.id')
-						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
-						->where('tbl_uji_kalibrasi.status', '>', 0);
+						->join('tbl_jadwalkomite as jk', 'jk.id_param', '=', 'up.id')
+						->where('uk.id_satker', $idsatker)
+						->where('uk.status', '>', 0);
 					if ($based != "") {
-						$pengajuanExcel->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+						$pengajuanExcel->whereBetween('uk.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 					}
 					if ($jenisPengujian != "All") {
-						$pengajuanExcel->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						$pengajuanExcel->where('uk.kode_uji', $jenisPengujian);
 					}
 					if ($listuser != "All") {
-						$pengajuanExcel->where('tbl_inbox.approval_by', $listuser);
+						$pengajuanExcel->where('i.approval_by', $listuser);
 					}
 
-					$pengajuanExcels = $pengajuanExcel->get();
+					$pengajuanExcels = $pengajuanExcel->groupBy([
+						'uk.no_berita_acara', 'uk.nama_kontak_pengusul', 'tb.nama_bayar', 'ju.jns_pengujian', 'uk.acuan',
+						'uk.merek_sample', 'uk.penerima_contoh', 'us.lokasi', 'us.latlot', 'us.latlot2', 'us.keterangan',
+						'us.nama_bahan', 'lab.nama_lab', 'uk.created_at', 'uk.updated_at', 'uk.tgl_pengujian',
+						'uk.tgl_ttd', 'uk.tgl_bayar', 'uk.spm', 'a.aktivitas', 'uk.uraian_pengujian', 'uk.created_by', 'uk.type'
+					])
+					->get();
 
 					switch ($request->input('export')) {
 						case 'xls':
@@ -1699,6 +1723,7 @@ class DepanController extends Controller
 	}
 	public function depan_admin(Request $request)
 	{
+		set_time_limit(0);
 		$level = Session::get('_LEVEL_NAME');
 		$user_id = Auth::user()->id;
 		$akses = Session::get('_AKSES');

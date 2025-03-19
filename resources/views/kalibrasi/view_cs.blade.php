@@ -1928,7 +1928,7 @@
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                         //$no_billing
                                         if ($file_lhu2 != 'TTE') {
-                                            echo 'File LHU :' . $link . '</br>';
+                                            echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                         }
                                         if ($oto->upload == 1) {
                                             echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';

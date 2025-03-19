@@ -1004,7 +1004,7 @@
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                         //$no_billing
                                         if ($file_lhu2 != 'TTE') {
-                                            echo 'File LHU :' . $link . '</br>';
+                                            echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                         }
                                         // }
                                     }

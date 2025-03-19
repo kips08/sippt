@@ -1146,7 +1146,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								$download = URL('LHU/' . $file_lhu2);
 								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
 								//$no_billing
-								echo "File LHu :" . $link;
+								echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 							} else {
 								if ($oto->upload == 1) {
 									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';

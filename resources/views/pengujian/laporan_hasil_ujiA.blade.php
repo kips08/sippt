@@ -179,6 +179,7 @@
 				@if($watermark != 'kosong')
 					<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 				@endif
+				
 			
 				<?php  //if (@getimagesize(asset($kop))) {  ?>
 						<img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
@@ -340,6 +341,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 					<div>
 						<br>
 						<br>
@@ -595,6 +597,7 @@
 						@if($watermark != 'kosong')
 							<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 						@endif
+						<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -853,6 +856,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1111,6 +1115,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1370,6 +1375,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1628,6 +1634,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1887,6 +1894,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2145,6 +2153,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2404,6 +2413,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2662,6 +2672,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2921,6 +2932,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3179,6 +3191,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3438,6 +3451,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3696,6 +3710,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>

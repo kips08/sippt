@@ -1105,6 +1105,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/mtarif2/import_xls', 'AsTarifController@import_xls');
 	Route::get('/mtarif2/activate/{ket}', 'AsTarifController@activate_tarif');
 
+	Route::get('/import-tarif/data', 'BluTarifController@getData');
+	Route::get('/import-tarif', 'BluTarifController@index');
+	Route::post('/import-tarif', 'BluTarifController@import');
+
 
 	Route::post('/DataPengajuan5/setmateri', 'DataPengajuan5Controller@set_materi');
 	Route::post('/DataPengajuan5/deletemateri', 'DataPengajuan5Controller@delete_materi');

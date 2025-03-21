@@ -3966,6 +3966,7 @@
 			<!-- lampiran -->
 				@if($lampiran != null && count($lampiran) > 0 && $lampiran)
 					<div style='page-break-before: always;'>
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<center>
 							<h1>LAMPIRAN</h1>
 						</center>

@@ -645,7 +645,7 @@
 								<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -1163,7 +1163,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -1682,7 +1682,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -2201,7 +2201,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -2720,7 +2720,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -3239,7 +3239,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -3758,7 +3758,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>

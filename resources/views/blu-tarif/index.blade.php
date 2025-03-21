@@ -3,31 +3,101 @@
 @section('judul_utama', 'Dashboard')
 @section('judul_sub', 'Pengujian')
 @section('isi')
-    <div class="card-body">
-        <div class="row pt-3">
-            <div class="col-md-12">
-                <div class="table-responsive">
-                    <table id="blu-table"
-                        class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
-                        <thead>
-                            <tr>
-                                <th style="text-align:center; width:17%">No</th>
-                                <th style="text-align:center; width:17%">Uraian</th>
-                                <th style="text-align:center; width:17%">Alias</th>
-                                <th style="text-align:center; width:17%">Satuan</th>
-                                <th style="text-align:center; width:17%">Jumlah Tarif</th>
-                            </tr>
-                        </thead>
+    <div class="card">
+        <div class="card-body">
+            @if (Session::has('success'))
+                <div class='alert alert-info alert-dismissable'>
+                    <button type="button" class="close" aria-label="Close" data-dismiss='alert' aria-hidden='true'>
+                        <span aria-hidden="true">&times;</span>
+                    </button>
 
-                        <tbody class="pos-rel">
-                        </tbody>
+                    Import <b>Tarif BLU</b> berhasil!
+                </div>
+            @endif
 
-                    </table>
+            @if (Session::has('error'))
+                <div class='alert alert-danger alert-dismissable'>
+                    <button type="button" class="close" aria-label="Close" data-dismiss='alert' aria-hidden='true'>
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    {{ Session::get('error') }}
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button class="btn btn-success float-right" data-toggle="modal" data-target="#import-modal">
+                        Import Tarif BLU
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="import-modal" tabindex="-1" aria-labelledby="import-modal-label"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="import-modal-label">Import Tarif BLU</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <form action="/import-tarif" method="POST" id="import-form"
+                                        enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="form-group">
+                                            <label for="import-file">Import File Tarif BLU</label>
+                                            <input type="file" class="form-control-file" id="import-file" name="file"
+                                                accept=".csv, .xlsx, .xls">
+                                            <span id="import-file-error"></span>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary" id="btn-import">Import</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row pt-3">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table id="blu-table"
+                            class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center; width:17%">No</th>
+                                    <th style="text-align:center; width:17%">Uraian</th>
+                                    <th style="text-align:center; width:17%">Alias</th>
+                                    <th style="text-align:center; width:17%">Satuan</th>
+                                    <th style="text-align:center; width:17%">Jumlah Tarif</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="pos-rel">
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 </div>
 
             </div>
-
         </div>
     </div>
 
@@ -45,8 +115,7 @@
                 ajax: {
                     url: "{{ url('import-tarif/data') }}",
                 },
-                columns: [
-                    {
+                columns: [{
                         data: null,
                         sortable: false,
                     },
@@ -68,26 +137,33 @@
                 }
             });
 
-            // Function to update the order number
-            // function updateRowNumbers() {
-            //     $("#example89 tbody tr").each(function(index) {
-            //         $(this).find("td:eq(0)").text(index + 1);
-            //     });
-            // }
+            $('#btn-import').click(function() {
+                const fileInput = $('#import-file');
+                const file = fileInput[0].files[0];
+                const allowedExtensions = ['csv', 'xlsx', 'xls'];
 
-            // // Event listener for checkbox click
-            // $(".indi_chk").on("click", function() {
-            //     updateRowNumbers();
-            // });
+                if (!file) {
+                    $('#import-file-error').text('Please select a file to upload.').css('color', 'red');
+                    return;
+                }
 
-            // // Event listener to update row numbers when the table is filtered, sorted, or echo '<p class="text-break">File LHU :' . $link . '</p></br>';d
-            // dataTable.on('draw', function() {
-            //     updateRowNumbers();
-            // });
+                const fileExtension = file.name.split('.').pop().toLowerCase();
+                if (!allowedExtensions.includes(fileExtension)) {
+                    $('#import-file-error').text('Invalid file type. Please upload a CSV or Excel file.')
+                        .css('color', 'red');
+                    return;
+                }
 
-            // // Pastikan nomor urut diperbarui ketika tabel pertama kali dimuat
-            // updateRowNumbers(); 
+                $('#import-file-error').text('');
 
+                const btnImport = $('#btn-import');
+                btnImport.prop('disabled', true);
+                btnImport.html(
+                    '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Importing...'
+                );
+
+                $('#import-form').submit();
+            });
         });
     </script>
 @endsection

@@ -58,8 +58,8 @@
 			<div class="flex-m w-full p-b-25" style="border-bottom: 1px dashed rgb(155, 155, 155);">
 				<div class="wrap-login100-form-btn2 mx-auto d-block m-t-5">
 					<div class="login100-form-bgbtn"></div>
-					<!-- <button type="submit" class="login100-form-btn2" style="color: white;" disabled>LOGIN <i class="fa fa-long-arrow-right m-l-5"></i></button> -->
-					<button type="submit" class="login100-form-btn2" style="color: white;" >LOGINS<i class="fa fa-long-arrow-right m-l-5"></i></button>
+					<button type="submit" class="login100-form-btn2" style="color: white;" disabled>LOGIN <i class="fa fa-long-arrow-right m-l-5"></i></button>
+					<!-- <button type="submit" class="login100-form-btn2" style="color: white;" >LOGINS<i class="fa fa-long-arrow-right m-l-5"></i></button> -->
 				</div>
 			</div>
 			<div class="container-login100-form-btn">

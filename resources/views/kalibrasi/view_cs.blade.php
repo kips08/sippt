@@ -3299,10 +3299,10 @@
                 var kl_nomor = $('#kl_nomor').val();
                 var id = <?php echo $id_pengajuan; ?>;
                 var url = "{{ URL('pengajuan/updateLAB2') }}";
-                if (kl_nomor == '') {
-                    alert('Isi nomor ');
-                    return false
-                }
+                // if (kl_nomor == '') {
+                //     alert('Isi nomor ');
+                //     return false
+                // }
                 $("#tbh_lab").attr("disabled", true);
                 $.ajax({
                     data: {

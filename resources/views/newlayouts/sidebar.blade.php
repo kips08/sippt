@@ -351,7 +351,7 @@
                         </li>
                     @endif
 
-                    @if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+                    @if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
                         <li class="nav-item has-treeview menu-open open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
@@ -1387,13 +1387,13 @@
 
                             <div class="hideable submenu collapse">
                                 <ul class="submenu-inner">
-                                    <!-- <li class="nav-item {{ Request::is('jenis_tarif*') ? 'active' : '' }}">
-                                <a href="{{ url('/jenis_tarif') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Jenis Tarif</span>
-                                  </span>
-                                </a>
-                              </li> -->
+                                    {{-- <li class="nav-item {{ Request::is('jenis_tarif*') ? 'active' : '' }}">
+                                        <a href="{{ url('/jenis_tarif') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Jenis Tarif</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
 
                                     <li class="nav-item {{ Request::is('mtarif*') ? 'active' : '' }}">
                                         <a href="{{ url('/mtarif') }}" class="nav-link">
@@ -1403,41 +1403,49 @@
                                         </a>
                                     </li>
 
-                                    <!-- <li class="nav-item {{ Request::is('mtarif') ? 'active' : '' }}">
-                                <a href="{{ url('/mtarif') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Tarif SIPPT</span>
-                                  </span>
-                                </a>
-                              </li> -->
-                                    <!-- <li class="nav-item {{ Request::is('mtarifall*') ? 'active' : '' }}">
-                                <a href="{{ url('/mtarifall') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Tarif SIPPT SINKRON</span>
-                                  </span>
-                                </a>
-                              </li> -->
-                                    <!-- <li class="nav-item {{ Request::is('mtarifs*') ? 'active' : '' }}">
-                                <a href="{{ url('/mtarifs') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Tarif Simponi</span>
-                                  </span>
-                                </a>
-                              </li> -->
-                                    <!-- <li class="nav-item {{ Request::is('mtarifaktivasi*') ? 'active' : '' }}">
-                                <a href="{{ url('/mtarifaktivasi') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Aktivasi Tarif</span>
-                                  </span>
-                                </a>
-                              </li> -->
-                                    <!-- <li class="nav-item {{ Request::is('parameterujis*') ? 'active' : '' }}">
-                                <a href="{{ url('/parameterujis') }}" class="nav-link">
-                                  <span class="nav-text">
-                                    <span>Simulasi Tarif</span>
-                                  </span>
-                                </a>
-                              </li> -->
+                                    <li class="nav-item {{ Request::is('import-tarif*') ? 'active' : '' }}">
+                                        <a href="{{ url('/import-tarif') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Tarif BLU</span>
+                                            </span>
+                                        </a>
+                                    </li>
+
+                                    {{-- <li class="nav-item {{ Request::is('mtarif') ? 'active' : '' }}">
+                                        <a href="{{ url('/mtarif') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Tarif SIPPT</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
+                                    {{-- <li class="nav-item {{ Request::is('mtarifall*') ? 'active' : '' }}">
+                                        <a href="{{ url('/mtarifall') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Tarif SIPPT SINKRON</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
+                                    {{-- <li class="nav-item {{ Request::is('mtarifs*') ? 'active' : '' }}">
+                                        <a href="{{ url('/mtarifs') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Tarif Simponi</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
+                                    {{-- <li class="nav-item {{ Request::is('mtarifaktivasi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/mtarifaktivasi') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Aktivasi Tarif</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
+                                    {{-- <li class="nav-item {{ Request::is('parameterujis*') ? 'active' : '' }}">
+                                        <a href="{{ url('/parameterujis') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Simulasi Tarif</span>
+                                            </span>
+                                        </a>
+                                    </li> --}}
                                 </ul>
                             </div>
 
@@ -1680,9 +1688,8 @@
                   --}}
                         @endif
 
-                        
-                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' || substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
 
                             <li class="nav-item">
                                 <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -1773,8 +1780,7 @@
                         <?php //}
                         ?>
 
-                        @if (Session::get('_LEVEL_NAME') == 'Admin' ||
-                                substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
+                        @if (Session::get('_LEVEL_NAME') == 'Admin' || substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
                             <li class="nav-item">
                                 <a href="#" class="nav-link dropdown-toggle collapsed">
                                     <i class="nav-icon fa fa-cog"></i>
@@ -1840,8 +1846,8 @@
                         class="d-flex align-items-center bgc-primary-tp2 shadow-sm mx-2 mt-2px py-2 radius-t-1 border-x-1 border-t-2 brc-white-tp2">
                         <div class="d-flex mr-auto py-1">
                             <div class="pos-rel">
-                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}"
-                                    width="42" class="px-1px radius-round mx-2 border-2 brc-default-m4" />
+                                <img alt="Alexa's Photo" src="{{ asset($srcfoto) }}" width="42"
+                                    class="px-1px radius-round mx-2 border-2 brc-default-m4" />
                                 <span
                                     class="bgc-success-tp2 radius-round border-2 brc-white p-1 position-tr mr-1 mt-1"></span>
                             </div>

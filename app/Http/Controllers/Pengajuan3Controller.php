@@ -196,6 +196,14 @@ class Pengajuan3Controller extends Controller
 			"tarif_baru"				=> $tarif_baru,
 		);
 
+		$satker = DB::table('tbl_satuankerja')->where('id_satker', $kode_satker)->first();
+		
+		if(strtolower($satker->keuangan) == 'pnbp'){
+			$data['jenis_billing'] = 'simponi';
+		} else if(strtolower($satker->keuangan) == 'blu'){
+			$data['jenis_billing'] = 'blu';
+		}
+
 		if ($penerima_contoh == 'Kalibrasi di perusahaan') {
 			$data['tempat_kalibrasi'] = $request->tempat_kalibrasi;
 		}

@@ -722,13 +722,13 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 				?>
 				@if(!empty($role_urutan))
 					@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
-						<div class="box-footer" style="height:30px; float:right;">
+						<div  style="height:30px; float:right;">
+							<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>	
 							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
 								@if($inbox)
 								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>									
 								@endif
-							@endif
-							<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>									
+							@endif								
 						</div>
 					@endif
 				@endif

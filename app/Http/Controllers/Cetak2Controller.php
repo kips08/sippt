@@ -525,10 +525,12 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				// Tambahkan header jika file ada
-				$headerImagePath = public_path($kop); // Ganti dengan path header Anda
-				if (file_exists($headerImagePath)) {
-					$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+				if($totalPageNumber != 1){
+					// Tambahkan header jika file ada
+					$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
+					if (file_exists($headerImagePath)) {
+						$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+					}					
 				}
 
 				// Tentukan posisi Y untuk nomor halaman (di atas footer)
@@ -656,7 +658,7 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				if($pageNo != 1){
+				if($totalPageNumber != 1){
 					// Tambahkan header jika file ada
 					$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
 					if (file_exists($headerImagePath)) {

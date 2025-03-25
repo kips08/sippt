@@ -171,7 +171,7 @@
 			<th style="text-align:center; width:35%">Nama Satuan Kerja</th>
 			<th style="text-align:center; width:35%">Alamat</th>
 			<th style="text-align:center; width:25%">KAN</th>
-			<th style="text-align:center; width:25%">Type</th>
+			<th style="text-align:center; width:25%">Tipe Billing</th>
 
 			<th style="text-align:center; width:25%">Action</th>
 		</tr>

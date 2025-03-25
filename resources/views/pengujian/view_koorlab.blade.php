@@ -1422,8 +1422,8 @@
                                                         style="margin-left:390px;"><i
                                                             class="glyphicon glyphicon-remove fa fa-times"></i>
                                                         Reject</button>
-                                                    <button type="button" class="btn btn-success btn_appr"><i
-                                                            class="fa fa-check"></i> Approve</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                                 <?php
 												}

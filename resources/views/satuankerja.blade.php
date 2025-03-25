@@ -171,6 +171,7 @@
 			<th style="text-align:center; width:35%">Nama Satuan Kerja</th>
 			<th style="text-align:center; width:35%">Alamat</th>
 			<th style="text-align:center; width:25%">KAN</th>
+			<th style="text-align:center; width:25%">Type</th>
 
 			<th style="text-align:center; width:25%">Action</th>
 		</tr>
@@ -202,6 +203,7 @@
 						echo '<td style="vertical-align: middle;">'.$n->alamat.'</td>';
 
                         echo '<td style="vertical-align: middle;">'.$kan.'</td>';
+                        echo '<td style="vertical-align: middle;">'.$n->keuangan.'</td>';
 
 
 						echo '<td align="center" style="vertical-align: middle;">

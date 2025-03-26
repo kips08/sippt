@@ -51,6 +51,7 @@ class AcuanController extends Controller
 		$nama 	= !empty($request->nama) ? $request->nama : '';
 		$id_satker 	= !empty($request->id_satker) ? $request->id_satker : '';
 		$acuan 		= !empty($request->acuan) ? $request->acuan : '';
+		$no_dokumen 		= !empty($request->no_dokumen) ? $request->no_dokumen : '';
 		$save = '';
 
 		$cek_acuan = DB::table('tbl_acuan')
@@ -68,6 +69,7 @@ class AcuanController extends Controller
 					'nama'		=> $nama,
 					'acuan'			=> $acuan,
 					'id_satker'		=> $id_satker,
+					'no_dokumen'		=> $no_dokumen,
 				);
 			
 

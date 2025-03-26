@@ -102,9 +102,44 @@
                             </div>
 
                             <div class="form-group" style="width: 100%;">
-                                <label>No Dokumen</label><span class="label label-danger pull-right acuan_error"></span>
+                                <label>No Dokumen</label>
+                                <span class="label label-danger pull-right no_dokumen_error"></span>
                                 <input type="text" class="form-control" name="no_dokumen" id="no_dokumen"
                                     placeholder="No Dokumen" value="" autocomplete="off" />
+                            </div>
+
+                            <div class="form-group" style="width: 100%;">
+                                <label>Edisi</label>
+                                <span class="label label-danger pull-right edisi_error"></span>
+                                <input type="number" class="form-control" name="edisi" id="edisi" placeholder="Edisi"
+                                    value="" autocomplete="off" />
+                            </div>
+
+                            <div class="form-group" style="width: 100%;">
+                                <label>Revisi</label>
+                                <span class="label label-danger pull-right revisi_error"></span>
+                                <input type="text" class="form-control" name="revisi" id="revisi"
+                                    placeholder="Revisi" value="" autocomplete="off" />
+                            </div>
+
+                            <div class="form-group" style="width: 100%;">
+                                <label>Tanggal Efektif</label>
+                                <span class="label label-danger pull-right tgl_efektif_error"></span>
+                                <input type="text" class="form-control datepicker" name="tgl_efektif"
+                                    id="tgl_efektif" placeholder="Tanggal Efektif" value=""
+                                    autocomplete="off" />
+                                <script>
+                                    $(function() {
+                                        $('.datepicker').datetimepicker({
+                                            format: 'Y-m-d',
+                                            mask: true,
+                                            formatMask: 'd-m-Y',
+                                            timepicker: false,
+                                            autoclose: true,
+                                            todayHighlight: true
+                                        });
+                                    });
+                                </script>
                             </div>
 
                         </div>
@@ -145,6 +180,9 @@
                             <th style="text-align:center; width:15%">Satuan Kerja</th>
                             <th style="text-align:center; width:15%">Acuan</th>
                             <th style="text-align:center; width:15%">No Dokumen</th>
+                            <th style="text-align:center; width:5%">Edisi</th>
+                            <th style="text-align:center; width:5%">Revisi</th>
+                            <th style="text-align:center; width:15%">Tanggal Efektif</th>
                             <th style="text-align:center; width:15%">Action</th>
                         </tr>
                     </thead>
@@ -156,22 +194,25 @@
                             foreach ($acuan as $n) {
                                 $info = '';
                         
-                                $info = $n->id . 'Þ' . $n->nama . 'Þ' . $n->id_satker . 'Þ' . $n->acuan;
+                                $info = $n->id . 'Þ' . $n->nama . 'Þ' . $n->id_satker . 'Þ' . $n->acuan . 'Þ' . $n->no_dokumen .'Þ' . $n->edisi .'Þ' . $n->revisi . 'Þ' . $n->tgl_efektif;
                         
                                 echo '<tr>';
                                 echo '<td class="td-toggle-details pos-rel">
-                                               			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-                                              		</td>';
+                                                                       			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+                                                                      		</td>';
                                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->nama . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->nama_satker . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>'; //<img src="'.$n->acuan.'" alt="">
-                                echo '<td style="vertical-align: middle;">' . $n->no_dokumen . '</td>'; //<img src="'.$n->acuan.'" alt="">
+                                echo '<td style="vertical-align: middle;">' . $n->no_dokumen . '</td>';
+                                echo '<td style="vertical-align: middle; text-align:center;">' . $n->edisi . '</td>';
+                                echo '<td style="vertical-align: middle; text-align:center;">' . $n->revisi . '</td>';
+                                echo '<td style="vertical-align: middle; text-align:center;">' . (!empty($n->tgl_efektif) ? date('d-m-Y', strtotime($n->tgl_efektif)) : '-') . '</td>';
                                 echo '<td align="center" style="vertical-align: middle;">
-                        							<a href="#" title="Edit" id="' .
+                                                							<a href="#" title="Edit" id="' .
                                     $info .
                                     '" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-                        							<a href="#" title="Delete" id="' .
+                                                							<a href="#" title="Delete" id="' .
                                     $n->id .
                                     '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
                                 echo '</tr>';
@@ -187,6 +228,9 @@
 
     </div>
 
+
+    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+    <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
 
     <script type="text/javascript">
         $("#success-alert").hide();
@@ -232,6 +276,9 @@
             var acuan = $('#acuan').val();
             var id_satker = $('#id_satker').val();
             var no_dokumen = $('#no_dokumen').val();
+            var edisi = $('#edisi').val();
+            var revisi = $('#revisi').val();
+            var tgl_efektif = $('#tgl_efektif').val();
 
             $('.nama_error').text('');
             $('.acuan_error').text('');
@@ -251,7 +298,10 @@
                     nama: nama,
                     id_satker: id_satker,
                     acuan: acuan,
-					no_dokumen: no_dokumen
+                    no_dokumen: no_dokumen,
+                    edisi : edisi,
+                    revisi: revisi,
+                    tgl_efektif: tgl_efektif
                 },
                 type: 'POST',
                 url: url,
@@ -301,6 +351,10 @@
             $('#nama').val(dt[1]);
             $('#id_satker').val(dt[2]);
             $('#acuan').val(dt[3]);
+            $('#no_dokumen').val(dt[4]);
+            $('#edisi').val(dt[5]);
+            $('#revisi').val(dt[6]);
+            $('#tgl_efektif').val(dt[7]);
 
             $('#frm_user').modal({
                 backdrop: 'static',

@@ -158,8 +158,8 @@
                                 </span>
                                 <select name="keuangan" id="keuangan" class="form-control">
                                     <option value="" disabled selected>Pilih Type Keuangan</option>
-                                    <option value="simponi">Simponi</option>
-                                    <option value="blu">BLU</option>
+                                    <option value="PNBP">PNBP</option>
+                                    <option value="BLU">BLU</option>
                                 </select>
                                 </span>
 
@@ -213,7 +213,7 @@
                             foreach ($satker as $n) {
                                 $info = '';
                         
-                                $info = $n->id_satker . 'Þ' . $n->kode_satker . 'Þ' . $n->nama_satker . 'Þ' . $n->kan . 'Þ' . $n->singkatan . 'Þ' . $n->alamat . 'Þ' . $n->id_negara . 'Þ' . $n->id_provinsi . 'Þ' . $n->id_kabupaten . 'Þ' . $n->survey;
+                                $info = $n->id_satker . 'Þ' . $n->kode_satker . 'Þ' . $n->nama_satker . 'Þ' . $n->kan . 'Þ' . $n->singkatan . 'Þ' . $n->alamat . 'Þ' . $n->id_negara . 'Þ' . $n->id_provinsi . 'Þ' . $n->id_kabupaten . 'Þ' . $n->survey . 'Þ' . $n->keuangan;
                         
                                 // $kan =
                                 $kan = '';
@@ -437,7 +437,7 @@
             $('#singkatan').val(dt[4]);
             $('#alamat').val(dt[5]);
             $('#survey').val(dt[9]);
-            $('#keungan').val(dt[10]);
+            $('#keuangan').val(dt[10]);
 
             $('#negara').val(dt[6]).change();
             $.ajax({

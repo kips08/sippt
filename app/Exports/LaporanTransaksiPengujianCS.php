@@ -60,7 +60,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $valueSheet[6] =  ["No","Nomor Order","Tanggal Pengajuan","Jenis Pengajuan","Keterangan Uji","Jenis Tarif","Status Pengajuan"];
                 break;
             default: //based on CS
-                $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","ID Pelanggan","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
+                // $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","ID Pelanggan","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
+                $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
                 break;
         }
         
@@ -116,27 +117,32 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             }
 			$perusahaan = $trasaksi->nama_kontak_pengusul;
 			$total_bayar = $trasaksi->total_bayar;
-			if($trasaksi->ntpn == 1){
-			$ntpn = '';
-			}else
-			{
-			$ntpn = $trasaksi->ntpn;	
-			}
+			// if($trasaksi->ntpn == 1){
+			//     $ntpn = '';
+			// }else
+			// {
+			//     $ntpn = $trasaksi->ntpn;	
+			// }
+
             $tglbayar  = DB::table('tbl_bayar')->where('no_billing', $trasaksi-> no_billing)->first();
 		    if (is_null($tglbayar->tgl_bayar)){
-			$tbl_bayar = "-";	
+			    $tbl_bayar = "-";	
 			}else{
-			$tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
+			    $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
 		    }
+            
 			$parameter = DB::table('tbl_uji_parameter')
-            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->get();
+                            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
+                            ->get();
+
             $nosertificate = DB::table('tbl_uji_sample')
-            ->where('tbl_uji_sample.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->get();
+                            ->where('tbl_uji_sample.id_pengajuan', $trasaksi->id_pengajuan)	
+                            ->get();
+
 			$jml_param = DB::table('tbl_uji_parameter')
-            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->count();
+                            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
+                            ->count();
+
             $id_user 	= $trasaksi->created_by;
 		    $email = DB::table('users')->select('email')->where('id', $id_user )->first();
 		    $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
@@ -154,7 +160,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 				$param = $param2[2].'->'.$param2[3];
 				}
                 $param = $param.','.PHP_EOL.''.$param;			  		   
-             }
+            }
 			$param = "" .substr($param, 2);
 			
             $sertificate = '';	
@@ -162,13 +168,13 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 			$kode_sample = '';
 			$jenis_sample = '';
 			$nama_sample = '';
-             foreach($nosertificate as $ph){
-               $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
-			   $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
-			   $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
-			   $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
-			   $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
-             }
+            foreach($nosertificate as $ph){
+                $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
+                $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
+                $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
+                $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
+                $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
+            }
             $sertificate = "" .substr($sertificate, 2);
 			$kode_lhu = "" .substr($kode_lhu, 2);
 			$nama_sample = "" .substr($nama_sample, 2);
@@ -201,6 +207,22 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $kettar .= $row->catatan_analis.', ';
             }
 
+            $tgl_samp	= DB::table('tbl_inbox')->where('id_pengajuan',  $trasaksi->id_pengajuan)->where('urutan',9)->latest()->first();	
+            $tgl_akh	= DB::table('tbl_inbox')->where('id_pengajuan',  $trasaksi->id_pengajuan)->where('urutan',13)->latest()->first();	
+            
+            if($tgl_samp == null){
+                $tgl_sampe = '';
+            }else{
+                $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'Y-m-d h:i:s');	
+                // $tgl_sampe = App\Http\Controllers\DepanController::tglindo($tgl_sampe);	
+            }
+            if($tgl_akh == null){
+				$tgl_akhir = '';
+			}else{
+				$tgl_akhir = date_format(date_create($tgl_akh->created_at), 'Y-m-d h:i:s');	
+				// $tgl_akhir = ' - '.App\Http\Controllers\DepanController::tglindo($tgl_akhir);	
+			}
+
            //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
                 case 'pengguna':
@@ -226,7 +248,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         [   $nomer,
                             $trasaksi->no_berita_acara,
                             $nomor4,
-                            $kode_pelanggan->kode_pelanggan,
+                            // $kode_pelanggan->kode_pelanggan,
 							$trasaksi->nama_kontak_pengusul,
 							$trasaksi->nama_bayar,
 							$trasaksi->tipe,
@@ -245,8 +267,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$trasaksi->sertifikat,
 							$trasaksi->created_at,
 							$trasaksi->tgl_bayar,
-							$trasaksi->tgl_pengujian,
-							$trasaksi->updated_at,
+							$tgl_sampe,
+							$tgl_akhir,
 							$trasaksi->tgl_ttd,
 							$trasaksi->parameter,
                             $kettar,

@@ -705,6 +705,7 @@ class DepanController extends Controller
 					$pengajuanExcel = DB::table('tbl_uji_kalibrasi as uk')
 						->distinct()
 						->select([
+							'uk.id_pengajuan',
 							'uk.no_berita_acara',
 							'uk.nama_kontak_pengusul',
 							'tb.nama_bayar',

@@ -304,7 +304,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -456,7 +456,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '01')->first();
 
@@ -527,7 +527,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -675,7 +675,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '03')->first();
 		if ($cek->jml == 0) {
@@ -745,7 +745,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -929,7 +929,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '05')->first();
 		if ($cek->jml == 0) {
@@ -998,7 +998,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -1141,7 +1141,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '06')->first();
 		if ($cek->jml == 0) {
@@ -1208,7 +1208,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -1353,7 +1353,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '07')->first();
 		if ($cek->jml == 0) {
@@ -1421,7 +1421,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -1563,7 +1563,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '08')->first();
 		if ($cek->jml == 0) {
@@ -1631,7 +1631,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -1775,7 +1775,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '09')->first();
 		if ($cek->jml == 0) {
@@ -1842,7 +1842,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -1985,7 +1985,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '10')->first();
 		if ($cek->jml == 0) {
@@ -2052,7 +2052,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -2195,7 +2195,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '11')->first();
 		if ($cek->jml == 0) {
@@ -2262,7 +2262,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -2405,7 +2405,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '12')->first();
 		if ($cek->jml == 0) {
@@ -2472,7 +2472,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -2614,7 +2614,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '15')->first();
 		if ($cek->jml == 0) {
@@ -2682,7 +2682,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -2849,7 +2849,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -2925,7 +2925,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -3091,7 +3091,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -3167,7 +3167,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -3337,7 +3337,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -3413,7 +3413,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -3583,7 +3583,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -3659,7 +3659,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -3829,7 +3829,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -3905,7 +3905,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -4075,7 +4075,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -4151,7 +4151,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -4322,7 +4322,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -4398,7 +4398,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -4568,7 +4568,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -4643,7 +4643,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -4814,7 +4814,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -4890,7 +4890,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -5060,7 +5060,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -5136,7 +5136,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -5306,7 +5306,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -5382,7 +5382,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -5567,7 +5567,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -5643,7 +5643,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -5813,7 +5813,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -5889,7 +5889,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -6059,7 +6059,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))
@@ -6135,7 +6135,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -6299,7 +6299,7 @@ class Api2Controller extends Controller
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = str_random(64);
+		$token = Str::random(64);
 
 		$cek = DB::table('rpt_uji_kalibrasi')
 			->select(DB::raw('count(id_pengajuan) as jml'))

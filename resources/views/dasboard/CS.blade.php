@@ -331,7 +331,7 @@
 						if($n->no_berita_acara != null || $n->no_berita_acara != "") {
 							$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
 						}else{
-						$nomor_final_internal = '';
+							$nomor_final_internal = '';
 						}
 
 						$cek_tte = DB::table('tbl_uji_sample')

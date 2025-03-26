@@ -684,7 +684,7 @@
                             </td>
                         </tr>
 						 			
-							<tr style="vertical-align:middle;">
+							<tr style="vertical-align:middle;display:none;">
                             <td width="30%" align="right" class="form-control-label"><label>Dokumen (maksimal 5MB)</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td>

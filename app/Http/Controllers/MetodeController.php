@@ -122,7 +122,7 @@ class MetodeController extends Controller
         ]);
 
         $idsatker = Session::get('_KODESATKER');
-        $data = DB::table('t_metode')->select(DB::raw('CONCAT(nama, " | ", metode) as id'), 'nama', 'metode', DB::raw('CONCAT(nama, " | ", metode) as text'))
+        $data = DB::table('t_metode')->select('nama', 'metode as id', DB::raw('CONCAT(nama, " | ", metode) as text'))
             ->where('satker_id', $idsatker)
             ->where('type', $request->type);
 

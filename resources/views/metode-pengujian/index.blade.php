@@ -174,9 +174,10 @@
                         data: 'action',
                         render: function(data, type, row) {
                             return `
-                            <button class="btn btn-primary btn-edit" data-toggle="modal" data-target="#edit-modal" value="${row.id}">Edit</button>
-
-                            <button class="btn btn-danger btn-delete" value="${row.id}">Delete</button>
+                                <div class="d-flex justify-content-center">
+                                    <button class="btn btn-success btn-edit mr-2" data-toggle="modal" data-target="#edit-modal" value="${row.id}">Edit</button>
+                                    <button class="btn btn-danger btn-delete" value="${row.id}">Delete</button>
+                                </div>
                             `;
                         }
                     }

@@ -38,6 +38,7 @@ class SatuanKerjaController extends Controller
 		$provinsi = !empty($request->provinsi) ? strtoupper($request->provinsi) : '';
 		$kabupaten = !empty($request->kabupaten) ? strtoupper($request->kabupaten) : '';
 		$survey = !empty($request->survey) ? strtoupper($request->survey) : '';
+		$keuangan = !empty($request->keuangan) ? strtoupper($request->keuangan) : '';
 		$save = 0;
 		$data = array();
 
@@ -60,6 +61,7 @@ class SatuanKerjaController extends Controller
 				'id_provinsi'	=> $provinsi,
 				'id_kabupaten'	=> $kabupaten,
 				'survey'	=> $survey,
+				'keuangan'	=> $keuangan,
 			);
 			if($id_satker > 0){
 				DB::table('tbl_satuankerja')->where('id_satker',$id_satker)->update($data);

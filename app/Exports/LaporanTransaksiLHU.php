@@ -204,7 +204,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             foreach ($list_ketTar as $row) {
                 $kettar .= $row->catatan_analis.', ';
             }
-            $tgl_lhu = $n->tgl_lhu ? date_format(date_create($n->tgl_lhu), 'Y-m-d h:i:s') : '';
+            $tgl_lhu = $trasaksi->tgl_lhu ? date_format(date_create($trasaksi->tgl_lhu), 'Y-m-d h:i:s') : '';
 
            //dd($this->jnsRpt);
             switch ($this->jnsRpt) {

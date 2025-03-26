@@ -1271,6 +1271,20 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('metode/pengujian') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/pengujian') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Pengujian</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item {{ Request::is('metode/kalibrasi') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/kalibrasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Kalibrasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                     @endif
                                 </ul>
                             </div>

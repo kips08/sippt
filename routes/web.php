@@ -1145,6 +1145,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/metode/{id}/show', 'MetodeController@show');
 	Route::delete('/metode/{id}/delete', 'MetodeController@destroy');
 	Route::get('/metode/{type}/data', 'MetodeController@getData');
+	Route::get('/metode/list', 'MetodeController@getList');
 	Route::put('/metode/{id}', 'MetodeController@update');
 	Route::post('/metode/{type}', 'MetodeController@store');
 	Route::get('/metode/{type}', 'MetodeController@index');

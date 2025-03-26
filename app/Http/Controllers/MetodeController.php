@@ -112,4 +112,27 @@ class MetodeController extends Controller
             return response()->json(['status' => 'error'], 500);
         }
     }
+
+    public function getList(Request $request)
+    {
+        $request->validate([
+            'type' => 'required|string',
+        ]);
+
+        $idsatker = Session::get('_KODESATKER');
+        $data = DB::table('t_metode')->select(DB::raw('CONCAT(nama, " | ", metode) as id'), 'nama', 'metode', DB::raw('CONCAT(nama, " | ", metode) as text'))
+            ->where('satker_id', $idsatker)
+            ->where('type', $request->type);
+
+        if ($request->has('search')) {
+            $data->where(function ($query) {
+                $query->where('nama', '%' . $query->search . '%')
+                    ->orWhere('metode', '%' . $query->search . '%');
+            });
+        }
+
+        $data = $data->limit(100)->get();
+
+        return response()->json(['results' => $data]);
+    }
 }

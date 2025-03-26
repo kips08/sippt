@@ -111,16 +111,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         // }
         //dd($this->listTransaksi);
         foreach($this->listTransaksi as $trasaksi){
-
-            $nomor = substr($trasaksi->no_berita_acara,2, 18);  // returns "cde"
-            $digit = substr($trasaksi->no_berita_acara,17, 3); 
-            $digit2 = date("d",strtotime($trasaksi->created_at));	   
-            $nomor2 = "IN".$nomor.''.$digit2;
-            $digit3 = substr($nomor2,20, 2);
-            $nomor3 = substr($nomor2,0, -5);					   
-            $digit4 = $digit3 + $digit;
-            $nomor4 = $nomor3.''.$digit4;
-					
+		
             $date1 = strtotime($trasaksi->start);
             if ($trasaksi->stat == 1) {
                 $sekarang = date('Y-m-d H:i:s');
@@ -175,13 +166,13 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 			$kode_sample = '';
 			$jenis_sample = '';
 			$nama_sample = '';
-             foreach($nosertificate as $ph){
-               $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
-			   $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
-			   $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
-			   $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
-			   $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
-             }
+            foreach($nosertificate as $ph){
+                $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
+                $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
+                $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
+                $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
+                $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
+            }
             $sertificate = "" .substr($sertificate, 2);
 			$kode_lhu = "" .substr($kode_lhu, 2);
 			$nama_sample = "" .substr($nama_sample, 2);
@@ -213,6 +204,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             foreach ($list_ketTar as $row) {
                 $kettar .= $row->catatan_analis.', ';
             }
+            $tgl_lhu = $n->tgl_lhu ? date_format(date_create($n->tgl_lhu), 'Y-m-d h:i:s') : '';
 
            //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
@@ -240,7 +232,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         [   $nomer, //1
                             $trasaksi->kode_lhu, //2
 							$trasaksi->kode_sample, //3
-							$trasaksi->tgl_generate_lhu, //4
+							$tgl_lhu, //4
 							$trasaksi->start, //5
 							$trasaksi->tanggal_pengajuan, //6
 							$trasaksi->nama_kontak_pengusul, //7

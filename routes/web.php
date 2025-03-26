@@ -1006,7 +1006,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/adendum-lhu/sample/delete/{id}', 'DataPengajuanController@adendum_sample_delete');
 	Route::post('/adendum/upload_ba_adendum', 'DataPengajuanController@upload_ba_adendum');
 
-	Route::get("/lhu", "DepanController@lhu");
+	Route::get("/lhus", "DepanController@lhu");
 
 	Route::post('/dokumen/deleteById', 'UploadController@delDokumen');
 

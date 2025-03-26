@@ -396,7 +396,7 @@
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
                         <li class="nav-item">
-                            <a href="{{ url('/lhu') }}" class="nav-link">
+                            <a href="{{ url('/lhus') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
                                 <span class="nav-text fadeable">
                                     <span>Laporan LHU</span>

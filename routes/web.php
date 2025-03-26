@@ -32,13 +32,13 @@ Route::post('/kontak-store', 'PageController@kontakstore');
 Route::get('/tracking/{id}', 'PageController@tracking');
 Route::post('/trackingstore', 'PageController@trackingstore');
 // Route::get('/testmail', function () {
-	// $beautymail = app()->make(Snowfire\Beautymail\Beautymail::class);
-	// $beautymail->send('mail.welcome', [], function ($message) {
-		// $message
-			// ->from('noreply@kemenperin.go.id')
-			// // ->to('virgilistiandev613@gmail.com', 'John Smith')
-			// ->subject('Welcome!');
-	// });
+// $beautymail = app()->make(Snowfire\Beautymail\Beautymail::class);
+// $beautymail->send('mail.welcome', [], function ($message) {
+// $message
+// ->from('noreply@kemenperin.go.id')
+// // ->to('virgilistiandev613@gmail.com', 'John Smith')
+// ->subject('Welcome!');
+// });
 // });
 
 
@@ -1043,15 +1043,15 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');
 	Route::get('/grk/validasi', 'VerifikasiGrkController@indexValidasi');
 	Route::post('/grk/validasi', 'VerifikasiGrkController@storeValidasi');
-	
+
 	Route::post('/grk/upd-status', 'GrkController@upd_status');
 	Route::get('grk/view/{id}', 'GrkController@view');
 
 	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
-	
+
 	Route::get('/setting/lhu-kalibrasi', 'SettingController@settingLHUKalibrasi');
 	Route::post('/setting/save-lhu-kalibrasi', 'SettingController@save_settingLHUKalibrasi');
-	
+
 	Route::get('/setting/survey-balai', 'SettingController@settingSurveyBalai');
 	Route::post('/setting/save-survey-balai', 'SettingController@save_settingSurveyBalai');
 
@@ -1141,6 +1141,13 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('Upload/simponi', 'UploadController@Storesimponi')->name('Upload.simponi');
 	Route::post('cek/simponi', 'UploadController@Checksimponi')->name('Cek.simponi');
 	Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');
+
+	Route::get('/metode/{id}/show', 'MetodeController@show');
+	Route::delete('/metode/{id}/delete', 'MetodeController@destroy');
+	Route::get('/metode/{type}/data', 'MetodeController@getData');
+	Route::put('/metode/{id}', 'MetodeController@update');
+	Route::post('/metode/{type}', 'MetodeController@store');
+	Route::get('/metode/{type}', 'MetodeController@index');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

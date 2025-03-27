@@ -35,11 +35,13 @@ class MetodeController extends Controller
         $perPage = $paramms['length'] ?? 10;
         $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
         $search = $paramms['search']['value'] ?? null;
+        $idsatker = Session::get('_KODESATKER');
 
         $data = DB::table('t_metode')
             ->select('t_metode.*', 'tbl_satuankerja.nama_satker as satker_desc')
             ->leftJoin('tbl_satuankerja', 't_metode.satker_id', '=', 'tbl_satuankerja.id_satker')
-            ->where('type', $type);
+            ->where('type', $type)
+            ->where('satker_id', $idsatker);
 
         if (!empty($search)) {
             $data->where(function ($query) use ($search) {
@@ -120,7 +122,7 @@ class MetodeController extends Controller
         ]);
 
         $idsatker = Session::get('_KODESATKER');
-        $data = DB::table('t_metode')->select(DB::raw('CONCAT(nama, " | ", metode) as id'), 'nama', 'metode', DB::raw('CONCAT(nama, " | ", metode) as text'))
+        $data = DB::table('t_metode')->select('nama', 'metode as id', DB::raw('CONCAT(nama, " | ", metode) as text'))
             ->where('satker_id', $idsatker)
             ->where('type', $request->type);
 

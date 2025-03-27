@@ -1398,13 +1398,16 @@
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
 																->where('tbl_uji_parameter.jenis', '0')
 																->get();
+                                            $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+                                                            ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+                                                            ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+                                                            ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();
-
-											if($oto->huji == 1){
-												if(count($analis_cek) == count($terima_cek)){
+											if($oto->huji == 1 && $oto->hasiluji == 0){
+												if(count($analis_cek) == count($jadwal_cek)){
 										?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -1427,8 +1430,32 @@
                                                 </div>
                                                 <?php
 												}
-											}else{
+											}elseif($oto->huji == 1 && $oto->hasiluji == 1){
+												if(count($analis_cek) == count($terima_cek)){
 										?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                </div>
+                                        <?php 
+                                                }else{
+                                        ?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
+                                                </div>
+                                        <?php   
+                                                }
+                                            }else{
+                                        ?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
                                                         style="margin-left:390px;"><i
@@ -1439,7 +1466,7 @@
                                                             class="fa fa-check"></i> Approve</button>
                                                     <?php } ?>
                                                 </div>
-                                                <?php } ?>
+                                        <?php } ?>
                                             @else
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"

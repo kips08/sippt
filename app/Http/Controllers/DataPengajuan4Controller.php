@@ -487,7 +487,7 @@ class DataPengajuan4Controller extends Controller
 			//d($next_approver);
 			foreach ($next_approver as $key => $value) {
 				//dd('02'); 
-				if (substr($value->nama_level,0,6) == 'Analis') {
+				if (substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor') {
 					$select = array('tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*');
 					$selected = DB::table('tbl_uji_kalibrasi')
 					->select($select)

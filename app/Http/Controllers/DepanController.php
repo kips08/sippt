@@ -705,6 +705,7 @@ class DepanController extends Controller
 					$pengajuanExcel = DB::table('tbl_uji_kalibrasi as uk')
 						->distinct()
 						->select([
+							'uk.id_pengajuan',
 							'uk.no_berita_acara',
 							'uk.nama_kontak_pengusul',
 							'tb.nama_bayar',
@@ -1818,8 +1819,8 @@ class DepanController extends Controller
 					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
 					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
 					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
+					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
 				//->where('tbl_uji_kalibrasi.kode_uji', '01');
 
 				$pnbp = DB::table('tbl_uji_kalibrasi')
@@ -1866,8 +1867,8 @@ class DepanController extends Controller
 					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
 					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
 					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 
 				$pnbp = DB::table('tbl_uji_kalibrasi')
@@ -2811,9 +2812,11 @@ class DepanController extends Controller
 			,
 			'tbl_uji_sample.kode_sample'
 			,
-			'tbl_uji_sample.tgl_generate_lhu'
-			,
+			// 'tbl_uji_sample.tgl_generate_lhu'
+			// ,
 			'tbl_uji_kalibrasi.tgl_bayar'
+			,
+			'tbl_uji_kalibrasi.id_pengajuan'
 			,
 			'tbl_uji_kalibrasi.nama_kontak_pengusul'
 			,
@@ -2831,12 +2834,16 @@ class DepanController extends Controller
 		$pengajuanf = DB::table('tbl_uji_kalibrasi')
 			->select($select)
 			->selectRaw("
+					case when file_lhu = 'TTE' 
+						then (select tgl_tte from tbl_tte where tbl_tte.kode_sample = tbl_uji_sample.kode_sample limit 1) 
+						else tbl_uji_kalibrasi.tgl_upload_lhu
+					end as tgl_lhu,
 					(select created_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan and tbl_inbox.urutan = 1 limit 1) as start,
 					(
-						select updated_at 
+						select created_at 
 						from tbl_inbox 
 						where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-						and tbl_inbox.urutan = (select urutan from tbl_approval where tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian order by tbl_approval.urutan asc limit 1)
+						and tbl_inbox.urutan = 9
 						limit 1
 					) as tanggal_pengajuan,
 					(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) as end,

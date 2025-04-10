@@ -998,7 +998,7 @@
 		<div class="row pt-3">
 			<div class="col-md-12">
 				<div class="table-responsive">
-					<table id="example88" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+					<table id="example89" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
 					<thead>
 						<tr>
 						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>						
@@ -1123,6 +1123,7 @@
 							echo '<td style="vertical-align: middle;">'. number_format($n->total_bayar, 0,",","."). '</td>';                 
 							echo '<td style="vertical-align: middle;">'.$status . '</td>';	
 							echo '<td style="vertical-align: middle;">'.$sla . '</td>';	
+							echo '<td style="vertical-align: middle;"></td>';	
 							echo '</tr>';
 						}
 						}
@@ -1376,7 +1377,7 @@ function reloadGauge(){
   	}
 	
 
-function DeleteRpt(id){		
+	function DeleteRpt(id){		
 		$.ajax({
             url: "{{url('destroy-rpt-kalibrasi')}}/" + id,
             type: "GET",
@@ -1394,7 +1395,10 @@ function DeleteRpt(id){
 
 	$("#success-alert").hide();
 	$("input").attr("autocomplete", "off");
-	$(function() {
+	$(document).ready(function() {
+		$('#example89').dataTable({
+			responsive: true
+		});
 		$('#example88').dataTable({
 			responsive: true
 		});
@@ -1512,13 +1516,13 @@ function getJml3(){
         success:function(response){   
             //error_log('sarwo');
            // debugger;
-            console.log(response);			
+            // console.log(response);			
           	var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID').format(pnbp);
 			$('#pnbp').val(pnbp);	
-      if(rp==''){
-        rp="0";
-      }
+			if(rp==''){
+				rp="0";
+			}
 			$("#totalbox4").text(rp);	
             //error_log			
         }

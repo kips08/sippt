@@ -62,7 +62,7 @@
 	</div>
 	<div class="row pt-3"  >
 		<div class="col-md-12">
-		<form method="get" id="form1" name="form1" action="{{ url('lhu') }}">
+		<form method="get" id="form1" name="form1" action="{{ url('lhus') }}">
 		<div class="form-group row">
             <div class="col-md-2">
               <label for="jenisPengujian" class="mb-0">
@@ -251,20 +251,13 @@
 								$st = "<div> " . $lamakerja . " -Jam</div>";
 							// }
 
-							 if($n->jns_pengujian=="Pengujian"){
+							if($n->jns_pengujian=="Pengujian"){
 								$jenisUji = "<div style='background-color:grey;color:white;padding: 2px;'> " . $n->jns_pengujian . "</div>";
-							 } else { 
-							 	$jenisUji = "<div style='background-color:yellow;color:black;padding: 2px;'> " . $n->jns_pengujian . "</div>";
-							 }
-					//    $nomor = substr($n->no_berita_acara,2, 18);  // returns "cde"
-					//    $digit = substr($n->no_berita_acara,17, 3); 
-					//    $digit2 = date("d",strtotime($n->created_at_kalibrasi));	   
-					//    $nomor2 = "IN".$nomor.''.$digit2;
-					//    $digit3 = substr($nomor2,20, 2);
-					//    $nomor3 = substr($nomor2,0, -5);					   
-					//    $digit4 = (int)$digit3 + (int)$digit;
-					//    $nomor4 = $nomor3.''.$digit4;
+							} else { 
+								$jenisUji = "<div style='background-color:yellow;color:black;padding: 2px;'> " . $n->jns_pengujian . "</div>";
+							}
 
+							$tgl_lhu = $n->tgl_lhu ? date_format(date_create($n->tgl_lhu), 'Y-m-d h:i:s') : '';
 
 							echo '<tr>';
 							echo '<td class="td-toggle-details pos-rel">
@@ -274,7 +267,7 @@
 							echo '<td style="vertical-align: middle;">' . $n->jns_pengujian.'</td>';
 							echo '<td style="vertical-align: middle;">' . $n->kode_lhu.'</td>';
 							echo '<td style="vertical-align: middle;">' . $n->kode_sample . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->tgl_generate_lhu . '</td>';
+							echo '<td style="vertical-align: middle;">' . $tgl_lhu . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->tanggal_pengajuan . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->nama_kontak_pengusul . '</td>';

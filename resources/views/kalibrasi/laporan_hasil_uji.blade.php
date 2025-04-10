@@ -210,9 +210,9 @@
                     style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
             @endif
 
-            <!-- <img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
-            <div style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;">
-                &nbsp;</div>
+            <img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;">
+            <!-- <div style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;">
+                &nbsp;</div> -->
 
 
             <div>

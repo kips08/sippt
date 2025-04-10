@@ -1342,8 +1342,8 @@ class ParameterUjiController extends Controller
 			$cek =  DB::table('tbl_jadwalkomite')->where('user_id', $tampung_id_analis[$i])->where('catatan_analis', isset($tampung_tambahan[$i]) ? $tampung_tambahan[$i] : '')->where('id_param', $id)->first();
 
 			if ($cek) {
-				$save = [];
-				array_push($tampung, $save);
+				$save = '';
+				// array_push($tampung, $save);
 			} else {
 				if ($request->hasFile('file_surat_tugas')) {
 					$uploadedFile = $request->file('file_surat_tugas');
@@ -1374,7 +1374,7 @@ class ParameterUjiController extends Controller
 				}
 
 				$save = DB::table('tbl_jadwalkomite')->insert($data);
-				array_push($tampung, $save);
+				// array_push($tampung, $save);
 			}
 		}
 		echo $save;

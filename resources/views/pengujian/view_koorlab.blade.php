@@ -1398,13 +1398,16 @@
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
 																->where('tbl_uji_parameter.jenis', '0')
 																->get();
+                                            $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+                                                            ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+                                                            ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+                                                            ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();
-
-											if($oto->huji == 1){
-												if(count($analis_cek) == count($terima_cek)){
+											if($oto->huji == 1 && $oto->hasiluji == 0){
+												if(count($analis_cek) == count($jadwal_cek)){
 										?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -1422,13 +1425,37 @@
                                                         style="margin-left:390px;"><i
                                                             class="glyphicon glyphicon-remove fa fa-times"></i>
                                                         Reject</button>
-                                                    <button type="button" class="btn btn-success btn_appr"><i
-                                                            class="fa fa-check"></i> Approve</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                                 <?php
 												}
-											}else{
+											}elseif($oto->huji == 1 && $oto->hasiluji == 1){
+												if(count($analis_cek) == count($terima_cek)){
 										?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                </div>
+                                        <?php 
+                                                }else{
+                                        ?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
+                                                </div>
+                                        <?php   
+                                                }
+                                            }else{
+                                        ?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
                                                         style="margin-left:390px;"><i
@@ -1439,7 +1466,7 @@
                                                             class="fa fa-check"></i> Approve</button>
                                                     <?php } ?>
                                                 </div>
-                                                <?php } ?>
+                                        <?php } ?>
                                             @else
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -1942,6 +1969,17 @@
                                 <label><br>Pilih KOP</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop" id="kop" class="form-control">
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
                                     @if (!empty($kop))
                                         @foreach ($kop as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -2945,6 +2983,7 @@
                 var template = $('#template').val();
                 var id_pengajuan = "{{ $id_pengajuan }}";
                 var kop = $('#kop').val();
+                var kop_lampiran = $('#kop_lampiran').val();
                 var footer = $('#footer').val();
                 var footnote = $('#footnote').val();
                 var ttd_kiri = $('#ttd_kiri').val();
@@ -2959,12 +2998,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form3/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form3/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     }
                 } else {
@@ -2972,12 +3011,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form4/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form4/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     }
                 }

@@ -1383,7 +1383,7 @@
                                                 @if ($oto->spm == 1)
                                                     <button type="button" class="btn btn-success tambahspm"
                                                         style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i
-                                                            class="fa fa-money"></i>Edit SPM</button>
+                                                            class="fa fa-money"></i>Input SPM</button>
                                                 @endif
                                             </div>
                                             <div class="row" style="display:none;">
@@ -3074,7 +3074,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             // $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                             // 	$("#success-alert").alert('close');
                             // 	location.reload();							
@@ -3393,7 +3393,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             // $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                             // 	$("#success-alert").alert('close');
                             // 	location.reload();							

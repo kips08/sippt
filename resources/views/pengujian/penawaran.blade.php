@@ -188,7 +188,8 @@
                     } else {
                         $diskon = 0;
                     }
-                    $total_bayar = $total_bayar - ($diskon / 100) * $total_bayar;
+                    // $total_bayar = $total_bayar - ($diskon / 100) * $total_bayar;
+                    $total_bayar = $total_bayar;
                     $total = $total_bayar + $bsert;
                     // echo '<tr>
                     // 	<td width="20%" colspan="4">Diskon.</td>

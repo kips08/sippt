@@ -22,6 +22,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/sample" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -39,6 +40,7 @@
               <!-- <a href="{{ route('DataPengajuan') }}/sampleon" class="small-box-footer">
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
+			  <div class="small-box-footer"><br></div>
             </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -56,6 +58,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/samplein" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 

@@ -307,7 +307,8 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
-                                                                            <label>Metode Kalibrasi</label><span
+                                                                            <label>Metode Kalibrasi</label>
+                                                                            <span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
@@ -330,7 +331,8 @@
                                                                                             data: function(params) {
                                                                                                 var query = {
                                                                                                     search: params.term,
-                                                                                                    type: 'kalibrasi'
+                                                                                                    type: 'kalibrasi',
+                                                                                                    satker_id: '{{ $satker }}',
                                                                                                 }
                                                                                                 return query;
                                                                                             }
@@ -556,10 +558,10 @@
                                                                             echo '<td style="vertical-align: middle;">' . $n->kl_kapasitas . '</td>';
                                                                     
                                                                             echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                            <a href="#" title="Edit" id="' .
+                                                                                                                                                                                                                                                                                                                                                                                                <a href="#" title="Edit" id="' .
                                                                                 $info .
                                                                                 '" class="edit_user"><button class="btn btn-xs btn-info"><i class="fa fa-edit-o"></i> Edit</button></a>	
-                                                                                                                                                                                                                                                                                                                            <a href="#" title="Delete" id="' .
+                                                                                                                                                                                                                                                                                                                                                                                                <a href="#" title="Delete" id="' .
                                                                                 $n->id_sample .
                                                                                 '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
                                                                             echo '</tr>';
@@ -605,12 +607,12 @@
     </div><!-- /.col -->
     </div><!-- /.row -->
     <!-- <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-                <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-                <script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
-                <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
-                <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
-                <link href="{{ url('css/select2.min.css') }}" rel="stylesheet" type="text/css" />   -->
+                    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+                    <script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
+                    <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+                    <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+                    <link href="{{ url('css/select2.min.css') }}" rel="stylesheet" type="text/css" />   -->
 
     <!-- Modal -->
     <div class="modal fade" id="simbol" role="dialog" aria-labelledby="simbolLabel" aria-hidden="true">

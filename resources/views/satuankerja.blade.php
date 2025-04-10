@@ -224,8 +224,8 @@
                                 }
                                 echo '<tr>';
                                 echo '<td class="td-toggle-details pos-rel">
-                                                                                                                       			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-                                                                                                                      	</td>';
+                                                                                                                                               			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+                                                                                                                                              	</td>';
                                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->kode_satker . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->nama_satker . '</td>';
@@ -235,11 +235,11 @@
                                 echo '<td style="vertical-align: middle;">' . $n->keuangan . '</td>';
                         
                                 echo '<td align="center" style="vertical-align: middle;">
-                                                                                                
-                                                                                                			<a href="#" title="Edit" id="' .
+                                                                                                                        
+                                                                                                                        			<a href="#" title="Edit" id="' .
                                     $info .
                                     '" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-                                                                                                			<a href="#" title="Delete" id="' .
+                                                                                                                        			<a href="#" title="Delete" id="' .
                                     $n->id_satker .
                                     '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
                                 echo '</tr>';

@@ -311,7 +311,7 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
-                                                                            <label>Metode Kalibrasi</label><span
+                                                                            <label>Metode</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
@@ -334,6 +334,7 @@
                                                                                             data: function(params) {
                                                                                                 var query = {
                                                                                                     search: params.term,
+                                                                                                    satker_id: '{{ $satker }}',
                                                                                                     type: 'pengujian'
                                                                                                 }
                                                                                                 return query;

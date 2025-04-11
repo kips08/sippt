@@ -96,6 +96,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/tolak" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 </div>

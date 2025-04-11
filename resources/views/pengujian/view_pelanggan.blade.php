@@ -1071,7 +1071,8 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 							@if($pengajuan->jenis_billing != 'simponi')
 						  <div class="form-group">
 						  <label>NTPN </label>
-						  <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>>
+						  <!-- <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>> -->
+						  <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16"  <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>>
 						  </div>
 						  @endif
 						  <div class="form-group">

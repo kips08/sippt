@@ -1287,7 +1287,7 @@ $('#tgl_pengujian').datetimepicker({
 	scrollInput:false,
 	format:'d-m-Y',
 	lang:'en',
-	// minDate: date_now
+	minDate: date_now
 });
 
 $('#tanggal1').datetimepicker({

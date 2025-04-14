@@ -702,6 +702,7 @@
             var date_now = '<?php echo date('Y-m-d'); ?>';
 
             $('#tgl_pengujian').val(date_now).trigger('change');
+            $('#tgl_pengujian').attr('min', date_now);
 
 
             // $('#tgl_pengujian').datetimepicker({

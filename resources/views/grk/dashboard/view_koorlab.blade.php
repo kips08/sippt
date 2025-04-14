@@ -1308,7 +1308,7 @@
                                                         Team Peninjau Mandiri
                                                     </td>
                                                     <td align="right">
-                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16)
                                                             <button type="button"
                                                                 class="btn btn-sm btn-danger btn-generate-surat-tugas-peninjau">
                                                                 Generate
@@ -1330,7 +1330,7 @@
                                                 </tr>
                                                 <tr style="vertical-align:middle;">
                                                     <td width="100%" colspan="3">
-                                                        @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
+                                                        @if ($pengajuan->next_urutan == 16)
                                                             <div class="row">
                                                                 <div class="col-10">
                                                                     <div class="form-label">Tim Peninjau Mandiri</div>
@@ -1421,7 +1421,7 @@
                                                                                 <td>
                                                                                     {{ Str::title($peninjau->role) }}
                                                                                 </td>
-                                                                                @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $inbox->approval_by)
+                                                                                @if ($pengajuan->next_urutan == 16)
                                                                                     <td>
                                                                                         <a href="{{ URL('grk/verifikasi/' . $peninjau->id . '/remove-peninjau') }}"
                                                                                             class="btn btn-sm btn-danger remove-peninjau">
@@ -1532,7 +1532,7 @@
                                     </td>
                                 </tr>
 
-                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3 && Auth::user()->id == $inbox->approval_by)
+                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3)
                                     <tr>
                                         <td>
                                             <form method="post" id="form-upload-tinjauan-mandiri"

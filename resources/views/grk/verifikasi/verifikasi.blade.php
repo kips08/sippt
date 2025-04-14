@@ -359,7 +359,7 @@
                                                             <select name="satker" id="satker"
                                                                 class="form-control layanan select2"
                                                                 data-dependent="jns_uji" style="width: 70%;">
-                                                                <option value="0" selected>-Pilih Baristand-
+                                                                <option value="0" selected>-Pilih Balai Verifikasi-
                                                                 </option>
                                                                 @if (!empty($satker))
                                                                     @foreach ($satker as $s)

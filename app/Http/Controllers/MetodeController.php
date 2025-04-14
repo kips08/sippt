@@ -128,8 +128,8 @@ class MetodeController extends Controller
 
         if ($request->has('search')) {
             $data->where(function ($query) {
-                $query->where('nama', '%' . $query->search . '%')
-                    ->orWhere('metode', '%' . $query->search . '%');
+                $query->where('nama', 'LIKE', '%' . $query->search . '%')
+                    ->orWhere('metode', 'LIKE', '%' . $query->search . '%');
             });
         }
 

@@ -147,8 +147,8 @@ class Cetak2Controller extends Controller
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
+			AND substr(nama_level,1,6)= 'Analis'
+			ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
 		")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)
@@ -339,8 +339,8 @@ class Cetak2Controller extends Controller
 			WHERE tbl_inbox.urutan = tbl_approval.urutan
 			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
 			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
+			AND substr(nama_level,1,6)= 'Analis'
+			ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
 		")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)

@@ -281,7 +281,8 @@ class UploadController extends Controller
 
 			->join("t_simponi", function ($join) {
 					$join->on("t_simponi.kdtarif", "=", "tbl_uji_parameter.KODE_PARAM")
-					->on("t_simponi.tarif", "=", "tbl_uji_parameter.tarif_kriteria_uji");
+					->on("t_simponi.tarif", "=", "tbl_uji_parameter.tarif_kriteria_uji")
+					->on("t_simponi.kode_peraturan", "=", "tbl_uji_parameter.KODE_PP");
 				})
 
 			->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)	

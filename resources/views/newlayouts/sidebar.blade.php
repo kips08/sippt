@@ -793,7 +793,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">

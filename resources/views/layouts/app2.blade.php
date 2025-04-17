@@ -1,6 +1,9 @@
 <html lang="en">
   <head>   
    @include('newlayouts.head2')
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   </head>
   <body>
     <div class="body-container">	

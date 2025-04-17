@@ -686,11 +686,12 @@ $('#kategori_peraturan').change(function(){
 		var _token				= $('input[name="_token"]').val();
 		var dependent 			= $(this).data('dependent');
 		var modul 				= 'kalibrasi';
+		var jenis_billing 		= '{{$jenis_billing}}';
 
 		$.ajax({
 			url : "{{ route('kategori_fetch') }}",
 			method: "POST",
-			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token},
+			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token, jenis_billing: jenis_billing},
 			success:function(response){
 				$('#'+dependent).html(response);
 			},

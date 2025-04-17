@@ -385,7 +385,7 @@
                     @endif
 
                     @if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
-                        <li class="nav-item has-treeview menu-open open">
+                        <li class="nav-item has-treeview menu-open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
                                 <span class="nav-text fadeable">
@@ -506,7 +506,7 @@
                                     </ul>
                                 </div>
                             </li>
-                            <li class="nav-item has-treeview menu-open open">
+                            <li class="nav-item has-treeview menu-open">
                                 <a href="#" class="nav-link dropdown-toggle">
                                     <i class="nav-icon fa fa-cube"></i>
                                     <span class="nav-text fadeable">
@@ -705,7 +705,7 @@
                                     </a>
                                     <b class="sub-arrow"></b>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -755,7 +755,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -785,7 +785,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -826,7 +826,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -1304,6 +1304,20 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('metode/pengujian') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/pengujian') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Pengujian</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item {{ Request::is('metode/kalibrasi') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/kalibrasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Kalibrasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                     @endif
                                 </ul>
                             </div>
@@ -1354,7 +1368,7 @@
                     @endif
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor')
-                        <li class="nav-item has-treeview menu-open open">
+                        <li class="nav-item has-treeview menu-open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
                                 <span class="nav-text fadeable">

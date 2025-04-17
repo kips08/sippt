@@ -117,11 +117,18 @@
            
             $tgl_ana	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',7)->latest()->first();
             $tgl_samp	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',9)->latest()->first();	
+            $tgl_akh	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',12)->latest()->first();	
             
             $tgl_analisis = date_format(date_create($tgl_ana->created_at),'d-m-Y');
             $tgl_analisis = App\Http\Controllers\DataPengajuanController::tglindo($tgl_analisis);
             $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd-m-Y');	
-            $tgl_sampe = App\Http\Controllers\DataPengajuanController::tglindo($tgl_sampe);		
+            $tgl_sampe = App\Http\Controllers\DataPengajuanController::tglindo($tgl_sampe);	
+            if($tgl_akh == null){
+				$tgl_akhir = '';
+			}else{
+				$tgl_akhir = date_format(date_create($tgl_akh->created_at), 'd-m-Y');	
+				$tgl_akhir = ' - '.App\Http\Controllers\DataPengajuanController::tglindo($tgl_akhir);	
+			}			
             $kan = !empty($pengajuan->kan)? $pengajuan->kan: ''; 
             $noseri = explode('/', $kode_lhu);
             $noseri = $noseri[0];
@@ -176,6 +183,7 @@
 				@if($watermark != 'kosong')
 					<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 				@endif
+				
 			
 				<?php  //if (@getimagesize(asset($kop))) {  ?>
 						<img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
@@ -295,7 +303,7 @@
 								<span class="text-en">Date of testing</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }}{{ $tgl_akhir }}</div><br><br></td>
 						</tr>		
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Dengan hasil sebagai berikut<br>
@@ -337,6 +345,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 					<div>
 						<br>
 						<br>
@@ -592,6 +601,7 @@
 						@if($watermark != 'kosong')
 							<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 						@endif
+						<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -640,7 +650,7 @@
 								<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -850,6 +860,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1108,6 +1119,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1156,7 +1168,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -1367,6 +1379,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1625,6 +1638,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -1673,7 +1687,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -1884,6 +1898,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2142,6 +2157,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2190,7 +2206,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -2401,6 +2417,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2659,6 +2676,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -2707,7 +2725,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -2918,6 +2936,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3176,6 +3195,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3224,7 +3244,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -3435,6 +3455,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3693,6 +3714,7 @@
 					@if($watermark != 'kosong')
 						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 					@endif
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<div>
 							<br>
 							<br>
@@ -3741,7 +3763,7 @@
 								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
 										<th width="5%">SATUAN</th>
 										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
 										<th width="10%">HASIL UJI</th>
@@ -3945,6 +3967,7 @@
 			<!-- lampiran -->
 				@if($lampiran != null && count($lampiran) > 0 && $lampiran)
 					<div style='page-break-before: always;'>
+						<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 						<center>
 							<h1>LAMPIRAN</h1>
 						</center>

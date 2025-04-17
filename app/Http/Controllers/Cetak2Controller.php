@@ -127,29 +127,29 @@ class Cetak2Controller extends Controller
 		set_time_limit(0);
 		$pengajuan  = DB::table('tbl_uji_sample')
 			->select('tbl_uji_sample.*', 'tbl_uji_kalibrasi.*')
-			->selectRaw("
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan 
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
-			
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,6)= 'Analis'
-			ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
-		")
+			// 	->selectRaw("
+			// 	(SELECT tbl_inbox.updated_at 
+			// 	FROM tbl_inbox 
+			// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+			// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+			// 	WHERE tbl_inbox.urutan = tbl_approval.urutan 
+			// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
+			// 	AND tbl_inbox.status = 3 
+			// 	AND substr(nama_level,1,8)= 'Penyelia'
+			// 	AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
+				
+			// 	(SELECT tbl_inbox.updated_at 
+			// 	FROM tbl_inbox 
+			// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+			// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+			// 	WHERE tbl_inbox.urutan = tbl_approval.urutan
+			// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
+			// 	AND tbl_inbox.status = 3 
+			// 	AND substr(nama_level,1,6)= 'Analis'
+			// 	ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
+			// ")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)
 			->first();
@@ -319,29 +319,29 @@ class Cetak2Controller extends Controller
 		//dd('SALINAN');	   
 		$pengajuan  = DB::table('tbl_uji_sample')
 			->select('tbl_uji_sample.*', 'tbl_uji_kalibrasi.*')
-			->selectRaw("
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan 
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
+		// 	->selectRaw("
+		// 	(SELECT tbl_inbox.updated_at 
+		// 	FROM tbl_inbox 
+		// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+		// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+		// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+		// 	WHERE tbl_inbox.urutan = tbl_approval.urutan 
+		// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
+		// 	AND tbl_inbox.status = 3 
+		// 	AND substr(nama_level,1,8)= 'Penyelia'
+		// 	AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,6)= 'Analis'
-			ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
-		")
+		// 	(SELECT tbl_inbox.updated_at 
+		// 	FROM tbl_inbox 
+		// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+		// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+		// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+		// 	WHERE tbl_inbox.urutan = tbl_approval.urutan
+		// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
+		// 	AND tbl_inbox.status = 3 
+		// 	AND substr(nama_level,1,6)= 'Analis'
+		// 	ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
+		// ")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)
 			->first();
@@ -525,10 +525,12 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				// Tambahkan header jika file ada
-				$headerImagePath = public_path($kop); // Ganti dengan path header Anda
-				if (file_exists($headerImagePath)) {
-					$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+				if($totalPageNumber != 1){
+					// Tambahkan header jika file ada
+					$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
+					if (file_exists($headerImagePath)) {
+						$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+					}					
 				}
 
 				// Tentukan posisi Y untuk nomor halaman (di atas footer)
@@ -620,8 +622,8 @@ class Cetak2Controller extends Controller
 		}
 
 		$tampung_temp = explode("&", $temp);
-		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[1])->first();
-		$kop = 'kop/' . $temp_kop->kop;
+		$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[9])->first();
+		$kop_lampiran = 'kop/' . $temp_kop_lampiran->kop;
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id', $tampung_temp[2])->first();
 		$footer = 'footer/' . $temp_footer->footer;
 		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id', $tampung_temp[3])->first();
@@ -656,10 +658,12 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				// Tambahkan header jika file ada
-				$headerImagePath = public_path($kop); // Ganti dengan path header Anda
-				if (file_exists($headerImagePath)) {
-					$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+				if($totalPageNumber != 1){
+					// Tambahkan header jika file ada
+					$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
+					if (file_exists($headerImagePath)) {
+						$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+					}					
 				}
 
 				// Tentukan posisi Y untuk nomor halaman (di atas footer)

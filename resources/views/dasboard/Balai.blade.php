@@ -38,6 +38,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 
@@ -57,6 +58,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/dataorder" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -74,6 +76,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/pending" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 </div>

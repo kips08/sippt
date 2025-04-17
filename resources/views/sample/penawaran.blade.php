@@ -51,6 +51,7 @@
     $qty_ppc = !empty($pengajuan->qty_ppc) ? (int) $pengajuan->qty_ppc : 0;
     $qty = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : '';
     $bsert = !empty($pengajuan->bsert) ? $pengajuan->bsert : 0;
+    $type = !empty($pengajuan->type) ? $pengajuan->type : '';
     $email = !empty($datasatker->email) ? $datasatker->email : '';
     $website = !empty($datasatker->website) ? $datasatker->website : '';
     $nama_satker = !empty($datasatker->nama_satker) ? $datasatker->nama_satker : '';
@@ -65,17 +66,19 @@
     $keterangan = !empty($pengajuan->ket_pengujian) ? $pengajuan->ket_pengujian : '';
     $uraian = !empty($pengajuan->uraian_pengujian) ? $pengajuan->uraian_pengujian : '';
     $tgl_pengujian = !empty($pengajuan->created_at) ? date_format(date_create($pengajuan->tgl_pengujian), 'd-m-Y') : '';
-    $tgl_penerimaan = !empty($pengajuan->created_at) ? date_format(date_create($pengajuan->created_at), 'd-m-Y') : '';
+    $tgl_penerimaan = !empty($pengajuan->created_at) ? date_format(date_create($pengajuan->created_at), 'd-m-Y H:i:s') : '';
     
     ?>
     <table align="center">
         <tr style="border-left: 1px;height=200px">
             <td>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
+
+                <div id="header" style="height:100px;">
+                    @if ($kop)
+                        <img alt="logo" src="<?php echo URL($kop); ?>"
+                            style="width: 790px; height: 150px;margin-left:0px; background-color: white; vertical-align: middle;">
+                    @endif
+                </div>
             </td>
         </tr>
         <tr>
@@ -85,7 +88,7 @@
                     <tr>
                         <td colspan="3" style="white-space:nowrap" width="100%" align="left">
                             <div align="center"><b>
-                                    <hr><br><br>HARGA PENAWARAN
+                                    <hr><br><br>Berita Acara Sampling
                                 </b></div><br><br>
                         </td>
                     </tr>
@@ -136,7 +139,7 @@
                     foreach ($sample as $sp) {
                         $param = DB::table('tbl_uji_parameter')->where('id_sample', $sp->id_sample)->get();
                         $sub_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_sample', $sp->id_sample)->first();
-                        $sub_bayar = $sub_bayar->jml * $sp->qty;
+                        $sub_bayar = $sub_bayar->jml;
                     
                         echo '<tr style="border-bottom-style: double;">
                         <td width="2%" style="padding-left: 3px;">' .
@@ -155,59 +158,52 @@
                             echo '<br>';
                         }
                         echo '</ol>';
-                        echo '</td>
-                    	<td width="20%"></td>';
-                        $totalsampling = (int) $jmlhari * (int) $qty_ppc * 530000;
+                    
+                        echo '</td>';
+                        echo '<td width="20%">';
+                        echo '<ol>';
+                        foreach ($param as $p) {
+                            $harga = 'Rp. ' . number_format($p->tarif_kriteria_uji, 0, ',', '.') . '';
+                            echo '<li>' . $harga . '</li>';
+                            echo '<br>';
+                        }
+                        echo '</ol>';
+                        echo '</td>';
+                    
                         echo '<tr>
                     	<td width="2%" style="padding-left: 10px;">b.</td><td width="20%" colspan="2">Acuan Peraturan</td><td width="40%">' .
                             $acuan .
                             '</td><td width="20%"></td>
                     	</tr>';
                         echo '<tr>
-                    	<td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Lokasi Sampling</td><td width="40%">' .
-                            $sp->lokasi .
-                            '</td><td width="20%"></td>
-                    	</tr>';
-                        echo '<tr>
-                    	<td width="2%" style="padding-left: 10px;">d.</td><td width="20%" colspan="2">Koordinat Sampling</td><td width="40%">' .
-                            $sp->latlot .
-                            '</td><td width="20%"></td>
-                    	</tr>';
-                        echo '<tr>
-                    	<td width="2%" style="padding-left: 10px;">e.</td><td width="20%" colspan="2">Jumlah Titik </td><td width="40%">' .
-                            $sp->qty .
-                            '</td><td width="20%"></td>
-                    	</tr>';
-                    
-                        echo '<tr>
-                    	<td width="2%" style="padding-left: 10px;">f.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. ' .
+                    	<td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. ' .
                             number_format($sub_bayar, 0, ',', '.') .
                             '</div></td>
                     	</tr>';
                     
                         $total_bayar = $total_bayar + $sub_bayar;
                     }
-                    
-                    $total = $total_bayar + $totalsampling + $bsert;
-                    echo '<tr>
-                    	<td width="20%" colspan="4">Total Biaya Pengujian</td>
-                    	<td width="20%"><div class="uang">Rp. ' .
-                        number_format($total_bayar, 0, ',', '.') .
-                        '</div></td>
-                    	</tr>';
-                    echo '<tr><td width="20%" colspan="3">Biaya Sampling</td><td width="40%">' .
-                        $qty_ppc .
-                        ' x ' .
-                        $jmlhari .
-                        ' OH </td><td width="20%"><div class="uang">Rp. ' .
-                        number_format($totalsampling, 0, ',', '.') .
-                        '</div></td>
-                    	</tr>';
-                    echo '<tr>
-                    	<td width="20%" colspan="4">Biaya Sertifikat</td><td width="20%"><div class="uang">Rp. ' .
-                        number_format($bsert, 0, ',', '.') .
-                        '</div></td>
-                    	</tr>';
+                    if ($type == 03) {
+                        $diskon = 25;
+                    } else {
+                        $diskon = 0;
+                    }
+                    $total_bayar = $total_bayar;
+                    // $total_bayar = $total_bayar - ($diskon / 100) * $total_bayar;
+                    $total = $total_bayar + $bsert;
+                    // echo '<tr>
+                    // 	<td width="20%" colspan="4">Diskon.</td>
+                    // 	<td width="20%"><div class="uang">' .
+                    //     $diskon .
+                    //     '%</div></td>
+                    // 	</tr>';
+                    // echo '<tr>
+                    // <td width="20%" colspan="4">Total Biaya Pengujian</td>
+                    // <td width="20%"><div class="uang">Rp. '.number_format($total_bayar,0,',','.').'</div></td>
+                    // </tr>';
+                    // echo '<tr>
+                    // <td width="20%" colspan="4">Biaya Sertifikat</td><td width="20%"><div class="uang">Rp. '.number_format($bsert,0,',','.').'</div></td>
+                    // </tr>';
                     echo '<tr>
                     	<td width="20%" colspan="4">Total Biaya Keseluruhan</td>
                     	<td width="20%"><div class="uang">Rp. ' .
@@ -221,7 +217,7 @@
                 <table width="770" border="0" class="fontStyle">
                     <tr>
                         <td colspan="4">
-                            ** Akomodasi tim PPC selama sampling ditanggung perusahaan
+
                         </td>
                         <td colspan="1">
                             <div align="right">
@@ -248,19 +244,18 @@
                     </tr>
                     <tr>
                         <td colspan="4">
+                            <div align="left" style="margin-left:50px;">
+                                <p><b></b></p>
+                            </div>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+                            <div align="left">
+                                <p><b>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</b>
+                                </p>
+                            </div>
                         </td>
                         <td style="text-align: center;">
                             <p>&nbsp;</p>
-                            <p>&nbsp;</p>
-
-                            @if ($pengajuan->nama_ttd_penawaran != null)
-                                <b>{{ $pengajuan->nama_ttd_penawaran }}<b>
-                                    @else
-                                        <div align="right">
-                                            <p><b>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</b>
-                                            </p>
-                                        </div>
-                            @endif
                         </td>
                     </tr>
 					<tr>

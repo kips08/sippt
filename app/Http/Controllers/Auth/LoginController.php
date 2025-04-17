@@ -247,6 +247,9 @@ class LoginController extends Controller
         //buat log
         $user = Auth::user();
         $idsatker = Session::get('_ID_SATKER');
+        Auth::logout();
+        Session::flush();
+        Cache::flush();
         $data = [
             'user_name' => $user->username,
             'id_satker' => $idsatker,
@@ -256,12 +259,9 @@ class LoginController extends Controller
         ];
         LogModel::create($data);
 
-        Auth::logout();
-        Session::flush();
-        Cache::flush();
         // auth()->logout();
         // Auth::logout();
-        Auth::guard('web')->logout();
+        // Auth::guard('web')->logout();
         return redirect('/login');
     }
 

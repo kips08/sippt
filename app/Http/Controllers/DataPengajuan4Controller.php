@@ -329,7 +329,9 @@ class DataPengajuan4Controller extends Controller
 			$simbol = DB::table('tbl_simbol')->get();
 
 			$select = array('users.*','tbl_level.nama_level');
-		    $analis = DB::table('users')->select($select)
+		    $analis = DB::table('users')
+			->select('users.id','users.name')
+			->selectRaw("GROUP_CONCAT(tbl_level.nama_level SEPARATOR ', ') AS nama_level")
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.kode_satker', $pengajuan->id_satker)
@@ -340,6 +342,7 @@ class DataPengajuan4Controller extends Controller
 				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
 				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
+			->groupBy('users.id','users.name')
 			->get();
 
             $select = array('users.*','tbl_level.nama_level');
@@ -487,7 +490,7 @@ class DataPengajuan4Controller extends Controller
 			//d($next_approver);
 			foreach ($next_approver as $key => $value) {
 				//dd('02'); 
-				if (substr($value->nama_level,0,6) == 'Analis') {
+				if (substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor') {
 					$select = array('tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*');
 					$selected = DB::table('tbl_uji_kalibrasi')
 					->select($select)

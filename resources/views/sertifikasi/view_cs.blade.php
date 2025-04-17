@@ -723,10 +723,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										$total = 0;
 										if (!empty($parameter_uji)) {
 											foreach ($parameter_uji as $n) {
+												$info = $n->id . 'Þ' . $n->jenis;
+												if ($n->jenis == 0) {
+													$param = '<button type="button" id="' . $info . '" class="btn btn-primary pull-left btn_edit_param2">Petugas </i></button>';
+												} else {
+													$param = '<button type="button" id="' . $info . '" class="btn btn-success pull-left btn_edit_param2">Non Petugas </i></button>';
+												} 
 												echo '<tr>';
 												echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 												echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
-												echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '</td>';
+												echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br>' . $param . '</td>';
 
 												echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
 
@@ -802,7 +808,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 									   <button type="button" class="btn btn-danger tambahppc" style="margin-left:10px; margin-bottom: 3px; width: 200px;display:none;"><i class="fas fa-user-alt"></i> Input Jumlah Petugas</button>
 										@endif
 										@if ($oto->spm == 1)
-										<button type="button" class="btn btn-danger tambahspm" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa  	far fa-calendar-alt"></i> Edit SPM</button>
+										<button type="button" class="btn btn-danger tambahspm" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa  	far fa-calendar-alt"></i> Input SPM</button>
 										@endif
 									</div>
 										<div class="row"style="display:none;">
@@ -1248,7 +1254,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								$download = URL('LHU/' . $file_lhu2);
 								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
 								//$no_billing
-								echo "File LHu :" . $link;
+								echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 							} else {
 								if ($oto->upload == 1) {
 									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
@@ -1486,6 +1492,32 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
   </div>
 </div>
 
+<div class="modal fade" role="dialog" id="modal_param2">
+	<div class="modal-dialog" style="width:370px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Edit Parameter</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">X</span></button>
+
+			</div>
+			<input type="hidden" name="id_param2" id="id_param2" value="">
+			<div class="modal-body">
+				<select id="jenis2" name="jenis2" class="form-control">
+					<option value="" disabled>Jenis Parameter</option>
+					<option value="0">Petugas</option>
+					<option value="1">Non Petugas</option>
+				</select>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-warning yes_param2" id="yes_param2">Update</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-content -->
+</div>
 <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
 <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
@@ -2220,6 +2252,57 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 	$(".unduh_order_excel").click(function() {
 		$("#tbn_unduh_order").click();
 		return false;
+	});
+
+	$('.btn_edit_param2').click(function() {
+		var val = $(this).get(0).id;
+		var dt = val.split('Þ');
+		$('#id_param2').val(dt[0]);
+		$('#jenis2').val(dt[1]);
+		//alert(dt[1]);			
+		$('#modal_param2').modal({
+			backdrop: 'static',
+			keyboard: false
+		});
+		$('#modal_param2').modal('show');
+	});
+
+	
+	$('.yes_param2').click(function() {
+		//   alert('01');
+		var jenis = $('#jenis2').val();
+		var id_param = $('#id_param2').val();
+		var id = <?php echo $id_pengajuan; ?>;
+		$("#yes_param2").attr("disabled", true);
+
+		var url = "{{ URL('pengujian/editstore3') }}";
+		$.ajax({
+			data: {
+				id_param: id_param,
+				jenis: jenis,
+				_token: "{{ csrf_token() }}"
+			},
+			url: url,
+			type: 'POST',
+			url: url,
+			error: function(XMLHttpRequest) {
+				console.log(XMLHttpRequest)
+			},
+			success: function(response) {
+
+				if (response != 'taken') {
+
+					$('#frm_user').modal('hide');
+					$("#id_text").html('<b>Success,</b> INPUT SPM');
+					// $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+					// 	$("#success-alert").alert('close');
+					// 	location.reload();							
+					// });
+					$("#success-alert").show();
+					location.reload();
+				}
+			}
+		})
 	});
 
 	$(document).ready(function() {

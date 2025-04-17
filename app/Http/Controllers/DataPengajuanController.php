@@ -740,8 +740,18 @@ class DataPengajuanController extends Controller
 										'urutan' 		=> (int)$val[2],
 										'created_at'	=> date('Y-m-d H:i:s')
 									);
-
-									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									$cek_inbox = DB::table('tbl_inbox')
+												->select('id')
+												->where('id_pengajuan', $id_pengajuan)
+												->where('approval_by', $val[0])
+												->where('role', $val[3])
+												->where('status', 1)
+												->where('urutan', $val[2])
+												->get();
+									if(count($cek_inbox) == 0){
+										$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									}
+									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 							}
 						}
@@ -762,8 +772,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s')
 							);
-
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 						}
 					}
 				}
@@ -784,8 +804,18 @@ class DataPengajuanController extends Controller
 									'urutan' 		=> (int)$val[2],
 									'created_at'	=> date('Y-m-d H:i:s')
 								);
-
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+											->select('id')
+											->where('id_pengajuan', $id_pengajuan)
+											->where('approval_by', $val[0])
+											->where('role', $val[3])
+											->where('status', 1)
+											->where('urutan', $val[2])
+											->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							}
 
 				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -805,8 +835,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s')
 							);
-
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							$cek_inbox = DB::table('tbl_inbox')
+									->select('id')
+									->where('id_pengajuan', $id_pengajuan)
+									->where('approval_by', $val[0])
+									->where('role', $val[3])
+									->where('status', 1)
+									->where('urutan', $val[2])
+									->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 						}
 					}
 				}
@@ -2337,7 +2377,19 @@ class DataPengajuanController extends Controller
 									'urutan' 		=> (int)$val[2],
 									'created_at'	=> date('Y-m-d H:i:s') );
 
-									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+									if(count($cek_inbox) == 0){
+										$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									}
+
+									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
 									$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 									NotificationMessage::create([
@@ -2370,8 +2422,20 @@ class DataPengajuanController extends Controller
 							'status' 		=> 1,
 							'urutan' 		=> (int)$val[2],
 							'created_at'	=> date('Y-m-d H:i:s') );
+							
+							$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
 
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							
 							$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 							NotificationMessage::create([
@@ -2406,7 +2470,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
@@ -2439,7 +2514,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 	
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
@@ -2464,7 +2550,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 	
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],

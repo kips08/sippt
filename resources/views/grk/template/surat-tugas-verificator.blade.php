@@ -160,8 +160,8 @@
 
         <hr>
         
-        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
-        <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
+        <p>1. Saya menyatakan {{ $grk->approve_desc }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        <p>2. Saya menyatakan {{ $grk->first_time_desc }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>
         <div class="footer">
@@ -185,8 +185,8 @@
             </table>
         </div>
     @else
-        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
-        <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
+        <p>1. Saya menyatakan {{ $grk->approve_desc }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        <p>2. Saya menyatakan {{ $grk->first_time_desc }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>
         <div class="footer">

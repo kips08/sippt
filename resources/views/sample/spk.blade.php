@@ -138,9 +138,6 @@
 	</tr>
   </table>
   </div>
- <p></p>
- <p></p>
- <br>
  <br>
   <div id="content">
    	<table width="100%" cellpadding="0" cellspacing="0" style="margin-top: -1px;">

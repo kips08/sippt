@@ -450,6 +450,7 @@
                                                                         value="Diterima dibagian penerimaan contoh setelah sample diambil oleh PPC">
                                                                         Diterima dibagian penerimaan contoh setelah sample
                                                                         diambil oleh PPC</option>
+                                                                    <option value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro</option>
                                                                     <option
                                                                         value="Diterima dibagian penerimaan contoh setelah sample diantar oleh pelanggan">
                                                                         Diterima dibagian penerimaan contoh setelah sample

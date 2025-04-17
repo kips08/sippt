@@ -1217,7 +1217,7 @@
                                                 @if ($oto->spm == 1)
                                                     <button type="button" class="btn btn-danger tambahspm"
                                                         style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i
-                                                            class="fa  	far fa-calendar-alt"></i> Edit SPM</button>
+                                                            class="fa  	far fa-calendar-alt"></i> Input SPM</button>
                                                 @endif
                                             </div>
                                             <div class="row" style="display:none;">
@@ -1928,7 +1928,7 @@
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                         //$no_billing
                                         if ($file_lhu2 != 'TTE') {
-                                            echo 'File LHU :' . $link . '</br>';
+                                            echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                         }
                                         if ($oto->upload == 1) {
                                             echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';
@@ -1940,7 +1940,7 @@
                                         // $download = URL('LHU/' . $file_lhu2);
                                         // $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
                                         // //$no_billing
-                                        // echo "File LHU :" . $link;
+                                        // echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                     } else {
                                         if ($oto->upload == 1) {
                                             echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
@@ -2033,6 +2033,17 @@
                                 <label><br>Pilih KOP</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop" id="kop" class="form-control">
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
                                     @if (!empty($kop))
                                         @foreach ($kop as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -2725,6 +2736,7 @@
                 var template = $('#template').val();
                 var id_pengajuan = "{{ $id_pengajuan }}";
                 var kop = $('#kop').val();
+                var kop_lampiran = $('#kop_lampiran').val();
                 var footer = $('#footer').val();
                 var footnote = $('#footnote').val();
                 var ttd_kiri = $('#ttd_kiri').val();
@@ -2739,13 +2751,13 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                         $('#confirm_printlhu').modal('hide');
                     } else {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                         $('#confirm_printlhu').modal('hide');
                     }
@@ -2754,7 +2766,7 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
 
                         $('.cancellhu').attr('disabled', true);
@@ -2768,7 +2780,7 @@
                     } else {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
 
                         $('.cancellhu').attr('disabled', true);
@@ -3181,7 +3193,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                                 $("#success-alert").alert('close');
                                 location.reload();
@@ -3271,7 +3283,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                                 $("#success-alert").alert('close');
                                 location.reload();
@@ -3287,10 +3299,10 @@
                 var kl_nomor = $('#kl_nomor').val();
                 var id = <?php echo $id_pengajuan; ?>;
                 var url = "{{ URL('pengajuan/updateLAB2') }}";
-                if (kl_nomor == '') {
-                    alert('Isi nomor ');
-                    return false
-                }
+                // if (kl_nomor == '') {
+                //     alert('Isi nomor ');
+                //     return false
+                // }
                 $("#tbh_lab").attr("disabled", true);
                 $.ajax({
                     data: {

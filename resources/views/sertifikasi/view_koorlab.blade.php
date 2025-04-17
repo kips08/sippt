@@ -41,7 +41,7 @@
 $jml_sample  = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : 0;
 $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 ?>
-<div class="modal fade" role="dialog" id="modalana">
+<div class="modal fade" role="dialog" id="modalana" style="overflow:hidden;">
 	<div class="modal-dialog" style="width:370px">
 		<div class="modal-content">
 			<div class="modal-header">
@@ -53,7 +53,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 
 			<div class="modal-body" id="div_keterangan">
 				<div class='alert alert-warning alert-dismissable mb-3 p-1'>
-                    <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai)</small>
+                    <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai</small>
                 </div>
 				<button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>
 			</div>
@@ -956,10 +956,10 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 								</tr>
 								@if (Session::get('_WLHU') > 0)
 								@if ($next_urutan > 9)
-								<tr class="header_kolom">
+								<tr class="header_kolom" style="display:none;">
 									<th style="vertical-align: middle; text-align:left">PRINT HASIL </th>
 								</tr>
-								<tr>
+								<tr style="display:none;">
 									<td style='text-align:left;vertical-align:middle'>
 											@if($status != 4 || $status != 2)
 										<button type="button" class="btn btn-success" id="printlhu" style="margin-left:10px;">PRINT HASIL</button>
@@ -1074,12 +1074,10 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 	<!-- /.modal-dialog -->
 </div>
 
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
-<link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
-<script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+<!-- Select2 -->
+<script src="{{ url('lte/plugins/select2/js/select2.full.min.js') }}"></script>
+<link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+<script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
 <script>
     function cekaudit(obj) {
         var idx = $(obj).parents().parents().index();
@@ -1091,16 +1089,16 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
             tampungs.push(a.value);
         }
 
-        var nil = $(obj).val();
-        if(tampungs.filter(e => e == nil).length > 1) {
-            alert('Team audit telah dipilih sebelumnya');
-            $('#div_keterangan').children('div:eq('+(idx-1)+')').remove();
-            return false;
-        }
+        // var nil = $(obj).val();
+        // if(tampungs.filter(e => e == nil).length > 1) {
+        //     alert('Team audit telah dipilih sebelumnya');
+        //     $('#div_keterangan').children('div:eq('+(idx-1)+')').remove();
+        //     return false;
+        // }
     }
 
 	$(document).ready(function() {
-		var keterang = '<div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
+		var keterang = '<div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control select2" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
 		
 		<?php if(!empty($analis)){ ?>
 			<?php foreach($analis as $analisas){ ?>
@@ -1114,6 +1112,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			html = keterang.trim(); // Never return a space text node as a result
 			para.innerHTML = html;	
 			document.getElementById("div_keterangan").appendChild(para);
+			$('.select2').select2();
 		});
 
 		var date_now = '<?php echo date('d/m/Y'); ?>';

@@ -1819,8 +1819,8 @@ class DepanController extends Controller
 					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
 					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
 					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
+					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
 				//->where('tbl_uji_kalibrasi.kode_uji', '01');
 
 				$pnbp = DB::table('tbl_uji_kalibrasi')
@@ -1867,8 +1867,8 @@ class DepanController extends Controller
 					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
 					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
 					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 
 				$pnbp = DB::table('tbl_uji_kalibrasi')

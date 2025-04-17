@@ -927,7 +927,7 @@ $cek_tte = DB::table('tbl_uji_sample_adendum')
 						<td width="25%" align="right" class="form-control-label"><label>Catatan Adendum 2</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
-							<input type="text" name="catatan_adendum_2" list="datalistOptions" id="catatan_adendum_2" class="form-control">
+							<input type="text" name="catatan_adendum_2" list="datalistOptions" id="catatan_adendum_2" class="form-control" value="<?php echo $pengajuan->catatan_adendum_2; ?>">
 							<datalist id="datalistOptions">
 								@foreach($sample_adendum as $row_data)
 									<option value="Suplemen LHU No. {{$row_data->kode_lhu}}">

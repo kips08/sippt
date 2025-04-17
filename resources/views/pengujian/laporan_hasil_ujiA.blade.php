@@ -231,31 +231,31 @@
 
 				<div class="margin-left-25">
 					<br>
-					<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-1">
+					<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-1" >
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Nomor /<span class="text-en">Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $lhuno }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $lhuno }}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Nomor Tanda Terima Contoh /<br> <span class="text-en">Received Order Number</span><br></td>
+							<td width="30%" class="info-text info-text-left">Nomor Tanda Terima Contoh / <span class="text-en">Received Order Number</span><br></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$no_berita_acara }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$no_berita_acara }}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Nomor Seri / <span class="text-en">Serial Number</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$noseri }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$noseri }}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left ">Halaman / <span class="text-en"> Page(s)</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>1 dari <?= $total_page ?></div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>1 dari <?= $total_page ?></div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of issued</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'><?php echo date('d F Y'); ?></div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'><?php echo date('d F Y'); ?></div><br></td>
 						</tr> 
 						<tr>
 							<td colspan="3" style="padding-right:20px">Yang bertanda tangan di bawah ini menerangkan, bahwa hasil pengujian dari :<br>
@@ -265,60 +265,60 @@
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Contoh /<span class="text-en">Sample (s)</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$merk_sample}}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$merk_sample}}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Kode / <span class="text-en">Code</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$kodesample }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$kodesample }}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Status Penerimaan Contoh
-								<span class="text-en"><br>Status Sample Admission</span><br>
+							<td width="30%" class="info-text info-text-left">Status Penerimaan Contoh / 
+								<span class="text-en">Status Sample Admission</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$penerima_contoh}}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$penerima_contoh}}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Keterangan Contoh
-							<span class="text-en"><br>Description of Sample</span><br>
+							<td width="30%" class="info-text info-text-left">Keterangan Contoh / 
+							<span class="text-en">Description of Sample</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$ket_pengujian}}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$ket_pengujian}}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left ">Lokasi / <span class="text-en">Location</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$lokasi}}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$lokasi}}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Tanggal di terima <br>
+							<td width="30%" class="info-text info-text-left">Tanggal di terima / 
 								<span class="text-en">Date of Acceptance</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_analisis }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_analisis }}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Tanggal pengujian <br>
+							<td width="30%" class="info-text info-text-left">Tanggal pengujian / 
 								<span class="text-en">Date of testing</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }}{{ $tgl_akhir }}</div><br><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $tgl_sampe }}{{ $tgl_akhir }}</div><br></td>
 						</tr>		
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Dengan hasil sebagai berikut<br>
+							<td width="30%" class="info-text info-text-left">Dengan hasil sebagai berikut /
 								<span class="text-en">The result to as follows</span>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><br><br><br></td>
+							<td class="info-text"><br><br></td>
 						</tr>
 						<?php if($pengajuan->catatan_adendum != null && $pengajuan->catatan_adendum != ''){ ?>
 							<tr>		    
-								<td width="30%" class="info-text info-text-left">Catatan <br>
+								<td width="30%" class="info-text info-text-left">Catatan / 
 									<span class="text-en">Note</span><br>
 								</td>
 								<td width="2%" class="info-text">:</td>
-								<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $pengajuan->catatan_adendum }}</div><br><br></td>
+								<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{ $pengajuan->catatan_adendum }}</div></td>
 							</tr>	
 						<?php } ?>
 					</table>

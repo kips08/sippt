@@ -25,6 +25,7 @@ class VerifController extends Controller
 			return view('verif',['status' => '404']);
 		}
 		$sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_sample',$id)->where('kode_sample',$sample)->first();
+		dd($sample_adendum);
 		if(isset($sample_adendum) && $sample_adendum->lhu_tte == null){
 			return view('verif',['status' => '422']);
 		}

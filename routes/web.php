@@ -549,6 +549,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/paket_param_analis/hapus', 'PaketParamAnalisController@del');
 
 	Route::get('/paket_params', 'PaketParamController@index')->name('paket_params');
+	Route::post('/paket_params/show', 'PaketParamController@getPaket');
 	Route::post('/paket_params/store', 'PaketParamController@simpan');
 	Route::post('/paket_params/hapus', 'PaketParamController@del');
 

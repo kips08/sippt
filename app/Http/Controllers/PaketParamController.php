@@ -25,9 +25,8 @@ class PaketParamController extends Controller
 		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' )
 		{
 			$paket = DB::table('tbl_paket_param')
-			->select('tbl_paket_param.*','tbl_satuankerja.nama_satker','t_simponi.ALIAS')
-			->leftJoin('tbl_satuankerja', 'tbl_paket_param.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->leftJoin('t_simponi', 'tbl_paket_param.param', '=', 't_simponi.id')
+			->select('tbl_paket_param.*','tbl_satuankerja.nama_satker')
+			->leftJoin('tbl_satuankerja', 'tbl_paket_param.id_satker', '=', 'tbl_satuankerja.id_satker')			
 			->where('tbl_paket_param.deleted_at', null)
 			->where('tbl_paket_param.id_satker', $idsatker)
 			->get();
@@ -42,9 +41,8 @@ class PaketParamController extends Controller
 		else
 		{
 			$paket = DB::table('tbl_paket_param')
-			->select('tbl_paket_param.*','tbl_satuankerja.nama_satker','t_simponi.ALIAS')
-			->leftJoin('tbl_satuankerja', 'tbl_paket_param.id_satker', '=', 'tbl_satuankerja.id_satker')
-			->leftJoin('t_simponi', 'tbl_paket_param.param', '=', 't_simponi.id')
+			->select('tbl_paket_param.*','tbl_satuankerja.nama_satker')
+			->leftJoin('tbl_satuankerja', 'tbl_paket_param.id_satker', '=', 'tbl_satuankerja.id_satker')			
 			->where('tbl_paket_param.deleted_at', null)
 			->get();
 			$satker = DB::table('tbl_satuankerja')->where('deleted_at',null)->get();
@@ -151,6 +149,20 @@ class PaketParamController extends Controller
         echo $delete;
 	}
 
+	public function getPaket(Request $request){
+		$id = !empty($request->id) ? (int)$request->id : 0;
+		$paket = DB::table('tbl_paket_param')->select('param')->where('id',$id)->first();
+		$deco = json_decode($paket->param);
 
+		$param = [];
+		for ($i=0; $i < count($deco); $i++){
+			$simponi = DB::table('t_simponi')->where('id',$deco[$i])->first();
+			$param[$i]['id'] = $deco[$i];
+			$param[$i]['alias'] = $simponi->ALIAS;
+			$param[$i]['kode_peraturan'] = $simponi->kode_peraturan;
+		}
+		
+		echo json_encode($param);
+	}
 
 }

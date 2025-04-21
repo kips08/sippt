@@ -192,7 +192,7 @@ class ParameterUjiController extends Controller
 		$id_kat = '000002';
 		if ($jenis_aju == 01) {
 			$parameterUji = 'pengujian/parameterUji2';
-			$paket_param = DB::table('tbl_paket_param')->get();
+			$paket_param = DB::table('tbl_paket_param')->where('id_satker', $idsatker)->get();
 			//$parameterUji = 'parameterUji2';
 		} else {
 			$parameterUji = 'pengujian/parameterUji2';
@@ -961,6 +961,9 @@ class ParameterUjiController extends Controller
 			if ($jumlah < 126) {
 				if ($paket != '') {
 					for ($i = 0; $i < count($paket); $i++) {
+						if($paket[$i] == '') {
+							continue;
+						}
 						$data_tarif = DB::table('t_simponi')->where('id', $paket[$i])->first();
 
 						$data = array(

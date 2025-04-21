@@ -20,11 +20,11 @@ class VerifController extends Controller
     }
 	
 	public function verif($id,$kode_sample){
-		$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
+		$sample = DB::table('tbl_uji_sample')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
 		if($sample->lhu_tte == null){
 			return view('verif',['status' => '404']);
 		}
-		$sample_adendum = DB::table('tbl_uji_sample_adendum')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
+		$sample_adendum = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
 		
 		if(isset($sample_adendum) && $sample_adendum->lhu_tte == null){
 			return view('verif',['status' => '422']);
@@ -95,7 +95,7 @@ class VerifController extends Controller
 	}
 
 	public function verif_adendum($id,$kode_sample){
-		$sample = DB::table('tbl_uji_sample_adendum')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
+		$sample = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
 		if($sample->lhu_tte == null){
 			return view('verif',['status' => '404']);
 		}

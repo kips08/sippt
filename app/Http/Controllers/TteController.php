@@ -253,7 +253,7 @@ class TteController extends Controller
 		$response = curl_exec($curl); 
 		$http_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 		$body = json_decode($response,true);
-
+		dd($response);
 		if ($http_code >= 200 && $http_code < 300) {
 			file_put_contents(base_path().'/public/LHU/sign/'.$sample->lhu_original, $response);
 	

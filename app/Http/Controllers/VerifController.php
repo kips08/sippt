@@ -28,7 +28,7 @@ class VerifController extends Controller
 		if($sample_adendum->lhu_tte == null){
 			return view('verif',['status' => '422']);
 		}
-		$file = base_path().'/public/LHU/sign/'.$sample_adendum->lhu_tte;
+		$file = base_path().'/public/LHU/sign/'.$sample->lhu_tte;
 		// $file = URL('LHU/sign/'.$sample->lhu_tte);
 		
 		$result = array();

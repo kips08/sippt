@@ -303,8 +303,35 @@
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
-                                                                            <input type="text" id="txtacuan"
-                                                                                name="txtacuan" class="form-control">
+                                                                            <!-- <input type="text" id="txtacuan"
+                                                                                name="txtacuan" class="form-control"> -->
+                                                                            <select id="txtacuan"
+                                                                                name="txtacuan"
+                                                                                class="form-control select2">
+                                                                                <option value="" disabled selected>--
+                                                                                    Pilih Acuan --</option>
+                                                                            </select>
+
+                                                                            <script>
+                                                                                $(document).ready(function() {
+                                                                                    $('#txtacuan').select2({
+                                                                                        placeholder: "-- Pilih Acuan --",
+                                                                                        allowClear: true,
+                                                                                        ajax: {
+                                                                                            url: '/acuan/list',
+                                                                                            dataType: 'json',
+                                                                                            delay: 250,
+                                                                                            data: function(params) {
+                                                                                                var query = {
+                                                                                                    search: params.term,
+                                                                                                    satker_id: '{{ $satker }}'
+                                                                                                }
+                                                                                                return query;
+                                                                                            }
+                                                                                        }
+                                                                                    });
+                                                                                });
+                                                                            </script>
                                                                         </div>
                                                                     </div>
 

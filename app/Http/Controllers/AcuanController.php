@@ -141,4 +141,23 @@ class AcuanController extends Controller
 
 		echo $delete;
 	}
+
+	public function getList(Request $request)
+    {
+
+        $idsatker = Session::get('_KODESATKER');
+        $data = DB::table('tbl_acuan')->select('nama', 'acuan as id', DB::raw('CONCAT(nama, " | ", acuan) as text'))
+            ->where('id_satker', $request->satker_id);
+
+        if ($request->has('search')) {
+            $data->where(function ($query) {
+                $query->where('nama', 'LIKE', '%' . $query->search . '%')
+                    ->orWhere('acuan', 'LIKE', '%' . $query->search . '%');
+            });
+        }
+
+        $data = $data->limit(100)->get();
+
+        return response()->json(['results' => $data]);
+    }
 }

@@ -35,6 +35,11 @@
 		border: 1px solid white;
 		/* padding: 5px; */
 	}
+
+	.select2-container .select2-results__option--highlighted {
+		background-color: #007bff; /* Saat di-hover */
+		color: white;
+	}
 </style>
 
 <?php
@@ -42,7 +47,7 @@ $jml_sample  = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_penguji
 $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 ?>
 <div class="modal fade" role="dialog" id="modalana" style="overflow:hidden;">
-	<div class="modal-dialog" style="width:370px">
+	<div class="modal-dialog" style="width:600px">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h4 class="modal-title"><strong>Tambah Team Audit</strong></h4>

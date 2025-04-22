@@ -2816,13 +2816,13 @@ class DataPengajuanController extends Controller
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 
-					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan menerima order( ADENDUM LHU )';
 					NotificationMessage::create([
 						'user_id' => $val[0],
 						'no_order' => $id_pengajuan,
 						'pesan' => $notifMessage,
 						'note' => $notes,
-						'status' => 'appprove',
+						'status' => 'approve',
 						'category' => 'app'
 					]);
 
@@ -2842,7 +2842,7 @@ class DataPengajuanController extends Controller
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
 
-					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan menerima order( ADENDUM LHU )';
 					NotificationMessage::create([
 						'user_id' => $val[0],
 						'no_order' => $id_pengajuan,

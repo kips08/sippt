@@ -2706,6 +2706,11 @@ class DataPengajuanController extends Controller
 		$appr = 0;
 		
 		$vendor = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->first();
+		$next = DB::table('tbl_approval')
+					->select(DB::raw('min(urutan) as urutan,aktivitas'))
+					->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $urutan]])
+					->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')
+					->first();
 	
 		if($vendor->adendum < 5){
 			foreach ($req['approver'] as $key => $value) {
@@ -2747,6 +2752,18 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'failed',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2761,6 +2778,18 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'failed',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				}
 			}else{
 				if($vendor->adendum == 0){
@@ -2786,6 +2815,18 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'appprove',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2800,18 +2841,21 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'approve',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				}
 			}
-
-			NotificationMessage::create([
-				'user_id' => $id_user,
-				'no_order' => $id_pengajuan,
-				'pesan' => 'Informasi Approval',
-				'note' => $notes,
-				'status' => 'approve',
-				'category' => 'app'
-			]);
-			event(new \App\Events\NotificationMessage('Informasi Approval', $id_user));
+			
 			if((int)$vendor->adendum+1 == 5 || (int)$vendor->adendum+1 == 1){
 				return redirect('DataPengajuan/adendum/'.$id_pengajuan);
 			}else{

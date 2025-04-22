@@ -429,8 +429,12 @@ class CetakController extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1','tembusan_2')->where('id',$tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
-			$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
-			$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+			if($tampung_temp[9] > 0){
+				$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
+				$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+			}else{
+				$kop_lampiran = 'kosong';
+			}
 			
 			// dd($form);	
 			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
@@ -592,8 +596,12 @@ class CetakController extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1','tembusan_2')->where('id',$tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
-			$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
-			$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+			if($tampung_temp[9] > 0){
+				$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
+				$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+			}else{
+				$kop_lampiran = 'kosong';
+			}						
 			
 			// dd($form);	
 			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
@@ -874,12 +882,18 @@ class CetakController extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1','tembusan_2')->where('id',$tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
+			if($tampung_temp[10] > 0){
+				$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
+				$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+			}else{
+				$kop_lampiran = 'kosong';
+			}
 			
 			// dd($form);	
 			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
 				$kode = str_replace("/","_",$sample->kode_lhu);
 				$nama_pelanggan = $pengajuan->company_pengusul;
-				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
+				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'kop_lampiran' => $kop_lampiran]);
 				$pdf->setPaper('A4');
 				if($sample->kode_lhu == null){
 					$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					

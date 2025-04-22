@@ -1980,6 +1980,7 @@
                                 <label><br>Pilih KOP Lampiran</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop_lampiran" id="kop_lampiran" class="form-control">
+                                    <option value="0">Kosong</option>
                                     @if (!empty($kop))
                                         @foreach ($kop as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>

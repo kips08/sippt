@@ -1800,6 +1800,18 @@ echo '</tr>';
 								@endif
 							</select>
 		                </div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
+                                    <option value="0">Kosong</option>
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
 						<div class="form-group">
 		                  <label><br>Pilih Judul</label><span class="label label-danger pull-right sample_uji_error"></span>
 		                  <select name="judul" id="judul" class="form-control">
@@ -2289,6 +2301,7 @@ echo '</tr>';
 						var template		= $('#template').val();
 						var id_pengajuan 	= "{{$id_pengajuan}}";
 						var kop				= $('#kop').val();
+						var kop_lampiran = $('#kop_lampiran').val();
 						var footer 			= $('#footer').val();
 						var footnote 		= $('#footnote').val();
 						var ttd_kiri 		= $('#ttd_kiri').val();
@@ -2303,12 +2316,12 @@ echo '</tr>';
 						
 						if (opsi == 2) {
 							if(template == 't1'){
-							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}
@@ -2317,12 +2330,12 @@ echo '</tr>';
 					{
 						//alert('dev');
 							if(template == 't1'){
-							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}

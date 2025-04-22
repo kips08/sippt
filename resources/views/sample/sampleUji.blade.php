@@ -307,7 +307,7 @@
                                                                                 name="txtacuan" class="form-control"> -->
                                                                             <select id="txtacuan"
                                                                                 name="txtacuan"
-                                                                                class="form-control select2">
+                                                                                class="form-control select2" style="width: 100%">
                                                                                 <option value="" disabled selected>--
                                                                                     Pilih Acuan --</option>
                                                                             </select>
@@ -344,7 +344,7 @@
                                                                         <div class="col-8">
                                                                             <select id="kl_name_metode"
                                                                                 name="kl_name_metode"
-                                                                                class="form-control select2">
+                                                                                class="form-control select2"style="width: 100%">
                                                                                 <option value="" disabled selected>--
                                                                                     Pilih Metode Pengujian --</option>
                                                                             </select>
@@ -422,7 +422,7 @@
                                                                             name="latlot" class="form-control">
                                                                     </div>
                                                                 </div>
-                                                                <div class="row align-items-center">
+                                                                <div class="row align-items-center"style="margin-top: 20px;">
                                                                     <div class="col-4">
 
                                                                         <label>Lot <span
@@ -550,12 +550,9 @@
     </div><!-- /.col -->
     </div><!-- /.row -->
 
-    <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
+
     <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
     <link href="{{ url('css/select2.min.css') }}" rel="stylesheet" type="text/css" />
     <script>
         $(document).ready(function() {

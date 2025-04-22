@@ -527,6 +527,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/acuan', 'AcuanController@index')->name('acuan');
 	Route::post('/acuan/store', 'AcuanController@simpan');
 	Route::post('/acuan/hapus', 'AcuanController@del');
+	Route::get('/acuan/list', 'AcuanController@getList');
 
 	Route::get('/ketelusuran', 'KetelusuranController@index')->name('ketelusuran');
 	Route::post('/ketelusuran/store', 'KetelusuranController@simpan');
@@ -549,6 +550,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/paket_param_analis/hapus', 'PaketParamAnalisController@del');
 
 	Route::get('/paket_params', 'PaketParamController@index')->name('paket_params');
+	Route::post('/paket_params/show', 'PaketParamController@getPaket');
 	Route::post('/paket_params/store', 'PaketParamController@simpan');
 	Route::post('/paket_params/hapus', 'PaketParamController@del');
 

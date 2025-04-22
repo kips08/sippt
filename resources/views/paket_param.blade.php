@@ -56,7 +56,7 @@
 </div>
 
 <div class="modal fade" role="dialog" id="frm_user" style="overflow:hidden;">
-          <div class="modal-dialog modal-xl">
+          <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
               <div class="modal-header">
                <h4 class="modal-title"><p id="title_frm"></p></h4>
@@ -166,28 +166,33 @@
 					foreach($paket as $n){
 						$deco = json_decode($n->param);
 						$ket = '<ul>';
-						for ($i=0; $i < count($deco) ; $i++) { 
-							$cek_data = DB::table('t_simponi')->where('id', $deco[$i])->first();
-				
-							$param2 = explode('|', $cek_data->ALIAS);
-							
-						   	$jml = count($param2);
-							if($jml == 4){
-								$param = $param2[2].'->'.$param2[3];
-							}elseif($jml == 3){
-								$param = $param2[1].'->'.$param2[2];
-							}elseif($jml == 2){
-								$param = $param2[0].'->'.$param2[1];	
-							}else{
-								$param = $param2[3].'->'.$param2[4];
-							}
-							
-							$ket .= '<li>'.$param.'</li>';
 
+						if($n->param == 0){
+							$ket .= '<li>Parameter Belum Dipilih</li>';
+						}else{
+							for ($i=0; $i < count($deco) ; $i++) { 
+								$cek_data = DB::table('t_simponi')->where('id', $deco[$i])->first();
+					
+								$param2 = explode('|', $cek_data->ALIAS);
+								
+								   $jml = count($param2);
+								if($jml == 4){
+									$param = $param2[2].'->'.$param2[3];
+								}elseif($jml == 3){
+									$param = $param2[1].'->'.$param2[2];
+								}elseif($jml == 2){
+									$param = $param2[0].'->'.$param2[1];	
+								}else{
+									$param = $param2[3].'->'.$param2[4];
+								}
+								
+								$ket .= '<li>'.$param.'</li>';
+	
+							}
 						}
 						$ket .= '</ul>';
 
-						$info = $n->id.'Þ'.$n->nama.'Þ'.$n->id_satker.'Þ'.$n->param;
+						$info = $n->id.'Þ'.$n->nama.'Þ'.$n->id_satker;
 
 						echo '<tr>';
 						echo '<td class="td-toggle-details pos-rel">
@@ -349,7 +354,17 @@ $('.edit_user').click(function(){
 	$('#id').val(dt[0]);
 	$('#nama').val(dt[1]);
 	$('#id_satker').val(dt[2]);
-	$('#paket').val(dt[3]);
+	
+	$.ajax({
+		url : "{{ url('paket_params/show') }}",
+		type : "POST",
+		data : {id:dt[0], _token: "{{ csrf_token() }}"},
+		success:function(response){
+			var data = JSON.parse(response);
+			$('#kategori_peraturan').val(data[0].kode_peraturan).trigger('change');
+			kategori_peraturan(data[0].id);
+		}
+	});
 
 	$('#frm_user').modal({
 		backdrop: 'static',
@@ -416,24 +431,23 @@ function readLayanan(id,kategori) {
 	});
 }
 
-function get_kategori_peraturan(id, obj){
-
+function kategori_peraturan(param){
 	var _token				= $('input[name="_token"]').val();
-	var dependent 			= $(obj).data('dependent');
-	var kategori			= obj.value;
-	
 	$.ajax({
-		url : "{{ route('kategori_fetch') }}",
+		url : "{{ route('kategori_fetch2single') }}",
 		method: "POST",
-		data: {kode_peraturan:kategori, _token:_token},
+		data: {param:param,modul:'', _token:_token},
 		success:function(response){
-			$('#'+dependent+'-'+id).html(response);
+			$('#kategori').val(response).trigger('change');
+			
 		},
 		error:function(XMLHttpRequest, textStatus, errorThrown){
 			console.log(XMLHttpRequest);
 		}
 	});
-
+	setTimeout(() => {				
+		$('#parameter').val(param).trigger('change');
+	}, 3000);
 }
 
 function get_kategori(id, obj){

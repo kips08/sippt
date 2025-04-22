@@ -245,7 +245,7 @@
                     <tr>
                         <td colspan="4">
                             <div align="left" style="margin-left:50px;">
-                                <p><b></b></p>
+                                <p><b>Menyerahkan</b></p>
                             </div>
                             <p>&nbsp;</p>
                             <p>&nbsp;</p>
@@ -255,7 +255,19 @@
                             </div>
                         </td>
                         <td style="text-align: center;">
+                            <div align="right" style="margin-right:50px;">
+                                <p><b>Menerima</b></p>
+                            </div>
                             <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+
+                            @if ($pengajuan->nama_ttd_penawaran != null)
+                                <b>{{ $pengajuan->nama_ttd_penawaran }}<b>
+                                    @else
+                                        <div align="right">
+                                            <p><b>({{ Auth::user()->name }})</b></p>
+                                        </div>
+                            @endif
                         </td>
                     </tr>
 					<tr>

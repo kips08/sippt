@@ -1201,7 +1201,7 @@
                                                     <tr>
                                                         <td width="40%">Dokumen Laporan verifikasi/validasi (sudah di
                                                             TTD
-                                                            tim VV + Majaer puncak)</td>
+                                                            tim VV + Manajer puncak)</td>
                                                         <td width="20%">
                                                             <input type="file" accept="application/pdf,image/*"
                                                                 name="upload[0][file]"
@@ -1576,7 +1576,7 @@
                 '{{ $inbox->approval_by }}' == '{{ Auth::user()->id }}' &&
                 !'{{ $pengajuan->grk_document['dokumen_pernyataan_vv_signed'] }}') {
                 alert(
-                    'Silahkan Upload Dokumen Laporan verifikasi/validasi (sudah di TTD tim VV + Majaer puncak) terlebih dahulu'
+                    'Silahkan Upload Dokumen Laporan verifikasi/validasi (sudah di TTD tim VV + Manajer puncak) terlebih dahulu'
                 );
                 return false;
             }

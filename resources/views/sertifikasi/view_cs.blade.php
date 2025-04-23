@@ -188,9 +188,9 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
                     <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
                     <div id="err_text"><b>Error</b></div>
                 </div>
-				<label>Jadwal Berangkat</label>
+				<label>Jadwal Mulai</label>
 				<input type="text" id="tgl_mulai" name="tgl_mulai" class="form-control">
-				<label>Jadwal Pulang</label>
+				<label>Jadwal Selesai</label>
 				<input type="text" id="tgl_berakhir" name="tgl_berakhir" class="form-control">
 
 			</div>
@@ -1100,6 +1100,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 							@endif
 						</td>
 					</tr>
+					<tr>
+						<td>
+							<button type="button" class="btn btn-success" id="modal-lihat-spk"
+								style="margin-left:10px; width: 200px;" data-toggle="modal"
+								data-target="#unduh-spk-modal">
+								<i class="fa fa-download"></i>
+								Unduh SPK
+							</button>
+						</td>
+					</tr>
 				</table>
 			</div>
 			</form>
@@ -1111,6 +1121,42 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
             <input class="btn btn-primary btn-xs" type="submit" id="tbn_unduh_order">
     </form>
 
+</div>
+
+{{-- modal spk --}}
+<div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
+	data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					Unduh SPK
+				</h5>
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="form-group">
+					<div class="form-line">
+						<select name="footnote_id"
+							class="form-control select2 footnote" id="footnote-spk">
+							<option value="0" selected>
+								-Pilih Footnote-
+							</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary"
+					data-dismiss="modal">Kembali</button>
+				<button type="button" class="btn btn-primary" id="printk">Unduh
+					SPK</button>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div class="col-lg-3">
@@ -1937,11 +1983,12 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			window.open(url, '_blank');
 		});
 		
-      		$('#printk').click(function() {
-			var akses = "{{$akses}}";
-			var id_pengajuan = "{{@$id_pengajuan}}";
+		$('#printk').click(function() {
+			var akses = "{{ $akses }}";
+			var id_pengajuan = "{{ @$id_pengajuan }}";
 			var form = '';
-			var url = "{{ URL('form/ik') }}/" + id_pengajuan;
+			var footnote_id = $('#footnote-spk').val();
+			var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
 			window.open(url, '_blank');
 		});
 		$('#printP').click(function() {
@@ -2141,7 +2188,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			days = days + 1;
 
             if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
-                $("#err_text").html('<b>Jadwal Pulang,</b> Harap di isi dengan benar.');
+                $("#err_text").html('<b>Jadwal Mulai,</b> Harap di isi dengan benar.');
                 $("#danger-alert").fadeTo(2000, 500).slideUp(500, function() {
                     $("#danger-alert").alert('close');
                 });
@@ -2319,5 +2366,23 @@ function simbol(value) {
 	var gabung = hasil+value;
 	$('#'+id).val(gabung);
 }
+
+$(document).ready(function() {
+	$.ajax({
+		url: '/footnote/list',
+		method: 'GET',
+		success: function(response) {
+			$('.footnote').empty();
+			$('.footnote').append('<option value="0" selected>-Pilih Footnote-</option>');
+			$.each(response.data, function(key, value) {
+				$('.footnote').append('<option value="' + value.id + '">' + value
+					.footnote + '</option>');
+			});
+		},
+		error: function(XMLHttpRequest, textStatus, errorThrown) {
+			console.log(XMLHttpRequest);
+		}
+	});
+});
 </script>
 @endsection

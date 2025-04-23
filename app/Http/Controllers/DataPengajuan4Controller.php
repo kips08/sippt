@@ -257,12 +257,21 @@ class DataPengajuan4Controller extends Controller
 				->orderBy('tbl_history_pengajuan.id')
 				->get();
 
-			$select = array('tbl_jadwalkomite.*','users.*','tbl_uji_parameter.kriteria_uji as kriteria_uji','tbl_uji_sample.*');
+			$select = array('tbl_jadwalkomite.*','users.name','tbl_uji_parameter.kriteria_uji as kriteria_uji','tbl_uji_sample.*');
 			$pic_ppc = DB::table('tbl_jadwalkomite')->select($select)
-			->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
+			->selectRaw("GROUP_CONCAT(tbl_level.nama_level SEPARATOR ', ') AS nama_level")
 			->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param', '=', 'tbl_uji_parameter.id')
 			->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
 			->LeftJoin('users', 'tbl_jadwalkomite.user_id', '=', 'users.id')
+			->join('tbl_role_permissions', 'tbl_jadwalkomite.user_id', '=', 'tbl_role_permissions.user_id')
+			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
+			->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
+			->where(function($q){
+				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
+				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
+			})
+			->groupBy('users.id','users.name')
            	->get();
          	//   dd($pic_ppc);
 			$select = array('a.*','b.*','c.*');

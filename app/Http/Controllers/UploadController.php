@@ -328,6 +328,7 @@ class UploadController extends Controller
 			]);  
 
 			// Handle Simponi response
+			dd($response->getStatusCode());
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
 			$array  = json_decode($hasil); 

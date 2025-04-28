@@ -359,9 +359,9 @@ class UploadController extends Controller
 		]);	  
 		
 		$statusCode = $response->getStatusCode();
+		dd($statusCode, $response);
 		$hasil = $response->getBody();
 		$array  = json_decode($hasil); 
-		dd($statusCode, $array);
 		if ($statusCode >= 200 && $statusCode < 300) {
 			$dev = '{"method": "billingcode_v4","data": '.json_encode($req_data).'}';
 			$kode = $array->code; 

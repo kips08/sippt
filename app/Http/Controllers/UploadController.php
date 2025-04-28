@@ -284,8 +284,8 @@ class UploadController extends Controller
 					$p->kdmu.','. // volume
 					$p->satuan.','. // satuan_tarif
 					$p->JMLTARIF. // total_tarif_per_record
-					',01,51,'.
-					''; // kode_lokasi & kode_kabkota
+					',01,51,'. // kode_lokasi & kode_kabkota
+					''; //keterangan
 				$total += $p->JMLTARIF;
 			}
 
@@ -332,7 +332,7 @@ class UploadController extends Controller
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
 			$array  = json_decode($hasil); 
-			dd($array);
+		
 			if ($statusCode >= 200 && $statusCode < 300) {
 				$kode = $array->code; 
 				if($array->response->code == '00'){    

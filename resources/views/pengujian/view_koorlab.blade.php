@@ -2171,44 +2171,8 @@
     <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
     <script>
-        $(document).ready(function() {
-
-            $(".select2").select2();
-            $('#tbh_keterangan').click(function() {
-                const para = document.createElement("div");
-                let nomerlur = $('#inc').val();
-                var juml = parseInt(nomerlur) + parseInt(1);
-                $('#inc').val(juml);
-                var keterang =
-                    '<div class="col-md-8"> <div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control select2" required><option selected value="0" disabled>-- Pilih Analis --</option>';
-
-                <?php if(!empty($analis)){ ?>
-                <?php foreach($analis as $analisas){ ?>
-                keterang +=
-                    '<option value="<?= $analisas->id ?>"><?= $analisas->id ?> - <?= $analisas->name ?> - <?= $analisas->total_kerja ?> Tugas</option>';
-                <?php } ?>
-                <?php } ?>
-
-                keterang +=
-                    '</select>	</div>  <div class="form-group"><label>Keterangan Tambahan</label>			<input type="text" id="tambahan-' +
-                    juml +
-                    '" name="tambahan[]" class="form-control"><span class="input-group-btn"> <button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="tambahan-' +
-                    juml + '">Simbol</button> </span>  </div> </div> <div class="col-md-4"> ';
-
-                var incre = '<div class="row" id="tambah_analis_' + juml + '">';
-                incre += keterang;
-                incre += '<button class="btn btn-danger" onclick="myFunction(' + juml +
-                    ')"><i class="fa fa-times" aria-hidden="true"></i></button> </div></div>';
-                html = incre.trim(); // Never return a space text node as a result
-                para.innerHTML = html;
-                document.getElementById("div_keterangan").appendChild(para);
-                $(".select2").select2({
-                    dropdownParent: $('#modalana')
-                });
-            });
-
-            $('#tbh_param_analis').click(function() {
-                const para = document.createElement("div");
+        function tbh_param_analis_klik(){
+            const para = document.createElement("div");
                 let nomerlur = $('#inc').val();
                 var juml = parseInt(nomerlur) + parseInt(1);
                 $('#inc').val(juml);
@@ -2280,9 +2244,42 @@
                     dropdownParent: $('#allParam'),
                     width: '100%' // Tambahan supaya select2 width rapi
                 });
+        }
+        $(document).ready(function() {
+
+            $(".select2").select2();
+            $('#tbh_keterangan').click(function() {
+                const para = document.createElement("div");
+                let nomerlur = $('#inc').val();
+                var juml = parseInt(nomerlur) + parseInt(1);
+                $('#inc').val(juml);
+                var keterang =
+                    '<div class="col-md-8"> <div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control select2" required><option selected value="0" disabled>-- Pilih Analis --</option>';
+
+                <?php if(!empty($analis)){ ?>
+                <?php foreach($analis as $analisas){ ?>
+                keterang +=
+                    '<option value="<?= $analisas->id ?>"><?= $analisas->id ?> - <?= $analisas->name ?> - <?= $analisas->total_kerja ?> Tugas</option>';
+                <?php } ?>
+                <?php } ?>
+
+                keterang +=
+                    '</select>	</div>  <div class="form-group"><label>Keterangan Tambahan</label>			<input type="text" id="tambahan-' +
+                    juml +
+                    '" name="tambahan[]" class="form-control"><span class="input-group-btn"> <button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="tambahan-' +
+                    juml + '">Simbol</button> </span>  </div> </div> <div class="col-md-4"> ';
+
+                var incre = '<div class="row" id="tambah_analis_' + juml + '">';
+                incre += keterang;
+                incre += '<button class="btn btn-danger" onclick="myFunction(' + juml +
+                    ')"><i class="fa fa-times" aria-hidden="true"></i></button> </div></div>';
+                html = incre.trim(); // Never return a space text node as a result
+                para.innerHTML = html;
+                document.getElementById("div_keterangan").appendChild(para);
+                $(".select2").select2({
+                    dropdownParent: $('#modalana')
+                });
             });
-
-
 
             $("#modalana").on('hidden.bs.modal', function() {
                 $(this).removeData('bs.modal');
@@ -2310,7 +2307,7 @@
                             <?php } ?>
                         </select>
                     </div>
-                    <button type="button" class="btn btn-success" id="tbh_param_analis"><i class="fa fa-plus"></i></button>
+                    <button type="button" class="btn btn-success" id="tbh_param_analis" onClick="tbh_param_analis_klik()"><i class="fa fa-plus"></i></button>
                 `;
 
                 ana_div.innerHTML = analis.trim();

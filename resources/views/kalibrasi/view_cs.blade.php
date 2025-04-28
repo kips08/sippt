@@ -1299,7 +1299,7 @@
 
                             <tr style="vertical-align:middle;">
                                 <td width="100%" align="right" colspan="3" class="form-control-label">
-                                    @if ($jmlkode_samplek > 0 && $samplee == 1)
+                                    @if ($jmlkode_samplek > 0 && $samplee == 1 && $val_lab->count == 0)
                                         <button type="button" id='<?= $id_pengajuan ?>'
                                             class="btn btn-primary pull-left x_sample_all"><i class="fa fa-barcode"></i>
                                             Generate Kode Alat ALL</button>

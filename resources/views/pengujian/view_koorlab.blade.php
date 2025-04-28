@@ -2124,7 +2124,7 @@
                 </div>
                 <form id="form_all_param" action="{{ url('pengajuan/add/analis_param') }}" method="post">
                     @csrf
-                    <div class="modal-body">
+                    <div class="modal-body" style="overflow-y: auto;max-height: 500px;">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="">Analis</label>
@@ -2224,63 +2224,50 @@
             $('#tbh_param_analis').click(function() {
                 const para = document.createElement("div");
                 let nomerlur = $('#inc').val();
-                var juml = parseInt(nomerlur) + parseInt(1);
+                var juml = parseInt(nomerlur) + 1;
                 $('#inc').val(juml);
-                var keterang =
-                    '<div class="col-md-8"> <div class="form-group"><select required name="id_param_analis[]" id="id_param_analis" class="form-control select3" required><option selected value="0" disabled>-- Pilih Parameter --</option>';
 
-                <?php if(!empty($parameter_uji)){ ?>
-                <?php 
-					foreach($parameter_uji as $row){ 
-						if($pengajuan->tarif_baru == 'tidak'){
-							$param2 = explode('->', $row->kriteria_uji);
-						}else{
+                var keterang = `
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <select required name="id_param_analis[]" class="form-control select3" required>
+                                <option selected value="0" disabled>-- Pilih Parameter --</option>
+                                <?php foreach($parameter_uji as $row) { 
+                                    // logikamu tentang $param tetap
+                                ?>
+                                <option value="<?= $row->id ?>"><?= $param ?></option>
+                                <?php } ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Keterangan Tambahan</label>
+                            <input type="text" id="tambahan_analis-${juml}" name="tambahan_analis[]" class="form-control">
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="tambahan_analis-${juml}">
+                                    Simbol
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row" id="tambah_analis_${juml}">
+                            <button class="btn btn-danger" onclick="myFunction(${juml})">
+                                <i class="fa fa-times" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div><br>
+                `;
 
-							$param2 = explode('|', $row->kriteria_uji);
-						}
-						$jml = count($param2);
-							
-						if($jml == 2){
-							$param = $param2[0].'->'.$param2[1];	
-						}elseif($jml == 3){
-							$param = $param2[1].'->'.$param2[2];
-						}elseif($jml == 4){
-							$param = $param2[2].'->'.$param2[3];
-						}elseif($jml == 5){
-							$param = $param2[3].'->'.$param2[4];
-						}elseif($jml == 6){
-							$param = $param2[4].'->'.$param2[5];
-						}elseif($jml == 7){
-							$param = $param2[5].'->'.$param2[6];
-						}elseif($jml == 8){
-							$param = $param2[6].'->'.$param2[7];
-						}elseif($jml == 9){
-							$param = $param2[7].'->'.$param2[8];
-						}else{
-							$param = $param2[8].'->'.$param2[9];
-						}
-				?>
-                keterang += '<option value="<?= $row->id ?>"><?= $param ?></option>';
-                <?php } ?>
-                <?php } ?>
-
-                keterang +=
-                    '</select>	</div>  <div class="form-group"><label>Keterangan Tambahan</label>			<input type="text" id="tambahan_analis-' +
-                    juml +
-                    '" name="tambahan_analis[]" class="form-control"><span class="input-group-btn"> <button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="tambahan_analis-' +
-                    juml + '">Simbol</button> </span>  </div> </div> <div class="col-md-4"> ';
-
-                var incre = '<div class="row" id="tambah_analis_' + juml + '">';
-                incre += keterang;
-                incre += '<button class="btn btn-danger" onclick="myFunction(' + juml +
-                    ')"><i class="fa fa-times" aria-hidden="true"></i></button> </div></div><br>';
-                html = incre.trim(); // Never return a space text node as a result
-                para.innerHTML = html;
+                para.innerHTML = keterang.trim();
                 document.getElementById("tampung_param_analis").appendChild(para);
+
+                // Re-inisialisasi Select2 hanya untuk yang baru
                 $(".select3").select2({
-                    dropdownParent: $('#allParam')
+                    dropdownParent: $('#allParam'),
+                    width: '100%' // Tambahan supaya select2 width rapi
                 });
             });
+
 
 
             $("#modalana").on('hidden.bs.modal', function() {

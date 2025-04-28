@@ -234,7 +234,7 @@ class UploadController extends Controller
 	}		
 	public function Storesimponi(Request $request)
 	{
-		try {
+		// try {
 			$id_pengajuan = $request->id_pengajuan;
 			$idsatker = Session::get('_ID_SATKER');
 			$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker)->first();
@@ -376,20 +376,20 @@ class UploadController extends Controller
 				return response()->json(['status'=>'success','message'=>'Berhasil']);
 			}   
 
-		} catch (\Exception $e) {
-			// Log the exception
-			$user_login = Auth::user();
-			$data = [
-				'user_name' => $user_login->username,
-				'id_satker' => $idsatker,
-				'tanggal' => date("Y-m-d H:i:s"),
-				'activity' => "Generate Simponi",
-				'keterangan' => $e->getMessage()
-			];
-			LogModel::create($data);
+		// } catch (\Exception $e) {
+		// 	// Log the exception
+		// 	$user_login = Auth::user();
+		// 	$data = [
+		// 		'user_name' => $user_login->username,
+		// 		'id_satker' => $idsatker,
+		// 		'tanggal' => date("Y-m-d H:i:s"),
+		// 		'activity' => "Generate Simponi",
+		// 		'keterangan' => $e->getMessage()
+		// 	];
+		// 	LogModel::create($data);
 
-			return response()->json(['status' => 'error', 'pesan' => $e->getMessage()]);
-		}
+		// 	return response()->json(['status' => 'error', 'pesan' => $e->getMessage()]);
+		// }
 	}
   
 	public function StoreUploadFile2(Request $request)

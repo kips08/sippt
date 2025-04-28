@@ -2126,18 +2126,7 @@
                     @csrf
                     <div class="modal-body" style="overflow-y: auto;max-height: 500px;">
                         <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="">Analis</label>
-                                <select name="analis" id="analis" class="form-control search_analis">
-                                    <option value="0">Pilih Analis</option>
-                                    @foreach ($analis as $data)
-                                        <option value="{{ $data->id }}">{{ $data->name }} -
-                                            <?= $data->total_kerja ?> Tugas</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <button type="button" class="btn btn-success" id="tbh_param_analis"><i
-                                    class="fa fa-plus"></i></button>
+                            <div id="tampung_analis_analis"></div>
                             <div id="tampung_param_analis"></div>
                         </div>
                     </div>
@@ -2185,9 +2174,6 @@
         $(document).ready(function() {
 
             $(".select2").select2();
-            $(".search_analis").select2({
-                dropdownParent: $('#allParam')
-            });
             $('#tbh_keterangan').click(function() {
                 const para = document.createElement("div");
                 let nomerlur = $('#inc').val();
@@ -2224,16 +2210,43 @@
             $('#tbh_param_analis').click(function() {
                 const para = document.createElement("div");
                 let nomerlur = $('#inc').val();
-                var juml = parseInt(nomerlur) + 1;
+                var juml = parseInt(nomerlur) + parseInt(1);
                 $('#inc').val(juml);
 
                 var keterang = `
-                    <div class="col-md-8">
+                    <div class="col-md-8" id="tambah_analis_${juml}">
                         <div class="form-group">
                             <select required name="id_param_analis[]" class="form-control select3" required>
                                 <option selected value="0" disabled>-- Pilih Parameter --</option>
                                 <?php foreach($parameter_uji as $row) { 
-                                    // logikamu tentang $param tetap
+                                    if($pengajuan->tarif_baru == 'tidak'){
+                                        $param2 = explode('->', $row->kriteria_uji);
+                                    }else{
+            
+                                        $param2 = explode('|', $row->kriteria_uji);
+                                    }
+                                    $jml = count($param2);
+                                        
+                                    if($jml == 2){
+                                        $param = $param2[0].'->'.$param2[1];	
+                                    }elseif($jml == 3){
+                                        $param = $param2[1].'->'.$param2[2];
+                                    }elseif($jml == 4){
+                                        $param = $param2[2].'->'.$param2[3];
+                                    }elseif($jml == 5){
+                                        $param = $param2[3].'->'.$param2[4];
+                                    }elseif($jml == 6){
+                                        $param = $param2[4].'->'.$param2[5];
+                                    }elseif($jml == 7){
+                                        $param = $param2[5].'->'.$param2[6];
+                                    }elseif($jml == 8){
+                                        $param = $param2[6].'->'.$param2[7];
+                                    }elseif($jml == 9){
+                                        $param = $param2[7].'->'.$param2[8];
+                                    }else{
+                                        $param = $param2[8].'->'.$param2[9];
+                                    }
+            
                                 ?>
                                 <option value="<?= $row->id ?>"><?= $param ?></option>
                                 <?php } ?>
@@ -2248,14 +2261,15 @@
                                 </button>
                             </span>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="row" id="tambah_analis_${juml}">
-                            <button class="btn btn-danger" onclick="myFunction(${juml})">
-                                <i class="fa fa-times" aria-hidden="true"></i>
-                            </button>
+                        <div class="col-md-4">
+                            <div class="row" >
+                                <button class="btn btn-danger" onclick="myFunction(${juml})">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                </button>
+                            </div>
                         </div>
-                    </div><br>
+                    </div>
+                    <br>
                 `;
 
                 para.innerHTML = keterang.trim();
@@ -2277,11 +2291,32 @@
             $("#allParam").on('hidden.bs.modal', function() {
                 $(this).removeData('bs.modal');
                 document.getElementById("tampung_param_analis").innerHTML = "";
+                document.getElementById("tampung_analis_analis").innerHTML = "";
             });
             $('#btn_tambah_param_analis').click(function() {
                 $('#allParam').modal({
                     backdrop: 'static',
                     keyboard: false
+                });
+                const ana_div = document.createElement("div");
+                var analis = `
+                    <div class="form-group">
+                        <label for="">Analis</label>
+                        <select name="analis" id="analis" class="form-control search_analis">
+                            <option value="0">Pilih Analis</option>
+                            <?php foreach ($analis as $data_analis){ ?>
+                                <option value="{{ $data_analis->id }}">{{ $data_analis->name }} -
+                                    <?= $data_analis->total_kerja ?> Tugas</option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-success" id="tbh_param_analis"><i class="fa fa-plus"></i></button>
+                `;
+
+                ana_div.innerHTML = analis.trim();
+                document.getElementById("tampung_analis_analis").appendChild(ana_div);
+                $(".search_analis").select2({
+                    dropdownParent: $('#allParam')
                 });
                 $('#allParam').modal('show');
 

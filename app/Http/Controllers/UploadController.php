@@ -284,7 +284,8 @@ class UploadController extends Controller
 					$p->kdmu.','. // volume
 					$p->satuan.','. // satuan_tarif
 					$p->JMLTARIF. // total_tarif_per_record
-					',01,51'; // kode_lokasi & kode_kabkota
+					',01,51,'.
+					''; // kode_lokasi & kode_kabkota
 				$total += $p->JMLTARIF;
 			}
 
@@ -299,20 +300,20 @@ class UploadController extends Controller
 			// Prepare request data
 			$simponi_url = env('SIMPONI_URL'); 
 			$req_header = [
-				$id_pengajuan, 
-				env('SIMPONI_USER'), 
-				"SIBskji47g55#%a", 
-				$tgl, 
-				"019",   
-				"07",   
-				$Kodesatker,  
-				"F", 
-				"1", 
-				$total, 
-				$namauser, 
-				$Kodesatker,   
-				"999999999999999", 
-				"9999999999999999" 
+				$id_pengajuan, // TR ID Kl
+				env('SIMPONI_USER'),  //User ID
+				"SIBskji47g55#%a", //Password
+				$tgl, //expire date
+				"019",   //KDDEPT -> kode kl
+				"07",   //KDUNIT -> kode eselon 1
+				$Kodesatker.'',  //KDSATKER
+				"F", //pnbp fungsional
+				"1", //1 -> idr
+				$total, //nominal billing
+				$namauser, //nama_wajib_bayar
+				$Kodesatker.'',   //KDSATKER
+				"999999999999999", //npwp
+				"9999999999999999" //niks
 			];
 			$req_data = [
 				"header" => $req_header,
@@ -331,7 +332,7 @@ class UploadController extends Controller
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
 			$array  = json_decode($hasil); 
-
+			dd($array);
 			if ($statusCode >= 200 && $statusCode < 300) {
 				$kode = $array->code; 
 				if($array->response->code == '00'){    

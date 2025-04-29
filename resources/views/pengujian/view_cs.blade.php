@@ -2627,11 +2627,6 @@
                 });
             });
             $('.x_sample').click(function() {
-                $('#gen_kode').modal({
-                    backdrop: 'static',
-                    keyboard: false
-                });
-                $('#gen_kode').modal('show');
                 var val = $(this).get(0).id;
                 var dt = val.split('Þ');
                 var id_sample = dt[0];
@@ -2642,6 +2637,11 @@
                     alert('Kode Laboratorium yg dipilih pada pengajuan ini masih kosong');
                     return false;
                 }
+                $('#gen_kode').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#gen_kode').modal('show');
                 //	$('.update_sample').click(function(){
                 var url = "{{ URL('pengajuan/gen_sample') }}";
                 $("#update_sample").attr("disabled", true);

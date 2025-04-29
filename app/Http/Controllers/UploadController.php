@@ -283,9 +283,10 @@ class UploadController extends Controller
 					$p->JMLTARIF.','. // nominal_tarif_pnbp
 					$p->kdmu.','. // volume
 					$p->satuan.','. // satuan_tarif
-					$p->JMLTARIF. // total_tarif_per_record
-					',01,51,'. // kode_lokasi & kode_kabkota
-					''; //keterangan
+					$p->JMLTARIF.','. // total_tarif_per_record
+					'01'.','. // kode lokasi
+					'51'.','. //kode_kabkota
+					''; // keterangan
 				$total += $p->JMLTARIF;
 			}
 
@@ -311,7 +312,7 @@ class UploadController extends Controller
 				"1", //1 -> idr
 				$total, //nominal billing
 				$namauser, //nama_wajib_bayar
-				$Kodesatker.'',   //KDSATKER
+				$Kodesatker.'',   //KDSATKER pemungut
 				"999999999999999", //npwp
 				"9999999999999999" //niks
 			];
@@ -324,7 +325,7 @@ class UploadController extends Controller
 			$client = new \GuzzleHttp\Client();      
 			$response = $client->post($simponi_url, [
 				'form_params' => [
-					'simponi_req' =>  '{"method": "billingcode_v4","data": '.json_encode($req_data).'}',
+					'simponi_req' =>  '{"method": "billingcode_v5","data": '.json_encode($req_data).'}',
 				],
 			]);  
 

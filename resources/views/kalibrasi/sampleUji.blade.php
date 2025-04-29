@@ -314,7 +314,7 @@
                                                                         <div class="col-8">
                                                                             <select id="kl_name_metode"
                                                                                 name="kl_name_metode"
-                                                                                class="form-control select2">
+                                                                                class="form-control select2" style="width: 100%;">
                                                                                 <option value="" disabled selected>--
                                                                                     Pilih Metode Kalibrasi --</option>
                                                                             </select>
@@ -351,15 +351,34 @@
                                                                         </div>
                                                                         <div class="col-8">
                                                                             <!-- <input type="text" id="txtacuan" name="txtacuan" class="form-control"> -->
-                                                                            <select id="txtacuan" name="txtacuan"
-                                                                                class="form-control">
-                                                                                <option value="-">-- Pilih Acuan --
-                                                                                </option>
-                                                                                @foreach ($acuan as $acu)
-                                                                                    <option value="{{ $acu->acuan }}">
-                                                                                        {{ $acu->acuan }}</option>
-                                                                                @endforeach
+                                                                            <select id="txtacuan"
+                                                                                name="txtacuan"
+                                                                                class="form-control select2" style="width: 100%">
+                                                                                <option value="" disabled selected>--
+                                                                                    Pilih Acuan --</option>
                                                                             </select>
+
+                                                                            <script>
+                                                                                $(document).ready(function() {
+                                                                                    $('#txtacuan').select2({
+                                                                                        placeholder: "-- Pilih Acuan --",
+                                                                                        allowClear: true,
+                                                                                        ajax: {
+                                                                                            url: '/acuan/list',
+                                                                                            dataType: 'json',
+                                                                                            delay: 250,
+                                                                                            data: function(params) {
+                                                                                                console.log(params)
+                                                                                                var query = {
+                                                                                                    search: params.term,
+                                                                                                    satker_id: '{{ $satker }}'
+                                                                                                }
+                                                                                                return query;
+                                                                                            }
+                                                                                        }
+                                                                                    });
+                                                                                });
+                                                                            </script>
                                                                         </div>
                                                                     </div>
 

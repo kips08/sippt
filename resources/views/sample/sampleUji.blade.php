@@ -322,6 +322,7 @@
                                                                                             dataType: 'json',
                                                                                             delay: 250,
                                                                                             data: function(params) {
+                                                                                                console.log(params)
                                                                                                 var query = {
                                                                                                     search: params.term,
                                                                                                     satker_id: '{{ $satker }}'

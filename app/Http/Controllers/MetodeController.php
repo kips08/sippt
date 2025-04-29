@@ -121,15 +121,19 @@ class MetodeController extends Controller
             'type' => 'required|string',
         ]);
 
+        $paramms = $request->all();
+        $perPage = $paramms['length'] ?? 10;
+        $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
+        $searchs = $paramms['search'] ?? null;
         $idsatker = Session::get('_KODESATKER');
         $data = DB::table('t_metode')->select('nama', 'metode as id', DB::raw('CONCAT(nama, " | ", metode) as text'))
             ->where('satker_id', $request->satker_id)
             ->where('type', $request->type);
 
         if ($request->has('search')) {
-            $data->where(function ($query) {
-                $query->where('nama', 'LIKE', '%' . $query->search . '%')
-                    ->orWhere('metode', 'LIKE', '%' . $query->search . '%');
+            $data->where(function ($query) use ($searchs) {
+                $query->where('nama', 'LIKE', '%' . $searchs . '%')
+                    ->orWhere('metode', 'LIKE', '%' . $searchs . '%');
             });
         }
 

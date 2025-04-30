@@ -1396,7 +1396,7 @@
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
 																->whereNull('tbl_uji_parameter.deleted_at')
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
-																->where('tbl_uji_parameter.jenis', '0')
+																->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 																->get();
                                             $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
                                                             ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')

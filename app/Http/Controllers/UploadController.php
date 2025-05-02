@@ -183,7 +183,7 @@ class UploadController extends Controller
 	public function Checksimponi(Request $request)
     {
 		$idsatker = Session::get('_ID_SATKER');
-		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker)->first();
+		$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
 		$Kodesatker = $datasatker->KDSATKER;
 		
 		$id_pengajuan = $request->id_pengajuan;
@@ -237,11 +237,11 @@ class UploadController extends Controller
 		// try {
 			$id_pengajuan = $request->id_pengajuan;
 			$idsatker = Session::get('_ID_SATKER');
-			$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker)->first();
-			$datauser  = DB::table('tbl_uji_kalibrasi')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
+			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
+			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
 
 			if($datauser->tarif_baru == 'tidak'){
-				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan');
+				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan','tbl_uji_sample.ket_sample');
 				$selected_param = DB::table('tbl_uji_parameter')
 				->select($select)
 				->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
@@ -252,7 +252,7 @@ class UploadController extends Controller
 				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)    
 				->get();
 			} else {
-				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_simponi.kdtarif','tbl_uji_parameter.KODE_PP','t_simponi.kdmak','t_simponi.kode_peraturan','t_simponi.tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_simponi.kdmu','t_simponi.satuan');
+				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_simponi.kdtarif','tbl_uji_parameter.KODE_PP','t_simponi.kdmak','t_simponi.kode_peraturan','t_simponi.tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_simponi.kdmu','t_simponi.satuan','tbl_uji_sample.ket_sample');
 				$selected_param = DB::table('tbl_uji_parameter')
 				->select($select)
 				->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
@@ -286,7 +286,7 @@ class UploadController extends Controller
 					$p->JMLTARIF.','. // total_tarif_per_record
 					'01'.','. // kode lokasi
 					'51'.','. //kode_kabkota
-					''; // keterangan
+					$namauser.'/'.$datauser->no_berita_acara.'/'.$p->ket_sample; // keterangan
 				$total += $p->JMLTARIF;
 			}
 
@@ -534,7 +534,7 @@ class UploadController extends Controller
 		$id_pengajuan = $request->id_pengajuan;
 		$ebayar = $request->ebayar;
 		$idsatker = DB::table('tbl_uji_kalibrasi')->select('id_satker')->where('id_pengajuan', $id_pengajuan)->first();
-		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker->id_satker)->first();
+		$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker->id_satker)->first();
 		$Kodesatker = $datasatker->KDSATKER;
 	 
 		$validator = Validator::make($request->all(), [

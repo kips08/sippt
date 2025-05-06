@@ -65,6 +65,21 @@ Route::get('/tte/pdf-viewer/{filename}', function ($filename) {
 		'Content-Disposition' => 'inline; filename="' . $filename . '"'
 	]);
 });
+
+Route::get('/preview/{filename}', 'CetakController@preview');
+Route::get('/LHU/pdf-viewer/{filename}', function ($filename) {
+	$path = base_path() . '/public/LHU/preview/' . $filename;
+
+	if (!file_exists($path)) {
+		abort(404);
+	}
+
+	$content = file_get_contents($path);
+	return Response::make($content, 200, [
+		'Content-Type' => 'application/pdf',
+		'Content-Disposition' => 'inline; filename="' . $filename . '"'
+	]);
+});
 Auth::routes(['verify' => true]);
 Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('Upload/{id}', 'UploadController@index');
@@ -833,6 +848,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/form51/{form_type}/{id}/{temp}', 'Cetak2Controller@GENT');
 	Route::get('/form52/{form_type}/{id}/{temp}', 'Cetak2Controller@GENT2');
 	Route::get('/form53/{form_type}/{id}/{temp}', 'Cetak2Controller@GENT2');
+
 
 	//sertifikasi
 	Route::get('/form6/{form_type}/{id}', 'Cetak3Controller@index');

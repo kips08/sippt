@@ -1863,6 +1863,13 @@
 
                                     </td>
                                 </tr>
+                                <tr>
+                                    <td style='text-align:left;vertical-align:middle'>
+                                        <button type="button" class="btn btn-success" id="previewlhu"
+                                            style="margin-left:10px;">PREVIEW LHU</button>
+
+                                    </td>
+                                </tr>
 
                                 <tr>
                                     <td style='text-align:left;vertical-align:middle'>
@@ -1990,14 +1997,14 @@
                         <div class="col-md-12">
                             <label>Jenis Tampilan :</label><span
                                 class="label label-danger pull-right layanan_uji_error"></span><br>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_asli" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi1" value="1"
                                         checked="checked">
                                     Asli
                                 </label>
                             </div>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_salinan" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi2" value="2">
                                     Salinan<br>
@@ -2729,6 +2736,22 @@
                     keyboard: false
                 });
                 $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_asli').show();
+                
+                $('#opsi1').attr('checked', true);
+                $('#opsi2').attr('checked', false);
+            });
+            $('#previewlhu').click(function() {
+                //alert('dev');
+                $('#confirm_printlhu').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_salinan').show();
+                
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', true);
             });
 
             $('.printlhu3').click(function() {
@@ -2815,6 +2838,8 @@
 
             $('#confirm_printlhu').on('hidden.bs.modal', function() {
                 window.location.reload();
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', false);
             })
             $('#upload2').click(function() {
                 var id_pengajuan = "{{ @$id_pengajuan }}";

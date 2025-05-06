@@ -1281,11 +1281,15 @@ class ParameterUjiController extends Controller
 		$id_pengajuan = !empty($request->id_pengajuan) ? $request->id_pengajuan : 0;
 
 		$req = $request->all();
-
+		$pengajuan = DB::table('tbl_uji_kalibrasi')->select('kode_uji')->where('id_pengajuan', $id_pengajuan)->first();
 		if ($st == 3) {
 			//reject
 			$data2 = array('status' => 1);
-			$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('id_pengajuan', $id_pengajuan)->update($data2);
+			if($pengajuan->kode_uji == '01' || $pengajuan->kode_uji == '02' || $pengajuan->kode_uji == '03') {
+				$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('urutan',10)->where('id_pengajuan', $id_pengajuan)->update($data2);
+			} else {
+				$save = DB::table('tbl_inbox')->where('approval_by', $id_analis)->where('id_pengajuan', $id_pengajuan)->update($data2);
+			}
 		}
 		// else {
 		// 	$data = array('status' => 3);

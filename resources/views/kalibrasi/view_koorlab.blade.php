@@ -680,7 +680,11 @@
                                                                             echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->catatan_analis . '</td>';
-                                                                            echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            if ($oto->analis_app == 1) {
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            } else {
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            }                                                                            
                                                                             echo '</tr>';
                                                                         }
                                                                     }
@@ -972,15 +976,18 @@
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
 																->whereNull('tbl_uji_parameter.deleted_at')
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
-																->where('tbl_uji_parameter.jenis', '0')
+																->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 																->get();
+                                            $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+                                                            ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+                                                            ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+                                                            ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();
-
-											if($oto->huji == 1){
-												if(count($analis_cek) == count($terima_cek)){
+											if($oto->huji == 1 && $oto->hasiluji == 0){
+												if(count($analis_cek) == count($jadwal_cek)){
 										?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -998,13 +1005,37 @@
                                                         style="margin-left:390px;"><i
                                                             class="glyphicon glyphicon-remove fa fa-times"></i>
                                                         Reject</button>
-                                                    <button type="button" class="btn btn-success btn_appr"><i
-                                                            class="fa fa-check"></i> Approve</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                                 <?php
 												}
-											}else{
+											}elseif($oto->huji == 1 && $oto->hasiluji == 1){
+												if(count($analis_cek) == count($terima_cek)){
 										?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                </div>
+                                        <?php 
+                                                }else{
+                                        ?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
+                                                </div>
+                                        <?php   
+                                                }
+                                            }else{
+                                        ?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
                                                         style="margin-left:390px;"><i
@@ -1015,7 +1046,7 @@
                                                             class="fa fa-check"></i> Approve</button>
                                                     <?php } ?>
                                                 </div>
-                                                <?php } ?>
+                                        <?php } ?>
                                             @else
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -2142,6 +2173,9 @@
             });
 
             $(".btn_delete_param").click(function() {
+                if (!confirm('Are you sure?')) {
+                    return false;
+                }
                 var id = $(this).attr('id');
                 // alert(id);
                 var url = "{{ url('analis/deleteParamByIdParam') }}";

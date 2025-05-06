@@ -86,7 +86,7 @@
                             <td>{{$item->Keterangan_kontrak}}</td>
                             <td>{{$item->tgl_mulai}}</td>
                             <td>{{$item->tgl_berakhir}}</td>
-                            <td>{{number_format($item->nilai,0,",",".")}}</td>
+                            <td>{{ number_format((float) ($item->nilai ?? 0), 0, ",", ".") }}</td>
                             <td>{{$item->file}}</td>
 
                             @if(substr(Session::get('_LEVEL_NAME'), 0, 9) != 'Pelanggan')

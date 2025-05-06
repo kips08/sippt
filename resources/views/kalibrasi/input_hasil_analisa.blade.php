@@ -837,7 +837,7 @@ $nomor_final_internal = '';
 														@if(!empty($role_urutan))
 															@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
 												
-																@if($oto->isihasiluji == 1)										
+																@if($oto->isihasiluji == 1 && $s->st != 2)								
 																	<!-- <p><button type="button" id="{{$info3}}" class="btn btn-primary pull-left inputhasil"><i class="fa fa fa-check"></i></button></p> -->
 														
 																	@if($cekval == "-")

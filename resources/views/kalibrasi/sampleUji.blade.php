@@ -315,7 +315,7 @@
                                                                             <select id="kl_name_metode"
                                                                                 name="kl_name_metode"
                                                                                 class="form-control select2" style="width: 100%;">
-                                                                                <option value="" disabled selected>--
+                                                                                <option value="-" selected>--
                                                                                     Pilih Metode Kalibrasi --</option>
                                                                             </select>
 
@@ -354,7 +354,7 @@
                                                                             <select id="txtacuan"
                                                                                 name="txtacuan"
                                                                                 class="form-control select2" style="width: 100%">
-                                                                                <option value="" disabled selected>--
+                                                                                <option value="-" selected>--
                                                                                     Pilih Acuan --</option>
                                                                             </select>
 
@@ -368,7 +368,7 @@
                                                                                             dataType: 'json',
                                                                                             delay: 250,
                                                                                             data: function(params) {
-                                                                                                console.log(params)
+                                                                                                // console.log(params)
                                                                                                 var query = {
                                                                                                     search: params.term,
                                                                                                     satker_id: '{{ $satker }}'

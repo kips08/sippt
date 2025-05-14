@@ -621,7 +621,8 @@ class PengajuanController extends Controller
 	{
 		$kode_peraturan 	= !empty($request->kode_peraturan) ? $request->kode_peraturan : '';
 		$modul 	= !empty($request->modul) ? $request->modul : '';
-		$jenis_billing = $request->jenis_billing ?? 'simponi';
+		$jns_tarif = $request->jns_tarif ?? 'simponi';
+        $idsatker = Session::get('_KODESATKER');
 
 		if ($modul == 'pengujian') {
 			$data = DB::table('t_simponi')
@@ -641,7 +642,7 @@ class PengajuanController extends Controller
 				})
 				->get();
 		} elseif ($modul == 'kalibrasi') {
-			if ($jenis_billing == 'blu') {
+			if ($jns_tarif == 'blu') {
 				$data = DB::table('t_tarif')
 					->select(
 						'id',
@@ -649,7 +650,9 @@ class PengajuanController extends Controller
 						'kode_trf as id_kode_kategori_uji',
 						'alias as nama'
 					)
+					->where('id_satker', $idsatker)
 					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%kalibrasi%')
 					->where('kdlevel', 1)
 					->get();
 			} else {

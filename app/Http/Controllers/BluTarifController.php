@@ -35,7 +35,7 @@ class BluTarifController extends Controller
         $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
         $search = $paramms['search']['value'] ?? null;
 
-        $data = DB::table('t_tarif');
+        $data = DB::table('t_tarif')->where('id_satker', Session::get('_KODESATKER'));
         if (!empty($search)) {
             $data->where(function ($query) use ($search) {
                 $query->where('turaian', 'like', '%' . $search . '%')
@@ -72,7 +72,6 @@ class BluTarifController extends Controller
         $requiredHeaders = ['kode_level', 'judul', 'sub_judul', 'uraian', 'satuan', 'tarif', 'kode_peraturan'];
         $filePath = public_path('uploads/' . $nama_file);
         $fileData = Excel::toArray([], $filePath);
-
         if (empty($fileData) || !isset($fileData[0][0]) || array_diff($requiredHeaders, $fileData[0][0])) {
             unlink($filePath);
             return redirect('/import-tarif')->with('error', 'File tidak memiliki header yang sesuai.');

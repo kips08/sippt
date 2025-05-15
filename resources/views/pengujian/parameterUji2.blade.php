@@ -178,7 +178,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 								@if(!empty($kategori_peraturan))
 								<option selected value="">--Pilih Peraturan --</option>
 								@foreach($kategori_peraturan as $l3)
-								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
+								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} <?php isset($l3->no_peraturan)? ' | '.$l3->no_peraturan : '' ?></option>
 								@endforeach
 								@endif
 						</select>
@@ -796,11 +796,13 @@ $('#kategori_peraturan').change(function(){
 		//alert('dev');
 		var kode_peraturan 		= $(this).val();
 		var modul 				= 'pengujian';
+		var jns_tarif 		= '{{$jns_tarif}}';
+		var id_pengajuan 		= '{{$id_pengajuan}}';
 
 		$.ajax({
 			url : "{{ route('kategori_fetch') }}",
 			method: "POST",
-			data: {kode_peraturan:kode_peraturan,modul:modul, _token: "{{ csrf_token() }}"},
+			data: {kode_peraturan:kode_peraturan,modul:modul, _token: "{{ csrf_token() }}", jns_tarif: jns_tarif,id_pengajuan:id_pengajuan},
 			success:function(response){
 				$('#'+dependent).html(response);
 			},

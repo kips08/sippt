@@ -233,6 +233,14 @@ class PengajuanController extends Controller
 			"tarif_baru"				=> $tarif_baru
 		);
 
+		$satker = DB::table('tbl_satuankerja')->where('id_satker', $kode_satker)->first();
+		
+		if(strtolower($satker->keuangan) == 'pnbp'){
+			$data['jns_tarif'] = 'pnbp';
+		} else if(strtolower($satker->keuangan) == 'blu'){
+			$data['jns_tarif'] = 'blu';
+		}
+
 		//dd($data);
 		if ($id_pelanggan <> 0) {
 			$save = 0;
@@ -622,7 +630,15 @@ class PengajuanController extends Controller
 		$kode_peraturan 	= !empty($request->kode_peraturan) ? $request->kode_peraturan : '';
 		$modul 	= !empty($request->modul) ? $request->modul : '';
 		$jns_tarif = $request->jns_tarif ?? 'simponi';
-        $idsatker = Session::get('_KODESATKER');
+		$id_pengajuan = $request->id_pengajuan ?? '0';
+        $kode_satker = Session::get('_KODESATKER');
+		if($kode_satker == '0'){
+			$pengujian = DB::table('tbl_uji_kalibrasi')->select('id_satker')->where('id_pengajuan', $id_pengajuan)->first();
+			$idsatker = $pengujian->id_satker;
+		}else{
+			$idsatker = Session::get('_KODESATKER');
+		}
+
 
 		if ($modul == 'pengujian') {
 			$data = DB::table('t_simponi')

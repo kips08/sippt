@@ -308,7 +308,7 @@
                                                                             <select id="txtacuan"
                                                                                 name="txtacuan"
                                                                                 class="form-control select2" style="width: 100%">
-                                                                                <option value="" disabled selected>--
+                                                                                <option value="-"  selected>--
                                                                                     Pilih Acuan --</option>
                                                                             </select>
 
@@ -346,7 +346,7 @@
                                                                             <select id="kl_name_metode"
                                                                                 name="kl_name_metode"
                                                                                 class="form-control select2"style="width: 100%">
-                                                                                <option value="" disabled selected>--
+                                                                                <option value="-"  selected>--
                                                                                     Pilih Metode Pengujian --</option>
                                                                             </select>
 

@@ -687,11 +687,12 @@ $('#kategori_peraturan').change(function(){
 		var dependent 			= $(this).data('dependent');
 		var modul 				= 'kalibrasi';
 		var jns_tarif 		= '{{$jns_tarif}}';
+		var id_pengajuan 		= '{{$id_pengajuan}}';
 
 		$.ajax({
 			url : "{{ route('kategori_fetch') }}",
 			method: "POST",
-			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token, jns_tarif: jns_tarif},
+			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token, jns_tarif: jns_tarif,id_pengajuan:id_pengajuan},
 			success:function(response){
 				$('#'+dependent).html(response);
 			},

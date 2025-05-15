@@ -119,12 +119,29 @@ class DepanController extends Controller
 			$listuser = base64_decode($listusers);
 		}
 
+		$listlabs = "All";
+		if ($request->has('listlabs')) {
+			$listlabs = $request->input('listlabs');
+			session(['idx-listlabs' => $listlabs]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-listlabs')) {
+				$listlabs = $request->session()->get('idx-listlabs', 'All');
+			}
+		}
+
 		$jns_uji = $jns_uji->get();
 
 		$list_orang = DB::table('users')
 			->select('id', 'name')
 			->where('status', 1)
 			->where('level', $role_id)
+			->get();
+
+		$list_lab = DB::table('tbl_laboratorium')
+			->select('id_lab as id', 'nama_lab as name')
+			->whereNull('deleted_at')
+			->where('id_satker', $idsatker)
 			->get();
 
 		//echo ($akses);
@@ -1119,6 +1136,10 @@ class DepanController extends Controller
 			if ($listuser != "All") {
 				$pengajuanf->where('tbl_inbox.approval_by', $listuser);
 			}
+
+			if ($listlabs != "All") {
+				$pengajuanf->whereRaw("(tbl_uji_kalibrasi.id_pengajuan in (select id_pengajuan from tbl_uji_sample where id_lab = $listlabs))");
+			}
 			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
 			$pengajuan = $pengajuanf->get()
@@ -1271,7 +1292,7 @@ class DepanController extends Controller
 			}
 
 			// dd($pengajuan);
-			$view = view('dasboard/koorlab', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
+			$view = view('dasboard/koorlab', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers, 'list_lab' => $list_lab, 'listlab' => $listlabs]);
 		} 
 			// elseif ($akses == "kasielab") {
 

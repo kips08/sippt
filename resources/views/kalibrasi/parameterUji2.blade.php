@@ -153,7 +153,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 								@if(!empty($kategori_peraturan))
 								<option selected value="">--Pilih Peraturan --</option>
 								@foreach($kategori_peraturan as $l3)
-								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} <?php isset($l3->no_peraturan)? ' | '.$l3->no_peraturan : '' ?></option>
+								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} <?= isset($l3->no_peraturan)? ' | '.$l3->no_peraturan : '' ?></option>
 								@endforeach
 								@endif
 						</select>

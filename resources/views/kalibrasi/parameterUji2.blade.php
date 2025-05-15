@@ -576,7 +576,7 @@ $('.yes_save').click(function(){
 			if(response != 'taken'){
 
 				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Success,</b>');
+				$("#id_text").html('<b>Success,</b> tambah kriteria uji');
 				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
 					$("#success-alert").alert('close');
 					location.reload();

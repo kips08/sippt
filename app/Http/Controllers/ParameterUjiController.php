@@ -1705,8 +1705,6 @@ class ParameterUjiController extends Controller
 	{
 
 		$id_pengajuan 	= $id ?? 0;
-
-		$idsatker = Session::get('_ID_SATKER');
 		if (Session::get('_LEVEL') == 'cs') {
 			$pengajuan 		= DB::table('tbl_uji_kalibrasi')
 				//->where('status', 0)
@@ -1720,6 +1718,14 @@ class ParameterUjiController extends Controller
 		}
 		$jns_tarif = $pengajuan->jns_tarif;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+
+        $kode_satker = Session::get('_KODESATKER');
+		if($kode_satker == '0'){
+			// $pengujian = DB::table('tbl_uji_kalibrasi')->select('id_satker')->where('id_pengajuan', $id_pengajuan)->first();
+			$idsatker = $pengajuan->id_satker;
+		}else{
+			$idsatker = Session::get('_KODESATKER');
+		}
 
 		if (strtolower($pengajuan->jns_tarif) == 'blu') {
 			$id_kat = DB::table('t_tarif')
@@ -1739,6 +1745,7 @@ class ParameterUjiController extends Controller
 			$layanan = DB::table('t_tarif')->select($select)
 				->where('kode_pp', $id_kat->kode_peraturan)
 				->where('kdlevel', '>', 2)
+				->where('id_satker', $idsatker)
 				->whereRaw("(SUBSTRING_INDEX(alias, '|', 1) = '" . $id_kat->alias . "')")
 				->get();
 		} else {

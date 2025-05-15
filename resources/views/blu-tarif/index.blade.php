@@ -40,6 +40,7 @@
                     <button class="btn btn-success float-right" data-toggle="modal" data-target="#import-modal">
                         Import Tarif BLU
                     </button>
+                    <button onclick="document.location='{{url('/template/contoh_blu.xlsx')}}'" class="btn float-right btn-primary mr-2">Download Template</button>
 
                     <!-- Modal -->
                     <div class="modal fade" id="import-modal" tabindex="-1" aria-labelledby="import-modal-label"

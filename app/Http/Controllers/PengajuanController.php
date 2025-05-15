@@ -641,22 +641,37 @@ class PengajuanController extends Controller
 
 
 		if ($modul == 'pengujian') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji')
-				->selectRaw('
-					CASE WHEN kode_peraturan = 2021019 THEN
-						CONCAT(SUBSTRING_INDEX(ALIAS, "|",2) , " - ", nmitem)
-					ELSE
-						nmitem
-					END as nama
-				')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
-						->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
-						->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then REPLACE(REPLACE(SUBSTRING_INDEX(SUBSTRING_INDEX(ALIAS , '|', -2), '|', 1), ' ', ''),' ','')  = 'I.JASAPELAYANANTEKNISPENGUJIAN' and `kdlevel` = 4 end) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%pengujian%')
+					->where('kdlevel', 1)
+					->get();
+			} else {
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji')
+					->selectRaw('
+						CASE WHEN kode_peraturan = 2021019 THEN
+							CONCAT(SUBSTRING_INDEX(ALIAS, "|",2) , " - ", nmitem)
+						ELSE
+							nmitem
+						END as nama
+					')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
+							->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 2) ")
+							->orWhereRaw(" ( CASE when kode_peraturan = 2021019 then REPLACE(REPLACE(SUBSTRING_INDEX(SUBSTRING_INDEX(ALIAS , '|', -2), '|', 1), ' ', ''),' ','')  = 'I.JASAPELAYANANTEKNISPENGUJIAN' and `kdlevel` = 4 end) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'kalibrasi') {
 			if ($jns_tarif == 'blu') {
 				$data = DB::table('t_tarif')

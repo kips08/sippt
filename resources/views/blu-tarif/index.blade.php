@@ -40,7 +40,59 @@
                     <button class="btn btn-success float-right" data-toggle="modal" data-target="#import-modal">
                         Import Tarif BLU
                     </button>
-                    <button onclick="document.location='{{url('/template/contoh_blu.xlsx')}}'" class="btn float-right btn-primary mr-2">Download Template</button>
+                    <button class="btn float-right btn-primary mr-2" onclick="document.location='{{url('/template/contoh_blu.xlsx')}}'" >Download Template</button>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-warning float-right mr-2" data-toggle="modal" data-target="#warningModal">
+                        Keterangan
+                    </button>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="warningModal" tabindex="-1" role="dialog" aria-labelledby="warningModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="warningModalLabel">Keterangan</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>1. Pastikan file yang diupload sesuai dengan template yang telah disediakan.</p>
+                                    <p>2. Format file yang diterima adalah .csv, .xlsx, atau .xls.</p>
+                                    <p>3. Jika terjadi kesalahan saat import, periksa kembali format dan isi file yang diupload.</p>
+                                    <p>4. Hanya bisa mengambil data pada sheet 1</p>
+                                    <p>5. Pastikan kolom pertama pada excel (header) mempunyai penamaan yang sama, huruf besar kecil yang sama dan termasuk spesial karakter harus sama</p>
+                                    <p>6. Setelah berhasil mengupload, data akan ditampilkan dalam tabel di bawah ini.</p>
+                                    <p>7. Jika upload 2 kali file yang sama maka data yang sebelumnya akan terupdate dengan acuan kode level..</p>
+                                    <p>8. Jika upload 2 kali file yang sama maka data yang sebelumnya akan terupdate dengan acuan kode level..</p>
+                                    <p>
+                                        9. <b>Format</b> Kode level :
+                                        <ul>
+                                            <li>Jika ada 1 kata maka isi uraian.</li>
+                                            <li>Jika ada 2 kata maka isi uraian dan judul sesuai dengan data sebelumnya yang 1 kata dibagian uraian.</li>
+                                            <li>Jika ada 3 kata maka isi uraian, judul sesuai dengan data sebelumnya yang 1 kata dibagian uraian, dan sub judul sesuai dengan data sebelumnya yang 2 kata dibagian uraian.</li>
+                                        </ul>
+                                    </p>
+                                    <p>
+                                        10. <b>Format</b> modul (pastikan isi sesuai dengan format yang ada di bawah ini) :
+                                        <ul>
+                                            <li>pengujian</li>
+                                            <li>kalibrasi</li>
+                                            <li>sertifikasi</li>
+                                            <li>pelatihan</li>
+                                            <li>inspeksi</li>
+                                            <li>teknologiproses</li>
+                                            <li>konsultasi</li>
+                                            <li>lainnya</li>
+                                        </ul>
+                                    </p>                                    
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- Modal -->
                     <div class="modal fade" id="import-modal" tabindex="-1" aria-labelledby="import-modal-label"

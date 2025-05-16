@@ -2848,6 +2848,8 @@ class DepanController extends Controller
 			'tbl_uji_kalibrasi.spm'
 			,
 			'tbl_uji_sample.tglttd'
+			,
+			'tbl_uji_sample.tgl_cetak_lhu'
 		);
 
 		//ini untuk admin nasional#

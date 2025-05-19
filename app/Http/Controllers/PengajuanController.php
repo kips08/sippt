@@ -705,71 +705,175 @@ class PengajuanController extends Controller
 					->get();
 			}
 		} elseif ($modul == 'sertifikasi') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 2) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%sertifikasi%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 2) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'pelatihan') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ")
-						->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%pelatihan%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ")
+							->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 2) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'inspeksi') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'V.JASAPELAYANANINSPEKSITEKNIS' and kdlevel = 2) ")
-						->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 2) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%inspeksi%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'V.JASAPELAYANANINSPEKSITEKNIS' and kdlevel = 2) ")
+							->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 2) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'teknologiproses') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VI.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ")
-						->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%teknologiproses%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VI.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ")
+							->orWhereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 2) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'konsultasi') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kode_peraturan', $kode_peraturan)
-				->where(function ($query) {
-					$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 2) ");
-				})
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%konsultasi%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kode_peraturan', $kode_peraturan)
+					->where(function ($query) {
+						$query->whereRaw(" (REPLACE(REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', ''),' ','') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 2) ");
+					})
+					->get();
+			}
 		} elseif ($modul == 'lainnya') {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->whereRaw("( Case When kode_peraturan = 2021019 then kdlevel = 4 else kdlevel = 2 end)")
-				->where('kode_peraturan', $kode_peraturan)
-				// ->where(function ($query) {
-				// 	$query->whereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VI. HASIL KEGIATAN PRAKTEK PENDIDIKAN VOKASI' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN TEKNIS PENGUJIAN' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III. JASA PELAYANAN PELATIHAN TEKNIS' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'IX. JASA PENGGUNAAN SARANA DAN PRASARANA SESUAI TUGAS DAN FUNGSI' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'X. DENDA ADMINISTRATIF SISTEM INFORMASI INDUSTRI NASIONAL' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XI. JASA PELAYANAN YANG BERASAL DARI KERJASAMA DENGAN PIHAK LAIN' ")
-				// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XII. DENDA ADMINISTRATIF UNTUK PELANGGARAN' ");
-				// })
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kode_uji', 'like', '%lainnya%')
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->whereRaw("( Case When kode_peraturan = 2021019 then kdlevel = 4 else kdlevel = 2 end)")
+					->where('kode_peraturan', $kode_peraturan)
+					// ->where(function ($query) {
+					// 	$query->whereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'VI. HASIL KEGIATAN PRAKTEK PENDIDIKAN VOKASI' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN TEKNIS PENGUJIAN' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'III. JASA PELAYANAN PELATIHAN TEKNIS' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'I. JASA PELAYANAN PENYELENGGARAAN PENDIDIKAN' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'IX. JASA PENGGUNAAN SARANA DAN PRASARANA SESUAI TUGAS DAN FUNGSI' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'X. DENDA ADMINISTRATIF SISTEM INFORMASI INDUSTRI NASIONAL' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XI. JASA PELAYANAN YANG BERASAL DARI KERJASAMA DENGAN PIHAK LAIN' ")
+					// 		->orWhereRaw("REPLACE(SUBSTRING_INDEX(ALIAS,'|',1), ' ', '') = 'XII. DENDA ADMINISTRATIF UNTUK PELANGGARAN' ");
+					// })
+					->get();
+			}
 		} else {
-			$data = DB::table('t_simponi')
-				->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
-				->where('kdlevel', 2)
-				->where('kode_peraturan', $kode_peraturan)
-				->get();
+			if ($jns_tarif == 'blu') {
+				$data = DB::table('t_tarif')
+					->select(
+						'id',
+						'kode_pp as kode_peraturan',
+						'kode_trf as id_kode_kategori_uji',
+						'alias as nama'
+					)
+					->where('id_satker', $idsatker)
+					->where('kode_pp', $kode_peraturan)
+					->where('kdlevel', 1)
+					->get();
+			}else{
+				$data = DB::table('t_simponi')
+					->selectRaw('id,kode_peraturan,kdtarif as id_kode_kategori_uji,nmitem as nama')
+					->where('kdlevel', 2)
+					->where('kode_peraturan', $kode_peraturan)
+					->get();
+			}
 		}
 
 		$output = '<option value="" disabled selected>-Pilih Kategori-</option>';

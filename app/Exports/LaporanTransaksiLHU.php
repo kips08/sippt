@@ -16,6 +16,7 @@ use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class LaporanTransaksiLHU implements FromArray,WithCustomStartCell,
 ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
@@ -219,6 +220,11 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                                 ->where('status', 'Berhasil')
                                 ->orderBy('id', 'desc')
                                 ->first();
+            if ($tte == null) {
+                $tgl_tte = '';
+            } else {
+                $tgl_tte = Carbon::createFromFormat('d-m-Y H:i:s', trim($tte->tgl_tte))->format('Y-m-d H:i:s');
+            }
 
            //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
@@ -259,7 +265,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$trasaksi->tgl_terima, //14
 							$trasaksi->tbl_bayar, //15
 							$trasaksi->tgl_cetak_lhu, //16
-							$tte->tgl_tte, //17
+							$tgl_tte, //17
 							$survey->created_at, //18
                         ];
                     break;

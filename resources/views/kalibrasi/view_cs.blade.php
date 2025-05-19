@@ -846,7 +846,7 @@
                                     </td>
                                 </tr>
                                 @if (!empty($pengajuan->tempat_kalibrasi))
-                                    <tr style="vertical-align:middle;">
+                                    <!-- <tr style="vertical-align:middle;">
                                         <td width="15%" align="right" class="form-control-label">
                                             <label>
                                                 Tempat Kalibrasi
@@ -857,7 +857,7 @@
                                             <input type="text" name="tempat_kalibrasi" id="tempat_kalibrasi"
                                                 class="form-control" value="{{ $pengajuan->tempat_kalibrasi }}">
                                         </td>
-                                    </tr>
+                                    </tr> -->
                                 @endif
                                 <tr style="vertical-align:middle;">
                                     <td width="25%" align="right" class="form-control-label"><label>Keterangan
@@ -1022,7 +1022,7 @@
                                                 if (!empty($sample)) {
                                                     foreach ($sample as $n) {
                                                         $info = '';
-                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor;
+                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor . 'Þ' . $n->tempat_kalibrasi . 'Þ' . $n->keterangan;
                                                 
                                                         echo '<tr>';
                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
@@ -2284,11 +2284,31 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Tempat Kalbrasi</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="tempat_kalibrasi" name="tempat_kalibrasi" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Alat</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Keterangan</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="keterangan" name="keterangan" class="form-control">
                             </div>
                         </div>
 
@@ -2505,6 +2525,8 @@
                 $('#kl_titik').val(dt[8]);
                 $('#kl_name_metode').val(dt[9]);
                 $('#kl_nomor2').val(dt[11]);
+                $('#tempat_kalibrasi').val(dt[12]);
+                $('#keterangan').val(dt[13]);
                 $('#modal_param').modal({
                     backdrop: 'static',
                     keyboard: false

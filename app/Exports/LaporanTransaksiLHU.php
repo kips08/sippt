@@ -17,6 +17,7 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use DateTime;
 
 class LaporanTransaksiLHU implements FromArray,WithCustomStartCell,
 ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
@@ -220,13 +221,13 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                                 ->where('status', 'Berhasil')
                                 ->orderBy('id', 'desc')
                                 ->first();
-            if ($tte == null) {
+ 
+            if ($tte == null && $tte->tgl_tte == null) {
                 $tgl_tte = '';
             } else {
-                $tgl_tte = Carbon::createFromFormat('d-m-Y H:i:s', trim($tte->tgl_tte))->format('Y-m-d H:i:s');
+                $tgl_tte = date_format(date_create($tte->tgl_tte), 'Y-m-d h:i:s');
             }
 
-           //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
                 case 'pengguna':
                     if ($trasaksi->state == 4) {

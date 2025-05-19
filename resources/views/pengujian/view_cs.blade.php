@@ -1985,6 +1985,13 @@
                             </tr>
                             <tr>
                                 <td style='text-align:left;vertical-align:middle'>
+                                    <button type="button" class="btn btn-success" id="previewlhu"
+                                        style="margin-left:10px;">PREVIEW LHU</button>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style='text-align:left;vertical-align:middle'>
                                     <button type="button" class="btn btn-success" id="printk2"
                                         style="margin-left:10px; width: 200px;"> <i class="fa fa-download"> </i> CETAK
                                         TANDA TERIMA</button>
@@ -2208,14 +2215,13 @@
                         <div class="col-md-12">
                             <label>Jenis Tampilan :</label><span
                                 class="label label-danger pull-right layanan_uji_error"></span><br>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_asli" style="display: none;">
                                 <label>
-                                    <input type="radio" name="opsiLayanan" id="opsi1" value="1"
-                                        checked="checked">
+                                    <input type="radio" name="opsiLayanan" id="opsi1" value="1">
                                     Asli
                                 </label>
                             </div>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_salinan" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi2" value="2">
                                     Salinan<br>
@@ -2627,11 +2633,6 @@
                 });
             });
             $('.x_sample').click(function() {
-                $('#gen_kode').modal({
-                    backdrop: 'static',
-                    keyboard: false
-                });
-                $('#gen_kode').modal('show');
                 var val = $(this).get(0).id;
                 var dt = val.split('Þ');
                 var id_sample = dt[0];
@@ -2642,6 +2643,11 @@
                     alert('Kode Laboratorium yg dipilih pada pengajuan ini masih kosong');
                     return false;
                 }
+                $('#gen_kode').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#gen_kode').modal('show');
                 //	$('.update_sample').click(function(){
                 var url = "{{ URL('pengajuan/gen_sample') }}";
                 $("#update_sample").attr("disabled", true);
@@ -2855,6 +2861,22 @@
                     keyboard: false
                 });
                 $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_asli').show();
+                
+                $('#opsi1').attr('checked', true);
+                $('#opsi2').attr('checked', false);
+            });
+            $('#previewlhu').click(function() {
+                //alert('dev');
+                $('#confirm_printlhu').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_salinan').show();
+                
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', true);
             });
 
             $('.printlhu3').click(function() {
@@ -2923,6 +2945,8 @@
 
             $('#confirm_printlhu').on('hidden.bs.modal', function() {
                 window.location.reload();
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', false);
             })
             $('#upload2').click(function() {
                 var id_pengajuan = "{{ @$id_pengajuan }}";

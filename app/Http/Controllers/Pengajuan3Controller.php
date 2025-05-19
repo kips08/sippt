@@ -199,9 +199,9 @@ class Pengajuan3Controller extends Controller
 		$satker = DB::table('tbl_satuankerja')->where('id_satker', $kode_satker)->first();
 		
 		if(strtolower($satker->keuangan) == 'pnbp'){
-			$data['jenis_billing'] = 'simponi';
+			$data['jns_tarif'] = 'pnbp';
 		} else if(strtolower($satker->keuangan) == 'blu'){
-			$data['jenis_billing'] = 'blu';
+			$data['jns_tarif'] = 'blu';
 		}
 
 		if ($penerima_contoh == 'Kalibrasi di perusahaan') {

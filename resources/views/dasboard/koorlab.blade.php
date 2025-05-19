@@ -127,6 +127,21 @@
             </div>
           </div>
           <div class="form-group row">
+            <div class="col-md-2">
+                <label for="listlabs" class="mb-0">
+                  Laboratorium
+                </label>
+            </div>
+            <div class="col-md-6">
+				<select class="ace-select text-dark-m1 bgc-default-l5 bgc-h-warning-l3 brc-default-m3 brc-h-warning-m1" id="listlabs" name="listlabs">
+					<option value="All" <?php echo $listlab=="All"?"selected":""?> >Semua Lab</option>
+					@foreach ($list_lab as $row)
+					<option value="{{ $row->id }}" {{ ( $row->id == $listlab ) ? 'selected' : '' }} > {{$row->name}}</option>
+					@endforeach
+				</select>
+            </div>
+          </div>
+          <div class="form-group row">
             <div class="offset-md-2 col-md-10 text-nowrap">
               <button class="btn btn-outline-primary" type="button" id="btnFilter">
               <i class="fa fa-search mr-1"></i>
@@ -177,8 +192,8 @@
 				$i =1;
 				if(!empty($pengajuan)){
 					foreach($pengajuan as $n){
-						$name_lab = DB::table('tbl_uji_sample') ->join("tbl_laboratorium","tbl_laboratorium.id_lab","=","tbl_uji_sample.id_lab")
-						->where('id_pengajuan', $n->id_pengajuan)->first();
+						$name_lab = DB::table('tbl_uji_sample')->join("tbl_laboratorium","tbl_laboratorium.id_lab","=","tbl_uji_sample.id_lab")
+						->where('id_pengajuan', $n->id_pengajuan)->pluck('nama_lab')->unique()->implode(',');
 						$info = '';
 						$view = '';
 						$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
@@ -348,7 +363,7 @@
                         //echo '<td style="vertical-align: middle;">'.$n->created_at.'</td>';
                         echo '<td style="vertical-align: middle;">'.$n->created_at_kalibrasi.'<br>'.$nomor_final_internal.'</td>';
                         echo '<td style="vertical-align: middle;">' . $jenisUji . '';						
-						echo $name_lab->nama_lab;
+						echo $name_lab;
 							
                         echo "</td>";
 						echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'<br>';

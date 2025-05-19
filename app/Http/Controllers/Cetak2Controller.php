@@ -604,7 +604,8 @@ class Cetak2Controller extends Controller
 		// Buat PDF dari HTML menggunakan dompdf
 		$dompdfPath = $this->GENT($form_type, $id, $temp);
 		if (!file_exists($dompdfPath)) {
-			return response()->json(['error' => 'File not found.']);
+			// return response()->json(['error' => 'File not found.']);
+			return redirect()->back()->with('error', 'File tidak ditemukan.');
 		}
 
 		// Ambil data sample dari database
@@ -627,7 +628,8 @@ class Cetak2Controller extends Controller
 			if (file_exists($existingPdfPath)) {
 				$pdf_files[] = $existingPdfPath;
 			} else {
-				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				// return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				return redirect()->back()->with('error', 'File tidak ditemukan.');
 			}
 		}
 
@@ -707,11 +709,13 @@ class Cetak2Controller extends Controller
 		}
 
 		// Output hasil gabungan ke browser untuk diunduh
-		$outputPath = public_path('UJI/' . $filename);
-		$fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
+		// $outputPath = public_path('UJI/' . $filename);
+		file_put_contents(base_path().'/public/LHU/preview/'.$filename,$fpdi->Output('S'));
+		// $fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
 
 		// Mengirim file untuk diunduh
-		return response()->download($outputPath)->deleteFileAfterSend(true);
+		// return response()->download($outputPath)->deleteFileAfterSend(true);
+		return redirect('preview/'.$filename);
 	}
 
 	public function cetak($id, $jml)

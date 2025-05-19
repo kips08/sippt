@@ -622,7 +622,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			$info1 = $h->id_tr;     echo '<tr>';
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
+																			echo '<td style="vertical-align: middle;"><b>' . $h->name . '</b> - '. $h->nama_level .' </td>';
 																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';	
 																			echo '</tr>';
 																		}

@@ -145,19 +145,24 @@ class AcuanController extends Controller
 	public function getList(Request $request)
     {
 
+        $paramms = $request->all();
+        $perPage = $paramms['length'] ?? 10;
+        $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
+        $searchs = $paramms['search'] ?? null;
         $idsatker = Session::get('_KODESATKER');
-        $data = DB::table('tbl_acuan')->select('nama', 'acuan as id', DB::raw('CONCAT(nama, " | ", acuan) as text'))
+        $data = DB::table('tbl_acuan')
+			->select('nama', 'acuan as id', DB::raw("CONCAT(nama, ' | ', acuan) as text"))
             ->where('id_satker', $request->satker_id);
 
         if ($request->has('search')) {
-            $data->where(function ($query) {
-                $query->where('nama', 'LIKE', '%' . $query->search . '%')
-                    ->orWhere('acuan', 'LIKE', '%' . $query->search . '%');
+            $data->where(function ($query) use ($searchs) {
+                $query->where('nama', 'like', '%'.$searchs.'%')
+                    ->orWhere('acuan', 'like', '%'.$searchs.'%');
             });
         }
 
-        $data = $data->limit(100)->get();
+        $datas = $data->limit(100)->get();
 
-        return response()->json(['results' => $data]);
+        return response()->json(['results' => $datas]);
     }
 }

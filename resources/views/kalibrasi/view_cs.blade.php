@@ -87,7 +87,7 @@
         <div class="modal-dialog" style="width:370px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><strong>Tambah Laboratorium</strong></h4>
+                    <h4 class="modal-title"><strong>Laboratorium</strong></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">×</span></button>
                 </div>
@@ -119,7 +119,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Tambah</button>
+                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Submit</button>
                 </div>
             </div>
             <!-- /.modal-content -->
@@ -846,7 +846,7 @@
                                     </td>
                                 </tr>
                                 @if (!empty($pengajuan->tempat_kalibrasi))
-                                    <tr style="vertical-align:middle;">
+                                    <!-- <tr style="vertical-align:middle;">
                                         <td width="15%" align="right" class="form-control-label">
                                             <label>
                                                 Tempat Kalibrasi
@@ -857,7 +857,7 @@
                                             <input type="text" name="tempat_kalibrasi" id="tempat_kalibrasi"
                                                 class="form-control" value="{{ $pengajuan->tempat_kalibrasi }}">
                                         </td>
-                                    </tr>
+                                    </tr> -->
                                 @endif
                                 <tr style="vertical-align:middle;">
                                     <td width="25%" align="right" class="form-control-label"><label>Keterangan
@@ -1022,7 +1022,7 @@
                                                 if (!empty($sample)) {
                                                     foreach ($sample as $n) {
                                                         $info = '';
-                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor;
+                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor . 'Þ' . $n->tempat_kalibrasi . 'Þ' . $n->keterangan;
                                                 
                                                         echo '<tr>';
                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
@@ -1299,7 +1299,7 @@
 
                             <tr style="vertical-align:middle;">
                                 <td width="100%" align="right" colspan="3" class="form-control-label">
-                                    @if ($jmlkode_samplek > 0 && $samplee == 1)
+                                    @if ($jmlkode_samplek > 0 && $samplee == 1 && $val_lab->count == 0)
                                         <button type="button" id='<?= $id_pengajuan ?>'
                                             class="btn btn-primary pull-left x_sample_all"><i class="fa fa-barcode"></i>
                                             Generate Kode Alat ALL</button>
@@ -1313,6 +1313,7 @@
                                                     <th style="text-align:center; width:20%">Nomor Kalibrasi</th>
                                                     <th style="text-align:center; width:27%">Keterangan Alat</th>
                                                     <th style="text-align:center; width:27%">Nama Laboratorium</th>
+                                                    <th style="text-align:center; width:27%">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1344,15 +1345,28 @@
                                                         echo '<td style="vertical-align: middle;">' . $lab->kl_nomor . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $lab->ket_sample . '</td>';
                                                         echo '<td style="vertical-align: middle;">';
-                                                        if ($lab->id_lab == 0) {
-                                                            if ($samplee == 1) {
-                                                                echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            } else {
-                                                                echo '<button type="button" class="btn btn-warning pull-left disabled" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            }
+                                                
+                                                        if ($lab->id_lab == 0 && $samplee == 1) {
+                                                            echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
                                                             echo '</td>';
                                                         } else {
                                                             echo $lab->nama_lab;
+                                                            echo '</td>';
+                                                        }
+                                                
+                                                        echo '<td style="vertical-align: middle;">';
+                                                        if ($lab->id_lab == 0) {
+                                                            echo '</td>';
+                                                        } else {
+                                                            if ($status == 4) {
+                                                            } else {
+                                                                
+                                                                if ($next_urutan == 7 && $samplee == 1) {
+                                                                    echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-pencil"></i> Edit Laboratorium </button>';
+                                                                } else {
+                                                                }
+                                                            }
+                                                            echo '</td>';
                                                         }
                                                         echo '</tr>';
                                                     }
@@ -1863,6 +1877,13 @@
 
                                     </td>
                                 </tr>
+                                <tr>
+                                    <td style='text-align:left;vertical-align:middle'>
+                                        <button type="button" class="btn btn-success" id="previewlhu"
+                                            style="margin-left:10px;">PREVIEW LHU</button>
+
+                                    </td>
+                                </tr>
 
                                 <tr>
                                     <td style='text-align:left;vertical-align:middle'>
@@ -1990,14 +2011,14 @@
                         <div class="col-md-12">
                             <label>Jenis Tampilan :</label><span
                                 class="label label-danger pull-right layanan_uji_error"></span><br>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_asli" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi1" value="1"
                                         checked="checked">
                                     Asli
                                 </label>
                             </div>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_salinan" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi2" value="2">
                                     Salinan<br>
@@ -2277,11 +2298,31 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Tempat Kalbrasi</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="tempat_kalibrasi" name="tempat_kalibrasi" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Alat</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Keterangan</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="keterangan" name="keterangan" class="form-control">
                             </div>
                         </div>
 
@@ -2498,6 +2539,8 @@
                 $('#kl_titik').val(dt[8]);
                 $('#kl_name_metode').val(dt[9]);
                 $('#kl_nomor2').val(dt[11]);
+                $('#tempat_kalibrasi').val(dt[12]);
+                $('#keterangan').val(dt[13]);
                 $('#modal_param').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -2579,11 +2622,6 @@
                 //});
             });
             $('.x_sample').click(function() {
-                $('#gen_kode').modal({
-                    backdrop: 'static',
-                    keyboard: false
-                });
-                $('#gen_kode').modal('show');
                 var val = $(this).get(0).id;
                 var dt = val.split('Þ');
                 var id_sample = dt[0];
@@ -2594,6 +2632,11 @@
                     alert('Kode Laboratorium yg dipilih pada pengajuan ini masih kosong');
                     return false;
                 }
+                $('#gen_kode').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#gen_kode').modal('show');
                 //	$('.update_sample').click(function(){
                 var url = "{{ URL('pengajuan/gen_sample') }}";
                 $("#update_sample").attr("disabled", true);
@@ -2729,6 +2772,22 @@
                     keyboard: false
                 });
                 $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_asli').show();
+                
+                $('#opsi1').attr('checked', true);
+                $('#opsi2').attr('checked', false);
+            });
+            $('#previewlhu').click(function() {
+                //alert('dev');
+                $('#confirm_printlhu').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_salinan').show();
+                
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', true);
             });
 
             $('.printlhu3').click(function() {
@@ -2815,6 +2874,8 @@
 
             $('#confirm_printlhu').on('hidden.bs.modal', function() {
                 window.location.reload();
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', false);
             })
             $('#upload2').click(function() {
                 var id_pengajuan = "{{ @$id_pengajuan }}";

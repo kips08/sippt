@@ -606,15 +606,18 @@ class CetakController extends Controller
 			// dd($form);	
 			if($form_type == "hasil_uji" || $form_type == "hasil_uji2"){
 				$kode = str_replace("/","_",$sample->kode_lhu);
+				$timestamp = date('YmdHis');
 				$nama_pelanggan = $pengajuan->company_pengusul;
 				$pdf = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'lampiran' => $lampiran,'kop_lampiran' => $kop_lampiran]);
 				$pdf->setPaper('A4');
 				if($sample->kode_lhu == null){
-					$filename = 'LHU_preview_'.$sample->kode_sample.'.pdf';					
+					$filename = 'LHU_preview_'.$timestamp.'_'.$sample->kode_sample.'.pdf';					
 				}else{					
-					$filename = 'LHU_'.$kode.'.pdf';					
+					$filename = 'LHU_'.$timestamp.'_'.$kode.'.pdf';					
 				}
-				return $pdf->download($filename);
+				file_put_contents(base_path().'/public/LHU/preview/'.$filename,$pdf->output());
+
+				return redirect('preview/'.$filename);
 			}else{
 				return view($form, ['pengajuan'=>$pengajuan,'listalat'=>$listalat, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample]);
 			}
@@ -1025,6 +1028,18 @@ class CetakController extends Controller
 			return redirect()->back()->with('error', 'Data Gagal Disimpan');
 		}
 
+	}
+
+	public function preview($filename){
+		//dd($filename);
+		$path = public_path('LHU/preview/'.$filename);
+		
+		if (file_exists($path)) {
+			return view('previewlhu',["name" => $filename,'status' => '200']);
+		}else{
+			return view('previewlhu',["name" => 'notfound','status' => '404']);
+		}
+		
 	}
 
 }

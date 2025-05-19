@@ -201,7 +201,7 @@ class Sample2Controller extends Controller
 		$kl_titik 	= $request->input('kl_titik');
 		$kl_kapasitas 	= $request->input('kl_kapasitas');
 		$acuan 		    = $request->input('acuan');	
-		$kl_nomor 		    = $request->input('kl_nomor');	
+		$kl_nomor 		    = $request->input('kl_nomor2');	
 		$tempat_kalibrasi 		    = $request->input('tempat_kalibrasi');	
 		$keterangan 		    = $request->input('keterangan');	
 		//dd($id_sample);

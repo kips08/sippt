@@ -87,7 +87,7 @@
         <div class="modal-dialog" style="width:370px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><strong>Tambah Laboratorium</strong></h4>
+                    <h4 class="modal-title"><strong>Laboratorium</strong></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">×</span></button>
                 </div>
@@ -119,7 +119,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Tambah</button>
+                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Submit</button>
                 </div>
             </div>
             <!-- /.modal-content -->
@@ -1313,6 +1313,7 @@
                                                     <th style="text-align:center; width:20%">Nomor Kalibrasi</th>
                                                     <th style="text-align:center; width:27%">Keterangan Alat</th>
                                                     <th style="text-align:center; width:27%">Nama Laboratorium</th>
+                                                    <th style="text-align:center; width:27%">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1344,15 +1345,28 @@
                                                         echo '<td style="vertical-align: middle;">' . $lab->kl_nomor . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $lab->ket_sample . '</td>';
                                                         echo '<td style="vertical-align: middle;">';
-                                                        if ($lab->id_lab == 0) {
-                                                            if ($samplee == 1) {
-                                                                echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            } else {
-                                                                echo '<button type="button" class="btn btn-warning pull-left disabled" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            }
+                                                
+                                                        if ($lab->id_lab == 0 && $samplee == 1) {
+                                                            echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
                                                             echo '</td>';
                                                         } else {
                                                             echo $lab->nama_lab;
+                                                            echo '</td>';
+                                                        }
+                                                
+                                                        echo '<td style="vertical-align: middle;">';
+                                                        if ($lab->id_lab == 0) {
+                                                            echo '</td>';
+                                                        } else {
+                                                            if ($status == 4) {
+                                                            } else {
+                                                                
+                                                                if ($next_urutan == 7 && $samplee == 1) {
+                                                                    echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-pencil"></i> Edit Laboratorium </button>';
+                                                                } else {
+                                                                }
+                                                            }
+                                                            echo '</td>';
                                                         }
                                                         echo '</tr>';
                                                     }

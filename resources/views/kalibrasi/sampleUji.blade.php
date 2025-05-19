@@ -77,12 +77,34 @@
 
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
+                                        <label>Tempat Kalibrasi</label><span
+                                            class="label label-danger pull-right total_tarif_error"></span>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="text" id="tempat_kalibrasi2" name="tempat_kalibrasi2"
+                                            class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center" style="margin-top: 20px;">
+                                    <div class="col-4">
                                         <label>Nama Alat</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
                                         <input type="text" id="ket_sample2" name="ket_sample2" class="form-control">
                                         <input type="hidden" id="id_sample2" name="id_sample2" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center" style="margin-top: 20px;">
+                                    <div class="col-4">
+                                        <label>Keterangan</label><span
+                                            class="label label-danger pull-right total_tarif_error"></span>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="text" id="keterangan2" name="keterangan2"
+                                            class="form-control">
                                     </div>
                                 </div>
 
@@ -296,12 +318,36 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
+                                                                            <label>Tempat Kalibrasi</label><span
+                                                                                class="label label-danger pull-right total_tarif_error"></span>
+                                                                        </div>
+                                                                        <div class="col-8">
+                                                                            <input type="text" id="tempat_kalibrasi"
+                                                                                name="tempat_kalibrasi" class="form-control">
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row align-items-center"
+                                                                        style="margin-top: 20px;">
+                                                                        <div class="col-4">
                                                                             <label>Nama Alat</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
                                                                             <input type="text" id="ket_sample"
                                                                                 name="ket_sample" class="form-control">
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row align-items-center"
+                                                                        style="margin-top: 20px;">
+                                                                        <div class="col-4">
+                                                                            <label>Keterangan</label><span
+                                                                                class="label label-danger pull-right total_tarif_error"></span>
+                                                                        </div>
+                                                                        <div class="col-8">
+                                                                            <input type="text" id="keterangan"
+                                                                                name="keterangan" class="form-control">
                                                                         </div>
                                                                     </div>
                                                                     <div class="row align-items-center"
@@ -538,58 +584,66 @@
                                                     <div class="row">
                                                         <!-- list parameter yang sudah dipilih -->
                                                         <div class="col-md-12">
-                                                            <table id="example88"
-                                                                class="table table-bordered table-striped">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th style="text-align:center; width:5%">No.</th>
-                                                                        <th style="text-align:center; width:10%">Jenis
-                                                                            Kalibrasi</th>
-                                                                        <th style="text-align:center; width:40%">Nama Alat
-                                                                        </th>
-                                                                        <th style="text-align:center; width:15%">Metode
-                                                                        </th>
-                                                                        <th style="text-align:center; width:15%">Acuan</th>
-                                                                        <th style="text-align:center; width:15%">Titik
-                                                                            Kalibrasi / Rentang Ukur</th>
-                                                                        <th style="text-align:center; width:15%">Kapasitas
-                                                                        </th>
-                                                                        <th style="text-align:center; width:20%">Action
-                                                                        </th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <?php
-                                                                    $i = 1;
-                                                                    $total = 0;
-                                                                    if (!empty($param)) {
-                                                                        foreach ($param as $n) {
-                                                                            $info = '';
-                                                                            $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_val_metode;
-                                                                    
-                                                                            echo '<tr>';
-                                                                            echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->kl_titik . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->kl_kapasitas . '</td>';
-                                                                    
-                                                                            echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                <a href="#" title="Edit" id="' .
-                                                                                $info .
-                                                                                '" class="edit_user"><button class="btn btn-xs btn-info"><i class="fa fa-edit-o"></i> Edit</button></a>	
-                                                                                                                                                                                                                                                                                                                                                                                                <a href="#" title="Delete" id="' .
-                                                                                $n->id_sample .
-                                                                                '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
-                                                                            echo '</tr>';
+                                                            <div class="table-responsive">
+                                                                
+                                                                <table id="example88"
+                                                                    class="table table-bordered table-striped">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th style="text-align:center; width:5%">No.</th>
+                                                                            <th style="text-align:center; width:10%">Jenis
+                                                                                Kalibrasi</th>
+                                                                            <th style="text-align:center; width:40%">Tempat Kalibrasi
+                                                                            </th>
+                                                                            <th style="text-align:center; width:40%">Nama Alat
+                                                                            </th>
+                                                                            <th style="text-align:center; width:40%">Keterangan
+                                                                            </th>
+                                                                            <th style="text-align:center; width:15%">Metode
+                                                                            </th>
+                                                                            <th style="text-align:center; width:15%">Acuan</th>
+                                                                            <th style="text-align:center; width:15%">Titik
+                                                                                Kalibrasi / Rentang Ukur</th>
+                                                                            <th style="text-align:center; width:15%">Kapasitas
+                                                                            </th>
+                                                                            <th style="text-align:center; width:20%">Action
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <?php
+                                                                        $i = 1;
+                                                                        $total = 0;
+                                                                        if (!empty($param)) {
+                                                                            foreach ($param as $n) {
+                                                                                $info = '';
+                                                                                $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_val_metode . 'Þ' . $n->tempat_kalibrasi . 'Þ' . $n->keterangan;
+                                                                        
+                                                                                echo '<tr>';
+                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->tempat_kalibrasi . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->kl_titik . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $n->kl_kapasitas . '</td>';
+                                                                        
+                                                                                echo '<td align="center" style="vertical-align: middle;">
+                                                                                                                                                                                                                                                                                                                                                                                                    <a href="#" title="Edit" id="' .
+                                                                                    $info .
+                                                                                    '" class="edit_user"><button class="btn btn-xs btn-info"><i class="fa fa-edit-o"></i> Edit</button></a>	
+                                                                                                                                                                                                                                                                                                                                                                                                    <a href="#" title="Delete" id="' .
+                                                                                    $n->id_sample .
+                                                                                    '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+                                                                                echo '</tr>';
+                                                                            }
                                                                         }
-                                                                    }
-                                                                    ?>
-                                                                </tbody>
-                                                            </table>
-
+                                                                        ?>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
 
 
                                                         </div>
@@ -696,7 +750,7 @@
                                 _token = "{{ csrf_token() }}";
                                 //console.log(id_pengajuan);
                                 var ceksample = <?php echo $jml_sample; ?>;
-                                var keterangan = $('#keterangan2').val();
+                                // var keterangan = $('#keterangan2').val();
                                 var acuan = $('#txtacuan2').val();
                                 if (ceksample == 0 || ceksample == '') {
                                     alert('Sample tidak boleh kosong');
@@ -809,7 +863,6 @@
                 var kl_titik = $('#kl_titik').val();
                 var kl_name_metode = $('#kl_name_metode').val();
 
-
                 var titik = $('#titik').val();
                 var periode = $('#periode').val();
                 var id_jenis = $('#id_jenis').val();
@@ -817,6 +870,9 @@
                 var qty = $('#qty').val();
                 var latlot = $('#latlot').val();
                 var lokasi = $('#lokasi').val();
+
+                var tempat_kalibrasi = $('#tempat_kalibrasi').val();
+                var keterangan = $('#keterangan').val();
 
                 if (nama_bahan == '') {
                     alert('Cek Form Input');
@@ -891,6 +947,8 @@
                 $('#kl_titik2').val(dt[5]);
                 $('#kl_kapasitas2').val(dt[6]);
                 $('#txtacuan2').val(dt[7]).change();
+                $('#tempat_kalibrasi2').val(dt[8]).change();
+                $('#keterangan2').val(dt[9]).change();
                 $('#confirm_edit').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -906,6 +964,8 @@
                 var kl_titik = $('#kl_titik2').val();
                 var kl_kapasitas = $('#kl_kapasitas2').val();
                 var acuan = $('#txtacuan2').val();
+                var tempat_kalibrasi = $('#tempat_kalibrasi2').val();
+                var keterangan = $('#keterangan2').val();
                 $.ajax({
                     data: {
                         id_sample: id_sample,
@@ -915,6 +975,8 @@
                         kl_titik: kl_titik,
                         kl_kapasitas: kl_kapasitas,
                         acuan: acuan,
+                        tempat_kalibrasi: tempat_kalibrasi,
+                        keterangan: keterangan,
                         _token: "{{ csrf_token() }}",
                     },
                     url: url,

@@ -137,7 +137,9 @@ class Sample2Controller extends Controller
 		$kl_titik 	= $request->input('kl_titik');
 		$kl_name_metode 	= $request->input('kl_name_metode');
 		$acuan 		    = $request->input('txtacuan');	
-		//dd($kl_pabrik);
+		$tempat_kalibrasi 	= $request->input('tempat_kalibrasi');
+		$keterangan 	= $request->input('keterangan');
+
 		$save 			= 0;
 	    
 		if(empty($satuan))
@@ -175,8 +177,10 @@ class Sample2Controller extends Controller
 			'kl_titik'			=> $kl_titik,
 			'kl_name_metode'			=> $kl_name_metode,
 			'kl_resolusi'			=> $kl_resolusi,
-			'kl_val_metode'				    => $acuan
-			);
+			'kl_val_metode'				    => $acuan,
+			'tempat_kalibrasi'			=> $tempat_kalibrasi,
+			'keterangan'			=> $keterangan,
+		);
 
 		$save = DB::table('tbl_uji_sample')->insert($data);
 	  
@@ -197,7 +201,9 @@ class Sample2Controller extends Controller
 		$kl_titik 	= $request->input('kl_titik');
 		$kl_kapasitas 	= $request->input('kl_kapasitas');
 		$acuan 		    = $request->input('acuan');	
-		$kl_nomor 		    = $request->input('kl_nomor2');	
+		$kl_nomor 		    = $request->input('kl_nomor');	
+		$tempat_kalibrasi 		    = $request->input('tempat_kalibrasi');	
+		$keterangan 		    = $request->input('keterangan');	
 		//dd($id_sample);
 		$save 			= 0;  	
 		$data = array(
@@ -209,6 +215,8 @@ class Sample2Controller extends Controller
 							'kl_name_metode'			=> $kl_name_metode,
 							'kl_val_metode'				    => $acuan,
 							'kl_nomor'				    => $kl_nomor,
+							'tempat_kalibrasi'			=> $tempat_kalibrasi,
+							'keterangan'			=> $keterangan,
 		);
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data); 
 		echo $save;

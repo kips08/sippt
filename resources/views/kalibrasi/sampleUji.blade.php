@@ -92,7 +92,7 @@
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
-                                        <input type="text" id="ket_sample2" name="ket_sample2" class="form-control">
+                                        <input type="text" id="ket_sample2" name="ket_sample2" class="form-control" pattern="[A-Za-z0-9\s]+" title="Hanya huruf dan angka">
                                         <input type="hidden" id="id_sample2" name="id_sample2" class="form-control">
                                     </div>
                                 </div>
@@ -335,7 +335,7 @@
                                                                         </div>
                                                                         <div class="col-8">
                                                                             <input type="text" id="ket_sample"
-                                                                                name="ket_sample" class="form-control">
+                                                                                name="ket_sample" class="form-control" pattern="[A-Za-z0-9\s]+" title="Hanya huruf dan angka">
                                                                         </div>
                                                                     </div>
 
@@ -712,6 +712,12 @@
     </div>
 
     <script>
+        document.getElementById("ket_sample").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^a-zA-Z0-9 ]/g, '');
+        });
+        document.getElementById("ket_sample2").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^a-zA-Z0-9 ]/g, '');
+        });
         $(document).ready(function() {
             var stepCount = $('#smartwizard-1').find('li > a').length
             var left = (100 / (stepCount * 2))

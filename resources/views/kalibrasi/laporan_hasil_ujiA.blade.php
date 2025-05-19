@@ -335,7 +335,7 @@
                         <td width="40%" class="info-text info-text-left ">Tempat Kalibrasi /<span
                                 class="text-en">Place of Calibration</span></td>
                         <td width="2%" class="info-text">:</td>
-                        <td class="info-text">{{ $pengajuan->tempat_kalibrasi }}</td>
+                        <td class="info-text">{{ $sample->tempat_kalibrasi }}</td>
                     </tr>
 
 

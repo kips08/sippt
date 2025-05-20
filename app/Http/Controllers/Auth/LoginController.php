@@ -76,7 +76,7 @@ class LoginController extends Controller
             [
                 'username' => 'required',
                 'password' => 'required',
-				'capcha' => 'required'
+				// 'capcha' => 'required'
 				// 'g-recaptcha-response' => 'required|captcha'
             ]
         );
@@ -85,7 +85,7 @@ class LoginController extends Controller
         $pass = $request->password;
         $capcha = $request->capcha;
         
-		if($capcay == $capcha){
+		// if($capcay == $capcha){
             if (\Auth::attempt([
                 'username' => $request->username, 'status' => 1,
                 'password' => $request->password
@@ -235,9 +235,9 @@ class LoginController extends Controller
             {
             return redirect('/login')->with('error', 'Invalid Username or Password');
             }	
-        }else{
-            return redirect('/login')->with('error', 'Invalid Captcha');
-        }
+        // }else{
+        //     return redirect('/login')->with('error', 'Invalid Captcha');
+        // }
 
     }
 

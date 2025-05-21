@@ -46,7 +46,7 @@ class MetodeController extends Controller
         if (!empty($search)) {
             $data->where(function ($query) use ($search) {
                 $query->where('nama', 'like', '%' . $search . '%')
-                    ->orWhere('alias', 'like', '%' . $search . '%');
+                    ->orWhere('metode', 'like', '%' . $search . '%');
             });
         }
 

@@ -286,7 +286,7 @@ class UploadController extends Controller
 					$p->JMLTARIF.','. // total_tarif_per_record
 					'01'.','. // kode lokasi
 					'51'.','. //kode_kabkota
-					$namauser.' '.$datauser->no_berita_acara.' '.$p->ket_sample; // keterangan
+					''; // keterangan
 				$total += $p->JMLTARIF;
 			}
 

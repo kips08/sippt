@@ -301,6 +301,7 @@ $jml_approver = !empty($pengajuan->jml_approver) ? (int)$pengajuan->jml_approver
 $akses = Session::get('_AKSES');
 $lunas = !empty($pengajuan->lunas) ? (int)$pengajuan->lunas : 0;
 $bsert = !empty($pengajuan->bsert) ? (int)$pengajuan->bsert : 0;
+$jns_tarif = !empty($pengajuan->jns_tarif) ? $pengajuan->jns_tarif : '';
 
 $updated_at = date("d-M-y H:i", strtotime($pengajuan->updated_at));
 $role_urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->where('urutan', $next_urutan)->first();

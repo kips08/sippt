@@ -38,7 +38,7 @@
 
             <div class="wrap-input100 validate-input" data-validate="Name is required">
                 <span class="label-input100 nama_label">Nama Lengkap *</span>
-                <input type="text" id="nama_pelanggan" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}" class="input100 {{ $errors->has('nama_pelanggan') ? 'is-invalid' : ''}}" placeholder="Nama Lengkap" required>
+                <input type="text" id="nama_pelanggan" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}" class="input100 {{ $errors->has('nama_pelanggan') ? 'is-invalid' : ''}}" placeholder="Nama Lengkap" oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" required>
                 <span class="focus-input100"></span>
             </div>
 

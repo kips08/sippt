@@ -268,7 +268,12 @@ class UploadController extends Controller
 			// Proses detail
 			$Kodesatker = $datasatker->KDSATKER;
 			$namapelanggan = $datauser->company_biaya;    
-			$namauser = substr($namapelanggan,0,50);    
+			$namauser = substr($namapelanggan,0,50);   
+			$nama_user_valid = preg_replace('/[^a-zA-Z\s]/', '', $namauser); 
+
+			$keterangan = $namauser.' '.$datauser->no_berita_acara.' '.$p->ket_sample;
+			$keterangan_batas = substr($keterangan,0,200); // Batasi panjang keterangan
+			$keterangan_valid = preg_replace('/[^a-zA-Z0-9\s]/', '', $keterangan_batas); // Hapus karakter non-alfanumerik
 			$tgl =  Carbon::now()->addDays(7)->format('Y-m-d h:i:s'); 
 			$total = 0;
 			$i = 0;    
@@ -276,7 +281,7 @@ class UploadController extends Controller
 			foreach($selected_param as $p) {
 				$i++;    
 				$req_detail .= '#'.
-					$namauser.','. // nama_wajib_bayar
+					$nama_user_valid.','. // nama_wajib_bayar
 					$p->kdtarif.','. // kode_tarif_simponi
 					$p->KODE_PP.','. // kode_PP_simponi
 					$p->kdmak.','. // kode_akun
@@ -286,7 +291,7 @@ class UploadController extends Controller
 					$p->JMLTARIF.','. // total_tarif_per_record
 					'01'.','. // kode lokasi
 					'51'.','. //kode_kabkota
-					''; // keterangan
+					$keterangan_valid; // keterangan
 				$total += $p->JMLTARIF;
 			}
 
@@ -311,7 +316,7 @@ class UploadController extends Controller
 				"F", //pnbp fungsional
 				"1", //1 -> idr
 				$total, //nominal billing
-				$namauser, //nama_wajib_bayar
+				$nama_user_valid, //nama_wajib_bayar
 				$Kodesatker.'',   //KDSATKER pemungut
 				"999999999999999", //npwp
 				"9999999999999999" //niks

@@ -178,6 +178,7 @@
     		<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 			<th style="text-align:center; width:4%">No.</th>
 			<th style="text-align:center; width:17%">Tanggal Pengajuan<br>No.Order</th>
+      		<th style="text-align:center; width:17%">Kode Sample/Alat</th>
       		<th style="text-align:center; width:17%">Jenis Pengujian</th>
 			<th style="text-align:center; width:17%">Keterangan Uji</th>
 			<th style="text-align:center; width:17%">Tgl Mulai</th>
@@ -192,8 +193,8 @@
 				$i =1;
 				if(!empty($pengajuan)){
 					foreach($pengajuan as $n){
-						$name_lab = DB::table('tbl_uji_sample')->join("tbl_laboratorium","tbl_laboratorium.id_lab","=","tbl_uji_sample.id_lab")
-						->where('id_pengajuan', $n->id_pengajuan)->pluck('nama_lab')->unique()->implode(',');
+						// $name_lab = DB::table('tbl_uji_sample')->join("tbl_laboratorium","tbl_laboratorium.id_lab","=","tbl_uji_sample.id_lab")
+						// ->where('id_pengajuan', $n->id_pengajuan)->pluck('nama_lab')->unique()->implode(',');
 						$info = '';
 						$view = '';
 						$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
@@ -362,10 +363,8 @@
 						echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
                         //echo '<td style="vertical-align: middle;">'.$n->created_at.'</td>';
                         echo '<td style="vertical-align: middle;">'.$n->created_at_kalibrasi.'<br>'.$nomor_final_internal.'</td>';
-                        echo '<td style="vertical-align: middle;">' . $jenisUji . '';						
-						echo $name_lab;
-							
-                        echo "</td>";
+						echo '<td style="vertical-align: middle;">'.$n->kode_sample.'<br>';
+                        echo '<td style="vertical-align: middle;">' . $jenisUji . ''.$n->nama_lab. "</td>";
 						echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'<br>';
 						echo '</td>';
 						echo '<td style="vertical-align: middle;">'.$n->start.'</td>';

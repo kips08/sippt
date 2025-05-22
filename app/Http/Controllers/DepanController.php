@@ -343,6 +343,13 @@ class DepanController extends Controller
 				'tbl_grk.end_date_revision',
 			);
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
+				->selectRaw('
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_uji_sample.kode_sample SEPARATOR ",")
+						FROM tbl_uji_sample
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS kode_sample
+		 		')
 				//->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -1106,6 +1113,19 @@ class DepanController extends Controller
 			);
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
+				->selectRaw('
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_laboratorium.nama_lab SEPARATOR ",")
+						FROM tbl_uji_sample
+						JOIN tbl_laboratorium ON tbl_laboratorium.id_lab = tbl_uji_sample.id_lab
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS nama_lab,
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_uji_sample.kode_sample SEPARATOR ",")
+						FROM tbl_uji_sample
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS kode_sample
+		 		')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
 				->leftjoin("tbl_approval", function ($join) {
@@ -1605,6 +1625,13 @@ class DepanController extends Controller
 				// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 				$pengajuanf = DB::table('tbl_uji_kalibrasi')
 					->select($select)
+					->selectRaw('
+						(SELECT SUM(tbl_uji_parameter.tarif_kriteria_uji) 
+							FROM tbl_uji_sample 
+							JOIN tbl_uji_parameter ON tbl_uji_sample.id_sample = tbl_uji_parameter.id_sample 
+							WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+						limit 1) as total_tarif'
+					)
 					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
 					->leftjoin("tbl_approval", function ($join) {

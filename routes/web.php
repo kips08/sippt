@@ -565,9 +565,13 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/paket_param_analis/hapus', 'PaketParamAnalisController@del');
 
 	Route::get('/paket_params', 'PaketParamController@index')->name('paket_params');
-	Route::post('/paket_params/show', 'PaketParamController@getPaket');
+	Route::get('/paket_params/add', 'PaketParamController@tambah');
+	Route::get('/paket_params/show/{id}', 'PaketParamController@show');
+	Route::post('/paket_params/create_paket', 'PaketParamController@simpanPaket');
 	Route::post('/paket_params/store', 'PaketParamController@simpan');
+	Route::post('/paket_params/show', 'PaketParamController@getPaket');
 	Route::post('/paket_params/hapus', 'PaketParamController@del');
+	Route::post('/paket_params/hapus_param', 'PaketParamController@del_param');
 
 	Route::get('/tarif_kemenkeu', 'TarifKemenkeuController@index')->name('tarif_kemenkeu');
 	Route::post('/tarif_kemenkeu/store', 'TarifKemenkeuController@simpan');

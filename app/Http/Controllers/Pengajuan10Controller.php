@@ -36,13 +36,13 @@ class Pengajuan10Controller extends Controller
 		$akses = Session::get('_AKSES');
 
 		$jns_uji = DB::table('tbl_jns_uji')->where('deleted_at', null)->get();
-		$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
 		$type = DB::table('tbl_jenis_pelanggan')->where('deleted_at', null)->get();
 		$type_bayar = DB::table('tbl_type_bayar')->where('kode',05)->where('deleted_at', null)->get();
         //dd('demo');
 		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 		{
-
+			
+			$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
             //$kontrak = Kontrak::all();
             $user = Auth::user();
             $pelanggan = DB::table("tbl_pelanggan")->where("emails",$user->email)->get();

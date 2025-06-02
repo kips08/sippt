@@ -36,35 +36,38 @@ class Pengajuan4Controller extends Controller
 
 		$jns_uji = DB::table('tbl_jns_uji')->where('deleted_at', null)->get();
 		$jns_sert = DB::table('tbl_jns_sertifikasi')->get();
-		$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
 		$type = DB::table('tbl_jenis_pelanggan')->where('deleted_at', null)->get();
 		$type_bayar = DB::table('tbl_type_bayar')->where('kode',05)->where('deleted_at', null)->get();
-
-		//$kontrak = Kontrak::all();
-		$user = Auth::user();
-		$pelanggan = DB::table("tbl_pelanggan")->where("emails",$user->email)->get();
-		$tanggalSekarang = date("Y-m-d h:i:s");
-		//return $tanggalSekarang;
-
-		$select = ["tbl_kontrak.*","tbl_satuankerja.nama_satker","tbl_pelanggan.nama_pelanggan","users.id","users.email"];
-		$kontrak = DB::table('tbl_kontrak')
-		->select($select)
-		->where('tbl_kontrak.id_satker',$satker[0]->id_satker)
-		//->where('tbl_kontrak.kd_lg',$user->id)
-		->where('tbl_kontrak.deleted_at',null)
-	  // ->where("tgl_mulai","<=",$tanggalSekarang)
-		//->where("tgl_berakhir",">=",$tanggalSekarang)
-		->join("tbl_satuankerja","tbl_satuankerja.id_satker","=","tbl_kontrak.id_satker")
-		->join("users","users.id","=","tbl_kontrak.kd_lg")
-		->join("tbl_pelanggan","tbl_pelanggan.emails","=","users.email")
-		->get();
-
+		
+		
+		
         //dd('demo');
 		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 		{
+			$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
+			//$kontrak = Kontrak::all();
+			$user = Auth::user();
+			$pelanggan = DB::table("tbl_pelanggan")->where("emails",$user->email)->get();
+			$tanggalSekarang = date("Y-m-d h:i:s");
+			//return $tanggalSekarang;
+			$select = ["tbl_kontrak.*","tbl_satuankerja.nama_satker","tbl_pelanggan.nama_pelanggan","users.id","users.email"];
+			$kontrak = DB::table('tbl_kontrak')
+			->select($select)
+			->where('tbl_kontrak.id_satker',$satker[0]->id_satker)
+			//->where('tbl_kontrak.kd_lg',$user->id)
+			->where('tbl_kontrak.deleted_at',null)
+		  // ->where("tgl_mulai","<=",$tanggalSekarang)
+			//->where("tgl_berakhir",">=",$tanggalSekarang)
+			->join("tbl_satuankerja","tbl_satuankerja.id_satker","=","tbl_kontrak.id_satker")
+			->join("users","users.id","=","tbl_kontrak.kd_lg")
+			->join("tbl_pelanggan","tbl_pelanggan.emails","=","users.email")
+			->get();
 			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();        	
 			return view('sertifikasi/pengajuan3',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+			
+			$idsatker = Session::get('_KODESATKER');
+			$satker = DB::table('tbl_satuankerja')->where('id_satker', $idsatker)->whereNull('deleted_at')->get();
 			$pelanggan = DB::table('tbl_pelanggan')
 			->select('tbl_pelanggan.*','users.*','tbl_level.id as id_level')
 			->Join('users','users.email', '=', 'tbl_pelanggan.emails')

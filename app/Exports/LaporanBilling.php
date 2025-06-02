@@ -57,7 +57,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["Periode : ",$this->tanggalAwal ."  hingga  ".$this->tanggalAkhir,"","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","Nomor Order","Nama Pelanggan","Jenis Pengajuan","Jenis Pembayaran","Total Harga Tabel Tarif SIPPT ","Total Harga SIPPT","Total Bayar via SIMPONI","Selisih"];
+        $valueSheet[6] =  ["No","Nomor Order","Kode LHU","Nama Pelanggan","Jenis Pengajuan","Jenis Pembayaran","Tanggal TTE", "Tanggal Survey","Total Harga Tabel Tarif SIPPT ","Total Harga SIPPT","Total Bayar via SIMPONI","Selisih"];
         
         $x=7;
         $nomer =1;
@@ -65,9 +65,12 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $valueSheet[$x] =  
                 [   $nomer,
                     $trasaksi->no_berita_acara,
+                    $trasaksi->kode_lhu,
                     $trasaksi->nama_kontak_pengusul,
                     $trasaksi->pengajuan,
                     $trasaksi->type_bayar,
+                    $trasaksi->tgl_tte,
+                    $trasaksi->tgl_survey,
                     ' '.$trasaksi->total_bayar ?? 0,
                     $trasaksi->total_bayar_billing == 'manual' ? '0' : ' '.$trasaksi->total_bayar,
                     $trasaksi->total_bayar_billing == 'manual' ? '0' : ' '.$trasaksi->total_bayar,
@@ -112,7 +115,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         return [
             AfterSheet::class    => function(AfterSheet $event) {
 
-                $stylest="B1:J1";
+                $stylest="B1:M1";
                 
                 $event->sheet->getDelegate()->getStyle($stylest)
                                 ->getAlignment()
@@ -125,7 +128,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public function styles(Worksheet $sheet)
     {
 
-        $mergeCells="B1:J1";
+        $mergeCells="B1:M1";
         $sheet->mergeCells($mergeCells);
 
         $styleArray = [
@@ -137,7 +140,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ],
         ];
         
-        $sheet->getStyle('B7:J'.$this->rowAkhir)->applyFromArray($styleArray);
+        $sheet->getStyle('B7:M'.$this->rowAkhir)->applyFromArray($styleArray);
           
         return [
             // Style the first row as bold text.

@@ -55,6 +55,7 @@ class AcuanController extends Controller
 		$edisi 		= !empty($request->edisi) ? $request->edisi : '';
 		$revisi 		= !empty($request->revisi) ? $request->revisi : '';
 		$tgl_efektif 		= !empty($request->tgl_efektif) ? $request->tgl_efektif : '';
+		$type 		= !empty($request->type) ? $request->type : '';
 		$save = '';
 
 		$cek_acuan = DB::table('tbl_acuan')
@@ -76,6 +77,7 @@ class AcuanController extends Controller
 				'edisi'		=> $edisi,
 				'revisi'		=> $revisi,
 				'tgl_efektif'		=> $tgl_efektif,
+				'type'		=> $type,
 			);
 
 

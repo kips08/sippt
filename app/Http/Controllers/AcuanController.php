@@ -154,7 +154,8 @@ class AcuanController extends Controller
         $idsatker = Session::get('_KODESATKER');
         $data = DB::table('tbl_acuan')
 			->select('nama', 'acuan as id', DB::raw("CONCAT(nama, ' | ', acuan) as text"))
-            ->where('id_satker', $request->satker_id);
+            ->where('id_satker', $request->satker_id)
+			->where('type', $request->type);
 
         if ($request->has('search')) {
             $data->where(function ($query) use ($searchs) {

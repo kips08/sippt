@@ -52,6 +52,7 @@
     $qty = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : '';
     $bsert = !empty($pengajuan->bsert) ? $pengajuan->bsert : 0;
     $type = !empty($pengajuan->type) ? $pengajuan->type : '';
+    $spm = !empty($pengajuan->spm) ? $pengajuan->spm : '';
     $email = !empty($datasatker->email) ? $datasatker->email : '';
     $website = !empty($datasatker->website) ? $datasatker->website : '';
     $nama_satker = !empty($datasatker->nama_satker) ? $datasatker->nama_satker : '';
@@ -112,6 +113,11 @@
                         <td width="25%">Nomor Order</td>
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $no_berita_acara; ?></b></td>
+                    </tr>
+                    <tr>
+                        <td width="25%">SPM (Hari)</td>
+                        <td width="2%">:</td>
+                        <td width="80%"><b><?php echo $spm; ?></b></td>
                     </tr>
 
                 </table>

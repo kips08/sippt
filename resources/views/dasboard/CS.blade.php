@@ -168,6 +168,7 @@
 						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 						<th style="text-align:center; width:4%">No.</th>
 						<th style="text-align:center; width:5%">Nomor Order<br>No. Internal</th>
+						<th style="text-align:center; width:5%">Nama Pelanggan</th>
 						<th style="text-align:center; width:17%">Tanggal Pengajuan</th>
 						<th style="text-align:center; width:17%">Jenis Pengujian</th>
 						<th style="text-align:center; width:17%">Keterangan Uji</th>
@@ -371,6 +372,7 @@
                       		</td>';
 							echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 							echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '<br>'.$nomor_final_internal.'</td>';
+							echo '<td style="vertical-align: middle;">' . $n->nama_kontak_pengusul . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->created_at_kalibrasi . '</td>';
 							echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->uraian_pengujian . '</td>';

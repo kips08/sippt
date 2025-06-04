@@ -142,6 +142,16 @@
                                 </script>
                             </div>
 
+                            <div class="form-group" style="width: 100%;">
+                                <label>Type</label>
+                                <span class="label label-danger pull-right revisi_error"></span>
+                                <select class="form-control" name="type" id="type">
+                                    <option value="" disabled selected>--Pilih Type--</option>
+                                    <option value="pengujian">Pengujian</option>
+                                    <option value="kalibrasi">Kalibrasi</option>
+                                </select>
+                            </div>
+
                         </div>
 
 
@@ -179,6 +189,7 @@
                             <th style="text-align:center; width:20%">Nama</th>
                             <th style="text-align:center; width:15%">Satuan Kerja</th>
                             <th style="text-align:center; width:15%">Acuan</th>
+                            <th style="text-align:center; width:15%">Type</th>
                             <th style="text-align:center; width:15%">No Dokumen</th>
                             <th style="text-align:center; width:5%">Edisi</th>
                             <th style="text-align:center; width:5%">Revisi</th>
@@ -194,7 +205,7 @@
                             foreach ($acuan as $n) {
                                 $info = '';
                         
-                                $info = $n->id . 'Þ' . $n->nama . 'Þ' . $n->id_satker . 'Þ' . $n->acuan . 'Þ' . $n->no_dokumen .'Þ' . $n->edisi .'Þ' . $n->revisi . 'Þ' . $n->tgl_efektif;
+                                $info = $n->id . 'Þ' . $n->nama . 'Þ' . $n->id_satker . 'Þ' . $n->acuan . 'Þ' . $n->no_dokumen .'Þ' . $n->edisi .'Þ' . $n->revisi . 'Þ' . $n->tgl_efektif . 'Þ' . $n->type;
                         
                                 echo '<tr>';
                                 echo '<td class="td-toggle-details pos-rel">
@@ -204,6 +215,7 @@
                                 echo '<td style="vertical-align: middle;">' . $n->nama . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->nama_satker . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>'; //<img src="'.$n->acuan.'" alt="">
+                                echo '<td style="vertical-align: middle;">' . $n->type . '</td>'; 
                                 echo '<td style="vertical-align: middle;">' . $n->no_dokumen . '</td>';
                                 echo '<td style="vertical-align: middle; text-align:center;">' . $n->edisi . '</td>';
                                 echo '<td style="vertical-align: middle; text-align:center;">' . $n->revisi . '</td>';
@@ -279,6 +291,7 @@
             var edisi = $('#edisi').val();
             var revisi = $('#revisi').val();
             var tgl_efektif = $('#tgl_efektif').val();
+            var type = $('#type').val();
 
             $('.nama_error').text('');
             $('.acuan_error').text('');
@@ -301,7 +314,8 @@
                     no_dokumen: no_dokumen,
                     edisi : edisi,
                     revisi: revisi,
-                    tgl_efektif: tgl_efektif
+                    tgl_efektif: tgl_efektif,
+                    type: type
                 },
                 type: 'POST',
                 url: url,
@@ -355,6 +369,7 @@
             $('#edisi').val(dt[5]);
             $('#revisi').val(dt[6]);
             $('#tgl_efektif').val(dt[7]);
+            $('#type').val(dt[8]);
 
             $('#frm_user').modal({
                 backdrop: 'static',

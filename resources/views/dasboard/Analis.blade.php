@@ -143,6 +143,7 @@
                         <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
                         <th style="text-align:center; width:4%">No.</th>
                         <th style="text-align:center; width:17%">Tanggal Pengajuan<br>No.Order</th>
+                        <th style="text-align:center; width:17%">Kode Sample/Alat</th>
                         <th style="text-align:center; width:17%">Kategori</th>
                         <th style="text-align:center; width:17%">Keterangan</th>
                         <th style="text-align:center; width:17%">Tgl Mulai</th>
@@ -350,6 +351,7 @@
                       echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
                                 //echo '<td style="vertical-align: middle;">'.$n->created_at.'</td>';
                      echo '<td style="vertical-align: middle;">'.$n->created_at_kalibrasi.'<br>'.$nomor_final_internal.'</td>';
+                     echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';
                      echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
                      echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'</td>';
                      echo '<td style="vertical-align: middle;">'.$n->start.'</td>';

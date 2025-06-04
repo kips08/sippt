@@ -343,6 +343,13 @@ class DepanController extends Controller
 				'tbl_grk.end_date_revision',
 			);
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
+				->selectRaw('
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_uji_sample.kode_sample SEPARATOR ",")
+						FROM tbl_uji_sample
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS kode_sample
+		 		')
 				//->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -1106,6 +1113,19 @@ class DepanController extends Controller
 			);
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
+				->selectRaw('
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_laboratorium.nama_lab SEPARATOR ",")
+						FROM tbl_uji_sample
+						JOIN tbl_laboratorium ON tbl_laboratorium.id_lab = tbl_uji_sample.id_lab
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS nama_lab,
+					(
+						SELECT GROUP_CONCAT(DISTINCT tbl_uji_sample.kode_sample SEPARATOR ",")
+						FROM tbl_uji_sample
+						WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
+					limit 1) AS kode_sample
+		 		')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
 				->leftjoin("tbl_approval", function ($join) {
@@ -1486,10 +1506,25 @@ class DepanController extends Controller
 									tbl_billing.tgl_jam_billing,
 									tbl_billing.tgl_jam_expired_billing,
 									case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
-									when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
-									when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
-									when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
-									else 'Lain-lain' end as tipe
+										when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
+										when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
+										when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
+									else 'Lain-lain' end as tipe,
+									(SELECT GROUP_CONCAT(tbl_uji_sample.kode_lhu SEPARATOR ', ') 
+										FROM tbl_uji_sample 
+										WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as kode_lhu,
+									(SELECT created_at FROM tbl_survey_answer 
+										WHERE tbl_survey_answer.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+										ORDER BY created_at DESC LIMIT 1) as tgl_survey,
+									CASE WHEN tbl_uji_kalibrasi.file_lhu = 'TTE' 
+										THEN tbl_uji_kalibrasi.tgl_upload_lhu
+										ELSE (SELECT GROUP_CONCAT(tbl_tte.tgl_tte SEPARATOR ', ')
+											FROM tbl_tte 
+											LEFT JOIN tbl_uji_sample ON tbl_uji_sample.kode_sample = tbl_tte.kode_sample
+											WHERE tbl_tte.no_order = tbl_uji_kalibrasi.no_berita_acara
+											AND tbl_tte.status = 'Berhasil') 
+									END as tgl_tte
+												
 								")
 								->leftJoin('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')
 								->leftJoin('tbl_jns_uji', 'tbl_jns_uji.kode_uji', '=', 'tbl_uji_kalibrasi.kode_uji')
@@ -1539,7 +1574,21 @@ class DepanController extends Controller
 							(select nama_bayar from tbl_type_bayar where tbl_type_bayar.kode_bayar = tbl_uji_kalibrasi.type_bayar limit 1) as type_bayar,
 							(select jns_pengujian  from tbl_jns_uji WHERE tbl_jns_uji.id_pengujian = tbl_uji_kalibrasi.id_jenis_pengujian limit 1) as pengajuan,
 							case when (select id from tbl_billing WHERE tbl_billing.kode_billing = tbl_uji_kalibrasi.no_billing limit 1) is null then 'manual'
-							ELSE 'simponi' end as total_bayar_billing
+							ELSE 'simponi' end as total_bayar_billing,
+							(SELECT GROUP_CONCAT(tbl_uji_sample.kode_lhu SEPARATOR ', ') 
+								FROM tbl_uji_sample 
+								WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as kode_lhu,
+							(SELECT created_at FROM tbl_survey_answer 
+								WHERE tbl_survey_answer.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+								ORDER BY created_at DESC LIMIT 1) as tgl_survey,
+							CASE WHEN tbl_uji_kalibrasi.file_lhu = 'TTE' 
+								THEN tbl_uji_kalibrasi.tgl_upload_lhu
+								ELSE (SELECT GROUP_CONCAT(tbl_tte.tgl_tte SEPARATOR ', ')
+									FROM tbl_tte 
+									LEFT JOIN tbl_uji_sample ON tbl_uji_sample.kode_sample = tbl_tte.kode_sample
+									WHERE tbl_tte.no_order = tbl_uji_kalibrasi.no_berita_acara
+									AND tbl_tte.status = 'Berhasil') 
+							END as tgl_tte
 						")
 						->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 					if ($based != "") {
@@ -1558,19 +1607,33 @@ class DepanController extends Controller
 				} else {
 					$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
 						->selectRaw("
-						tbl_uji_kalibrasi.id_pengajuan,tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.nama_kontak_pengusul, 
-						case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
-									   when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
-									   when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
-									   when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
-									   else 'Lain-lain' end as jenis_pelanggan,
-					   (select nama_bayar from tbl_type_bayar where tbl_type_bayar.kode_bayar = tbl_uji_kalibrasi.type_bayar limit 1) as type_bayar,
-					   tbl_uji_kalibrasi.no_billing,
-					   (select jns_pengujian  from tbl_jns_uji WHERE tbl_jns_uji.id_pengujian = tbl_uji_kalibrasi.id_jenis_pengujian limit 1) as pengajuan,
-					   (select tgl_jam_billing from tbl_billing WHERE tbl_billing.kode_billing = tbl_uji_kalibrasi.no_billing limit 1) as tgl_billing,
-					   (select tgl_jam_expired_billing from tbl_billing WHERE tbl_billing.kode_billing = tbl_uji_kalibrasi.no_billing limit 1) as tgl_billing_exp,
-					   case when tbl_uji_kalibrasi.lunas = 1 then 'Lunas' ELSE 'Belum Dibayar' end as status,
-					   tbl_uji_kalibrasi.ntpn ,tbl_uji_kalibrasi.ntb ,tbl_uji_kalibrasi.created_at as tgl_pengajuan,tbl_uji_kalibrasi.tgl_bayar,tbl_uji_kalibrasi.total_bayar 
+							tbl_uji_kalibrasi.id_pengajuan,tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.nama_kontak_pengusul, 
+							case when tbl_uji_kalibrasi.`type`  = '01' then 'Industri'
+										when tbl_uji_kalibrasi.`type` = '02' then 'Pemerintah'
+										when tbl_uji_kalibrasi.`type`  = '03' then 'WNI/Perorangan'
+										when tbl_uji_kalibrasi.`type`  = '04' then 'Mahasiswa'
+										else 'Lain-lain' end as jenis_pelanggan,
+							(select nama_bayar from tbl_type_bayar where tbl_type_bayar.kode_bayar = tbl_uji_kalibrasi.type_bayar limit 1) as type_bayar,
+							tbl_uji_kalibrasi.no_billing,
+							(select jns_pengujian  from tbl_jns_uji WHERE tbl_jns_uji.id_pengujian = tbl_uji_kalibrasi.id_jenis_pengujian limit 1) as pengajuan,
+							(select tgl_jam_billing from tbl_billing WHERE tbl_billing.kode_billing = tbl_uji_kalibrasi.no_billing limit 1) as tgl_billing,
+							(select tgl_jam_expired_billing from tbl_billing WHERE tbl_billing.kode_billing = tbl_uji_kalibrasi.no_billing limit 1) as tgl_billing_exp,
+							case when tbl_uji_kalibrasi.lunas = 1 then 'Lunas' ELSE 'Belum Dibayar' end as status,
+							tbl_uji_kalibrasi.ntpn ,tbl_uji_kalibrasi.ntb ,tbl_uji_kalibrasi.created_at as tgl_pengajuan,tbl_uji_kalibrasi.tgl_bayar,tbl_uji_kalibrasi.total_bayar,
+							(SELECT GROUP_CONCAT(tbl_uji_sample.kode_lhu SEPARATOR ', ') 
+								FROM tbl_uji_sample 
+								WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as kode_lhu,
+							(SELECT created_at FROM tbl_survey_answer 
+								WHERE tbl_survey_answer.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+								ORDER BY created_at DESC LIMIT 1) as tgl_survey,
+							CASE WHEN tbl_uji_kalibrasi.file_lhu = 'TTE' 
+								THEN tbl_uji_kalibrasi.tgl_upload_lhu
+								ELSE (SELECT GROUP_CONCAT(tbl_tte.tgl_tte SEPARATOR ', ')
+									FROM tbl_tte 
+									LEFT JOIN tbl_uji_sample ON tbl_uji_sample.kode_sample = tbl_tte.kode_sample
+									WHERE tbl_tte.no_order = tbl_uji_kalibrasi.no_berita_acara
+									AND tbl_tte.status = 'Berhasil') 
+							END as tgl_tte
 						")
 						->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 					if ($based != "") {
@@ -1605,6 +1668,13 @@ class DepanController extends Controller
 				// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 				$pengajuanf = DB::table('tbl_uji_kalibrasi')
 					->select($select)
+					->selectRaw('
+						(SELECT SUM(tbl_uji_parameter.tarif_kriteria_uji) 
+							FROM tbl_uji_sample 
+							JOIN tbl_uji_parameter ON tbl_uji_sample.id_sample = tbl_uji_parameter.id_sample 
+							WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+						limit 1) as total_tarif'
+					)
 					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
 					->leftjoin("tbl_approval", function ($join) {

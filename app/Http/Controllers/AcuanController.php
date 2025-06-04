@@ -55,6 +55,7 @@ class AcuanController extends Controller
 		$edisi 		= !empty($request->edisi) ? $request->edisi : '';
 		$revisi 		= !empty($request->revisi) ? $request->revisi : '';
 		$tgl_efektif 		= !empty($request->tgl_efektif) ? $request->tgl_efektif : '';
+		$type 		= !empty($request->type) ? $request->type : '';
 		$save = '';
 
 		$cek_acuan = DB::table('tbl_acuan')
@@ -76,6 +77,7 @@ class AcuanController extends Controller
 				'edisi'		=> $edisi,
 				'revisi'		=> $revisi,
 				'tgl_efektif'		=> $tgl_efektif,
+				'type'		=> $type,
 			);
 
 
@@ -152,7 +154,8 @@ class AcuanController extends Controller
         $idsatker = Session::get('_KODESATKER');
         $data = DB::table('tbl_acuan')
 			->select('nama', 'acuan as id', DB::raw("CONCAT(nama, ' | ', acuan) as text"))
-            ->where('id_satker', $request->satker_id);
+            ->where('id_satker', $request->satker_id)
+			->where('type', $request->type);
 
         if ($request->has('search')) {
             $data->where(function ($query) use ($searchs) {

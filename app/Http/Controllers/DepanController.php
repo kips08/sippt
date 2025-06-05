@@ -328,84 +328,84 @@ class DepanController extends Controller
 		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
-			$select = array(
-				'tbl_uji_kalibrasi.*',
+			$select = [
+				'tbl_uji_kalibrasi.id_pengajuan',
+				'tbl_uji_kalibrasi.uraian_pengujian',
+				'tbl_uji_kalibrasi.status',
+				'tbl_uji_kalibrasi.no_berita_acara',
+				'tbl_approval.waktu',
+				'tbl_approval.aktivitas',
 				'tbl_uji_kalibrasi.created_at as created_at_kalibrasi',
 				'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian',
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.status as stat',
 				'tbl_inbox.updated_at as end',
 				'tbl_jns_uji.jns_pengujian',
-				'tbl_approval.*',
 				'tbl_grk.start_date_deskreview',
 				'tbl_grk.end_date_deskreview',
 				'tbl_grk.start_date_revision',
 				'tbl_grk.end_date_revision',
-			);
-			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
-				// ->selectRaw('
-				// 	(
-				// 		SELECT GROUP_CONCAT(DISTINCT tbl_uji_sample.kode_sample SEPARATOR ",")
-				// 		FROM tbl_uji_sample
-				// 		WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan
-				// 	limit 1) AS kode_sample
-		 		// ')
-				//->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
-				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-				->join("tbl_approval", function ($join) {
-					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-				})
-				->leftjoin("tbl_grk", function ($join) {
-					$join->on("tbl_grk.tbl_uji_kalibrasi_id", "=", "tbl_uji_kalibrasi.id_pengajuan");
-				})
-				->where('tbl_inbox.approval_by', $user_id);
-			//  $pengajuan = $pengajuanf->get();
+			];
 
-			/*
-				$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
-				
-				$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
-					->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
-					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->leftjoin("tbl_approval", function ($join) {
-						$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-							->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-					})
-					//->where([['tbl_inbox.role', '=', $role_id ],])
-					//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
-					->where('tbl_inbox.approval_by', $user_id);
-					//->where('tbl_uji_kalibrasi.status', '>', 0);
-					
-				**/
-			if ($based != "") {
-				if ($based == "pengajuan") {
-					$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-				}
-				if ($based == "mulai") {
-					$pengajuanf->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			$pengajuanf = DB::table('tbl_uji_kalibrasi')
+				->select($select)
+				->leftJoin('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+				->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->leftJoin('tbl_approval', function ($join) {
+					$join->on('tbl_approval.id_jns_uji', '=', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+						->on('tbl_approval.urutan', '=', 'tbl_uji_kalibrasi.next_urutan');
+				})
+				->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+				->where('tbl_inbox.approval_by', $user_id);
+
+			// Filter tanggal
+			if (!empty($based) && !empty($tgl1) && !empty($tgl2)) {
+				$start = Carbon::parse($tgl1)->startOfDay();
+				$end   = Carbon::parse($tgl2)->endOfDay();
+
+				if ($based === 'pengajuan') {
+					$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [$start, $end]);
+				} elseif ($based === 'mulai') {
+					$pengajuanf->whereBetween('tbl_inbox.created_at', [$start, $end]);
 				}
 			}
-			if ($jenisPengujian != "All") {
+
+			// Filter jenis pengujian
+			if ($jenisPengujian !== 'All') {
 				$pengajuanf->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 			}
-			//$pengajuanf->orderBy('tbl_uji_parameter.id_pengajuan', 'DESC');
-			$pengajuanf->groupBy('tbl_inbox.id_pengajuan');
-			$pengajuanf->groupBy('tbl_inbox.approval_by');
-			$pengajuan = $pengajuanf->get()
-				->map(function ($item) {
-					if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {
-						$dateDiff = Carbon::parse($item->start_date_deskreview)->diffInDays($item->end_date_deskreview);
-						$item->waktu = (int) $dateDiff * 24;
-					} else if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 12) {
-						$dateDiff = Carbon::parse($item->start_date_revision)->diffInDays($item->end_date_revision);
-						$item->waktu = (int) $dateDiff * 24;
-					}
-					return $item;
-				});
 
+			// Grouping
+			$pengajuanf->groupBy('tbl_inbox.id_pengajuan', 'tbl_inbox.approval_by');
+
+			// Eksekusi dan manipulasi hasil
+			$pengajuan = $pengajuanf->get()->map(function ($item) {
+				$item->waktu = null; // default null
+
+				if ($item->jns_pengujian === 'Verifikasi TKDN') {
+					if ($item->next_urutan == 11 && $item->start_date_deskreview && $item->end_date_deskreview) {
+						$item->waktu = Carbon::parse($item->start_date_deskreview)
+							->diffInHours(Carbon::parse($item->end_date_deskreview));
+					}
+
+					if ($item->next_urutan == 12 && $item->start_date_revision && $item->end_date_revision) {
+						$item->waktu = Carbon::parse($item->start_date_revision)
+							->diffInHours(Carbon::parse($item->end_date_revision));
+					}
+				}
+
+				return $item;
+			});
+			// $pengajuan = $pengajuanf->get()->map(function ($item) {
+			// 	if ($item->jns_pengujian === 'Verifikasi TKDN') {
+			// 		if ($item->next_urutan == 11 && $item->start_date_deskreview && $item->end_date_deskreview) {
+			// 			$item->waktu = Carbon::parse($item->start_date_deskreview)->diffInDays($item->end_date_deskreview) * 24;
+			// 		} elseif ($item->next_urutan == 12 && $item->start_date_revision && $item->end_date_revision) {
+			// 			$item->waktu = Carbon::parse($item->start_date_revision)->diffInDays($item->end_date_revision) * 24;
+			// 		}
+			// 	}
+			// 	return $item;
+			// });
 
 			//return $pengajuan;
 

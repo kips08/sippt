@@ -264,6 +264,7 @@ class UploadController extends Controller
 				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)    
 				->get();
 			}
+			dd($selected_param);
 
 			// Proses detail
 			$Kodesatker = $datasatker->KDSATKER;
@@ -326,7 +327,6 @@ class UploadController extends Controller
 				"detail" => $dd2
 			];
 
-			dd($req_data);
 
 			// Send POST request to Simponi
 			$client = new \GuzzleHttp\Client();      

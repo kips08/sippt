@@ -401,7 +401,7 @@
 
                             <tr class="header_kolom">
 
-                                <th style="vertical-align: middle; text-align:center">Ringkasan Order</th>
+                                <th style="vertical-align: middle; text-align:center">Ringkasan Orders</th>
                                 {{-- <td>
 
 		   </td> --}}

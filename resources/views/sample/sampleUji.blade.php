@@ -325,7 +325,8 @@
                                                                                                 console.log(params)
                                                                                                 var query = {
                                                                                                     search: params.term,
-                                                                                                    satker_id: '{{ $satker }}'
+                                                                                                    satker_id: '{{ $satker }}',
+                                                                                                    type: 'pengujian'
                                                                                                 }
                                                                                                 return query;
                                                                                             }

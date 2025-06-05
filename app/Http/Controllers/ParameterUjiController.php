@@ -179,8 +179,12 @@ class ParameterUjiController extends Controller
 			$kategori_peraturan = DB::table('t_tarif')
 				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
 				->where('kode_uji', 'like', '%pengujian%')
+				->where('id_satker', $idsatker)
 				->get();
 		}
+		$paket_param = DB::table('tbl_paket_param')
+						->where('id_satker', $idsatker)
+						->where('jns_tarif', strtoupper($jns_tarif))->get();
 		
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
@@ -201,11 +205,9 @@ class ParameterUjiController extends Controller
 		$id_kat = '000002';
 		if ($jenis_aju == 01) {
 			$parameterUji = 'pengujian/parameterUji2';
-			$paket_param = DB::table('tbl_paket_param')->where('id_satker', $idsatker)->get();
 			//$parameterUji = 'parameterUji2';
 		} else {
 			$parameterUji = 'pengujian/parameterUji2';
-			$paket_param = DB::table('tbl_paket_param')->where('id_satker', $idsatker)->get();
 		}
 		return view($parameterUji, ['layanan' => $layanan, 'id_kat' => $id_kat, 'id_sample' => $id_sample, 'satker' => $id_satker, 'sample' => $sample, 'param' => $selected_param, 'kategori_peraturan' => $kategori_peraturan, 'id_pengajuan' => $id_pengajuan, 'opsi_paket' => $opsi, 'total_bayar' => $total_bayar, 'paket_param' => $paket_param, 'jns_tarif' => $jns_tarif]);
 	}
@@ -222,6 +224,7 @@ class ParameterUjiController extends Controller
 		//$id_satker 		= !empty($pengajuan->id_satker)? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		// if ($type_bayar == 07) {
 		// 	$select = array('tbl_tarif.*');
@@ -242,8 +245,8 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), 2)
 		// 	->get();
-
-		$kategori_peraturan = DB::table('t_simponi')
+		if($jns_tarif == 'pnbp'){
+			$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
 				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 1) ")
@@ -251,6 +254,14 @@ class ParameterUjiController extends Controller
 					->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'I.JASAPELAYANANTEKNISPENGUJIAN' and kdlevel = 3) ");
 			})
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%pengujian%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
+		
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -319,6 +330,7 @@ class ParameterUjiController extends Controller
 			$kategori_peraturan = DB::table('t_tarif')
 				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
 				->where('kode_uji', 'like', '%kalibrasi%')
+				->where('id_satker', $idsatker)
 				->get();
 		}
 
@@ -365,28 +377,29 @@ class ParameterUjiController extends Controller
 		$id_satker 		=  Session::get('_ID_SATKER');
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 3;
 		// if ($type_bayar == 07) {
-		// 	$select = array('tbl_tarif.*');
-		// 	$layanan = DB::table('tbl_tarif')
-		// 		->where('status', 2)
-		// 		->where(DB::raw('substr(id_kode_parameter_uji,1,1)'), $id_kat)
-		// 		->get();
-		// } else {
-		// 	$select = array('tbl_tarif.*');
-		// 	$layanan = DB::table('tbl_tarif')
-		// 		->where('status', 1)
-		// 		->where(DB::raw('substr(id_kode_parameter_uji,1,1)'), $id_kat)
-		// 		->get();
-		// }
-
-		$sample = DB::table('tbl_uji_sample')->leftjoin('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
-		// $kategori = DB::table('tbl_jenis_tarif')
-		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
-		// 	->get();
-
-		$kategori_peraturan = DB::table('t_simponi')
+			// 	$select = array('tbl_tarif.*');
+			// 	$layanan = DB::table('tbl_tarif')
+			// 		->where('status', 2)
+			// 		->where(DB::raw('substr(id_kode_parameter_uji,1,1)'), $id_kat)
+			// 		->get();
+			// } else {
+				// 	$select = array('tbl_tarif.*');
+				// 	$layanan = DB::table('tbl_tarif')
+				// 		->where('status', 1)
+				// 		->where(DB::raw('substr(id_kode_parameter_uji,1,1)'), $id_kat)
+				// 		->get();
+				// }
+				
+				$sample = DB::table('tbl_uji_sample')->leftjoin('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
+				// $kategori = DB::table('tbl_jenis_tarif')
+				// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
+				// 	->get();
+		if($jns_tarif == 'pnbp'){
+			$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
 				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'III.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 1) ")
@@ -394,6 +407,15 @@ class ParameterUjiController extends Controller
 					->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'II.JASAPELAYANANTEKNISKALIBRASI' and kdlevel = 3) ");
 			})
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%kalibrasi%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
+
+		
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -428,6 +450,7 @@ class ParameterUjiController extends Controller
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 7;
 		// if ($type_bayar == 07) {
@@ -449,13 +472,20 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
-
-		$kategori_peraturan = DB::table('t_simponi')
-			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
-			->where(function ($query) {
-				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 1) ");
-			})
-			->get();
+		if($jns_tarif == 'pnbp'){
+			$kategori_peraturan = DB::table('t_simponi')
+				->selectRaw('DISTINCT kode_peraturan,no_peraturan')
+				->where(function ($query) {
+					$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VII.JASAPELAYANANTEKNISSERTIFIKASI' and kdlevel = 1) ");
+				})
+				->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%sertifikasi%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -489,6 +519,7 @@ class ParameterUjiController extends Controller
 		// $id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 4; //5. JASA PELAYANAN INSPEKSI TEKNIK
 		// if ($type_bayar == 07) {
@@ -510,13 +541,22 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
+		
+		if($jns_tarif == 'pnbp'){
 		$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
 				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'IV.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ")
 					->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'III.JASAPELAYANANPELATIHANTEKNIS' and kdlevel = 1) ");
 			})
-			->get();
+			->get();			
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%pelatihan%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -551,6 +591,7 @@ class ParameterUjiController extends Controller
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 5; //6. JASA PELAYANAN TEKNIS TEKNOLOGI PROSES DAN MESIN
 		// if ($type_bayar == 07) {
@@ -571,6 +612,8 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
+		
+		if($jns_tarif == 'pnbp'){
 		$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
@@ -578,6 +621,13 @@ class ParameterUjiController extends Controller
 					->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'IV.JASAPELAYANANINSPEKSITEKNIK' and kdlevel = 1) ");
 			})
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%inspeksi%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -611,6 +661,7 @@ class ParameterUjiController extends Controller
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 6; //Rekayasa
 		// if ($type_bayar == 07) {
@@ -632,6 +683,7 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
+		if($jns_tarif == 'pnbp'){
 		$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
@@ -639,6 +691,13 @@ class ParameterUjiController extends Controller
 					->orWhereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'V.JASAPELAYANANTEKNISTEKNOLOGIPROSESDANMESIN' and kdlevel = 1) ");
 			})
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%teknologiproses%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
@@ -672,6 +731,7 @@ class ParameterUjiController extends Controller
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		$id_kat = 8;
 		// if ($type_bayar == 07) {
@@ -692,12 +752,20 @@ class ParameterUjiController extends Controller
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
 
+		if($jns_tarif == 'pnbp'){
 		$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
 				$query->whereRaw(" (REPLACE(REPLACE(nmitem, ' ', ''),' ','') = 'VIII.JASAPELAYANANTEKNISKONSULTANSI' and kdlevel = 1) ");
 			})
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%konsultasi%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 		$sample = DB::table('tbl_uji_sample')->leftjoin('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 		//$kategori = DB::table('tbl_jenis_tarif')->get();
@@ -843,6 +911,7 @@ class ParameterUjiController extends Controller
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
 		$jenis_aju 		= !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : 0;
 		$type_bayar 	= !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+		$jns_tarif 		= $pengajuan->jns_tarif;
 		//dd($type_bayar );
 		// if ($type_bayar == 07) {
 		// 	$select = array('tbl_tarif.*');
@@ -860,6 +929,7 @@ class ParameterUjiController extends Controller
 		// $kategori = DB::table('tbl_jenis_tarif')
 		// 	->where(DB::raw('substr(id_kode_kategori_uji,1,1)'), $id_kat)
 		// 	->get();
+		if($jns_tarif == 'pnbp'){
 		$kategori_peraturan = DB::table('t_simponi')
 			->selectRaw('DISTINCT kode_peraturan,no_peraturan')
 			->where(function ($query) {
@@ -885,6 +955,13 @@ class ParameterUjiController extends Controller
 			// 	->orWhereRaw("SUBSTRING_INDEX(ALIAS,'|',1) = 'XII. DENDA ADMINISTRATIF UNTUK PELANGGARAN' ");
 			// })
 			->get();
+		}else{
+			$kategori_peraturan = DB::table('t_tarif')
+				->selectRaw('DISTINCT KODE_PP as kode_peraturan')
+				->where('kode_uji', 'like', '%lainnya%')
+				->where('id_satker', $idsatker)
+				->get();
+		}
 
 		$samplein = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan', '=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -956,7 +1033,8 @@ class ParameterUjiController extends Controller
 		$satker 	    = $request->sample_satker;
 		$id_sample 	    = $request->sample;
 		$id_parameter 	= $request->param;
-		$paket 			= json_decode($request->paket);
+		$paket 			= $request->paket;
+		$jns_tarif 		= $request->jns_tarif;
 
 		//extract multiple sample
 		$multisample = explode(',', $id_sample);
@@ -975,26 +1053,65 @@ class ParameterUjiController extends Controller
 
 			if ($jumlah < 126) {
 				if ($paket != '') {
-					for ($i = 0; $i < count($paket); $i++) {
-						if($paket[$i] == '') {
-							continue;
-						}
-						$data_tarif = DB::table('t_simponi')->where('id', $paket[$i])->first();
-
-						$data = array(
-							'id_pengajuan'			=> $id_pengajuan,
-							'id_parameter_uji'		=> $paket[$i],
-							'id_sample'		        => $sampleid,
-							'param_satker'		    => $satker,
-							'kriteria_uji'			=> $data_tarif->ALIAS,
-							'tarif_kriteria_uji'	=> $data_tarif->tarif,
-							'KODE_PARAM'			=> $data_tarif->kdtarif,
-							'KODE_PP'				=> $data_tarif->kode_peraturan,
-							'created_at' 			=> date('Y-m-d H:i:s'),
-							'created_by'			=> Auth::user()->id,
-						);
-						$save = DB::table('tbl_uji_parameter')->insert($data);
+					$paket_param = DB::table('tbl_paket_param')
+						->select('jns_tarif')
+						->where('tbl_paket_param.id', $paket)
+						->first();
+					
+					$paket_param_detail = DB::table('tbl_paket_param_detail')
+						->select('kode_param', 'kode_peraturan')
+						->where('id_paket', $paket)
+						->get();
+					if($paket_param_detail->count() == 0){
+						return response()->json("gagal");
 					}
+					
+					if($paket_param->jns_tarif == 'PNBP'){
+						foreach ($paket_param_detail as $detail) {
+							$param_detail = DB::table('t_simponi')
+										->where('kdtarif', $detail->kode_param)
+										->where('kode_peraturan', $detail->kode_peraturan)
+										->first();	
+							
+							$data = array(
+								'id_pengajuan'			=> $id_pengajuan,
+								'id_parameter_uji'		=> $param_detail->id,
+								'id_sample'		        => $sampleid,
+								'param_satker'		    => $satker,
+								'kriteria_uji'			=> $param_detail->ALIAS,
+								'tarif_kriteria_uji'	=> $param_detail->tarif,
+								'KODE_PARAM'			=> $param_detail->kdtarif,
+								'KODE_PP'				=> $param_detail->kode_peraturan,
+								'created_at' 			=> date('Y-m-d H:i:s'),
+								'created_by'			=> Auth::user()->id,
+							);
+							$save = DB::table('tbl_uji_parameter')->insert($data);
+						}		
+					}else{
+						$paket = DB::table('t_tarif')->select('ALIAS', 'tarif')->whereIn('id', json_decode($data['paket']))->get();			
+						foreach ($paket_param_detail as $detail) {
+							$param_detail = DB::table('t_tarif')
+										->where('KDTARIF', $detail->kode_param)
+										->where('KODE_PP', $detail->kode_peraturan)
+										->first();	
+
+							$data = array(
+								'id_pengajuan'			=> $id_pengajuan,
+								'id_parameter_uji'		=> $param_detail->ID,
+								'id_sample'		        => $sampleid,
+								'param_satker'		    => $satker,
+								'kriteria_uji'			=> $param_detail->ALIAS,
+								'tarif_kriteria_uji'	=> $param_detail->JMLTARIF,
+								'KODE_PARAM'			=> $param_detail->KDTARIF,
+								'KODE_PP'				=> $param_detail->KODE_PP,
+								'created_at' 			=> date('Y-m-d H:i:s'),
+								'created_by'			=> Auth::user()->id,
+							);
+							$save = DB::table('tbl_uji_parameter')->insert($data);
+						}	
+					}
+
+					
 				} else {
 					for ($i = 0; $i < count($param); $i++) {
 						$parame = $param[$i];
@@ -1813,7 +1930,44 @@ class ParameterUjiController extends Controller
 	public function getPaket(Request $request)
 	{
 		$data = $request->all();
-		$paket = DB::table('t_simponi')->select('ALIAS', 'tarif')->whereIn('id', json_decode($data['paket']))->get();
+		$paket_param = DB::table('tbl_paket_param')
+			->select('jns_tarif')
+			->where('tbl_paket_param.id', $data['paket'])
+			->first();
+		
+		$paket_param_detail = DB::table('tbl_paket_param_detail')
+			->select('kode_param', 'kode_peraturan')
+			->where('id_paket', $data['paket'])
+			->get();
+		
+		$paket = [];
+		
+		if($paket_param->jns_tarif == 'PNBP'){
+			foreach ($paket_param_detail as $detail) {
+				$param = DB::table('t_simponi')
+							->select('ALIAS', 'tarif')
+							->where('kdtarif', $detail->kode_param)
+							->where('kode_peraturan', $detail->kode_peraturan)
+							->first();	
+				$paket[] = [
+					'ALIAS' => $param->ALIAS,
+					'tarif' => $param->tarif
+				];
+			}		
+		}else{
+			$paket = DB::table('t_tarif')->select('ALIAS', 'tarif')->whereIn('id', json_decode($data['paket']))->get();			
+			foreach ($paket_param_detail as $detail) {
+				$param = DB::table('t_tarif')
+							->select('ALIAS', 'JMLTARIF as tarif')
+							->where('KDTARIF', $detail->kode_param)
+							->where('KODE_PP', $detail->kode_peraturan)
+							->first();	
+				$paket[] = [
+					'ALIAS' => $param->ALIAS,
+					'tarif' => $param->tarif
+				];
+			}	
+		}
 
 		return response()->json(["paket" => $paket]);
 	}

@@ -158,7 +158,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 										<option value="">-- Pilih Paket --</option>
 										@if(!empty($paket_param))
 											@foreach($paket_param as $p)
-												<option value="{{$p->param}}">{{$p->nama}}</option>
+												<option value="{{$p->id}}">{{$p->nama}}</option>
 											@endforeach
 										@endif
 									</select>
@@ -201,6 +201,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 
 						<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{@$id_pengajuan}}">
 						<input type="hidden" name="sample_satker" id="sample_satker" value="{{$satker}}">
+						<input type="hidden" name="jns_tarif" id="jns_tarif" value="{{$jns_tarif}}">
 						<span class="label label-danger pull-right al_prs_error"></span>
 						<div class="form-group">
 
@@ -787,7 +788,6 @@ $("#check").click(function(e){
 	// debugger;
 	var chkboxes = $("#example89").find("tr input[type='checkbox']:checked");
 	var checkBoxVals = chkboxes.map(function(){ return $(this).val(); }).toArray();
-	console.log(checkBoxVals);
 
 })
 $('#kategori_peraturan').change(function(){

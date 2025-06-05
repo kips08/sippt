@@ -264,7 +264,6 @@ class UploadController extends Controller
 				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)    
 				->get();
 			}
-			dd($selected_param);
 
 			// Proses detail
 			$Kodesatker = $datasatker->KDSATKER;

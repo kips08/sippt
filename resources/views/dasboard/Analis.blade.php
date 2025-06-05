@@ -143,7 +143,7 @@
                         <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
                         <th style="text-align:center; width:4%">No.</th>
                         <th style="text-align:center; width:17%">Tanggal Pengajuan<br>No.Order</th>
-                        <th style="text-align:center; width:17%">Kode Sample/Alat</th>
+                        <!-- <th style="text-align:center; width:17%">Kode Sample/Alat</th> -->
                         <th style="text-align:center; width:17%">Kategori</th>
                         <th style="text-align:center; width:17%">Keterangan</th>
                         <th style="text-align:center; width:17%">Tgl Mulai</th>
@@ -184,12 +184,12 @@
                                 $minutes = floor(($diff - $years * 365*60*60*24- $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
                                 $totalwaktu = $days*60*24 + $hours*60 + $minutes;
                                 $lamakerja = round($totalwaktu / 60,2);
-                                $history = DB::table('tbl_inbox')
-                                ->select('tbl_inbox.*','users.name')
-                                ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')						
-                                ->where('tbl_inbox.id_pengajuan', $n->id_pengajuan)
-                                ->where('tbl_inbox.status', 1)					
-                                ->get();
+                                // $history = DB::table('tbl_inbox')
+                                // ->select('tbl_inbox.*','users.name')
+                                // ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')						
+                                // ->where('tbl_inbox.id_pengajuan', $n->id_pengajuan)
+                                // ->where('tbl_inbox.status', 1)					
+                                // ->get();
                                 //print_r($history);
                                 if ($n->status == 4)
                                 {
@@ -351,7 +351,7 @@
                       echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
                                 //echo '<td style="vertical-align: middle;">'.$n->created_at.'</td>';
                      echo '<td style="vertical-align: middle;">'.$n->created_at_kalibrasi.'<br>'.$nomor_final_internal.'</td>';
-                     echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';
+                    //  echo '<td style="vertical-align: middle;">'.$n->kode_sample.'</td>';
                      echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
                      echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'</td>';
                      echo '<td style="vertical-align: middle;">'.$n->start.'</td>';

@@ -68,7 +68,8 @@ Route::get('/tte/pdf-viewer/{filename}', function ($filename) {
 
 Route::get('/preview/{filename}', 'CetakController@preview');
 Route::get('/LHU/pdf-viewer/{filename}', function ($filename) {
-	$path = base_path() . '/public/LHU/preview/' . $filename;
+	// $path = base_path() . '/public/LHU/preview/' . $filename;
+	$path = public_path('LHU/preview/'.$filename);
 
 	if (!file_exists($path)) {
 		abort(404);

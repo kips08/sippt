@@ -680,11 +680,11 @@
         </div>
     </div>
 
-    <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+    <script src="{{ url('assets/jquery.min.js') }}"></script>
+    <script src="{{ url('assets/jquery-ui.js') }}"></script>
     <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
-    <script src="{{asset('theme2021/node_modules/select2/dist/js/select2.js')}}"></script>	
+    <script src="{{ url('assets/select2.min.js') }}"></script>
     <link href="{{ url('css/select2.min.css') }}" rel="stylesheet" type="text/css" />
     <script>
         $(document).ready(function() {

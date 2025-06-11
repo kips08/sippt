@@ -184,12 +184,12 @@
                                 $minutes = floor(($diff - $years * 365*60*60*24- $months*30*60*60*24 - $days*60*60*24 - $hours*60*60)/ 60);
                                 $totalwaktu = $days*60*24 + $hours*60 + $minutes;
                                 $lamakerja = round($totalwaktu / 60,2);
-                                // $history = DB::table('tbl_inbox')
-                                // ->select('tbl_inbox.*','users.name')
-                                // ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')						
-                                // ->where('tbl_inbox.id_pengajuan', $n->id_pengajuan)
-                                // ->where('tbl_inbox.status', 1)					
-                                // ->get();
+                                $history = DB::table('tbl_inbox')
+                                ->select('users.name')
+                                ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')						
+                                ->where('tbl_inbox.id_pengajuan', $n->id_pengajuan)
+                                ->where('tbl_inbox.status', 1)					
+                                ->get();
                                 //print_r($history);
                                 if ($n->status == 4)
                                 {
@@ -197,19 +197,19 @@
                                 }					    
                                 else
                                 {
-                                    // $status = $n->aktivitas;
-                                    // if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis')
-                                    // {
-                                    //     $info = '';	
-                                    //     foreach($history as $ph){
-                                    //         $info = $info.', '.$ph->name;						
-                                    //     }
-                                    //     $status = "<b>Menunggu : </b>" .substr($info, 2);
+                                    $status = $n->aktivitas;
+                                    if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis')
+                                    {
+                                        $info = '';	
+                                        foreach($history as $ph){
+                                            $info = $info.', '.$ph->name;						
+                                        }
+                                        $status = "<b>Menunggu : </b>" .substr($info, 2);
                                     
-                                    // }else
-                                    // {
+                                    }else
+                                    {
                                         $status = $n->aktivitas;	
-                                    // }							
+                                    }							
                                 }
                                 if($n->jns_pengujian=="Pengujian"){						   
                                     $view = URL('DataPengajuan/view/'.$n->id_pengajuan);		

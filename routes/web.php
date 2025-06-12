@@ -430,6 +430,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/demo', 'DemoController@index')->name('demo');
 
 	Route::get('/depan', 'DepanController@index')->name('depan');
+	Route::get('/depan/show/{id}', 'DepanController@show');
 	Route::get('/certs', 'DepanController@index')->name('certs');
 	Route::get('/nasional', 'DepanController@depan_admin')->name('nasional');
 	//pengujian

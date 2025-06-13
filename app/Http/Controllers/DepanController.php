@@ -1164,6 +1164,7 @@ class DepanController extends Controller
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
 			$pengajuan = $pengajuanf->get()
 				->map(function ($item) {
+					$item->waktu = null; // default null
 					if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {
 						$dateDiff = Carbon::parse($item->start_date_deskreview)->diffInDays($item->end_date_deskreview);
 						$item->waktu = (int) $dateDiff * 24;
@@ -14048,5 +14049,50 @@ class DepanController extends Controller
 
 
 		return $data;
+	}
+
+	public function show($id, Request $request){
+		// Ambil parameter pagination
+		$start = $request->input('start', 0);
+		$length = $request->input('length', 10);
+		$search = $request->input('search.value');
+
+		// Query dasar
+		$query = DB::table('tbl_uji_kalibrasi')
+			->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab')
+			->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+			->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+			->where('tbl_uji_kalibrasi.id_pengajuan', $id);
+
+		// Jika pencarian
+		if ($search) {
+			$query->where(function ($q) use ($search) {
+				$q->where('tbl_uji_sample.kode_sample', 'like', "%$search%")
+				->orWhere('tbl_laboratorium.nama_lab', 'like', "%$search%");
+			});
+		}
+
+		// Hitung total sebelum filter dan setelah filter
+		$recordsTotal = DB::table('tbl_uji_kalibrasi')
+					->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab')
+					->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+					->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+					->where('tbl_uji_kalibrasi.id_pengajuan', $id)
+					->count();
+		$recordsFiltered = $query->count();
+
+		// Ambil data sesuai pagination
+		$data = $query
+			->offset($start)
+			->limit($length)
+			->get();
+
+		// Format sesuai DataTables
+		return response()->json([
+			'draw' => intval($request->input('draw')),
+			'recordsTotal' => $recordsTotal,
+			'recordsFiltered' => $recordsFiltered,
+			'data' => $data
+		]);
 	}
 }

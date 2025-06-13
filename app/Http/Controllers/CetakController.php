@@ -14,6 +14,7 @@ class CetakController extends Controller
 		
 		//dd($temp);
 		$pengajuan  = DB::table('tbl_uji_kalibrasi')
+		 ->select('tbl_uji_kalibrasi.*', 'tbl_uji_sample.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi')
     	 ->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
 		 ->groupBy('tbl_uji_sample.id_pengajuan')
 		 ->where('tbl_uji_kalibrasi.id_pengajuan', $id)

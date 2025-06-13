@@ -373,8 +373,11 @@
 						echo '<td style="vertical-align: middle;">'.$st.'</td>';
 
 						echo '<td align="center" style="vertical-align: middle;">
-						<a href="'.$view.'" title="View Pengajuan"><button class="btn btn-xs btn-primary"><i class="fa fa-eye"></i> View</button></a>
-			</td>';
+						<a href="'.$view.'" title="View Pengajuan"><button class="btn btn-xs btn-primary">View</button></a>
+						<br>
+						<br>
+						<button type="button" class="btn btn-xs btn-success" data-id="'.$n->id_pengajuan.'" id="btn-show">Show</button>
+						</td>';
 						echo '</tr>';
 					}
 				}
@@ -386,6 +389,40 @@
  </div>
 </div>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailModalLabel">Detail</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="no-data-message" style="display: none; color: red; margin-top: 10px;">
+			Data tidak ditemukan.
+		</div>
+        <table id="tbl_show" class="d-style table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+			<thead>
+				<tr>
+					<th>No</th>
+					<th>Kode Sample</th>
+					<th>Nama Lab</th>
+				</tr>
+			</thead>
+		</table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <script src="https://code.highcharts.com/highcharts.js"></script>
@@ -393,7 +430,7 @@
 
     $("#success-alert").hide();
 	$("input").attr("autocomplete", "off");
-  $('.tgl').datetimepicker({
+  	$('.tgl').datetimepicker({
 		dayOfWeekStart : 1,
 		changeYear: false,
 		timepicker:false,
@@ -439,71 +476,112 @@
     getJml1();
     getJml2();
     getJml3();
-//box1 (total request)
-function getJml1(){
-    var url = "{{ route('data_request') }}";
+	//box1 (total request)
+	function getJml1(){
+		var url = "{{ route('data_request') }}";
 
-    $.ajax({
-        data: {dataRequest:'all', _token: "{{ csrf_token() }}",},
-        url: url,
-        type:'POST',
-        // dataType:'json',
-        error:function(XMLHttpRequest){
-            console.log(XMLHttpRequest);
-        },
-        success:function(response){
-            $("#totalbox1").text(response);
-        }
-    });
-}
+		$.ajax({
+			data: {dataRequest:'all', _token: "{{ csrf_token() }}",},
+			url: url,
+			type:'POST',
+			// dataType:'json',
+			error:function(XMLHttpRequest){
+				console.log(XMLHttpRequest);
+			},
+			success:function(response){
+				$("#totalbox1").text(response);
+			}
+		});
+	}
 
-// box 2 (request disetujui)
-function getJml2(){
-    var url = "{{ route('data_request') }}";
+	// box 2 (request disetujui)
+	function getJml2(){
+		var url = "{{ route('data_request') }}";
 
-    $.ajax({
-        data: {dataRequest:'baru', _token: "{{ csrf_token() }}",},
-        url: url,
-        type:'POST',
-        // dataType:'json',
-        error:function(XMLHttpRequest){
-            console.log(XMLHttpRequest);
-        },
-        success:function(response){
-			if(response > 0){
-			response =response;
-			}else
-			{
-			response = 0;	
-			}	
-            $("#totalbox2").text(response);
-			//$("#tahun").text(tahun);
-        }
-    });
-}
+		$.ajax({
+			data: {dataRequest:'baru', _token: "{{ csrf_token() }}",},
+			url: url,
+			type:'POST',
+			// dataType:'json',
+			error:function(XMLHttpRequest){
+				console.log(XMLHttpRequest);
+			},
+			success:function(response){
+				if(response > 0){
+				response =response;
+				}else
+				{
+				response = 0;	
+				}	
+				$("#totalbox2").text(response);
+				//$("#tahun").text(tahun);
+			}
+		});
+	}
 
-function currencyFormat(num) {
-  return 'Rp' + num.toFixed(2).replace(/(\d)(?=(\d{3})+(?!\d))/g, 'Rp.1,')
-}
+	function currencyFormat(num) {
+	return 'Rp' + num.toFixed(2).replace(/(\d)(?=(\d{3})+(?!\d))/g, 'Rp.1,')
+	}
 
-//box 4 (waiting)
-function getJml3(){
-    var url = "{{ route('data_request') }}";
+	//box 4 (waiting)
+	function getJml3(){
+		var url = "{{ route('data_request') }}";
 
-    $.ajax({
-        data: {dataRequest:'selesai', _token: "{{ csrf_token() }}",},
-        url: url,
-        type:'POST',
-        // dataType:'json',
-        error:function(XMLHttpRequest){
-            console.log(XMLHttpRequest);
-        },
-        success:function(response){
-            
-            $("#totalbox4").text(response);
-        }
-    });
-}
+		$.ajax({
+			data: {dataRequest:'selesai', _token: "{{ csrf_token() }}",},
+			url: url,
+			type:'POST',
+			// dataType:'json',
+			error:function(XMLHttpRequest){
+				console.log(XMLHttpRequest);
+			},
+			success:function(response){
+				
+				$("#totalbox4").text(response);
+			}
+		});
+	}
+
+	$(document).on('click', '#btn-show', function() {
+		var id = $(this).data('id');
+		var url = "{{ url('depan') }}/show/" + id;
+		$('#tbl_show').DataTable({
+			processing: true,
+			serverSide: true,
+			destroy: true,
+			ajax: {
+				url: url,
+				dataSrc: function (json) {
+					if (json.data.length === 0) {
+						// Kamu bisa tampilkan alert atau pesan kustom
+						$('#no-data-message').show();
+					} else {
+						$('#no-data-message').hide();
+					}
+					return json.data;
+				}
+			},
+			columns: [
+				{
+					data: null,
+					name: 'no',
+					orderable: false,
+					searchable: false,
+					render: function (data, type, row, meta) {
+						return meta.row + meta.settings._iDisplayStart + 1;
+					}
+				},
+				{ data: 'kode_sample', name: 'kode_sample' },
+				{ data: 'nama_lab', name: 'nama_lab' },
+			],
+			language: {
+				emptyTable: "Tidak ada data tersedia",
+				zeroRecords: "Tidak ditemukan data yang cocok"
+			}
+		});
+		$('#detailModal').modal('show');
+	});
+	
 
 </script>
 

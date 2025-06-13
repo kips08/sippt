@@ -194,7 +194,7 @@
 			<th style="text-align:center; width:10%">Keterangan Uji</th>
 			<th style="text-align:center; width:10%">Tgl Mulai</th>
 			<th style="text-align:center; width:10%">Billing</th>
-			<!-- <th style="text-align:center; width:10%">Nominal</th> -->
+			<th style="text-align:center; width:10%">Nominal</th>
 			<th style="text-align:center; width:10%">E-Billing</th>
 			<th style="text-align:center; width:10%">Status Terakhir</th>
 			<th style="text-align:center; width:10%">SLA/Waktu Selesai</th>
@@ -371,7 +371,7 @@
 						{								
 							echo '<td style="vertical-align: middle;">Belum Ada Pembayaran</td>';	
 						}
-						// echo '<td style="vertical-align: middle;">'.'Rp ' . number_format($n->total_tarif, 0, ',', '.').' </td>';
+						echo '<td style="vertical-align: middle;">'.'Rp ' . number_format($n->total_bayar, 0, ',', '.').' </td>';
 						echo '<td style="vertical-align: middle;">'.$stat.' </td>';
 						echo '<td style="vertical-align: middle;">'.$status.' </td>';
 						echo '<td style="vertical-align: middle;">'.$st.'</td>';

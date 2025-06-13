@@ -115,11 +115,13 @@
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $no_berita_acara; ?></b></td>
                     </tr>
-                    <!-- <tr>
-                        <td width="25%">Merek Sample</td>
-                        <td width="2%">:</td>
-                        <td width="80%"><b><?php //echo $merek_sample; ?></b></td>
-                    </tr> -->
+                    @if($merek_sample != '')
+                        <tr>
+                            <td width="25%">Merek Sample</td>
+                            <td width="2%">:</td>
+                            <td width="80%"><b><?php //echo $merek_sample; ?></b></td>
+                        </tr>
+                    @endif
                     <tr>
                         <td width="25%">SPM (Hari)</td>
                         <td width="2%">:</td>

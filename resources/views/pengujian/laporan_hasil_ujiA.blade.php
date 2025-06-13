@@ -112,6 +112,7 @@
             $ket_sample2            = !empty($sample->ket_sample)? $sample->ket_sample: '';
             $kodesample 		   = !empty($sample->kode_sample)? $sample->kode_sample: ''; 
             $kode_lhu              = !empty($sample->kode_lhu)? $sample->kode_lhu: ''; 
+            $kl_name_metode              = !empty($sample->kl_name_metode)? $sample->kl_name_metode: ''; 
             $ket_standart              = !empty($sample->ket_standart)? nl2br(htmlspecialchars($sample->ket_standart)): ''; 
            
            
@@ -531,7 +532,8 @@
 												@endif
 												
 												<br>Acuan : {{ $acuan }}
-												<br><br>
+												<br>{{ $kl_name_metode }}
+												<br>
 											</div>
 										</td>
 									</tr>
@@ -789,7 +791,8 @@
 													@endif
 													
 													<br>Acuan : {{ $acuan }}
-													<br><br>
+													<br>{{ $kl_name_metode }}
+													<br>
 												</div>
 											</td>
 										</tr>
@@ -1050,7 +1053,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -1311,7 +1315,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -1573,7 +1578,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -1834,7 +1840,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -2096,7 +2103,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -2357,7 +2365,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -2619,7 +2628,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -2880,7 +2890,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -3142,7 +3153,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -3403,7 +3415,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -3665,7 +3678,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>
@@ -3926,7 +3940,8 @@
 														@endif
 														
 														<br>Acuan : {{ $acuan }}
-														<br><br>
+														<br>{{ $kl_name_metode }}
+														<br>
 													</div>
 												</td>
 											</tr>

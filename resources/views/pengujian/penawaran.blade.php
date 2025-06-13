@@ -119,7 +119,7 @@
                         <tr>
                             <td width="25%">Merek Sample</td>
                             <td width="2%">:</td>
-                            <td width="80%"><b><?php //echo $merek_sample; ?></b></td>
+                            <td width="80%"><b><?php echo $merek_sample; ?></b></td>
                         </tr>
                     @endif
                     <tr>

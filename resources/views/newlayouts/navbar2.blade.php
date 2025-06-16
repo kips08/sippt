@@ -416,7 +416,7 @@
                   </ul>
               </div>
 
-                <div class="notification-body" style="max-height: 100%; overflow-y: auto;">
+                <div class="notification-body">
                   <!-- Notification Item -->
                   <div class="notification-item d-flex align-items-start">
                       {{-- <div class="mr-3">

@@ -53,6 +53,7 @@
     $bsert = !empty($pengajuan->bsert) ? $pengajuan->bsert : 0;
     $type = !empty($pengajuan->type) ? $pengajuan->type : '';
     $spm = !empty($pengajuan->spm) ? $pengajuan->spm : '';
+    $kode_uji = !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : '';
     $merek_sample = !empty($pengajuan->merek_sample) ? $pengajuan->merek_sample : '';
     $email = !empty($datasatker->email) ? $datasatker->email : '';
     $website = !empty($datasatker->website) ? $datasatker->website : '';
@@ -115,7 +116,7 @@
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $no_berita_acara; ?></b></td>
                     </tr>
-                    @if($merek_sample != '')
+                    @if($kode_uji != '03')
                         <tr>
                             <td width="25%">Merek Sample</td>
                             <td width="2%">:</td>
@@ -154,7 +155,7 @@
                         $param = DB::table('tbl_uji_parameter')->where('id_sample', $sp->id_sample)->get();
                         $sub_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_sample', $sp->id_sample)->first();
                         $sub_bayar = $sub_bayar->jml;
-                        if ($lokas != '-' && $lokas != null && $lokas != '') {
+                        if ($kode_uji != '03') {
                             $lokasi = $sp->lokasi;
                         }else{
                             $lokasi = $sp->tempat_kalibrasi;

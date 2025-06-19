@@ -1300,6 +1300,11 @@ $('#berakhir3').datetimepicker({
 			return false;
 		}
 		
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
 		
 		if(merek_sample == '') {
 			$('.nama_pelatihan1_error').text('harus diisi');

@@ -985,6 +985,11 @@ $('#tgl_pengujian').datetimepicker({
 		$('.jns_uji_error').text('');
 		$('.merek_error').text('');
 	
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
     	if(email <= 0 || email == '') {
 			$('.email_error').text('Email harus diisi');
 			return false;

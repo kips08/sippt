@@ -1025,6 +1025,11 @@ $('#tgl_pengujian').datetimepicker({
            return false;		
 		}
 		
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
 		var PerubahanPadaPelaporanData = document.getElementById("tos1").checked;
 		var PernyataanPemohon = document.getElementById("tos2").checked;
 

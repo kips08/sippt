@@ -751,10 +751,13 @@
                     return false;
                 }
 
-
-
                 if (jns_uji <= 0 || jns_uji == '') {
                     $('.jns_uji_error').text('Jenis Pengujian harus dipilih');
+                    return false;
+                }
+
+                if (type_bayar == null) {
+                    $('.type_bayar_error').text('harus diisi');
                     return false;
                 }
 

@@ -1023,7 +1023,12 @@ $('.dtpelanggan').change(function(){
                                 $('.satker_err').text('satker harus diisi');
                                 return false;
                             }
+                            
 
+                            if (type_bayar == null) {
+                                $('.type_bayar_error').text('harus diisi');
+                                return false;
+                            }
 
                             if (!(validateEmail(email))) {
                                 $('.email_error').text('Email tidak valid');

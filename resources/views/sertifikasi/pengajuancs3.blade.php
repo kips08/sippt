@@ -1087,6 +1087,11 @@ $('#btn_save').click(function(){
 	$('.jns_uji_error').text('');
 
 
+    if (type_bayar == null) {
+        $('.type_bayar_error').text('harus diisi');
+        return false;
+    }
+
    if(merek_sample == '') {
 		$('.merek_error').text('harus diisi');
 		return false;

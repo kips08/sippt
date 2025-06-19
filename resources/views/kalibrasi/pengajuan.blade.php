@@ -891,6 +891,11 @@
                                 }
 
 
+                                if (type_bayar == null) {
+                                    $('.type_bayar_error').text('harus diisi');
+                                    return false;
+                                }
+
                                 if (!(validateEmail(email))) {
                                     $('.email_error').text('Email tidak valid');
                                     return false;

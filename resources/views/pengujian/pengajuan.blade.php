@@ -355,7 +355,7 @@
                                                         <div class="form-group">
                                                             <div class="form-line">
                                                                 <select class="form-control jns_pembayaran"
-                                                                    name="type_bayar" id="type" style="width: 70%;">
+                                                                    name="type_bayar" id="type_bayar" style="width: 70%;">
                                                                     <option value="" disabled selected>--Pilih Tipe
                                                                         Bayar--</option>
                                                                     @if (!empty($type_bayar))
@@ -846,7 +846,6 @@
                                     return false;
                                 }
 
-
                                 if (type_bayar == null) {
                                     $('.type_bayar_error').text('harus diisi');
                                     return false;
@@ -1048,7 +1047,7 @@
         //hide kolom kontrak
         $("#grup_kontrak").hide();
         $(".jns_pembayaran").on("change", function() {
-            console.log($(this).val());
+            // console.log($(this).val());
 
             if ($(this).val() == "02") {
                 $("#kontrak").val("0");

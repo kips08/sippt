@@ -365,7 +365,7 @@
                                                         <div class="form-group">
                                                             <div class="form-line">
                                                                 <select class="form-control jns_pembayaran"
-                                                                    name="type_bayar" id="type" style="width: 70%;">
+                                                                    name="type_bayar" id="type_bayar" style="width: 70%;">
                                                                     <option value="" disabled selected>--Pilih Tipe
                                                                         Bayar--</option>
                                                                     @if (!empty($type_bayar))

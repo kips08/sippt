@@ -288,7 +288,7 @@
                                <br>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select class="form-control jns_pembayaran" name="type_bayar" id="type">
+                                        <select class="form-control jns_pembayaran" name="type_bayar" id="type_bayar">
                                             <option value="" disabled selected>--Pilih Tipe Bayar--</option>
                                                 @if(!empty($type_bayar))
                                                     @foreach($type_bayar as $s)

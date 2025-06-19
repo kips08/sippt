@@ -123,8 +123,6 @@
 <script src="{{ asset('assets/highcharts-more.js') }}"></script>
 <script src="{{ asset('assets/solid-gauge.js') }}"></script>
 <script src="{{ asset('assets/drilldown.js') }}"></script>
-<link href="{{ asset('assets/1.12.1-jquery-ui.css') }}" rel="stylesheet" type="text/css" />
-<link href="{{ asset('assets/3.2.1-font-awesome.css') }}" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
 
 // $(document).ready(function (){

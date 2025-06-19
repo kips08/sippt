@@ -370,7 +370,7 @@ class ParameterUjiController extends Controller
 		$idsatker = Session::get('_ID_SATKER');
 		$pengajuan 		= DB::table('tbl_uji_kalibrasi')
 			->where('id_pengajuan', $id_pengajuan)
-			->where('status', 0)
+			// ->where('status', 0)
 			->first();
 
 		$opsi 			= !empty($pengajuan->opsi_paket) ? $pengajuan->opsi_paket : '';

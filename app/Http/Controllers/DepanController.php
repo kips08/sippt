@@ -9334,6 +9334,51 @@ class DepanController extends Controller
 		$role_id = Session::get('_ROLEID');
 		$idsatker = Session::get('_ID_SATKER');
 
+		$jenisPengujian = "All";
+		if ($request->has('jenisPengujian')) {
+			$jenisPengujian = $request->input('jenisPengujian');
+			session(['idx-jenis' => $jenisPengujian]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-jenis')) {
+				$jenisPengujian = $request->session()->get('idx-jenis', 'All');
+			}
+		}
+
+		$based = "pengajuan";
+		if ($request->has('based')) {
+			$based = $request->input('based');
+			session(['idx-based' => $based]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-based')) {
+				$based = $request->session()->get('idx-based', 'pengajuan');
+			}
+		}
+
+		$tgl1 = date('01-m-Y', strtotime("-2 month")); //awal bulan
+		// $tgl1 =  Carbon::now()->addMonthsNoOverflow(-1)->format(date('01-m-Y'));
+		if ($request->has('tgl1')) {
+			$tgl1 = $request->input('tgl1');
+			session(['idx-tgl1' => $tgl1]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-tgl1')) {
+				$tgl1 = $request->session()->get('idx-tgl1', date(date('01-m-Y')));
+			}
+		}
+		// $tgl2 =  Carbon::now()->addMonthsNoOverflow(1)->format('t-m-Y');
+		$tgl2 = date('t-m-Y');  //akhir bulan
+		if ($request->has('tgl2')) {
+			$tgl2 = $request->input('tgl2');
+			session(['idx-tgl2' => $tgl2]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-tgl2')) {
+				$tgl2 = $request->session()->get('idx-tgl2', date('t-m-Y'));
+			}
+		}
+
 		$dataRequest = $request->get('dataRequest');
 		$kode = $request->get('kode');
 
@@ -9892,13 +9937,27 @@ class DepanController extends Controller
 						->get();
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
 
-					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 						->where('tbl_inbox.status', 1)
-						->where('tbl_inbox.approval_by', Auth::user()->id)
-						->groupBy('tbl_uji_kalibrasi.id_pengajuan')
-						->get();
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				} else {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')

@@ -834,7 +834,7 @@
     // {
     // $kode_type = "01";
     // }
-    $kode_bayar = !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 0;
+    $kode_bayar = !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : 00;
     $kode_samp = !empty($kode_sample->kode_sample) ? $kode_sample->kode_sample : 0;
     $kode_lhu = !empty($kode_lhu->kode_lhu) ? $kode_lhu->kode_lhu : 0;
     $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;

@@ -425,7 +425,12 @@
 
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
+<link href="{{ asset('assets/1.12.1-jquery-ui.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/3.2.1-font-awesome.css') }}" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
 
     $("#success-alert").hide();
@@ -502,11 +507,11 @@
 			data: {dataRequest:'baru', _token: "{{ csrf_token() }}",},
 			url: url,
 			type:'POST',
-			// dataType:'json',
 			error:function(XMLHttpRequest){
 				console.log(XMLHttpRequest);
 			},
 			success:function(response){
+				console.log(response);
 				if(response > 0){
 				response =response;
 				}else
@@ -585,5 +590,5 @@
 
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

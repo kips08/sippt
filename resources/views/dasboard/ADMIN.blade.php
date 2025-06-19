@@ -910,11 +910,12 @@
 
 	</div>
 </div>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/highcharts-more.js"></script>
-<script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
-<script src="https://code.highcharts.com/maps/modules/drilldown.js"></script>
-<link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
+<link href="{{ asset('assets/1.12.1-jquery-ui.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/3.2.1-font-awesome.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <!-- <script src="https://code.highcharts.com/highcharts.js"></script> -->
@@ -1154,5 +1155,5 @@
 
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

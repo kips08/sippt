@@ -435,5 +435,5 @@ setInterval(function () {
 }, 2000);
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

@@ -290,8 +290,8 @@ $jml_param = $cekpram->count;
 </div><!-- /.col -->
 </div><!-- /.row -->
 
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+<script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
 <script src="{{asset('theme2021/node_modules/select2/dist/js/select2.js')}}"></script>	
 <script src="{{asset('theme2021/node_modules/chosen-js/chosen.jquery.js')}}"></script>
  <script src="{{asset('theme2021/node_modules/bootstrap-tagsinput/dist/bootstrap-tagsinput.js')}}"></script>	

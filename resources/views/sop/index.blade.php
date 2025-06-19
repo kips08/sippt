@@ -114,7 +114,7 @@
         </table>
     </div>
 </div>
-<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+<script src="{{ asset('assets/jquery.dataTables.min.js') }}"></script>
 <script src="{{url('assets/theme_admin/js/plugins/datatables/dataTables.bootstrap.js')}}"></script>
 <script src="{{ asset('node_modules/tinymce/tinymce.js') }}"></script>
 <script>

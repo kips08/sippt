@@ -659,6 +659,7 @@
     $jml_next = !empty($next->urutan) ? $next->urutan : 0;
     $type = !empty($pengajuan->type) ? $pengajuan->type : '';
     $type_bayar = !empty($pengajuan->type_bayar) ? $pengajuan->type_bayar : '';
+    $spm = !empty($pengajuan->spm) ? $pengajuan->spm : '';
     $kode_satker = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
     $kode_uji = DB::table('tbl_jns_uji')->where('id_pengujian', $id_jenis_pengujian)->first();
     $kode_type = DB::table('tbl_jenis_pelanggan')->where('id_jp', $type)->first();
@@ -1373,6 +1374,17 @@
                                                         </div>
                                                         </p>
                                                     @endif
+                                                    
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <table id="example88" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><b>SPM (Hari)</b></td>
+                                                                    <td style="text-align: right;"><?php echo $spm . ' Hari'; ?></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
 

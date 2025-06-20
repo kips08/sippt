@@ -280,6 +280,7 @@ $company_pengusul 		= !empty($pengajuan->company_pengusul) ? $pengajuan->company
 $alamat_company_pengusul 	= !empty($pengajuan->alamat_company_pengusul) ? $pengajuan->alamat_company_pengusul : '-';
 $phone_company_pengusul 	= !empty($pengajuan->phone_company_pengusul) ? $pengajuan->phone_company_pengusul : '-';
 $tgl_pengujian 			= !empty($pengajuan->created_at) ? date('d-m-Y', strtotime($pengajuan->created_at)) : '-';
+$spm 	= !empty($pengajuan->spm) ? $pengajuan->spm : '-';
 $no_berita_acara = !empty($pengajuan->no_berita_acara) ? $pengajuan->no_berita_acara : '';
 $nomor = substr($pengajuan->no_berita_acara,2, 18);  // returns "cde"                        
 $digit = substr($pengajuan->no_berita_acara,17, 3); 
@@ -714,6 +715,16 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 								</div>
 							</form>
 						@endif
+						<div class="row">
+							<div class="col-md-12">
+								<table id="example88" class="table table-bordered">
+									<tr>
+										<td><b>SPM (Hari)</b></td>
+										<td style="text-align: right;"><?php echo $spm . ' Hari'; ?></td>
+									</tr>
+								</table>
+							</div>
+						</div>
                 </p>
 				<?php			
      //   echo $next_urutan;

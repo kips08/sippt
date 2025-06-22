@@ -425,7 +425,67 @@
 		$('#example88').dataTable({responsive:true});
 	});
 
-   
+       getJml1();
+    getJml2();
+    getJml3();
+
+//box1 (total request)
+function getJml1(){
+    var url = "{{ route('data_request') }}";
+
+    $.ajax({
+        data: {dataRequest:'sample', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){
+            $("#totalbox1").text(response);
+        }
+    });
+}
+
+// box 2 (request disetujui)
+function getJml2(){
+    var url = "{{ route('data_request') }}";
+
+    $.ajax({
+        data: {dataRequest:'samplein', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){
+
+            $("#totalbox2").text(response);
+			//$("#tahun").text(tahun);
+        }
+    });
+}
+
+//box 4 (waiting)
+function getJml3(){
+    var url = "{{ route('data_request') }}";
+
+    $.ajax({
+        data: {dataRequest:'sampleon', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){
+
+            $("#totalbox3").text(response);
+        }
+    });
+}
+
 
 // var gaugeOptions = {
 //     chart: {
@@ -580,5 +640,5 @@
 // }, 2000);
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

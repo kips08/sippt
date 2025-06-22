@@ -355,7 +355,7 @@
                                                         <div class="form-group">
                                                             <div class="form-line">
                                                                 <select class="form-control jns_pembayaran"
-                                                                    name="type_bayar" id="type" style="width: 70%;">
+                                                                    name="type_bayar" id="type_bayar" style="width: 70%;">
                                                                     <option value="" disabled selected>--Pilih Tipe
                                                                         Bayar--</option>
                                                                     @if (!empty($type_bayar))
@@ -740,12 +740,12 @@
         </div>
     </div>
 
-    <!-- <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-    <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script> -->
+    <!-- <script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+    <script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
+    <script src="{{ asset('assets/moment-with-locales.js') }}"></script> -->
     <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script> -->
+    <!-- <script src="{{asset('assets/select2.min.js')}}" defer></script> -->
 
     <script>
         $(document).ready(function() {
@@ -846,6 +846,10 @@
                                     return false;
                                 }
 
+                                if (type_bayar == null) {
+                                    $('.type_bayar_error').text('harus diisi');
+                                    return false;
+                                }
 
                                 if (!(validateEmail(email))) {
                                     $('.email_error').text('Email tidak valid');
@@ -1043,7 +1047,7 @@
         //hide kolom kontrak
         $("#grup_kontrak").hide();
         $(".jns_pembayaran").on("change", function() {
-            console.log($(this).val());
+            // console.log($(this).val());
 
             if ($(this).val() == "02") {
                 $("#kontrak").val("0");

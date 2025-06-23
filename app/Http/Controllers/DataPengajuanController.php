@@ -17,6 +17,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Milon\Barcode\DNS2D;
 use Illuminate\Support\Facades\URL;
 use App\Exports\LaporanOrderKonsultasi;
+use App\Jobs\SendWaNotification;
 use Carbon\Carbon;
 
 class DataPengajuanController extends Controller
@@ -2582,82 +2583,8 @@ class DataPengajuanController extends Controller
 		}
 
 		$satkerNotify = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
-		if(!empty($satkerNotify->wa_instance)){
-			$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));	 
-			$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));
-			$tgl = date("d",strtotime($pengajuan->created_at_kalibrasi));
-			$kode_ba = DB::table('tbl_uji_kalibrasi')
-							->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-							->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
-							->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
-							->orderBy("id_pengajuan", "asc")
-							->get();
-									
-			$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
-			$index = array_search($id_pengajuan, $ids);
-
-			$kode_ba_parse = $index + 1;
-			$pjg = strlen($kode_ba_parse);
-
-			if ($pjg == 1) {
-				$inc = "000" . $kode_ba_parse;
-			} else if ($pjg == 2) {
-				$inc = "00" . $kode_ba_parse;
-			} else if ($pjg == 3) {
-				$inc = "0" . $kode_ba_parse;
-			} else {
-				$inc = $kode_ba_parse;
-			}
-
-			$tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
-			$tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
-
-			if($pengajuan->no_berita_acara != null || $pengajuan->no_berita_acara != "") {
-				$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
-			}else{
-				$nomor_final_internal = '';
-			}
-
-			$pesan = '';
-			$pesan .= 'Order dengan nomor '.$pengajuan->no_berita_acara.' | '.$nomor_final_internal.' akan dilakukan ';
-			$pesan .= $next[0]->aktivitas;
-			$wa_satker = $satkerNotify->wa_instance;
-			foreach ($req['approver'] as $key => $value) {
-				$val = explode('Þ', $value);
-				
-				$data_user = DB::table('users')
-				->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-				->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-				->where('users.id', (int)$val[0])->first();
-				if(substr($data_user->nama_level,0,9) == 'Pelanggan'){
-					$data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
-					$no_hp = $data_pelanggan->hp;
-				}else{
-					$no_hp = $data_user->no_hp;
-				}
-				
-				$curl = curl_init();
-
-				curl_setopt_array($curl, array(
-					CURLOPT_URL => $wa_satker,
-					CURLOPT_RETURNTRANSFER => true,
-					CURLOPT_ENCODING => '',
-					CURLOPT_MAXREDIRS => 10,
-					CURLOPT_TIMEOUT => 0,
-					CURLOPT_FOLLOWLOCATION => true,
-					CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-					CURLOPT_CUSTOMREQUEST => 'POST',
-					CURLOPT_POSTFIELDS => 'no_ponsel=62'.$no_hp.'&pesan='.$pesan,
-					CURLOPT_HTTPHEADER => array(
-						'Content-Type: application/x-www-form-urlencoded'
-					),
-				));
-
-				$response = curl_exec($curl);
-
-				curl_close($curl);
-
-			}
+		if(!empty($satkerNotify->wa_instance) && !empty(env('WA_SERVER_URL'))){
+			SendWaNotification::dispatch($id_pengajuan, $pengajuan, $next, $req, $satkerNotify);
 		}
 
 		return redirect()->action('DataPengajuanController@index');

@@ -517,6 +517,14 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 			</td>
 			</tr>
 
+            <tr style="vertical-align:middle;">
+                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
+                <td width="2%" class="form-control-label"><label> :</label></td>
+                <td class="form-control-label">
+                    <label style="color:#3A3838; font-weight:500;"><?php echo $spm;?> Hari</label>
+                </td>
+            </tr>
+
 			</table>
               </div>
             </div>
@@ -715,16 +723,6 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 								</div>
 							</form>
 						@endif
-						<div class="row">
-							<div class="col-md-12">
-								<table id="example88" class="table table-bordered">
-									<tr>
-										<td><b>SPM (Hari)</b></td>
-										<td style="text-align: right;"><?php echo $spm . ' Hari'; ?></td>
-									</tr>
-								</table>
-							</div>
-						</div>
                 </p>
 				<?php			
      //   echo $next_urutan;

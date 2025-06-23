@@ -1375,16 +1375,17 @@
                                                         </p>
                                                     @endif
                                                     
-                                                    <div class="row">
-                                                        <div class="col-md-12">
-                                                            <table id="example88" class="table table-bordered">
-                                                                <tr>
-                                                                    <td><b>SPM (Hari)</b></td>
-                                                                    <td style="text-align: right;"><?php echo $spm . ' Hari'; ?></td>
-                                                                </tr>
-                                                            </table>
-                                                        </div>
-                                                    </div>
+                                                 
+                                                </td>
+                                            </tr>
+
+                                            <tr style="vertical-align:middle;">
+                                                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
+                                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                                <td class="form-control-label">
+                                                    <label style="color:#3A3838; font-weight:500;">
+
+                                                        <?php echo $spm; ?> Hari</label>
                                                 </td>
                                             </tr>
 

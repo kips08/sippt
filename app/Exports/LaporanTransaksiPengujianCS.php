@@ -61,7 +61,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 break;
             default: //based on CS
                 // $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","ID Pelanggan","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
-                $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
+                $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","Nama Perusahaan", "No Hp", "Alamat","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
                 break;
         }
         
@@ -250,6 +250,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                             $nomor4,
                             // $kode_pelanggan->kode_pelanggan,
 							$trasaksi->nama_kontak_pengusul,
+							$trasaksi->hp_pengusul,
+							$trasaksi->alamat_kontak_pengusul,
 							$trasaksi->nama_bayar,
 							$trasaksi->tipe,
 							$trasaksi->jns_pengujian,
@@ -322,7 +324,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $stylest="B1:H1";
                         break;
                     default: //based on CS
-                        $stylest="B1:AG1";
+                        $stylest="B1:AI1";
                         break;
                 }
 
@@ -343,7 +345,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $mergeCells="B1:H1";
                 break;
             default: //based on CS
-                $mergeCells="B1:AG1";
+                $mergeCells="B1:AI1";
                 break;
         }
 
@@ -363,7 +365,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $sheet->getStyle('B7:H'.$this->rowAkhir)->applyFromArray($styleArray);
                 break;
             default: //based on CS
-                $sheet->getStyle('B7:AG'.$this->rowAkhir)->applyFromArray($styleArray);
+                $sheet->getStyle('B7:AI'.$this->rowAkhir)->applyFromArray($styleArray);
 				//$sheet->getStyle('C7:C')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('D1:D')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('E7:E')->getAlignment()->setWrapText(true);

@@ -55,7 +55,23 @@ services:
         #command: bash -c "chmod 644 /etc/mysql/conf.d/mysql.cnf"
         networks:
             - internal
-            
+
+    queue:
+        container_name: sippt_queue
+        build:
+            context: .
+            dockerfile: ./php/Dockerfile
+        restart: always
+        working_dir: /var/www/html
+        command: php artisan queue:work --verbose --tries=3 --timeout=90
+        volumes:
+            - ./:/var/www/html
+            - ./php/php.ini:/usr/local/etc/php/php.ini
+        depends_on:
+            - app
+            - database
+        networks:
+            - internal
 volumes:
     mysql-data:
         driver: local

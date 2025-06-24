@@ -734,6 +734,7 @@ class DepanController extends Controller
 							'uk.nama_kontak_pengusul',
 							'uk.alamat_kontak_pengusul',
 							'uk.hp_pengusul',
+							'uk.email_pengusul',
 							'tb.nama_bayar',
 							'ju.jns_pengujian',
 							'uk.acuan',

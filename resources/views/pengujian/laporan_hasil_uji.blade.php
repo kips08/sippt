@@ -397,7 +397,7 @@
 
 
 						<div class="margin-left-25 margin-right-25">
-							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+							<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 								<tr>
 									<th width="3%">NO</th>			
 									<th width="20%">PARAMETER UJI</th>			
@@ -493,12 +493,12 @@
 										
 										<?php if($keterangan != '-'){ ?>
 										<tr>
-											<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-											<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-											<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-											<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-											<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-											<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+											<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 										</tr>
 										<?php }else{} ?>
 										<?php
@@ -515,7 +515,7 @@
 									<tr>
 										<td colspan="2">
 											<br>
-											<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+											<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 												Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 												
 												@if($titik != '-')
@@ -656,7 +656,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -752,12 +752,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -774,7 +774,7 @@
 										<tr>
 											<td colspan="2">
 												<br>
-												<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+												<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 													Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 													
 													@if($titik != '-')
@@ -918,7 +918,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -1014,12 +1014,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1036,7 +1036,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -1180,7 +1180,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -1276,12 +1276,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1298,7 +1298,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -1443,7 +1443,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -1539,12 +1539,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1561,7 +1561,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -1705,7 +1705,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -1801,12 +1801,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1823,7 +1823,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -1968,7 +1968,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -2064,12 +2064,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2086,7 +2086,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -2230,7 +2230,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -2326,12 +2326,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2348,7 +2348,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -2493,7 +2493,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -2589,12 +2589,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2611,7 +2611,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -2755,7 +2755,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -2851,12 +2851,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2873,7 +2873,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -3018,7 +3018,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -3114,12 +3114,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3136,7 +3136,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -3280,7 +3280,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -3376,12 +3376,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3398,7 +3398,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -3543,7 +3543,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER UJI</th>			
@@ -3639,12 +3639,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3661,7 +3661,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
@@ -3805,7 +3805,7 @@
 
 
 							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
 										<th width="3%">NO</th>			
 										<th width="20%">PARAMETER PENDUKUNG</th>			
@@ -3901,12 +3901,12 @@
 											
 											<?php if($keterangan != '-'){ ?>
 											<tr>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $standart!!}</div></td>								
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3923,7 +3923,7 @@
 											<tr>
 												<td colspan="2">
 													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7pt; font-weight: normal;width:700px;">
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')

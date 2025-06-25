@@ -120,6 +120,7 @@ $alamat 			        =  strtoupper($datasatker->alamat);
 $email 			            = !empty($pengajuan->email)? $pengajuan->email: ''; 
 $website 			        = !empty($pengajuan->website)? $pengajuan->website: ''; 
 $alamat_company_pengusul 	= !empty($pengajuan->alamat_company_biaya)? $pengajuan->alamat_company_biaya: '';
+$merek_sample 	= !empty($pengajuan->merek_sample)? $pengajuan->merek_sample: '';
 $no_order 	= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: 0;
 $nobilling 	= !empty($pengajuan->no_billing)? $pengajuan->no_billing: 0;
 $tbl_bill = date_format(date_create($no_billing->tgl_jam_billing),'d-m-Y h:i:s');
@@ -252,10 +253,10 @@ $status = "Belum Bayar";
 		foreach($param as $p){
 		$kriteria_uji 	= !empty($p->kriteria_uji)? $p->kriteria_uji : '';
 		$harga 	= !empty($p->harga)? $p->harga : '';
-        $id_sample	= !empty($p->id_sample2)? $p->id_sample2 : '';
-		$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
-        $ketket = !empty($kode_sample->ket_sample)? $kode_sample->ket_sample : '';	
-		$keterangan	= $company_pengusul.'/'.$no_order.'/'.$ketket;
+        // $id_sample	= !empty($p->id_sample2)? $p->id_sample2 : '';
+		// $kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
+        // $ketket = !empty($kode_sample->ket_sample)? $kode_sample->ket_sample : '';	
+		$keterangan	= $company_pengusul.'/'.$no_order.'/'.$merek_sample;
 		echo '<tr>		    
 			<td width="30%" class="info-text info-text-left">Jenis Setoran </td>
 			<td width="2%" class="info-text">:</td>

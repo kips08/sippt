@@ -185,8 +185,9 @@
                                 $totalwaktu = $days*60*24 + $hours*60 + $minutes;
                                 $lamakerja = round($totalwaktu / 60,2);
                                 $history = DB::table('tbl_inbox')
-                                ->select('users.name')
-                                ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')						
+                                ->select('users.name','tbl_level.nama_level')
+                                ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')		
+                                ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')				
                                 ->where('tbl_inbox.id_pengajuan', $n->id_pengajuan)
                                 ->where('tbl_inbox.status', 1)					
                                 ->get();
@@ -202,7 +203,7 @@
                                     {
                                         $info = '';	
                                         foreach($history as $ph){
-                                            $info = $info.', '.$ph->name;						
+                                            $info = $info.', '.$ph->name.' ('.$ph->nama_level.')';						
                                         }
                                         $status = "<b>Menunggu : </b>" .substr($info, 2);
                                     

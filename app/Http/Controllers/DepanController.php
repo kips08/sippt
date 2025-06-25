@@ -9781,12 +9781,35 @@ class DepanController extends Controller
 				break;
 			case 'cert':
 
-				$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_sample) as count'))
-					->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker)
-					->where('tbl_uji_kalibrasi.status', 4)
-					// ->groupBy('tbl_uji_kalibrasi.id_pengajuan')
-					->get();
+				// $dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_sample) as count'))
+				// 	->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+				// 	->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+				// 	->where('tbl_uji_kalibrasi.status', 4)
+				// 	// ->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+				// 	->get();
+				$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.status', 1)
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				break;
 			case 'pending':
 

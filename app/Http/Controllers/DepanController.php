@@ -9414,7 +9414,7 @@ class DepanController extends Controller
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_') {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
-					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker->where('status', '>', 0))->get();
+					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 					//$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status','>',0)->get();
 					$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
@@ -9619,11 +9619,28 @@ class DepanController extends Controller
 					$dataReq = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->where('id_satker', $idsatker)->get();
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 					//lama
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
-						->where('tbl_uji_parameter.id_analis', $user_id)
-						->distinct('tbl_uji_sample.kode_sample')
-						->get();
+					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 					//lama
 					// $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))
@@ -9653,42 +9670,29 @@ class DepanController extends Controller
 				}
 				break;
 			case 'samplein':
-				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
-
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
-						->where('tbl_uji_parameter.id_analis', $user_id)
-						->where('tbl_uji_parameter.st', '!=', 2)
-						->where('tbl_uji_parameter.st', '!=', 1)
-						->distinct('tbl_uji_sample.kode_sample')
-						->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
-
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
-						//->where('tbl_uji_parameter.id_koorlab', $user_id)
-						->where('sample_satker', $idsatker)
-						//->where('tbl_uji_parameter.st',1)
-						->where('tbl_uji_parameter.st', '!=', 2)
-						->distinct('tbl_uji_sample.kode_sample')
-						->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
-						//->where('tbl_uji_parameter.id_koorlab', $user_id)
-						->where('sample_satker', $idsatker)
-						//->where('tbl_uji_parameter.st',1)
-						->where('tbl_uji_parameter.st', '!=', 2)
-						->distinct('tbl_uji_sample.kode_sample')
-						->get();
-				} else {
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_inbox', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+				$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 						->where('tbl_inbox.status', 1)
-						// ->where('tbl_inbox.approval_by', $user_id)
-						->groupBy('tbl_inbox.id_pengajuan')
-						->get();
-				}
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				break;
 			case 'sampleall':
 				$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
@@ -9699,13 +9703,29 @@ class DepanController extends Controller
 			case 'sampleon':
 				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 
-					$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
-						->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
-						->where('tbl_uji_parameter.id_analis', $user_id)
-						->where('tbl_uji_parameter.st', 2)
-						->orWhere('tbl_uji_parameter.st', 1)
-						->distinct('tbl_uji_sample.kode_sample')
-						->get();
+					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.status', 3)
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
 
 					//  $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
@@ -9761,12 +9781,35 @@ class DepanController extends Controller
 				break;
 			case 'cert':
 
-				$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_sample) as count'))
-					->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker)
-					->where('tbl_uji_kalibrasi.status', 4)
-					// ->groupBy('tbl_uji_kalibrasi.id_pengajuan')
-					->get();
+				// $dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_sample) as count'))
+				// 	->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+				// 	->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+				// 	->where('tbl_uji_kalibrasi.status', 4)
+				// 	// ->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+				// 	->get();
+				$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
+						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
+						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.status', 1)
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
+						->where('tbl_inbox.approval_by', Auth::user()->id);
+
+						if ($based != "") {
+							if ($based == "pengajuan") {
+								$dataReqs->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+							if ($based == "mulai") {
+								$dataReqs->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+							}
+						}
+						if ($jenisPengujian != "All") {
+							$dataReqs->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+						}
+
+						$dataReq = [
+							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
+						];
 				break;
 			case 'pending':
 
@@ -9944,6 +9987,8 @@ class DepanController extends Controller
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 						//->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 						->where('tbl_inbox.status', 1)
+						->where([['tbl_inbox.role', '=', $role_id],])
+						->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 						->where('tbl_inbox.approval_by', Auth::user()->id);
 
 						if ($based != "") {

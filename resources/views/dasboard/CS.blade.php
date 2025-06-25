@@ -50,7 +50,7 @@
 					<h3><label id="totalbox3">0</label><sup style="font-size: 20px"></sup></h3>
 					<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox3"></a></h3>-->
 
-					<p>TOTAL SERTIFIKAT</p>
+					<p>TOTAL ORDER PROSES</p>
 				</div>
 				<div class="icon">
 					<i class="fa fa-certificate"></i>

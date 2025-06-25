@@ -280,6 +280,7 @@ $company_pengusul 		= !empty($pengajuan->company_pengusul) ? $pengajuan->company
 $alamat_company_pengusul 	= !empty($pengajuan->alamat_company_pengusul) ? $pengajuan->alamat_company_pengusul : '-';
 $phone_company_pengusul 	= !empty($pengajuan->phone_company_pengusul) ? $pengajuan->phone_company_pengusul : '-';
 $tgl_pengujian 			= !empty($pengajuan->created_at) ? date('d-m-Y', strtotime($pengajuan->created_at)) : '-';
+$spm 	= !empty($pengajuan->spm) ? $pengajuan->spm : '-';
 $no_berita_acara = !empty($pengajuan->no_berita_acara) ? $pengajuan->no_berita_acara : '';
 $nomor = substr($pengajuan->no_berita_acara,2, 18);  // returns "cde"                        
 $digit = substr($pengajuan->no_berita_acara,17, 3); 
@@ -515,6 +516,14 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 			<label style="color:#3A3838; font-weight:500;"><?php echo $uraian_pengujian;?></label>
 			</td>
 			</tr>
+
+            <tr style="vertical-align:middle;">
+                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
+                <td width="2%" class="form-control-label"><label> :</label></td>
+                <td class="form-control-label">
+                    <label style="color:#3A3838; font-weight:500;"><?php echo $spm;?> Hari</label>
+                </td>
+            </tr>
 
 			</table>
               </div>

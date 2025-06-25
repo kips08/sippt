@@ -238,7 +238,7 @@ class UploadController extends Controller
 			$id_pengajuan = $request->id_pengajuan;
 			$idsatker = Session::get('_ID_SATKER');
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
-			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
+			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
 
 			if($datauser->tarif_baru == 'tidak'){
 				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan','tbl_uji_sample.ket_sample');
@@ -271,7 +271,7 @@ class UploadController extends Controller
 			$namauser = substr($namapelanggan,0,50);   
 			$nama_user_valid = preg_replace('/[^a-zA-Z\s]/', '', $namauser); 
 
-			$keterangan = $namauser.' '.$datauser->no_berita_acara.' '.$p->ket_sample;
+			$keterangan = $namauser.' '.$datauser->no_berita_acara.' '.$datauser->merek_sample;
 			$keterangan_batas = substr($keterangan,0,200); // Batasi panjang keterangan
 			$keterangan_valid = preg_replace('/[^a-zA-Z0-9\s]/', '', $keterangan_batas); // Hapus karakter non-alfanumerik
 			$tgl =  Carbon::now()->addDays(7)->format('Y-m-d h:i:s'); 

@@ -34,7 +34,7 @@ class VerifController extends Controller
 		
 		$result = array();
 
-		$api_url = "http://10.1.0.243/api/sign/verify";
+		$api_url = "http://10.1.0.254/api/sign/verify";
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);
@@ -104,7 +104,7 @@ class VerifController extends Controller
 		
 		$result = array();
 
-		$api_url = "http://10.1.0.243/api/sign/verify";
+		$api_url = "http://10.1.0.254/api/sign/verify";
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);

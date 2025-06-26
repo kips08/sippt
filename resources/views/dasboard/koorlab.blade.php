@@ -404,12 +404,12 @@
 		<div id="no-data-message" style="display: none; color: red; margin-top: 10px;">
 			Data tidak ditemukan.
 		</div>
-        <table id="tbl_show" class="d-style table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+        <table id="tbl_show" class="d-style table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" style="width:100%">
 			<thead>
 				<tr>
-					<th>No</th>
 					<th>Kode Sample</th>
-					<th>Nama Lab</th>
+					<th>No</th>
+					<th>Parameter</th>
 				</tr>
 			</thead>
 		</table>
@@ -550,10 +550,12 @@
 	$(document).on('click', '#btn-show', function() {
 		var id = $(this).data('id');
 		var url = "{{ url('depan') }}/show/" + id;
+		let groupColumn = 0;
 		$('#tbl_show').DataTable({
 			processing: true,
 			serverSide: true,
 			destroy: true,
+    		autoWidth: false,
 			ajax: {
 				url: url,
 				dataSrc: function (json) {
@@ -567,6 +569,7 @@
 				}
 			},
 			columns: [
+				{ data: 'kode_sample', visible: false },
 				{
 					data: null,
 					name: 'no',
@@ -576,9 +579,28 @@
 						return meta.row + meta.settings._iDisplayStart + 1;
 					}
 				},
-				{ data: 'kode_sample', name: 'kode_sample' },
-				{ data: 'nama_lab', name: 'nama_lab' },
+				{ data: 'kriteria_uji', name: 'kriteria_uji' },
 			],
+    		order: [[0, 'asc']], 
+			drawCallback: function (settings) {
+				var api = this.api();
+				var rows = api.rows({ page: 'current' }).nodes();
+				var lastGroup = null;
+
+				api.column(groupColumn, { page: 'current' }).data().each(function (group, i) {
+					if (lastGroup !== group) {
+						// Ambil kode sample & lab dari data di baris pertama grup
+						var rowData = api.row(i).data();
+						$(rows).eq(i).before(
+							`<tr class="group-row" style="background:#f1f1f1;">
+								<td>#</td>
+								<td colspan="2">Kode Sample: <b>${rowData.kode_sample}</b> | Kode Lab: <b>${rowData.nama_lab}</b></td>
+							</tr>`
+						);
+						lastGroup = group;
+					}
+				});
+			},
 			language: {
 				emptyTable: "Tidak ada data tersedia",
 				zeroRecords: "Tidak ditemukan data yang cocok"

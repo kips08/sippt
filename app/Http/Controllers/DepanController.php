@@ -14166,9 +14166,10 @@ class DepanController extends Controller
 
 		// Query dasar
 		$query = DB::table('tbl_uji_kalibrasi')
-			->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab')
+			->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab', 'tbl_uji_parameter.kriteria_uji')
 			->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
 			->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+			->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
 			->where('tbl_uji_kalibrasi.id_pengajuan', $id);
 
 		// Jika pencarian
@@ -14181,9 +14182,10 @@ class DepanController extends Controller
 
 		// Hitung total sebelum filter dan setelah filter
 		$recordsTotal = DB::table('tbl_uji_kalibrasi')
-					->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab')
+					->select('tbl_uji_sample.kode_sample', 'tbl_laboratorium.nama_lab', 'tbl_uji_parameter.kriteria_uji')
 					->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
 					->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
+					->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
 					->where('tbl_uji_kalibrasi.id_pengajuan', $id)
 					->count();
 		$recordsFiltered = $query->count();

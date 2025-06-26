@@ -460,8 +460,22 @@
                                                         </div>
                                                     </td>
                                                 </tr>
-                                                <input type="hidden" name="acuan" id="acuan" class="form-control"
-                                                    placeholder="Acuan Peraturan">
+                                                <tr style="vertical-align:middle;">
+                                                    <span class="label label-danger pull-right merk_error"></span>
+                                                    <td width="30%" align="right" class="form-control-label"><label><br>Acuan
+                                                            Peraturan</label> </td>
+                                                    <td width="2%" class="form-control-label"><label> <br>:</label></td>
+                                                    <td>
+                                                        <span
+                                                            class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 merek_error"></span>
+                                                        <div class="form-group">
+                                                            <div class="form-line">
+                                                                <input type="text" name="acuan" id="acuan"
+                                                                    class="form-control" placeholder="Acuan Peraturan" required>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
                                                 <input type="hidden" name="nama_barang" id="nama_barang"
                                                     class="form-control" placeholder="Sample">
 

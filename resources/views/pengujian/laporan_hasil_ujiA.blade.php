@@ -491,11 +491,11 @@
 										<?php if($keterangan != '-'){ ?>
 										<tr>
 											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-											<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 										</tr>
 										<?php }else{} ?>
 										<?php
@@ -750,11 +750,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1012,11 +1012,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1274,11 +1274,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1537,11 +1537,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -1799,11 +1799,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2062,11 +2062,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2324,11 +2324,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2587,11 +2587,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -2849,11 +2849,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3112,11 +3112,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3374,11 +3374,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3637,11 +3637,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php
@@ -3899,11 +3899,11 @@
 											<?php if($keterangan != '-'){ ?>
 											<tr>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $standart!!}</div></td>								
 												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $hasil_analisa2!!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $metode_uji!!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
 											</tr>
 											<?php }else{} ?>
 											<?php

@@ -1524,7 +1524,7 @@
                                                         } else {
                                                             if ($status == 4) {
                                                             } else {
-                                                                if ($next_urutan == 1) {
+                                                                if (is_null($lab->kode_sample)) {
                                                                     echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-pencil"></i> Edit Laboratorium </button>';
                                                                 } else {
                                                                 }

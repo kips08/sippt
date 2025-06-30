@@ -783,7 +783,7 @@ class DepanController extends Controller
 							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
 								->on('a.urutan', '=', 'uk.next_urutan');
 						})
-						->join('tbl_jadwalkomite as jk', 'jk.id_param', '=', 'up.id')
+						->leftJoin('tbl_inbox', 'uk.id_pengajuan', '=', 'i.id_pengajuan')
 						->where('uk.id_satker', $idsatker)
 						->where('uk.status', '>', 0);
 					if ($based != "") {

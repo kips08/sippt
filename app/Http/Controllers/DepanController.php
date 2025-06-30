@@ -768,8 +768,7 @@ class DepanController extends Controller
 								WHEN uk.type = '03' THEN 'WNI/Perorangan' 
 								WHEN uk.type = '04' THEN 'Mahasiswa' 
 								ELSE 'Lain-lain' 
-							END as tipe"),
-							DB::raw("GROUP_CONCAT(DISTINCT jk.catatan_analis ORDER BY jk.catatan_analis SEPARATOR ', ') as catatan_analis")
+							END as tipe")
 						])
 						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
 						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
@@ -783,7 +782,7 @@ class DepanController extends Controller
 							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
 								->on('a.urutan', '=', 'uk.next_urutan');
 						})
-						->leftJoin('tbl_inbox', 'uk.id_pengajuan', '=', 'i.id_pengajuan')
+						->leftJoin('tbl_inbox as i', 'uk.id_pengajuan', '=', 'i.id_pengajuan')
 						->where('uk.id_satker', $idsatker)
 						->where('uk.status', '>', 0);
 					if ($based != "") {

@@ -100,14 +100,42 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         //dd($this->listTransaksi);
         foreach($this->listTransaksi as $trasaksi){
 
-            $nomor = substr($trasaksi->no_berita_acara,2, 18);  // returns "cde"
-            $digit = substr($trasaksi->no_berita_acara,17, 3); 
-            $digit2 = date("d",strtotime($trasaksi->created_at));	   
-            $nomor2 = "IN".$nomor.''.$digit2;
-            $digit3 = substr($nomor2,20, 2);
-            $nomor3 = substr($nomor2,0, -5);					   
-            $digit4 = $digit3 + $digit;
-            $nomor4 = $nomor3.''.$digit4;
+			$tgl_order = date("Y-m-d",strtotime($trasaksi->created_at)); 
+            $bln = date("m",strtotime($trasaksi->created_at_kalibrasi));  
+            $tgl = date("d",strtotime($trasaksi->created_at_kalibrasi));  
+            $increment = substr($trasaksi->no_berita_acara,14);		   
+
+            $kode_ba = DB::table('tbl_uji_kalibrasi')
+								  ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+								  ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
+								  ->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+								  ->orderBy("id_pengajuan", "asc")
+								  ->get();
+								  
+            $ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
+            $index = array_search($trasaksi->id_pengajuan, $ids);
+
+            $kode_ba_parse = $index + 1;
+            $pjg = strlen($kode_ba_parse);
+
+            if ($pjg == 1) {
+                $inc = "000" . $kode_ba_parse;
+            } else if ($pjg == 2) {
+                $inc = "00" . $kode_ba_parse;
+            } else if ($pjg == 3) {
+                $inc = "0" . $kode_ba_parse;
+            } else {
+                $inc = $kode_ba_parse;
+            }
+
+            $tanpa_increment_ba = substr($trasaksi->no_berita_acara,0,14);		   
+            $tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
+
+            if($trasaksi->no_berita_acara != null || $trasaksi->no_berita_acara != "") {
+                $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
+            }else{
+                $nomor_final_internal = '';
+            }
 					
             $date1 = strtotime($trasaksi->start);
             if ($trasaksi->stat == 1) {
@@ -247,7 +275,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $valueSheet[$x] =  
                         [   $nomer,
                             $trasaksi->no_berita_acara,
-                            $nomor4,
+                            $nomor_final_internal,
                             // $kode_pelanggan->kode_pelanggan,
 							$trasaksi->nama_kontak_pengusul,
 							$trasaksi->hp_pengusul,

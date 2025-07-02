@@ -822,13 +822,13 @@
                                             @else
                                                 @if ($oto->upload == 1)
                                                         <div class="box-footer" style="height:30px; float:right;">
-                                                            @if ($no_billing)
                                                                 <button type="button" class="btn btn-danger btn_rej"
                                                                     style="margin-left:390px;"><i
                                                                         class="glyphicon glyphicon-remove"></i> Reject</button>
+                                                            @if ($no_billing)
+                                                                <button type="button" class="btn btn-success btn_appr"><i
+                                                                        class="fa fa-check"></i> Approve</button>
                                                             @endif
-                                                            <button type="button" class="btn btn-success btn_appr"><i
-                                                                    class="fa fa-check"></i> Approve</button>
                                                         </div>
                                                 @else
                                                     <div class="box-footer" style="height:30px; float:right;">

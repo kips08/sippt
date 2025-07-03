@@ -11,8 +11,8 @@
 			<!-- small box -->
 			<div class="small-box bg-aqua">
 				<div class="inner">
-					<!-- <h3><label id="totalbox1"></label></h3> -->
-					<h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3>
+					<h3><label id="totalbox1">0</label><sup style="font-size: 20px"></sup></h3>
+					<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
 
 					<p>TOTAL ORDER</p>
 				</div>
@@ -518,7 +518,7 @@
 			},
 			success: function(response) {
 				if(response!=''){
-					$("#totalbox2").text(response);
+					$("#totalbox3").text(response);
 				}
 				
 				//$("#tahun").text(tahun);
@@ -554,29 +554,29 @@
 
 
 
-	function getJml4() {
-		var url = "{{ route('data_request') }}";
+	// function getJml4() {
+	// 	var url = "{{ route('data_request') }}";
 
-		$.ajax({
-			data: {
-				dataRequest: 'cert',
-				_token: "{{ csrf_token() }}",
-			},
-			url: url,
-			type: 'POST',
-			// dataType:'json',
-			error: function(XMLHttpRequest) {
-				console.log(XMLHttpRequest);
-			},
-			success: function(response) {
+	// 	$.ajax({
+	// 		data: {
+	// 			dataRequest: 'cert',
+	// 			_token: "{{ csrf_token() }}",
+	// 		},
+	// 		url: url,
+	// 		type: 'POST',
+	// 		// dataType:'json',
+	// 		error: function(XMLHttpRequest) {
+	// 			console.log(XMLHttpRequest);
+	// 		},
+	// 		success: function(response) {
 
-				if(response!=''){
-					$("#totalbox3").text(response);
-				}
+	// 			if(response!=''){
+	// 				$("#totalbox3").text(response);
+	// 			}
 				
-			}
-		});
-	}
+	// 		}
+	// 	});
+	// }
 	// function getJml3(){
 	//     var url = '';
 

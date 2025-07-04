@@ -607,7 +607,13 @@ class UploadController extends Controller
 			// 	} 
 			// 	//-----------------------------------------------simponi-------------------------------------------------------------//
 			// }else{
-				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('bukti_bayar'=>$filename,'ntpn'=>$ntpn));
+				$data = array(
+					'bukti_bayar'=>$filename
+				);
+				if($ntpn != null){
+					$data['ntpn'] = $ntpn;
+				}
+				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($data);
 				//	return redirect('DataPengajuan/view/'.$id_pengajuan);
 				return response()->json(['success'=>'Berhasil','message'=>'Berhasil']);		
 			// }

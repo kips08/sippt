@@ -11,8 +11,8 @@
           <!-- small box -->
           <div class="small-box bg-aqua">
             <div class="inner">
-              <!-- <h3><label id="totalbox1"></label></h3> -->
-              <h3><a href="{{ route('DataPengajuan') }}/sample" id="totalbox1"></a></h3>
+              <h3><label id="totalbox1"></label><sup style="font-size: 20px"></sup></h3>
+              <!-- <h3><a href="{{ route('DataPengajuan') }}/sample" id="totalbox1"></a></h3> -->
 
               <p>TOTAL ORDER</p>
             </div>

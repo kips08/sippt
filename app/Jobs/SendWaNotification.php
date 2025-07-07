@@ -69,11 +69,11 @@ class SendWaNotification implements ShouldQueue
             $nomor_final_internal = '';
         }
 
-        $pesan = '';
-        $pesan .= 'Order dengan nomor ';
         $wa_satker = $this->satkerNotify->wa_instance;
         $wa_url = env('WA_SERVER_URL');
         foreach ($this->req['approver'] as $key => $value) {
+            $pesan = '';
+            $pesan .= 'Order dengan nomor ';
             $val = explode('Þ', $value);
 
             // ini n query need to be optimized

@@ -836,6 +836,16 @@
                                             </tr>
 
                                             <tr style="vertical-align:middle;">
+                                                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
+                                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                                <td class="form-control-label">
+                                                    <label style="color:#3A3838; font-weight:500;">
+
+                                                        <?php echo $spm; ?> Hari</label>
+                                                </td>
+                                            </tr>
+
+                                            <tr style="vertical-align:middle;">
                                                 <td colspan="3" class="form-control-label">
                                                     @if ($oto->analis == 1)
                                                         <button type="button" class="btn btn-primary"
@@ -1277,7 +1287,7 @@
                                                                         foreach ($sample as $h) {
                                                                             $tgl = date('d-M-y H:i', strtotime($h->created_at));
                                                                             $info = '';
-                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode;
+                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu;
                                                                             $lat = '';
                                                                             $lot = '';
                                                                             if ($h->latlot != '-' && $h->latlot != null && $h->latlot != '') {
@@ -1377,17 +1387,7 @@
                                                     
                                                  
                                                 </td>
-                                            </tr>
-
-                                            <tr style="vertical-align:middle;">
-                                                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
-                                                <td width="2%" class="form-control-label"><label> :</label></td>
-                                                <td class="form-control-label">
-                                                    <label style="color:#3A3838; font-weight:500;">
-
-                                                        <?php echo $spm; ?> Hari</label>
-                                                </td>
-                                            </tr>
+                                            </tr>                                            
 
 
 
@@ -1856,6 +1856,15 @@
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Baku Mutu</label><span
+                                    class="label label-danger pull-right kl_titik_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="bakumutu" name="bakumutu" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Lokasi</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
@@ -2178,6 +2187,48 @@
         </div>
     </div>
 
+    
+    <div class="modal fade" role="dialog" id="modalreject">
+        <div class="modal-dialog" style="width:600px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title"><strong>Tolak Hasil Analis</strong></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span></button>
+
+                </div>
+
+                <div class="modal-body">
+                    <form role="form" id="form_usere_reject">
+                        {{ csrf_field() }}
+                        <!-- text input -->
+                        <input type="hidden" class="form-control" id="id_prm_reject" name="id_prm_reject" value="">
+                        <input type="hidden" class="form-control" id="id_analis_reject" name="id_analis_reject" value="">
+                        <input type="hidden" class="form-control" id="id_pengajuan_reject" name="id_pengajuan_reject" value="">
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Catatan Tolak</label><span
+                                    class="label label-danger pull-right kl_titik_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="catatan_reject_reject" name="catatan_reject_reject" class="form-control">
+                            </div>
+                        </div>
+                        <span class="label label-danger pull-right al_prs_error"></span>
+                </div>
+                <div class="modal-footer">
+                    <div id="output2_reject"></div>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success no_app_submit">Tolak</button>
+                </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
 
     <!-- Select2 -->
     <script src="{{ url('lte/plugins/select2/js/select2.full.min.js') }}"></script>
@@ -2415,6 +2466,7 @@
                 $('#latlot2').val(latlot2);
                 $('#acuan').val(dt[4]);
                 $('#kl_name_metode').val(dt[7]);
+                $('#bakumutu').val(dt[8]);
                 $('#ket_standart').val(dt[5]);
                 $('#keterangan').val(dt[6]);
                 $('#modalres2').modal({
@@ -2523,17 +2575,33 @@
                 });
             });
 
+            
             $('.no_app').click(function() {
                 var val = $(this).get(0).id;
                 var dt = val.split('Þ');
                 //alert(dt);
-                var id_prm = dt[0];
-                var id_analis = dt[1];
-                var id_pengajuan = dt[2];
+
+                $('#id_prm_reject').val(dt[0]);
+                $('#id_analis_reject').val(dt[1]);
+                $('#id_pengajuan_reject').val(dt[2]);
+
+                $('#modalreject').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $("#modalreject").modal('show');
+            });
+
+            $('.no_app_submit').click(function() {
+                //alert(dt);
+                var id_prm = $('#id_prm_reject').val();
+                var id_analis = $('#id_analis_reject').val();
+                var id_pengajuan = $('#id_pengajuan_reject').val();
+                var catatan_reject = $('#catatan_reject_reject').val();
 
                 var url = "{{ URL('pengajuan/inputhasil/update2') }}";
-                $("#no_app").attr("disabled", true);
-                $("#output2").html(
+                $(".no_app_submit").attr("disabled", true);
+                $("#output2_reject").html(
                     '<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>'
                 );
                 $.ajax({
@@ -2542,6 +2610,7 @@
                         st: 3,
                         id_analis: id_analis,
                         id_pengajuan: id_pengajuan,
+                        catatan_reject: catatan_reject,
                         _token: "{{ csrf_token() }}"
                     },
                     url: url,

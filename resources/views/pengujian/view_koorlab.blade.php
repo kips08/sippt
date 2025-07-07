@@ -836,6 +836,16 @@
                                             </tr>
 
                                             <tr style="vertical-align:middle;">
+                                                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
+                                                <td width="2%" class="form-control-label"><label> :</label></td>
+                                                <td class="form-control-label">
+                                                    <label style="color:#3A3838; font-weight:500;">
+
+                                                        <?php echo $spm; ?> Hari</label>
+                                                </td>
+                                            </tr>
+
+                                            <tr style="vertical-align:middle;">
                                                 <td colspan="3" class="form-control-label">
                                                     @if ($oto->analis == 1)
                                                         <button type="button" class="btn btn-primary"
@@ -1377,17 +1387,7 @@
                                                     
                                                  
                                                 </td>
-                                            </tr>
-
-                                            <tr style="vertical-align:middle;">
-                                                <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
-                                                <td width="2%" class="form-control-label"><label> :</label></td>
-                                                <td class="form-control-label">
-                                                    <label style="color:#3A3838; font-weight:500;">
-
-                                                        <?php echo $spm; ?> Hari</label>
-                                                </td>
-                                            </tr>
+                                            </tr>                                            
 
 
 

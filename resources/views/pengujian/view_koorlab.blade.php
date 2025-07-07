@@ -1277,7 +1277,7 @@
                                                                         foreach ($sample as $h) {
                                                                             $tgl = date('d-M-y H:i', strtotime($h->created_at));
                                                                             $info = '';
-                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode;
+                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu;
                                                                             $lat = '';
                                                                             $lot = '';
                                                                             if ($h->latlot != '-' && $h->latlot != null && $h->latlot != '') {
@@ -1856,6 +1856,15 @@
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Baku Mutu</label><span
+                                    class="label label-danger pull-right kl_titik_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="bakumutu" name="bakumutu" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Lokasi</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
@@ -2415,6 +2424,7 @@
                 $('#latlot2').val(latlot2);
                 $('#acuan').val(dt[4]);
                 $('#kl_name_metode').val(dt[7]);
+                $('#bakumutu').val(dt[8]);
                 $('#ket_standart').val(dt[5]);
                 $('#keterangan').val(dt[6]);
                 $('#modalres2').modal({

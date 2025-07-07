@@ -77,6 +77,16 @@
 
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
+                                        <label>Baku Mutu</label><span
+                                            class="label label-danger pull-right total_tarif_error"></span>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="text" id="bakumutu2" name="bakumutu2" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center" style="margin-top: 20px;">
+                                    <div class="col-4">
                                         <label>Keterangan Lainnya</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
@@ -375,6 +385,17 @@
                                                                         </div>
                                                                     </div>
 
+                                                                    <div class="row align-items-center"
+                                                                        style="margin-top: 20px;">
+                                                                        <div class="col-4">
+                                                                            <label>Baku Mutu</label><span
+                                                                                class="label label-danger pull-right total_tarif_error"></span>
+                                                                        </div>
+                                                                        <div class="col-8">
+                                                                            <input type="text" id="bakumutu"
+                                                                                name="bakumutu" class="form-control">
+                                                                        </div>
+                                                                    </div>
 
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
@@ -473,6 +494,8 @@
                                                                         <th style="text-align:center; width:10%">Acuan</th>
                                                                         <th style="text-align:center; width:10%">Metode
                                                                             Pengujian</th>
+                                                                        <th style="text-align:center; width:10%">Baku
+                                                                            Mutu</th>
                                                                         <th style="text-align:center; width:10%">Keterangan
                                                                             Lainnya</th>
                                                                         <th style="text-align:center; width:12%">Lokasi
@@ -491,13 +514,14 @@
                                                                     if (!empty($param)) {
                                                                         foreach ($param as $n) {
                                                                             $info = '';
-                                                                            $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->acuan . 'Þ' . $n->ket_sample . 'Þ' . $n->keterangan . 'Þ' . $n->lokasi . 'Þ' . $n->latlot . 'Þ' . $n->latlot2 . 'Þ' . $n->kl_name_metode;
+                                                                            $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->acuan . 'Þ' . $n->ket_sample . 'Þ' . $n->keterangan . 'Þ' . $n->lokasi . 'Þ' . $n->latlot . 'Þ' . $n->latlot2 . 'Þ' . $n->kl_name_metode . 'Þ' . $n->bakumutu;
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $n->bakumutu . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->lokasi . '</td>';
                                                                     
@@ -705,6 +729,7 @@
                 $('#latlot').val(dt[6]);
                 $('#latlot2').val(dt[7]);
                 $('#kl_name_metode2').val(dt[8]);
+                $('#bakumutu2').val(dt[9]);
                 $('#confirm_edit').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -718,6 +743,7 @@
                 var keterangan = $('#keterangan2').val();
                 var acuan = $('#txtacuan2').val();
                 var kl_name_metode = $('#kl_name_metode2').val();
+                var bakumutu = $('#bakumutu2').val();
                 var lokasi = $('#lokasi2').val();
                 var latlot = $('#latlot').val();
                 var latlot2 = $('#latlot2').val();
@@ -731,6 +757,7 @@
                         latlot: latlot,
                         latlot2: latlot2,
                         kl_name_metode: kl_name_metode,
+                        bakumutu: bakumutu,
                         _token: "{{ csrf_token() }}",
                     },
                     url: url,
@@ -784,6 +811,7 @@
                 var lokasi = $('#lokasi').val();
                 var acuan = $('#txtacuan').val();
                 var kl_name_metode = $('#kl_name_metode').val();
+                var bakumutu = $('#bakumutu').val();
                 ///alert(dt);
                 if (nama_bahan == '') {
                     alert('Pilih Sample');

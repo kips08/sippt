@@ -553,6 +553,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 										<th style="text-align:left; min-width:130px">Hasil Uji</th>
 									    <th style="text-align:left; width:10%">Persyaratan/Baku Mutu</th>
 										<th style="text-align:left; width:10%">Status</th>
+										<th style="text-align:left; width:10%">Catatan Tolak</th>
 										<th style="text-align:left; width:15%">Lampiran Laporan</th>
 										<th style="text-align:left; width:10%">Hasil Terkait</th>
 
@@ -666,6 +667,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 													<label>{{$status}}</label>
 												@endif
 											</td>
+											<td width="10%" class="form-control-label"><label>{{$s->catatan_reject}} </label></td>
 											<td width="15%" class="form-control-label">
 														
 												@if($oto->isihasiluji == 1)

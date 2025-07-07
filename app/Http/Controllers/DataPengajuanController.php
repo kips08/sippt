@@ -3077,7 +3077,8 @@ class DataPengajuanController extends Controller
 				'satuan'=> $satuan,	
 				'standart'=> $standart,					
 				'metode_uji'=> $metode_uji,
-				'st'	=> 1
+				'st'	=> 1,
+				'catatan_reject'	=> null
 
 		);
 		//dd($id_prm);

@@ -333,7 +333,7 @@ class GrkController extends Controller
             ->first();
         // END ## Hasil Konsultasi  
         //untuk blade 
-        if (Session::get('_AKSES') == 'analis') {
+        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 
             $select2 = [
                 'tbl_jadwalkomite.*',
@@ -367,7 +367,7 @@ class GrkController extends Controller
             $view = 'grk/dashboard/view_analisa';
 
             return view($view, ['pengajuan' => $pengajuan, 'history' => $history, 'statuse' => $status, 'sample' => $sample, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'hasil_param' => $hasil_param, 'oto' => $stat, 'selected_param' => $selected_param, 'total_bayar' => $total_bayar, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'ttd' => $ttd]);
-        } else if (Session::get('_AKSES') == 'pengguna') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan') {
             $view = 'grk/dashboard/view_pelanggan';
             $survey_balai = DB::table('tbl_satuankerja')
                 ->select('survey')
@@ -395,7 +395,7 @@ class GrkController extends Controller
                     'survey_balai' => $survey_balai
                 ]
             );
-        } else if (Session::get('_AKSES') == 'bendahara') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara') {
             $view = 'grk/dashboard/view_bendahara';
             $select = [
                 'tbl_uji_parameter.ID as IDI',
@@ -465,7 +465,7 @@ class GrkController extends Controller
                     'tbl_e_billing' => $tbl_e_billing
                 ]
             );
-        } else if (Session::get('_AKSES') == 'pjt') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
             $view = 'grk/dashboard/view_pjt';
 
             return view(
@@ -491,7 +491,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'cs') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
             $view = 'grk/dashboard/view_cs';
 
             return view(
@@ -546,7 +546,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'koorlab') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') {
             $view = 'grk/dashboard/view_koorlab';
 
             return view(
@@ -569,7 +569,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'kepalabalai') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 
             return view(
                 'lainya/view_kalab',
@@ -773,7 +773,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis') {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array('status' => 3, 'status_by' => Auth::user()->id, 'next_urutan' => (int)$next[0]->urutan + (int)1, 'jml_approver' => $count_nextappr);
                             $dt_inbx = array('status' => 3, 'updated_at' => $tgl);
@@ -835,7 +835,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -922,7 +922,7 @@ class GrkController extends Controller
                 ->where('id_pengajuan', $id_pengajuan)
                 ->update($dt_updt);
 
-            if (Session::get('_AKSES') == 'analis') {
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
                 DB::table('tbl_uji_parameter')
                     ->where('id_pengajuan', $id_pengajuan)
                     ->update($dt_in);
@@ -967,11 +967,11 @@ class GrkController extends Controller
         // event(new \App\Events\NotificationMessage('Informasi Approval', $userNotify->id));
 
         //update workflow untuk current approver
-        if ((Session::get('_AKSES') == 'analis') && $status == 3) {
+        if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') && $status == 3) {
 
             #update inbox untuk approve
             $inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
-        } else if ((Session::get('_AKSES') == 'koorlab') && ($status == 3 || $status == 4)) {
+        } else if ((substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') && ($status == 3 || $status == 4)) {
 
             #update inbox untuk approve
             if ($current_urutan == 17) {
@@ -994,7 +994,7 @@ class GrkController extends Controller
 
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' && $current_urutan == 17)) {
 
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
                     if ($diff > 0) {

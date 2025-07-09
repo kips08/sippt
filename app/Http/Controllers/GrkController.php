@@ -227,8 +227,9 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
-                    ->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
-					->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+					->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                    ->join('users', 'tbl_approval.role_id', '=', 'users.level')
+                    ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
                     ->get();
             } else {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];

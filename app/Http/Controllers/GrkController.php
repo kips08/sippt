@@ -118,18 +118,38 @@ class GrkController extends Controller
 
         $select = ['users.*'];
         $analis = DB::table('users')->select($select)
-            ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+            ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+            ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
             ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->where('users.akses', 'analis')
+            ->whereIn('tbl_role_permissions.role_id', function($query){
+                $query->select('id')
+                    ->from('tbl_level')
+                    ->where(function ($querys) {
+                        $querys->where('nama_level','LIKE','%Auditor%')
+                                ->orWhere('nama_level','LIKE','%Tim Penilai%')
+                                ->orWhere('nama_level','LIKE','%Lead Auditor%');
+                    });
+            })
+            // ->where('users.akses', 'analis')
             ->where('users.status', '1')
             ->whereNull('users.deleted_at')
             ->get();
 
         $select = ['users.*'];
         $ppc = DB::table('users')->select($select)
-            ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+            ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+            ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
             ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->where('users.akses', 'analis')
+            ->whereIn('tbl_role_permissions.role_id', function($query){
+                $query->select('id')
+                    ->from('tbl_level')
+                    ->where(function ($querys) {
+                        $querys->where('nama_level','LIKE','%Auditor%')
+                                ->orWhere('nama_level','LIKE','%Tim Penilai%')
+                                ->orWhere('nama_level','LIKE','%Lead Auditor%');
+                    });
+            })
+            // ->where('users.akses', 'analis')
             ->where('users.status', '1')
             ->whereNull('users.deleted_at')
             ->get();
@@ -173,6 +193,8 @@ class GrkController extends Controller
 
         $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
         $next_approver = DB::table('tbl_approval')
+			->select($sel)
+			->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
             ->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
             ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
             ->where('users.status', '=', '1')
@@ -195,6 +217,7 @@ class GrkController extends Controller
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)
+                    ->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
                     ->where('users.status', '=', '1')
                     ->whereNull('tbl_approval.deleted_at')
                     ->where('urutan', $obj->urutan)
@@ -204,11 +227,14 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
-                    ->join('users', 'tbl_approval.role_id', '=', 'users.level')
+                    ->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+					->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
                     ->get();
             } else {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
-                $next_approver = DB::table('tbl_approval')->select($sel)
+                $next_approver = DB::table('tbl_approval')
+                    ->select($sel)
+                    ->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
                     ->where('users.status', '=', '1')
                     ->whereNull('tbl_approval.deleted_at')
                     ->where('urutan', $obj->urutan)
@@ -217,7 +243,8 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
-                    ->join('users', 'tbl_approval.role_id', '=', 'users.level')
+                    ->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+					->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
                     ->get();
             }
             $KATEGORI_EMISI = [
@@ -311,7 +338,7 @@ class GrkController extends Controller
         }
 
         foreach ($next_approver as $key => $value) {
-            if ($value->role_id == 74) {
+            if (substr($value->nama_level,0,6) == 'Analis' || substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor') {
                 $select = ['tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*'];
                 $selected = DB::table('tbl_uji_kalibrasi')
                     ->select($select)
@@ -325,6 +352,7 @@ class GrkController extends Controller
                 }
             }
         }
+
 
         // Hasil Konsultasi
         $hasilJasaLainnyaExist = DB::table('tbl_hasil_konsultasi')
@@ -1204,7 +1232,8 @@ class GrkController extends Controller
 
                 $data_user = DB::table('users')
                     ->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-                    ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+                    ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+                    ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
                     ->where('users.id', (int)$val[0])->first();
                 if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                     $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();

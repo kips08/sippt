@@ -258,7 +258,8 @@
                             } elseif (count($next_approver) == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -1084,12 +1085,24 @@
                             <td>
                                 @if (!empty($role_urutan))
                                     @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-                                        <div class="box-footer" style="height:30px; float:right;">
-                                            <button type="button" class="btn btn-danger btn_rej"><i
-                                                    class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-                                            <button type="button" class="btn btn-success btn_appr"><i
-                                                    class="fa fa-check"></i> Approve</button>
-                                        </div>
+                                    
+                                        @if ($oto->bayar == 1)
+                                            <div class="box-footer" style="height:30px; float:right;">
+                                                <button type="button" class="btn btn-danger btn_rej"><i
+                                                        class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+                                                @if ($lunas != 0)
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                @endif
+                                            </div>
+                                        @else
+                                            <div class="box-footer" style="height:30px; float:right;">
+                                                <button type="button" class="btn btn-danger btn_rej"><i
+                                                        class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+                                                <button type="button" class="btn btn-success btn_appr"><i
+                                                        class="fa fa-check"></i> Approve</button>
+                                            </div>
+                                        @endif
                                     @else
                                         <div class="box-footer" style="height:30px; float:right;">
                                             <button type="button" class="btn btn-danger btn_rej"><i

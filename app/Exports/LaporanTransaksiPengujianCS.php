@@ -52,6 +52,30 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         $this->inboxMap = DB::table('tbl_inbox')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
     }
 
+    private function generateNomorInternal($pengajuan)
+    {
+        $tglKalibrasi = date("Y-m-d", strtotime($pengajuan->created_at));
+        $bln = date("m", strtotime($tglKalibrasi));
+        $tgl = date("d", strtotime($tglKalibrasi));
+
+        $idsPengajuan = DB::table('tbl_uji_kalibrasi')
+            ->whereDate('created_at', $tglKalibrasi)
+            ->orderBy('id_pengajuan')
+            ->pluck('id_pengajuan')
+            ->toArray();
+
+        $urutan = array_search($pengajuan->id_pengajuan, $idsPengajuan) + 1;
+        $increment = str_pad($urutan, 4, '0', STR_PAD_LEFT); // hasil: 0001 dst
+
+        $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		  
+        $tanpaHurufDepan = substr($tanpa_increment_ba, 2); // BA2407120004 -> 2407120004
+
+        return $pengajuan->no_berita_acara
+            ? "IN{$tanpaHurufDepan}{$bln}{$tgl}{$increment}"
+            : '';
+    }
+
+
     public function array(): array
     {
         $sheet = [];
@@ -85,7 +109,11 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $param = $parameters->pluck('kriteria_uji')
                 ->map(fn($k) => implode('->', array_slice(explode('->', $k), -2)))
                 ->implode(",\n");
-
+            $total_tarif = $parameters->sum('tarif_kriteria_uji');
+            $total_tarif = number_format($total_tarif, 0, ',', '.');
+            $total_tarif = Str::replace('.', ',', $total_tarif);
+            $total_diskon = $parameters->sum('diskon');
+                
             $sertifikat = $samples->pluck('kode_lhu')->implode(",\n");
             $kode_sample = $samples->pluck('kode_sample')->implode(",\n");
             $ket_sample = $samples->pluck('ket_sample')->implode(",\n");
@@ -108,7 +136,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             };
 
             $catatanParam = $this->ketTarMap[$trx->id_pengajuan] ?? '-';
-            $nomor_internal = $trx->no_berita_acara ? $trx->no_berita_acara . "-INT" : "-";
+            $nomor_internal = $this->generateNomorInternal($trx);
 
             $sheet[] = [
                 $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->nama_kontak_pengusul,
@@ -118,7 +146,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
                 $trx->jenis_sample, $kode_sample, $ket_sample, $trx->nama_lab, $sertifikat,
                 $createdAt, $tglBayar, $tglMasuk, $tglSelesai, $tglTtd,
                 $param, $catatanParam, count($parameters),
-                $trx->total_tarif_kriteria_uji, $trx->total_diskon_all . ' %',
+                $total_tarif, $total_diskon . ' %',
                 $trx->spm, $status, $trx->uraian_pengujian
             ];
 

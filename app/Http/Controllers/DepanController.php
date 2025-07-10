@@ -764,9 +764,6 @@ class DepanController extends Controller
 							'uk.tgl_ttd',
 							'uk.tgl_bayar',
 							'uk.status',
-							DB::raw("SUM(up.tarif_kriteria_uji) as total_tarif_kriteria_uji"),
-							DB::raw("SUM(up.diskon_all) as total_diskon_all"),
-							DB::raw("GROUP_CONCAT(DISTINCT up.kriteria_uji ORDER BY up.kriteria_uji SEPARATOR ', ') as parameter"),
 							'uk.spm',
 							'a.aktivitas',
 							'uk.uraian_pengujian',
@@ -783,10 +780,6 @@ class DepanController extends Controller
 						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
 						->join('tbl_uji_sample as us', 'us.id_pengajuan', '=', 'uk.id_pengajuan')
 						->leftJoin('tbl_laboratorium as lab', 'lab.id_lab', '=', 'us.id_lab')
-						->join('tbl_uji_parameter as up', function ($join) {
-							$join->on('up.id_pengajuan', '=', 'uk.id_pengajuan')
-								->on('up.id_sample', '=', 'us.id_sample');
-						})
 						->leftJoin('tbl_approval as a', function ($join) {
 							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
 								->on('a.urutan', '=', 'uk.next_urutan');

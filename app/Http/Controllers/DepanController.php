@@ -727,7 +727,7 @@ class DepanController extends Controller
 				if ($request->input('export') == 'xls' || $request->input('export') == 'pdf') {
 					$idsPengajuan = DB::table('tbl_uji_kalibrasi')
 						->where('id_satker', $idsatker)
-						->where('status', '>', 0)
+						->whereRaw("(status in (1,2,3) AND next_urutan > 0 OR status = 4 AND next_urutan = 0)")
 						->when($based != "", fn($query) => $query->whereBetween('created_at', [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()]))
 						->when($jenisPengujian != "All", fn($query) => $query->where('kode_uji', $jenisPengujian))
 						->when($listuser != "All", fn($query) => $query->whereIn('id_pengajuan', function ($q) use ($listuser) {

@@ -174,13 +174,13 @@
                             if ($next_approver->count() > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '"><label >' . $n->name . '</label><br>';
                                 }
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -1155,13 +1155,13 @@
                                             }
                                             if ($ph->status == 2) {
                                                 echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-                                                $status_name = 'Rejected by ' . $ph->name;
+                                                $status_name = 'Rejected by ' . $ph->name . " - $ph->nama_level";
                                                 $notes = !empty($ph->notes) ? $ph->notes : '-';
                                                 $notes = '<br/>Note : ' . $notes;
                                             }
                                             if ($ph->status == 3) {
                                                 echo '<li style="background:#d2d6de; font-size:12px;">';
-                                                $status_name = 'Approved by ' . $ph->name;
+                                                $status_name = 'Approved by ' . $ph->name . " - $ph->nama_level";
                                                 $notes = !empty($ph->notes) ? $ph->notes : '-';
                                                 $notes = '<br/>Note : ' . $notes;
                                             }
@@ -1205,7 +1205,7 @@
                                                 if ($ph1->urutan == 1) {
                                                     $statuse = 'Customer Service ';
                                                 } else {
-                                                    $statuse = $ph1->name;
+                                                    $statuse = $ph1->name . " - $ph1->nama_level";
                                                 }
                                                 echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
                                                 echo '<span class="text">' .

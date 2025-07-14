@@ -148,8 +148,8 @@
                                         });
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     } elseif ($pengajuan->next_urutan == 12) {
                                         $approversGrk = collect($pengajuan->grk_approval)
@@ -170,8 +170,8 @@
                                 
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     } elseif ($pengajuan->next_urutan == 16) {
                                         $approverPeninjau = collect($pengajuan->grk_peninjau)->pluck('user_id')->toArray();
@@ -180,8 +180,8 @@
                                         });
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     } elseif ($pengajuan->next_urutan == 17) {
                                         $lastApproval = collect($history)->where('urutan', 16)->first();
@@ -189,7 +189,7 @@
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
                                             if ($lastApproval->name == $n->name) {
                                                 $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $name . '</label><br>';
+                                                echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label >' . $name . '</label><br>';
                                             }
                                         }
                                     } elseif ($pengajuan->next_urutan == 18) {
@@ -199,21 +199,21 @@
                                         });
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     } else {
                                         foreach ($next_approver as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                            // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     }
                                 } elseif ($next_approver->count() == 1) {
                                     foreach ($next_approver as $key => $n) {
                                         $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                        // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                        // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                     }
                                 }
                                 
@@ -1784,13 +1784,13 @@
                                                 }
                                                 if ($ph->status == 2) {
                                                     echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-                                                    $status_name = 'Rejected by ' . $ph->name;
+                                                    $status_name = 'Rejected by ' . $ph->name . " - $ph->nama_level";
                                                     $notes = !empty($ph->notes) ? $ph->notes : '-';
                                                     $notes = '<br/>Note : ' . $notes;
                                                 }
                                                 if ($ph->status == 3) {
                                                     echo '<li style="background:#d2d6de; font-size:12px;">';
-                                                    $status_name = 'Approved by ' . $ph->name;
+                                                    $status_name = 'Approved by ' . $ph->name . " - $ph->nama_level";
                                                     $notes = !empty($ph->notes) ? $ph->notes : '-';
                                                     $notes = '<br/>Note : ' . $notes;
                                                 }
@@ -1822,7 +1822,7 @@
                                                     if ($ph1->urutan == 1) {
                                                         $statuse = 'Customer Service ';
                                                     } else {
-                                                        $statuse = $ph1->name;
+                                                        $statuse = $ph1->name . " - $ph1->nama_level";
                                                     }
                                                     echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
                                                     echo '<span class="text">' . $status_name . ' : ' . $statuse . '</span></li>';
@@ -1856,21 +1856,6 @@
 
                                     </td>
                                 </tr>
-                                @if (Session::get('_WLHU') > 0)
-                                    @if ($next_urutan > 9)
-                                        <tr class="header_kolom">
-                                            <th style="vertical-align: middle; text-align:left">PRINT HASIL </th>
-                                        </tr>
-                                        <tr>
-                                            <td style='text-align:left;vertical-align:middle'>
-
-                                                <button type="button" class="btn btn-success" id="printlhu"
-                                                    style="margin-left:10px;">PRINT HASIL</button>
-
-                                            </td>
-                                        </tr>
-                                    @endif
-                                @endif
                                 <tr class="header_kolom">
 
                                     <th style="vertical-align: middle; text-align:left"> STATUS BAYAR</th>

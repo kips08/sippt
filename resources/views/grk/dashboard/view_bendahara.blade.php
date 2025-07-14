@@ -253,13 +253,13 @@
                             if (count($next_approver) > 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label >' . $n->name . '</label><br>';
                                 }
                             } elseif (count($next_approver) == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -1169,13 +1169,13 @@
                                         }
                                         if ($ph->status == 2) {
                                             echo '<li style="background:#d2d6de; font-size:12px; color:#dd4b39;">';
-                                            $status_name = 'Rejected by ' . $ph->name;
+                                            $status_name = 'Rejected by ' . $ph->name . " - $ph->nama_level";
                                             $notes = !empty($ph->notes) ? $ph->notes : '-';
                                             $notes = '<br/>Note : ' . $notes;
                                         }
                                         if ($ph->status == 3) {
                                             echo '<li style="background:#d2d6de; font-size:12px;">';
-                                            $status_name = 'Approved by ' . $ph->name;
+                                            $status_name = 'Approved by ' . $ph->name . " - $ph->nama_level";
                                             $notes = !empty($ph->notes) ? $ph->notes : '-';
                                             $notes = '<br/>Note : ' . $notes;
                                         }
@@ -1227,7 +1227,7 @@
                                             echo '<span class="text">' .
                                                 $status_name .
                                                 ' : ' .
-                                                $statuse .
+                                                $statuse  . " - $ph1->nama_level" .
                                                 '</span>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             </li>';
@@ -1236,23 +1236,6 @@
                                     ?>
                                 </ul>
 
-                            </td>
-                        </tr>
-                        <tr>
-
-                            <td style='text-align:center;vertical-align:left'>
-                                <div style='text-align:center;vertical-align:left'>
-                                    @if (Session::get('_WFTERIMA') > 0)
-                                        <button type="button" class="btn btn-success pull-left" id="print"
-                                            style="margin-left:10px;">Print Form</button>
-                                    @endif
-
-
-                                    @if (Session::get('_WLHU') > 0 && $oto->lhu == 1)
-                                        <button type="button" class="btn btn-success pull-left" id="printlhu"
-                                            style="margin-left:10px;">Print Hasil</button>
-                                    @endif
-                                </div>
                             </td>
                         </tr>
                         <tr class="header_kolom">
@@ -1266,10 +1249,10 @@
                                         style="margin-left:1px;" disabled>KONTRAKTUAL</button>
                                 @else
                                     @if ($lunas == 0)
-                                        @if (Session::get('_WBAYAR') > 0 && $oto->bayar == 1)
+                                        @if ( $oto->bayar == 1)
                                             @if ($bukti_bayar)
                                                 <button type="button" class="btn btn-danger pull-left" id="bayar"
-                                                    style="margin-left:10px;">TERIMA BAYAR</button>
+                                                    style="margin-left:10px;" >TERIMA BAYAR</button>
                                             @else
                                                 <button type="button" class="btn btn-danger pull-left" id="bayar"
                                                     style="margin-left:10px;" disabled>TERIMA BAYAR</button>
@@ -1736,7 +1719,7 @@
                 $("#success-alert").hide();
                 $('.btn_appr').click(function() {
 
-                    var no_billing = <?= $no_billing ?>;
+                    var no_billing = '<?= $no_billing ?>';
                     var total_bayar = <?= $total_bayar ?>;
                     var total_e_billing = <?= $total_e_billing ?>;
                     var jenis = '<?= $jenis_billing ?>';

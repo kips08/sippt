@@ -43,12 +43,20 @@ class GrkController extends Controller
             ->get();
 
         $history = DB::table('tbl_history_pengajuan')
-            ->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-            ->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-            ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
-            ->where('id_pengajuan', $id_pengajuan)
-            ->orderBy('tbl_history_pengajuan.id')
-            ->get();
+				->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
+				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+				->where('id_pengajuan', $id_pengajuan)
+				->orderBy('tbl_history_pengajuan.id')
+				->get();
 
         $select = [
             'tbl_jadwalkomite.*',
@@ -905,7 +913,6 @@ class GrkController extends Controller
                 }
             }
         }
-
         //update reject
         if ($status == 2) {
             if ($urutan > 1) {
@@ -966,13 +973,14 @@ class GrkController extends Controller
 
         //array data untuk tabel history
         $data = array(
-            'id_pengajuan'    => $id_pengajuan,
-            'urutan'        => $urutan,
-            'status'        => $nilai,
-            'status_by'        => Auth::user()->id,
-            'notes'            => $notes,
-            'created_at'    => $tgl
-        );
+			'id_pengajuan'	=> $id_pengajuan,
+			'urutan'		=> $urutan,
+			'status'		=> $nilai,
+			'status_by'		=> Auth::user()->id,
+			'notes'			=> $notes,
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
+		);
         $history     = DB::table('tbl_history_pengajuan')->insert($data);
         if ($status == 3) {
             $subjek = "Approve";
@@ -1020,11 +1028,20 @@ class GrkController extends Controller
             }
         }
 
-
+        
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' && $current_urutan == 17)) {
-
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+                (
+                    (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+                    substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  
+                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || 
+                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') && $current_urutan == 17
+                )
+            ) {
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
                     if ($diff > 0) {
                         if (isset($req['approver'])) {

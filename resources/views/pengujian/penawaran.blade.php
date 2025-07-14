@@ -157,9 +157,9 @@
                         $sub_bayar = $sub_bayar->jml;
                         $lokas = $sp->lokasi;
                         if ($kode_uji != '03') {
-                            $lokasi = $sp->lokasi;
+                            $lokasi = !empty($sp->lokasi) ? 'Lokasi : '.$sp->lokasi : '';
                         }else{
-                            $lokasi = $sp->tempat_kalibrasi;
+                            $lokasi = !empty($sp->tempat_kalibrasi) ? 'Lokasi : '.$sp->tempat_kalibrasi : '';
                         }
 
                         echo '<tr style="border-bottom-style: double;">
@@ -168,7 +168,7 @@
                             '<td colspan="5" ><b>' .
                             ucwords($sp->ket_sample) .
                             '</b> <br>
-                            Lokasi : ' . $lokasi . '
+                             ' . $lokasi . '
                             </td>
                     	</tr>
                     	<tr>

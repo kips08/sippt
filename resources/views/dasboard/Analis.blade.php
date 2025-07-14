@@ -343,9 +343,12 @@
              $nomor_final_internal = '';
             }
 
+            if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}
             //  dd(' nomor: '.$nomor,' digit: '.$digit,' digit2: '.$digit2,' nomor2: '.$nomor2,' digit3: '.$digit3,' nomor3: '.$nomor3,' digit4: '.$digit4,' nomor4: '.$nomor4);
              
-                       echo '<tr>';
+                       echo '<tr '.$bg.'>';
                        echo '<td class="td-toggle-details pos-rel">
                                         <div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                                     </td>';

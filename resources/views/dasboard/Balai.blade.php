@@ -317,7 +317,12 @@
 						 $billing = URL('billing/'.$n->id_pengajuan.'/'.$n->no_billing);
 						 $link2 = '<a href="'.$billing.'" target="_blank" download><i class="icon-download-alt"> </i> Download Billing Simponi </a>' ;
 						 $link = '<a href="'.$download.'" target="_blank" download><i class="icon-download-alt"> </i> '.$n->no_billing.' </a>' ;	
-						echo '<tr>';
+
+						 if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}
+
+						echo '<tr '.$bg.'>';
 						echo '<td class="td-toggle-details pos-rel">
                        			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                       		</td>';

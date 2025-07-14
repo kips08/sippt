@@ -340,6 +340,8 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.status as stat',
 				'tbl_inbox.updated_at as end',
+				'tbl_inbox.approval_by',
+				'tbl_approval.role_id',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
 				'tbl_grk.end_date_deskreview',
@@ -586,8 +588,19 @@ class DepanController extends Controller
 			// } 
 		elseif (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 			//dd('demo');
-			$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
-			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
+			$select = array(
+				'tbl_uji_kalibrasi.*'
+				, 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian'
+				, 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi'
+				, 'tbl_inbox.created_at as start'
+				, 'tbl_inbox.updated_at as end'
+				, 'tbl_inbox.status as stat'
+				, 'tbl_inbox.approval_by'
+				, 'tbl_approval.*'
+				, 'tbl_jns_uji.jns_pengujian'
+			);
+			// $select = array('tbl_uji_kalibrasi.*'
+			// , 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -656,6 +669,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -1012,6 +1026,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -1096,6 +1111,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -1651,6 +1667,7 @@ class DepanController extends Controller
 					'tbl_inbox.created_at as start',
 					'tbl_inbox.updated_at as end',
 					'tbl_inbox.status as stat',
+					'tbl_inbox.approval_by',
 					'tbl_approval.*',
 					'tbl_jns_uji.jns_pengujian',
 					'tbl_grk.start_date_deskreview',

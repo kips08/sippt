@@ -368,6 +368,8 @@
 
 							if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
 								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
 							}
 
 							echo '<tr '.$bg.'>';

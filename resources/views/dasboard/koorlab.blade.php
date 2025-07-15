@@ -356,9 +356,11 @@
 					}else{
 					   $nomor_final_internal = '';
 					}
-
+					
 					if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
 								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
 							}
 					   echo '<tr '.$bg.'>';
                        echo '<td class="td-toggle-details pos-rel">

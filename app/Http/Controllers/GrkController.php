@@ -135,8 +135,7 @@ class GrkController extends Controller
                     ->where(function ($querys) {
                         $querys->where('nama_level','LIKE','%Auditor%')
                                 ->orWhere('nama_level','LIKE','%Analis%')
-                                ->orWhere('nama_level','LIKE','%Verifikator%')
-                                ->orWhere('nama_level','LIKE','%Validator%')
+                                ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
                                 ->orWhere('nama_level','LIKE','%Tim Penilai%')
                                 ->orWhere('nama_level','LIKE','%Lead Auditor%');
                     });
@@ -158,8 +157,7 @@ class GrkController extends Controller
                         $querys->where('nama_level','LIKE','%Auditor%')
                                 ->orWhere('nama_level','LIKE','%Tim Penilai%')
                                 ->orWhere('nama_level','LIKE','%Analis%')
-                                ->orWhere('nama_level','LIKE','%Verifikator%')
-                                ->orWhere('nama_level','LIKE','%Validator%')
+                                ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
                                 ->orWhere('nama_level','LIKE','%Lead Auditor%');
                     });
             })
@@ -353,7 +351,7 @@ class GrkController extends Controller
         }
 
         foreach ($next_approver as $key => $value) {
-            if (substr($value->nama_level,0,6) == 'Analis' || substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
+            if (substr($value->nama_level,0,6) == 'Analis' || substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                 $select = ['tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*'];
                 $selected = DB::table('tbl_uji_kalibrasi')
                     ->select($select)
@@ -376,7 +374,7 @@ class GrkController extends Controller
             ->first();
         // END ## Hasil Konsultasi  
         //untuk blade 
-        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
+        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
             $select2 = [
                 'tbl_jadwalkomite.*',
@@ -707,7 +705,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array('status' => 3, 'status_by' => Auth::user()->id, 'next_urutan' => (int)$next[0]->urutan + (int)1, 'jml_approver' => $count_nextappr);
                             $dt_inbx = array('status' => 3, 'updated_at' => $tgl);
@@ -769,7 +767,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' && $current_urutan == 17)) {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -855,7 +853,7 @@ class GrkController extends Controller
                 ->where('id_pengajuan', $id_pengajuan)
                 ->update($dt_updt);
 
-            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                 DB::table('tbl_uji_parameter')
                     ->where('id_pengajuan', $id_pengajuan)
                     ->update($dt_in);
@@ -901,7 +899,7 @@ class GrkController extends Controller
         // event(new \App\Events\NotificationMessage('Informasi Approval', $userNotify->id));
 
         //update workflow untuk current approver
-        if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') && $status == 3) {
+        if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') && $status == 3) {
 
             #update inbox untuk approve
             $inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
@@ -932,8 +930,7 @@ class GrkController extends Controller
                 substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
                 substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
                 substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator'
+                substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || 
                 (
                     (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
                     substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  

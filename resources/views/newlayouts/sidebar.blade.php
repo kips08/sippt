@@ -1341,7 +1341,7 @@
 
                     @endif
 
-                    @if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator')
+                    @if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator')
                         <li class="nav-item has-treeview menu-open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>

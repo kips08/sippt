@@ -366,6 +366,9 @@
 
                                 echo '<td align="center" style="vertical-align: middle;">
                                 <a href="'.$view.'" title="View Pengajuan"><button class="btn btn-xs btn-primary"><i class="fa fa-eye"></i> View</button></a>
+						<br>
+						<br>
+						<button type="button" class="btn btn-xs btn-success" data-id="'.$n->id_pengajuan.'" id="btn-show">Show</button>
                     </td>';
                                 echo '</tr>';
                             }
@@ -382,6 +385,38 @@
 
 </div>
 </div>
+
+<!-- Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="detailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailModalLabel">Detail</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div id="no-data-message" style="display: none; color: red; margin-top: 10px;">
+			Data tidak ditemukan.
+		</div>
+        <table id="tbl_show" class="d-style table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" style="width:100%">
+			<thead>
+				<tr>
+					<th>Kode Sample</th>
+					<th>No</th>
+					<th>Parameter</th>
+				</tr>
+			</thead>
+		</table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <!-- <script src="https://code.highcharts.com/highcharts.js"></script> -->
@@ -644,6 +679,67 @@ function getJml3(){
 //         point.update(newVal);
 //     }
 // }, 2000);
+$(document).on('click', '#btn-show', function() {
+		var id = $(this).data('id');
+		var url = "{{ url('depan') }}/show/" + id;
+		let groupColumn = 0;
+		$('#tbl_show').DataTable({
+			processing: true,
+			serverSide: true,
+			destroy: true,
+    		autoWidth: false,
+			ajax: {
+				url: url,
+				dataSrc: function (json) {
+					if (json.data.length === 0) {
+						// Kamu bisa tampilkan alert atau pesan kustom
+						$('#no-data-message').show();
+					} else {
+						$('#no-data-message').hide();
+					}
+					return json.data;
+				}
+			},
+			columns: [
+				{ data: 'kode_sample', visible: false },
+				{
+					data: null,
+					name: 'no',
+					orderable: false,
+					searchable: false,
+					render: function (data, type, row, meta) {
+						return meta.row + meta.settings._iDisplayStart + 1;
+					}
+				},
+				{ data: 'kriteria_uji', name: 'kriteria_uji' },
+			],
+    		order: [[0, 'asc']], 
+			drawCallback: function (settings) {
+				var api = this.api();
+				var rows = api.rows({ page: 'current' }).nodes();
+				var lastGroup = null;
+
+				api.column(groupColumn, { page: 'current' }).data().each(function (group, i) {
+					if (lastGroup !== group) {
+						// Ambil kode sample & lab dari data di baris pertama grup
+						var rowData = api.row(i).data();
+						$(rows).eq(i).before(
+							`<tr class="group-row" style="background:#f1f1f1;">
+								<td>#</td>
+								<td colspan="2">Kode Sample: <b>${rowData.kode_sample}</b> | Kode Lab: <b>${rowData.nama_lab}</b></td>
+							</tr>`
+						);
+						lastGroup = group;
+					}
+				});
+			},
+			language: {
+				emptyTable: "Tidak ada data tersedia",
+				zeroRecords: "Tidak ditemukan data yang cocok"
+			}
+		});
+		$('#detailModal').modal('show');
+	});
 </script>
 
  

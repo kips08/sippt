@@ -110,7 +110,6 @@ class GrkController extends Controller
             ->get();
 
         $select = ['tbl_uji_sample.*'];
-
         $sample = DB::table('tbl_uji_sample')
             ->select($select)
             ->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
@@ -124,22 +123,54 @@ class GrkController extends Controller
         $footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
         $ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
 
+
+        if (!empty($pengajuan->next_urutan)) {
+            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+                ->whereNull('deleted_at')
+                ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
+                ->where('urutan', '>', $pengajuan->next_urutan)
+                ->where('id_satker', $pengajuan->id_satker)
+                ->get();
+            $obj = $next_step->first();
+        } else {
+            ///*********		
+            if ($pengajuan->kode_uji == 06) {
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+                    ->whereNull('deleted_at')
+                    ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
+                    ->where('urutan', '=', 23)
+                    ->get();
+                $obj = $next_step->first();
+            } else {
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+                    ->whereNull('deleted_at')
+                    ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
+                    ->where('urutan', '=', 15)
+                    ->get();
+                $obj = $next_step->first();
+            }
+            ///*********
+        }
+
+
+
         $select = ['users.*'];
         $analis = DB::table('users')->select($select)
             ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
             ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
             ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->whereIn('tbl_role_permissions.role_id', function($query){
-                $query->select('id')
-                    ->from('tbl_level')
-                    ->where(function ($querys) {
-                        $querys->where('nama_level','LIKE','%Auditor%')
-                                ->orWhere('nama_level','LIKE','%Analis%')
-                                ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
-                                ->orWhere('nama_level','LIKE','%Tim Penilai%')
-                                ->orWhere('nama_level','LIKE','%Lead Auditor%');
-                    });
-            })
+            ->where('tbl_role_permissions.role_id', $obj->role_id)
+            // ->whereIn('tbl_role_permissions.role_id', function($query){
+            //     $query->select('id')
+            //         ->from('tbl_level')
+            //         ->where(function ($querys) {
+            //             $querys->where('nama_level','LIKE','%Auditor%')
+            //                     ->orWhere('nama_level','LIKE','%Analis%')
+            //                     ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
+            //                     ->orWhere('nama_level','LIKE','%Tim Penilai%')
+            //                     ->orWhere('nama_level','LIKE','%Lead Auditor%');
+            //         });
+            // })
             // ->where('users.akses', 'analis')
             ->where('users.status', '1')
             ->whereNull('users.deleted_at')
@@ -150,17 +181,19 @@ class GrkController extends Controller
             ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
             ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
             ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->whereIn('tbl_role_permissions.role_id', function($query){
-                $query->select('id')
-                    ->from('tbl_level')
-                    ->where(function ($querys) {
-                        $querys->where('nama_level','LIKE','%Auditor%')
-                                ->orWhere('nama_level','LIKE','%Tim Penilai%')
-                                ->orWhere('nama_level','LIKE','%Analis%')
-                                ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
-                                ->orWhere('nama_level','LIKE','%Lead Auditor%');
-                    });
-            })
+            ->where('tbl_role_permissions.role_id', $obj->role_id)
+            // ->whereIn('tbl_role_permissions.role_id', function($query){
+            //     $query->select('id')
+            //         ->from('tbl_level')
+            //         ->where(function ($querys) {
+            //             $querys->where('nama_level','LIKE','%Auditor%')
+            //                     ->orWhere('nama_level','LIKE','%Analis%')
+            //                     ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
+            //                     ->orWhere('nama_level','LIKE','%Tim Penilai%')
+            //                     ->orWhere('nama_level','LIKE','%Lead Auditor%');
+            //         });
+            // })
+            // ->where('users.akses', 'analis')
             // ->where('users.akses', 'analis')
             ->where('users.status', '1')
             ->whereNull('users.deleted_at')
@@ -169,34 +202,7 @@ class GrkController extends Controller
         $alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();
         $files = DB::table('tbl_file_ujikalibrasi')->where('id_pengajuan', $id_pengajuan)->get();
 
-        if (!empty($pengajuan->next_urutan)) {
-            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
-                ->whereNull('deleted_at')
-                ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
-                ->where('urutan', '>', $pengajuan->next_urutan)
-                ->where('id_satker', $pengajuan->id_satker)
-                ->get();
-            $obj = $next_step->first();
-        } else {
-            ///*********		
-            if ($pengajuan->kode_uji == 06) {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
-                    ->whereNull('deleted_at')
-                    ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
-                    ->where('urutan', '=', 23)
-                    ->get();
-                $obj = $next_step->first();
-            } else {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
-                    ->whereNull('deleted_at')
-                    ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
-                    ->where('urutan', '=', 15)
-                    ->get();
-                $obj = $next_step->first();
-            }
-            ///*********
-        }
-
+        
         $total_bayar = DB::table('tbl_uji_parameter')
             ->select(DB::raw('sum(tarif_kriteria_uji) as jml'))
             ->where('id_pengajuan', $id_pengajuan)

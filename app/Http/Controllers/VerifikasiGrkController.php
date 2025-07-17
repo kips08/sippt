@@ -64,7 +64,7 @@ class VerifikasiGrkController extends Controller
                 'pelanggan' => $pelanggan,
                 'kontrak' => $kontrak
             ]);
-        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
@@ -91,7 +91,7 @@ class VerifikasiGrkController extends Controller
     {
         $akses = Session::get('_AKSES');
         $user = Auth::user();
-        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ? $request->id_pelanggan ?? 0 : $user->id;
 
         $id_kontak = $request->kode_pelanggan ?? 0;
         $id_kontrak = $request->kontrak ?? 0;
@@ -478,7 +478,7 @@ class VerifikasiGrkController extends Controller
                 'pelanggan' => $pelanggan,
                 'kontrak' => $kontrak
             ]);
-        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
@@ -505,7 +505,7 @@ class VerifikasiGrkController extends Controller
     {
         $akses = Session::get('_AKSES');
         $user = Auth::user();
-        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ? $request->id_pelanggan ?? 0 : $user->id;
 
         $id_kontak = $request->kode_pelanggan ?? 0;
         $id_kontrak = $request->kontrak ?? 0;

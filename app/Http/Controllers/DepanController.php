@@ -325,7 +325,7 @@ class DepanController extends Controller
 				$view = view('dasboard/ADMIN', ['target' => $target, 'hasil' => $hasil, 'pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'dash' => $dash]);
 			}
 
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
 
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			$select = [
@@ -659,7 +659,7 @@ class DepanController extends Controller
 				}
 			}
 			$view = view('dasboard/Balai', ['pengajuan' => $pengajuan, 'draf' => $pengajuan2, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$select = array(
@@ -1017,7 +1017,7 @@ class DepanController extends Controller
 			// 	}
 			// 	$view = view('dasboard/KASIU', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
 			// } 
-		elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$select = array(
 				'tbl_uji_kalibrasi.*',
@@ -1102,7 +1102,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/CS', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 			// dd('kasielab');
 			$select = array(
 				'tbl_uji_kalibrasi.*',
@@ -1190,7 +1190,7 @@ class DepanController extends Controller
 						case 'xls':
 							$namaFile = "Laporan Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 							$user = User::find(Auth::user()->id);
-							if ($MT == 'Manajer/Pengelola Laboratorium') {
+							if ($MT == 'Manajer/Pengelola Laboratorium' || $MT == 'Manajer Teknis') {
 								$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian', 'tbl_uji_parameter.id as id_uji_param', 'tbl_uji_parameter.id_sample', 'tbl_uji_parameter.kriteria_uji', 'tbl_uji_parameter.metode_uji', 'tbl_uji_parameter.hasil_analisa', 'tbl_uji_parameter.satuan', 'tbl_uji_parameter.bakumutu');
 								$pengajuanfMT = DB::table('tbl_uji_kalibrasi')->select($select)
 									->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -2121,7 +2121,7 @@ class DepanController extends Controller
 			}
 		} elseif ($jenis_insert == 'api' || $jenis_insert == 'upload' || $jenis_insert == 'semuanon') {
 
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 				$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 				//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -2626,7 +2626,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/ADENDUM', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
@@ -2695,7 +2695,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/ADENDUM', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
@@ -3092,7 +3092,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -3486,7 +3486,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -3886,7 +3886,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
@@ -4435,7 +4435,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -4815,7 +4815,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5192,7 +5192,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5574,7 +5574,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5945,7 +5945,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -6321,7 +6321,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -6695,7 +6695,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -7067,7 +7067,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -7456,7 +7456,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
@@ -8006,7 +8006,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -8403,7 +8403,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -8800,7 +8800,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -9419,9 +9419,9 @@ class DepanController extends Controller
 					];
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_') {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status','>',0)->get();
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
@@ -9478,7 +9478,7 @@ class DepanController extends Controller
 					// 	->get()->count();
 
 					
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 					// $dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
 					
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
@@ -9523,7 +9523,7 @@ class DepanController extends Controller
 						$dataReq = $dataReqs->orderBy('tbl_inbox.id', 'DESC')
 									->get();
 
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
 					// 	->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9714,7 +9714,7 @@ class DepanController extends Controller
 					//$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(qty) as count'))->where('sample_satker', $idsatker)->get();
 					//new
 					$dataReq = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->where('id_satker', $idsatker)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
 					//lama
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9738,14 +9738,14 @@ class DepanController extends Controller
 						$dataReq = [
 							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
 						];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//lama
 					// $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))
 					// ->where('sample_satker', $idsatker)
 					// ->get();
 					//baru
 					$dataReq = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->where('id_satker', $idsatker)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 					//lama
 					// $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
 					//   ->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')				  
@@ -9798,7 +9798,7 @@ class DepanController extends Controller
 					->get();
 				break;
 			case 'sampleon':
-				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Verifikator' || substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Validator') {
 
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9823,7 +9823,7 @@ class DepanController extends Controller
 						$dataReq = [
 							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
 						];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 
 					//  $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
 					//   ->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
@@ -9936,7 +9936,7 @@ class DepanController extends Controller
 									->get();
 									
 						
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status','>',0)->get();
 					$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					$count = DB::table('tbl_uji_kalibrasi')->select($select)
@@ -9963,7 +9963,7 @@ class DepanController extends Controller
 					$dataReq = [
 						(object) ["count" => $count]
 					];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
 					// 	->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -10119,7 +10119,7 @@ class DepanController extends Controller
 						->where('tbl_inbox.status', 1)
 						->groupBy('tbl_uji_kalibrasi.id_pengajuan')
 						->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')

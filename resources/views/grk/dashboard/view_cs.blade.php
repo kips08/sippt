@@ -563,22 +563,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-                                                    							select LENGTH(max(substr(no_berita_acara,15)))  
-                                                    							from `tbl_uji_kalibrasi` 
-                                                    							where `id_satker` = 4 
-                                                    							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-                                                    							and `no_berita_acara` is not null limit 1) = 6 
-                                                    					then
-                                                    						substr(no_berita_acara,15) 
-                                                    					else 
-                                                    						case when 
-                                                    							(LENGTH(substr(no_berita_acara,17))) = 6
-                                                    						then
-                                                    							substr(no_berita_acara,17)
-                                                    						ELSE 
-                                                    							0
-                                                    						end
-                                                    					end) as no_berita_acara",
+                                                                            							select LENGTH(max(substr(no_berita_acara,15)))  
+                                                                            							from `tbl_uji_kalibrasi` 
+                                                                            							where `id_satker` = 4 
+                                                                            							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+                                                                            							and `no_berita_acara` is not null limit 1) = 6 
+                                                                            					then
+                                                                            						substr(no_berita_acara,15) 
+                                                                            					else 
+                                                                            						case when 
+                                                                            							(LENGTH(substr(no_berita_acara,17))) = 6
+                                                                            						then
+                                                                            							substr(no_berita_acara,17)
+                                                                            						ELSE 
+                                                                            							0
+                                                                            						end
+                                                                            					end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -1326,62 +1326,112 @@
                                                     </td>
                                                 </tr>
 
-                                                @if (isset($pengajuan->grk_document['dokumen_sph_spk']))
-                                                    <tr>
-                                                        <td colspan="3">
-                                                            <table>
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th scope="col">Dokumen</th>
-                                                                        <th scope="col"></th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
+                                                <tr>
+                                                    <td colspan="3" align="left" class="form-control-label">
+                                                        <table class="table table-bordered">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th scope="col">Dokumen</th>
+                                                                    <th scope="col"></th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody class="needs-validation">
+                                                                @if (isset($pengajuan->grk_document['dokumen_sph_spk']))
                                                                     @foreach ($pengajuan->grk_document['dokumen_sph_spk'] as $dokumen_spk_sph)
-                                                                    <tr>
-                                                                        <td width="40%"
-                                                                            id="{{ $dokumen_spk_sph->document_name }}">
-                                                                            {{ $dokumen_spk_sph->document_name == 'dokumen_sph' ? 'SPH' : 'SPK' }}
-                                                                        </td>
-                                                                        <td width="20%">
-                                                                            <a href="{{ URL::to('/files/' . $dokumen_spk_sph->filename) }}"
-                                                                                target="_blank">
-                                                                                <i class="fa fa-download"></i>
-                                                                                {{ $dokumen_spk_sph->filename }}
-                                                                            </a>
-                                                                            @if ($pengajuan->next_urutan == 4 && $dokumen_spk_sph->document_name == 'dokumen_sph')
-                                                                                <input type="file"
-                                                                                    accept="application/pdf,image/*"
-                                                                                    name="dokumenSPH"
-                                                                                    class="form-control-file file-input dokumen-sph"
-                                                                                    id="dokumen-sph" required>
-                                                                                <div class="invalid-feedback"
-                                                                                    style="color: red;">
-                                                                                    Harap isi
-                                                                                    file
-                                                                                    SPH
-                                                                                </div>
-                                                                            @elseif ($pengajuan->next_urutan == 9 && $dokumen_spk_sph->document_name == 'dokumen_spk')
-                                                                                <input type="file"
-                                                                                    accept="application/pdf,image/*"
-                                                                                    name="dokumenSPK"
-                                                                                    class="form-control-file file-input dokumen-spk"
-                                                                                    id="dokumen-spk" required>
-                                                                                <div class="invalid-feedback"
-                                                                                    style="color: red;">
-                                                                                    Harap isi file SPK
-                                                                                </div>
-                                                                            @endif
-                                                                        </td>
-                                                                    </tr>
-                                                                @endforeach
-                                                                </tbody>
-                                                            </table>
-                                                        </td>
-                                                    </tr>
+                                                                        <tr>
+                                                                            <td width="40%"
+                                                                                id="{{ $dokumen_spk_sph->document_name }}">
+                                                                                {{ $dokumen_spk_sph->document_name == 'dokumen_sph' ? 'SPH' : 'SPK' }}
+                                                                            </td>
+                                                                            <td width="20%">
+                                                                                <a href="{{ URL::to('/files/' . $dokumen_spk_sph->filename) }}"
+                                                                                    target="_blank">
+                                                                                    <i class="fa fa-download"></i>
+                                                                                    {{ $dokumen_spk_sph->filename }}
+                                                                                </a>
+                                                                                @if ($pengajuan->next_urutan == 4 && $dokumen_spk_sph->document_name == 'dokumen_sph')
+                                                                                    <input type="file"
+                                                                                        accept="application/pdf,image/*"
+                                                                                        name="dokumenSPH"
+                                                                                        class="form-control-file file-input dokumen-sph"
+                                                                                        id="dokumen-sph" required>
+                                                                                    <div class="invalid-feedback"
+                                                                                        style="color: red;">Harap isi
+                                                                                        file
+                                                                                        SPH
+                                                                                    </div>
+                                                                                @elseif ($pengajuan->next_urutan == 9 && $dokumen_spk_sph->document_name == 'dokumen_spk')
+                                                                                    <input type="file"
+                                                                                        accept="application/pdf,image/*"
+                                                                                        name="dokumenSPK"
+                                                                                        class="form-control-file file-input dokumen-spk"
+                                                                                        id="dokumen-spk" required>
+                                                                                    <div class="invalid-feedback"
+                                                                                        style="color: red;">
+                                                                                        Harap isi file SPK
+                                                                                    </div>
+                                                                                @endif
+                                                                            </td>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                @endif
+                                                                @if ($pengajuan->next_urutan == 4 || $pengajuan->next_urutan == 9)
+                                                                    <form method="POST" id="form-upload-sph">
+                                                                        @csrf
+                                                                        @if ($pengajuan->next_urutan == 4 && !isset($pengajuan->grk_document['dokumen_sph_spk']))
+                                                                            <tr>
+                                                                                <td width="40%">SPH</td>
+                                                                                <td width="20%">
+                                                                                    <input type="file"
+                                                                                        accept="application/pdf,image/*"
+                                                                                        name="dokumenSPH"
+                                                                                        class="form-control-file file-input dokumen-sph"
+                                                                                        id="dokumen-sph" required>
+                                                                                    <div class="invalid-feedback"
+                                                                                        style="color: red;">Harap isi
+                                                                                        file
+                                                                                        SPH
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        @endif
 
-                                                @endif
-
+                                                                        <?php
+                                                                        $spk = [];
+                                                                        if (isset($pengajuan->grk_document['dokumen_sph_spk'])) {
+                                                                            $spk = collect($pengajuan->grk_document['dokumen_sph_spk'])->where('document_name', 'dokumen_spk')->first();
+                                                                        }
+                                                                        ?>
+                                                                        @if ($pengajuan->next_urutan == 9 && empty($spk))
+                                                                            <tr>
+                                                                                <td width="40%">SPK</td>
+                                                                                <td width="20%">
+                                                                                    <input type="file"
+                                                                                        accept="application/pdf,image/*"
+                                                                                        name="dokumenSPK"
+                                                                                        class="form-control-file file-input dokumen-spk"
+                                                                                        id="dokumen-spk" required>
+                                                                                    <div class="invalid-feedback"
+                                                                                        style="color: red;">
+                                                                                        Harap isi file SPK
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        @endif
+                                                                        <tr>
+                                                                            <td colspan="2">
+                                                                                <button type="button"
+                                                                                    class="btn btn-primary upload-sph float-right">
+                                                                                    Upload
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </form>
+                                                                @endif
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                </tr>
                                                 <!-- Tim Jasa Lainnya -->
                                                 @if ($pengajuan->next_urutan >= 9)
                                                     <tr style="background-color:#ddd!important">
@@ -1607,18 +1657,18 @@
                                                                     
                                                                             if (is_null($h->kode_lhu) && $oto->lhu == 1) {
                                                                                 echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<button type="button" id=' .
                                                                                     $info .
                                                                                     ' class="btn btn-success pull-left x_lhu"><i class="fa fa-file-text"></i> Generate LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										</td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										</td>';
                                                                             } else {
                                                                                 echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										 <button type="button" id=' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										 <button type="button" id=' .
                                                                                     $kode .
                                                                                     ' class="btn btn-success pull-left printlhu2"><i class="fa fa-file-text"></i> Cetak LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										   </td>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										   </td>';
                                                                             }
                                                                     
                                                                             echo '</tr>';
@@ -1645,62 +1695,29 @@
                                     </tr>
                                 </form>
                                 <tr>
-                                    @if ($pengajuan->next_urutan != 4)
-                                        <td>
-                                            @if (!empty($role_urutan))
-                                                @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-                                                    <div class="box-footer" style="height:30px; float:right;">
-                                                        <button type="button" class="btn btn-danger btn_rej"
-                                                            style="margin-left:390px;"><i
-                                                                class="glyphicon glyphicon-remove fa fa-times"></i>
-                                                            Reject</button>
-                                                        <button type="button" class="btn btn-success btn_appr"><i
-                                                                class="fa fa-check"></i> Approve</button>
-                                                    </div>
-                                                @else
-                                                    <div class="box-footer" style="height:30px; float:right;">
-                                                        <button type="button" class="btn btn-danger btn_rej"
-                                                            style="margin-left:390px;"><i
-                                                                class="glyphicon glyphicon-remove"></i>
-                                                            Reject</button>
-                                                        <!-- <button type="button" class="btn btn-success btn_appr"><i
-                                                                class="fa fa-check"></i> Approve</button> -->
-                                                    </div>
-                                                @endif
+                                    <td>
+                                        @if (!empty($role_urutan))
+                                            @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                </div>
+                                            @else
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove"></i>
+                                                        Reject</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                                                        class="fa fa-check"></i> Approve</button> -->
+                                                </div>
                                             @endif
-                                        </td>
-                                    @else
-                                        <table class="table table-bordered">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">Dokumen</th>
-                                                    <th scope="col"></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="needs-validation">
-                                                <form method="POST" id="form-upload-sph">
-                                                    @csrf
-                                                    <tr>
-                                                        <td width="40%">SPH</td>
-                                                        <td width="20%">
-                                                            <input type="file" accept="application/pdf,image/*"
-                                                                name="dokumenSPH"
-                                                                class="form-control-file file-input dokumen-sph"
-                                                                id="dokumen-sph" required>
-                                                            <div class="invalid-feedback" style="color: red;">Harap isi
-                                                                file SPH
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td></td>
-                                                        <td><button type="button"
-                                                                class="btn btn-primary upload-sph">Upload</button></td>
-                                                    </tr>
-                                                </form>
-                                            </tbody>
-                                        </table>
-                                    @endif
+                                        @endif
+                                    </td>
                                 </tr>
                             </table>
                         </div>
@@ -1726,19 +1743,19 @@
                                         $date_point = '';
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                         }
                                         if ($status == 2) {
                                             echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Rejected<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Rejected<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
                                         }
                                         foreach ($history as $ph) {
                                             $date_point = '';
@@ -1781,11 +1798,11 @@
                                         
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										<span class="text">Completed<br/>' .
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										<span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										</li>';
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										</li>';
                                         } else {
                                             foreach ($statuse as $ph1) {
                                                 $status_name = 'Menunggu Dari';
@@ -2460,6 +2477,22 @@
             });
 
             $('.btn_appr').click(function() {
+                if ('{{ $pengajuan->next_urutan }}' == 4 && $('#dokumen_sph').length == 0) {
+                    const sphFile = $('#dokumen-sph')[0];
+                    if (!sphFile.files.length) {
+                        alert('File SPH harus diupload terlebih dahulu');
+                        return false;
+                    }
+                }
+
+                if ('{{ $pengajuan->next_urutan }}' == 9 && $('#dokumen_spk').length == 0) {
+                    const spkFile = $('#dokumen-spk')[0];
+                    if (!spkFile.files.length) {
+                        alert('File SPK harus diupload terlebih dahulu');
+                        return false;
+                    }
+                }
+
                 var urutan = <?php echo $next_urutan; ?>;
                 var file_lhu = <?php echo $file_lhu; ?>;
 
@@ -2770,6 +2803,53 @@
         $(".unduh_order_excel").click(function() {
             $("#tbn_unduh_order").click();
             return false;
+        });
+
+        $('.upload-sph').on('click', function() {
+            let isValid = true;
+            $('.needs-validation input[required]').each(function() {
+                if (!$(this).val().trim()) {
+                    isValid = false;
+                    $(this).addClass('is-invalid')
+                }
+            });
+            if (!isValid) return false;
+
+            $('.upload-sph').attr('disabled', true);
+            $('.upload-sph').html(
+                '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Uploading...'
+            );
+            const id = "{{ $pengajuan->grk->id }}"
+            const url = `{{ URL('/grk/verifikasi/${id}/upload-sph-spk') }}`;
+            const formData = new FormData();
+
+            formData.append('_token', '{{ csrf_token() }}');
+            if ('{{ $pengajuan->next_urutan }}' == 4) {
+                const sphFile = $('#dokumen-sph')[0].files[0];
+                formData.append('dokumenSPH', sphFile)
+            }
+
+            if ('{{ $pengajuan->next_urutan }}' >= 9) {
+                const spkFile = $('#dokumen-spk')[0].files[0];
+                formData.append('dokumenSPK', spkFile)
+            }
+
+            $.ajax({
+                url: url, // Replace with your server endpoint
+                type: 'POST',
+                data: formData,
+                contentType: false, // Necessary for FormData
+                processData: false, // Prevent jQuery from converting the data
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.error('Upload failed!', textStatus, errorThrown);
+                    $('.upload-sph').removeAttr('disabled');
+                    $('.upload-sph').html('Upload');
+                }
+            });
+
         });
     </script>
 @endsection

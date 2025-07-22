@@ -1965,16 +1965,16 @@ class VerifikasiGrkController extends Controller
 
         $grk->tgl_mulai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->start_date_revision)->format('d/m/Y'));
         $grk->tgl_selesai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->end_date_revision)->format('d/m/Y'));
-        
+
         $grk->is_approve = $grk_team->is_approve;
-        if(!empty($grk_team->is_approve)){
+        if (!empty($grk_team->is_approve)) {
             $grk->approve_desc = $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup';
         } else {
             $grk->approve_desc = 'sanggup/tidak sanggup';
         }
 
         $grk->first_time = $grk_team->first_time;
-        if(!empty($grk_team->first_time)){
+        if (!empty($grk_team->first_time)) {
             $grk->first_time_desc = $grk->first_time ? 'tidak melakukan' : 'pernah';
         } else {
             $grk->first_time_desc = 'tidak melakukan/pernah';
@@ -2014,5 +2014,17 @@ class VerifikasiGrkController extends Controller
             ]);
 
         return redirect('grk/view/' . $grk->tbl_uji_kalibrasi_id);
+    }
+
+    public function insertPrice(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        
+        DB::table('tbl_grk')->where('id', $id)->update([
+            'nominal' => $request->nominal,
+            'updated_at' => Carbon::now()
+        ]);
+
+        return response()->json(['message' => 'Harga berhasil diupdate']);
     }
 }

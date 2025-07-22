@@ -563,22 +563,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-                                                                            							select LENGTH(max(substr(no_berita_acara,15)))  
-                                                                            							from `tbl_uji_kalibrasi` 
-                                                                            							where `id_satker` = 4 
-                                                                            							and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-                                                                            							and `no_berita_acara` is not null limit 1) = 6 
-                                                                            					then
-                                                                            						substr(no_berita_acara,15) 
-                                                                            					else 
-                                                                            						case when 
-                                                                            							(LENGTH(substr(no_berita_acara,17))) = 6
-                                                                            						then
-                                                                            							substr(no_berita_acara,17)
-                                                                            						ELSE 
-                                                                            							0
-                                                                            						end
-                                                                            					end) as no_berita_acara",
+                            select LENGTH(max(substr(no_berita_acara,15)))  
+                            from `tbl_uji_kalibrasi` 
+                            where `id_satker` = 4 
+                            and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+                            and `no_berita_acara` is not null limit 1) = 6 
+                    then
+                        substr(no_berita_acara,15) 
+                    else 
+                        case when 
+                            (LENGTH(substr(no_berita_acara,17))) = 6
+                        then
+                            substr(no_berita_acara,17)
+                        ELSE 
+                            0
+                        end
+                    end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -1349,7 +1349,7 @@
                                                                                     <i class="fa fa-download"></i>
                                                                                     {{ $dokumen_spk_sph->filename }}
                                                                                 </a>
-                                                                                @if ($pengajuan->next_urutan == 4 && $dokumen_spk_sph->document_name == 'dokumen_sph')
+                                                                                @if ($pengajuan->next_urutan == 3 && $dokumen_spk_sph->document_name == 'dokumen_sph')
                                                                                     <input type="file"
                                                                                         accept="application/pdf,image/*"
                                                                                         name="dokumenSPH"
@@ -1360,7 +1360,7 @@
                                                                                         file
                                                                                         SPH
                                                                                     </div>
-                                                                                @elseif ($pengajuan->next_urutan == 9 && $dokumen_spk_sph->document_name == 'dokumen_spk')
+                                                                                @elseif ($pengajuan->next_urutan == 8 && $dokumen_spk_sph->document_name == 'dokumen_spk')
                                                                                     <input type="file"
                                                                                         accept="application/pdf,image/*"
                                                                                         name="dokumenSPK"
@@ -1375,10 +1375,10 @@
                                                                         </tr>
                                                                     @endforeach
                                                                 @endif
-                                                                @if ($pengajuan->next_urutan == 4 || $pengajuan->next_urutan == 9)
+                                                                @if ($pengajuan->next_urutan == 3 || $pengajuan->next_urutan == 8)
                                                                     <form method="POST" id="form-upload-sph">
                                                                         @csrf
-                                                                        @if ($pengajuan->next_urutan == 4 && !isset($pengajuan->grk_document['dokumen_sph_spk']))
+                                                                        @if ($pengajuan->next_urutan == 3 && !isset($pengajuan->grk_document['dokumen_sph_spk']))
                                                                             <tr>
                                                                                 <td width="40%">SPH</td>
                                                                                 <td width="20%">
@@ -1402,7 +1402,7 @@
                                                                             $spk = collect($pengajuan->grk_document['dokumen_sph_spk'])->where('document_name', 'dokumen_spk')->first();
                                                                         }
                                                                         ?>
-                                                                        @if ($pengajuan->next_urutan == 9 && empty($spk))
+                                                                        @if ($pengajuan->next_urutan == 8 && empty($spk))
                                                                             <tr>
                                                                                 <td width="40%">SPK</td>
                                                                                 <td width="20%">
@@ -1432,264 +1432,7 @@
                                                         </table>
                                                     </td>
                                                 </tr>
-                                                <!-- Tim Jasa Lainnya -->
-                                                @if ($pengajuan->next_urutan >= 9)
-                                                    <tr style="background-color:#ddd!important">
-                                                        <td colspan="3" align="left" class="form-control-label">
-                                                            Team Jasa Lainnya
-                                                        </td>
-                                                    </tr>
-                                                    <tr style="vertical-align:middle;">
-                                                        <td colspan="3" align="right" class="form-control-label">
-                                                            <!-- Tabel 1 -->
-                                                            <div class="card-text mt-2">
-                                                                <div class="table-responsive">
-                                                                    <table id="example88"
-                                                                        class="table table-bordered table-striped">
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th style="text-align:center; width:4%">No.
-                                                                                </th>
-                                                                                <th style="text-align:center; width:10%">
-                                                                                    Keterangan
-                                                                                    Jasa Lainnya</th>
-                                                                                <th style="text-align:center; width:15%">
-                                                                                    Parameter
-                                                                                </th>
-                                                                                @if (
-                                                                                    (in_array($pengajuan->next_urutan, [9]) && Session::get('_AKSES') == 'cs') ||
-                                                                                        (in_array($pengajuan->next_urutan, [10]) && Session::get('_AKSES') == 'koorlab'))
-                                                                                    <th
-                                                                                        style="text-align:center; width:3%">
-                                                                                        Team
-                                                                                        Jasa Lainnya</th>
-                                                                                @endif
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <?php
-                                                                            $i = 1;
-                                                                            if (!empty($parameter_uji)) {
-                                                                                foreach ($parameter_uji as $h) {
-                                                                                    $info2 = $h->id;
-                                                                            
-                                                                                    if ($h->st == 2 || $h->st == 4) {
-                                                                                        $stat = 'Approve';
-                                                                                    } elseif ($h->st == 3 || $h->st == 5) {
-                                                                                        $stat = 'Reject';
-                                                                                    } else {
-                                                                                        $stat = 'Sedang Proses';
-                                                                                    }
-                                                                            
-                                                                                    echo '<tr>';
-                                                                                    echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                                    echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
-                                                                                    echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-                                                                            
-                                                                                    if ((in_array($pengajuan->next_urutan, [9]) && Session::get('_AKSES') == 'cs') || (in_array($pengajuan->next_urutan, [10]) && Session::get('_AKSES') == 'koorlab')) {
-                                                                                        echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn-block btn_analis"><i class="fa fa-check"></i> Pilih Team</button></td>';
-                                                                                    }
-                                                                            
-                                                                                    echo '</tr>';
-                                                                                }
-                                                                            }
-                                                                            ?>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-                                                            <!-- Tabel 2 -->
-                                                            <div class="card-text">
-                                                                <div class="table-responsive">
-                                                                    <table id="example88" class="table table-bordered">
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th style="text-align:center; width:1%">No.
-                                                                                </th>
-                                                                                <th style="text-align:center; width:10%">
-                                                                                    Parameter
-                                                                                </th>
-                                                                                <th style="text-align:center; width:15%">
-                                                                                    Tim Jasa
-                                                                                    Lainnya</th>
-                                                                                @if (
-                                                                                    (in_array($pengajuan->next_urutan, [9]) && Session::get('_AKSES') == 'cs') ||
-                                                                                        (in_array($pengajuan->next_urutan, [10]) && Session::get('_AKSES') == 'koorlab'))
-                                                                                    <th
-                                                                                        style="text-align:center; width:2%">
-                                                                                        Action
-                                                                                    </th>
-                                                                                @endif
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <?php
-                                                                            $i = 0;
-                                                                            if (!empty($pic_ppc)) {
-                                                                                // Set rowspan group no
-                                                                                $paramGrop = null;
-                                                                                $paramGrop2 = null;
-                                                                                $rowspanGroup = [];
-                                                                                $rowspanGroupNo = 0;
-                                                                            
-                                                                                foreach ($pic_ppc as $index => $item) {
-                                                                                    $rowspanGroupNo = $item->id_param != $paramGrop2 ? 1 : $rowspanGroupNo + 1;
-                                                                                    $rowspanGroup[$item->id_param] = $rowspanGroupNo;
-                                                                                    $paramGrop2 = $item->id_param;
-                                                                                }
-                                                                                // END ## Set rowspan group no
-                                                                            
-                                                                                foreach ($pic_ppc as $h) {
-                                                                                    $info1 = $h->id_tr;
-                                                                                    $suratTugas = '';
-                                                                                    $i = $h->id_param != $paramGrop ? $i + 1 : $i;
-                                                                                    $kriteriaUji = $h->id_param != $paramGrop ? $h->kriteria_uji : '';
-                                                                                    $kriteriaNo = $h->id_param != $paramGrop ? $i : '';
-                                                                            
-                                                                                    if (!is_null($h->file_surat_tugas)) {
-                                                                                        $suratTugas_path = URL::to('/') . '/surat_tugas/' . $h->file_surat_tugas;
-                                                                                        $suratTugas = '<div class="mt-1"><a href="' . $suratTugas_path . '" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-download"></i> Surat Tugas</a></div>';
-                                                                                    }
-                                                                            
-                                                                                    echo '<tr>';
-                                                                                    if ($h->id_param != $paramGrop) {
-                                                                                        echo '<td align="center" style="vertical-align: top;" rowspan="' . $rowspanGroup[$h->id_param] . '">' . $kriteriaNo . '.</td>';
-                                                                                        echo '<td style="vertical-align: top;" rowspan="' . $rowspanGroup[$h->id_param] . '">' . $kriteriaUji . '</td>';
-                                                                                    }
-                                                                                    echo '<td style="vertical-align: top;">' . $h->name . '<div class="mb-1"></div>' . $suratTugas . $tipe . '</td>';
-                                                                            
-                                                                                    if ((in_array($pengajuan->next_urutan, [9]) && Session::get('_AKSES') == 'cs') || (in_array($pengajuan->next_urutan, [10]) && Session::get('_AKSES') == 'koorlab')) {
-                                                                                        echo '<td style="vertical-align: top;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn-block btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
-                                                                                    }
-                                                                            
-                                                                                    echo '</tr>';
-                                                                                    $paramGrop = $h->id_param;
-                                                                                }
-                                                                            }
-                                                                            ?>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                <!-- END ## Tim Jasa Lainnya -->
 
-                                                <!-- Hasil Jasa Lainnya -->
-                                                @if ($pengajuan->next_urutan >= 12)
-                                                    <tr style="background-color:#ddd!important">
-                                                        <td colspan="3" align="left" class="form-control-label">
-                                                            Hasil Jasa Lainnya
-                                                        </td>
-                                                    </tr>
-                                                    <tr style="vertical-align:middle;">
-                                                        <td width="100%" colspan="3">
-                                                            @if ($pengajuan->next_urutan >= 12 && !is_null($hasil_jasa_lainnya_exist))
-                                                                @if (!is_null($hasil_jasa_lainnya_exist->file_draft_hasil_konsultasi))
-                                                                    <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_draft_hasil_konsultasi }}"
-                                                                        target="_blank" class="btn btn-default">
-                                                                        <i class="fa fa-download"></i> Draft Hasil Jasa
-                                                                        Lainnya
-                                                                    </a>
-                                                                @endif
-                                                                @if (!is_null($hasil_jasa_lainnya_exist->file_berita_acara))
-                                                                    <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_berita_acara }}"
-                                                                        target="_blank" class="btn btn-default">
-                                                                        <i class="fa fa-download"></i> Berita Acara Jasa
-                                                                        Lainnya
-                                                                    </a>
-                                                                @endif
-                                                            @endif
-
-                                                            @if ($pengajuan->next_urutan >= 16 && !is_null($hasil_jasa_lainnya_exist->file_final_hasil_konsultasi))
-                                                                @if (!is_null($hasil_jasa_lainnya_exist->file_final_hasil_konsultasi))
-                                                                    <a href="{{ URL::to('/') }}/hasil_konsultasi/{{ $hasil_jasa_lainnya_exist->file_final_hasil_konsultasi }}"
-                                                                        target="_blank" class="btn btn-default">
-                                                                        <i class="fa fa-download"></i> Laporan Akhir Jasa
-                                                                        Lainnya
-                                                                    </a>
-                                                                @endif
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                                <!-- END ## Hasil Jasa Lainnya -->
-
-                                                <tr style="vertical-align:middle;">
-                                                    <td width="100%" align="right" colspan="3"
-                                                        class="form-control-label">
-                                                        @if ($oto->lhu == 1)
-                                                            <table id="example88"
-                                                                class="table table-bordered table-striped">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th style="text-align:center; width:4%">No.</th>
-                                                                        <th style="text-align:center; width:33%">Kode LHU
-                                                                        </th>
-                                                                        <th style="text-align:center; width:27%">Jenis
-                                                                            Inkubasi
-                                                                        </th>
-                                                                        <th style="text-align:center; width:27%">Keterangan
-                                                                            Produk
-                                                                        </th>
-
-                                                                        <th style="text-align:center; width:20%">Action
-                                                                        </th>
-
-
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <?php
-                                                                    
-                                                                    $i = 1;
-                                                                    if (!empty($sample)) {
-                                                                        foreach ($sample as $h) {
-                                                                            $tgl = date('d-M-y H:i', strtotime($h->created_at));
-                                                                            $info = $h->id_sample . 'Þ' . $h->kode_lhu;
-                                                                            $kode = $h->id_sample;
-                                                                            echo '<tr>';
-                                                                            echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '</td>';
-                                                                    
-                                                                            if (is_null($h->kode_lhu) && $oto->lhu == 1) {
-                                                                                echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<button type="button" id=' .
-                                                                                    $info .
-                                                                                    ' class="btn btn-success pull-left x_lhu"><i class="fa fa-file-text"></i> Generate LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										</td>';
-                                                                            } else {
-                                                                                echo '<td align="center" style="vertical-align: middle;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										 <button type="button" id=' .
-                                                                                    $kode .
-                                                                                    ' class="btn btn-success pull-left printlhu2"><i class="fa fa-file-text"></i> Cetak LHU</button>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										   </td>';
-                                                                            }
-                                                                    
-                                                                            echo '</tr>';
-                                                                        }
-                                                                    }
-                                                                    
-                                                                    ?>
-                                                                </tbody>
-                                                            </table>
-                                                        @endif
-
-
-                                                        {{-- <button type="button" class="btn btn-success" id="print"
-															style="margin-left:10px; width: 175px;"><i class="fa fa-file-o"></i>
-															Lihat Penawaran</button>
-														<button class="btn btn-success" id="unduh_order_excel"
-															style="margin-left: 10px;"><i class="fa fa-download"></i> Unduh
-															Order</button> --}}
-
-                                                    </td>
-                                                </tr>
                                             </table>
                                         </td>
                                     </tr>
@@ -1713,7 +1456,7 @@
                                                             class="glyphicon glyphicon-remove"></i>
                                                         Reject</button>
                                                     <!-- <button type="button" class="btn btn-success btn_appr"><i
-                                                                                        class="fa fa-check"></i> Approve</button> -->
+                                                                                                class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                             @endif
                                         @endif
@@ -1743,19 +1486,16 @@
                                         $date_point = '';
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Completed<br/>' .
+                                                                                        <span class="text">Completed<br/>' .
                                                 $updated_at .
-                                                '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
+                                                '</span></li>';
                                         }
                                         if ($status == 2) {
                                             echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											<span class="text">Rejected<br/>' .
+                                                                                        <span class="text">Rejected<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        											</li>';
+                                                                                         </li>';
                                         }
                                         foreach ($history as $ph) {
                                             $date_point = '';
@@ -1798,11 +1538,9 @@
                                         
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										<span class="text">Completed<br/>' .
+                                                                                        <span class="text">Completed<br/>' .
                                                 $updated_at .
-                                                '</span>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        										</li>';
+                                                '</span></li>';
                                         } else {
                                             foreach ($statuse as $ph1) {
                                                 $status_name = 'Menunggu Dari';
@@ -1845,6 +1583,13 @@
 
                                 <th style="vertical-align: middle; text-align:left"> STATUS BAYAR</th>
                             </tr>
+
+                            <tr>
+                                <td>
+                                    Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                                </td>
+                            </tr>
+
                             <tr>
                                 <td style='text-align:left;vertical-align:middle'>
                                     @if ($lunas == 0)
@@ -2477,7 +2222,7 @@
             });
 
             $('.btn_appr').click(function() {
-                if ('{{ $pengajuan->next_urutan }}' == 4 && $('#dokumen_sph').length == 0) {
+                if ('{{ $pengajuan->next_urutan }}' == 3 && $('#dokumen_sph').length == 0) {
                     const sphFile = $('#dokumen-sph')[0];
                     if (!sphFile.files.length) {
                         alert('File SPH harus diupload terlebih dahulu');
@@ -2485,7 +2230,7 @@
                     }
                 }
 
-                if ('{{ $pengajuan->next_urutan }}' == 9 && $('#dokumen_spk').length == 0) {
+                if ('{{ $pengajuan->next_urutan }}' == 8 && $('#dokumen_spk').length == 0) {
                     const spkFile = $('#dokumen-spk')[0];
                     if (!spkFile.files.length) {
                         alert('File SPK harus diupload terlebih dahulu');
@@ -2824,12 +2569,12 @@
             const formData = new FormData();
 
             formData.append('_token', '{{ csrf_token() }}');
-            if ('{{ $pengajuan->next_urutan }}' == 4) {
+            if ('{{ $pengajuan->next_urutan }}' == 3) {
                 const sphFile = $('#dokumen-sph')[0].files[0];
                 formData.append('dokumenSPH', sphFile)
             }
 
-            if ('{{ $pengajuan->next_urutan }}' >= 9) {
+            if ('{{ $pengajuan->next_urutan }}' >= 8) {
                 const spkFile = $('#dokumen-spk')[0].files[0];
                 formData.append('dokumenSPK', spkFile)
             }

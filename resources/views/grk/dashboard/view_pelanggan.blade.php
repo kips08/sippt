@@ -248,9 +248,9 @@
                             <?php
                             $hidden = '';
                             $checked = '';
-                            $checked = $pengajuan->next_urutan == 14 ? 'checked disabled' : '';
+                            $checked = $pengajuan->next_urutan == 13 ? 'checked disabled' : '';
                             if (count($next_approver) > 1) {
-                                if ($pengajuan->next_urutan == 14) {
+                                if ($pengajuan->next_urutan == 13) {
                                     $approversGrk = collect($pengajuan->grk_approval)
                                         ->filter(function ($item) {
                                             // return $item->role != 'witness';
@@ -1162,7 +1162,7 @@
                                                 </tbody>
                                             </table>
 
-                                            @if ($pengajuan->next_urutan == 14 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan == 13 && $inbox->status < 3)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-perbaikan') }}"
                                                     enctype="multipart/form-data">
@@ -1375,6 +1375,12 @@
                             <th style="vertical-align: middle; text-align:left"> STATUS BAYAR</th>
                         </tr>
 
+                         <tr>
+                            <td>
+                                Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                            </td>
+                        </tr>
+
                         <tr>
                             <td style='text-align:left;vertical-align:middle'>
                                 @if ($type_bayar == 'kontrak')
@@ -1462,7 +1468,7 @@
                                     echo '<p class="text-truncate" style="max-width: 250px;" data-toggle="tooltip" data-placement="bottom" title="' . $ntpn . '">NTPN : ' . $ntpn . '</p>';
                                     echo '<p>Bukti Bayar :' . $link . '</p>';
                                 } else {
-                                    if ($next_urutan == 7) {
+                                    if ($next_urutan == 6) {
                                         echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD BUKTI BAYAR </button>';
                                     } else {
                                         echo 'UPLOAD BUKTI BAYAR';
@@ -1799,7 +1805,7 @@
             var type_bayar = "{{ $type_bayar }}";
             var bukti_bayar = "{{ $bukti_bayar }}";
             //alert(bukti_bayar);
-            if (urutan > 6 && urutan < 15 && bukti_bayar == 0) {
+            if (urutan > 5 && urutan < 14 && bukti_bayar == 0) {
                 alert('Upload Bukti bayar dahulu');
                 return false;
             } else {

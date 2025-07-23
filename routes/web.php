@@ -1038,6 +1038,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::patch('/notifications/read_all', 'NotificationController@readAll');
 	Route::get('/notifications', 'NotificationController@index');
 
+	Route::put('/grk/verifikasi/{id}/insert-price', 'VerifikasiGrkController@insertPrice');
 	Route::post('/grk/verifikasi/{id}/generate-ba-peninjau', 'VerifikasiGrkController@generateBaPeninjau');
 	Route::post('/grk/verifikasi/{id}/upload-laporan-vv', 'VerifikasiGrkController@uploadLaporanVV');
 	Route::post('/grk/verifikasi/{id}/upload-pernyataan-vv', 'VerifikasiGrkController@uploadPernyatanVV');

@@ -98,9 +98,11 @@ class GrkController extends Controller
             ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
             ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')
             ->where('tbl_inbox.id_pengajuan', $id_pengajuan)
+            ->where('urutan', '=', $pengajuan->next_urutan)
             ->where('tbl_inbox.status', 1)
             ->orderBy('tbl_inbox.id')
             ->get();
+
         $urut = $status->first();
 
         $statuse = DB::table('tbl_approval')
@@ -231,7 +233,7 @@ class GrkController extends Controller
         $stat = $next_approver2->first();
 
         if ($pengajuan->kode_uji == 18) {
-            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 14 || $obj->urutan == 21) {
+            if ($obj->urutan == 4 || $obj->urutan == 6 || $obj->urutan == 13 || $obj->urutan == 20) {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)

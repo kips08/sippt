@@ -1456,7 +1456,7 @@
                                 </tr>
                             </form>
 
-                            @if ($pengajuan->next_urutan >= 17)
+                            @if ($pengajuan->next_urutan >= 16)
                                 <tr>
                                     <td>
                                         <table class="table table-bordered mt-3">
@@ -1473,7 +1473,7 @@
                                                         scope="col">
                                                         Dokumen Tinjauan Mandiri
                                                         <br>
-                                                        @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
+                                                        @if ($pengajuan->next_urutan >= 16 && isset($pengajuan->grk_document['ba_peninjauan_mandiri']))
                                                             <a href="{{ URL::to('/files/' . $pengajuan->grk_document['ba_peninjauan_mandiri'][0]->filename) }}"
                                                                 target="blank">
                                                                 <i class="fa fa-download"></i>
@@ -1482,7 +1482,7 @@
                                                         @endif
                                                     </th>
                                                     <th scope="col" colspan="2">
-                                                        @if ($pengajuan->next_urutan == 17 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
+                                                        @if ($pengajuan->next_urutan == 16 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
                                                             <button type="button"
                                                                 class="btn btn-sm btn-danger generate-ba-tinjauan">
                                                                 Gernerate Berita
@@ -1523,7 +1523,7 @@
                                                                 {{ $document->uploaded_by ?? '-' }}
                                                             </td>
                                                             <td>
-                                                                @if ($pengajuan->next_urutan == 17 && Auth::user()->id == $document->user_id)
+                                                                @if ($pengajuan->next_urutan == 16 && Auth::user()->id == $document->user_id)
                                                                     <a href="{{ URL('grk/verifikasi/' . $document->id . '/remove-document') }}"
                                                                         class="btn btn-sm btn-danger remove-peninjau">
                                                                         <i class="fa fa-trash"></i>
@@ -1538,7 +1538,7 @@
                                     </td>
                                 </tr>
 
-                                @if ($pengajuan->next_urutan == 17 && $inbox->status < 3)
+                                @if ($pengajuan->next_urutan == 16 && $inbox->status < 3)
                                     <tr>
                                         <td>
                                             <form method="post" id="form-upload-tinjauan-mandiri"
@@ -1596,7 +1596,7 @@
                                 @endif
                             @endif
 
-                            @if ($pengajuan->next_urutan >= 18)
+                            @if ($pengajuan->next_urutan >= 17)
                                 <tr>
                                     <td>
                                         <table class="table table-bordered">
@@ -1607,7 +1607,7 @@
                                                 </tr>
                                             </thead>
                                             @if (
-                                                $pengajuan->next_urutan == 18 &&
+                                                $pengajuan->next_urutan == 17 &&
                                                     !isset($pengajuan->grk_document['dokumen_pernyataan_vv']) &&
                                                     Auth::user()->id == $inbox->approval_by)
                                                 <tbody class="needs-validation-upload-pernyataan-vv">
@@ -1637,7 +1637,7 @@
                                                     </form>
                                                 </tbody>
                                             @endif
-                                            @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
+                                            @if ($pengajuan->next_urutan >= 17 && isset($pengajuan->grk_document['dokumen_pernyataan_vv']))
                                                 <tbody>
                                                     <tr>
                                                         <td width="40%">Dokumen pernyataan verifikasi/validasi</td>
@@ -1651,7 +1651,7 @@
                                                     </tr>
                                                 </tbody>
                                             @endif
-                                            @if ($pengajuan->next_urutan >= 19 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
+                                            @if ($pengajuan->next_urutan >= 18 && isset($pengajuan->grk_document['dokumen_pernyataan_vv_signed']))
                                                 <tbody>
                                                     <tr>
                                                         <td width="40%">Dokumen Laporan verifikasi/validasi</td>

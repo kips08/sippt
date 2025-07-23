@@ -248,9 +248,9 @@
                             <?php
                             $hidden = '';
                             $checked = '';
-                            $checked = $pengajuan->next_urutan == 14 ? 'checked disabled' : '';
+                            $checked = $pengajuan->next_urutan == 13 ? 'checked disabled' : '';
                             if (count($next_approver) > 1) {
-                                if ($pengajuan->next_urutan == 14) {
+                                if ($pengajuan->next_urutan == 13) {
                                     $approversGrk = collect($pengajuan->grk_approval)
                                         ->filter(function ($item) {
                                             // return $item->role != 'witness';
@@ -1162,7 +1162,7 @@
                                                 </tbody>
                                             </table>
 
-                                            @if ($pengajuan->next_urutan == 14 && $inbox->status < 3)
+                                            @if ($pengajuan->next_urutan == 13 && $inbox->status < 3)
                                                 <form method="post" id="form-upload-perbaikan"
                                                     action="{{ url('/grk/verifikasi/' . $pengajuan->grk->id . '/upload-perbaikan') }}"
                                                     enctype="multipart/form-data">

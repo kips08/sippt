@@ -1219,7 +1219,7 @@
                                         foreach ($statuse as $ph1) {
                                             $status_name = 'Menunggu Dari';
                                             if ($ph1->urutan == 1) {
-                                                $statuse = 'Customer Service ';
+                                                $statuse = 'Admin Eksekutif ';
                                             } else {
                                                 $statuse = $ph1->name;
                                             }
@@ -1240,6 +1240,12 @@
                         </tr>
                         <tr class="header_kolom">
                             <th style="vertical-align: middle; text-align:left"> STATUS BAYAR</th>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                            </td>
                         </tr>
 
                         <tr>
@@ -1498,13 +1504,28 @@
 
                                             <input type="hidden" name="id_pengajuan" value ="{{ $id_pengajuan }}"
                                                 class="form-control">
+
                                             <label>Nomor E-Billing:</label>
                                             <input type="text" name="no_billing" id="no_billing"
                                                 class="form-control">
+
                                             <label>File E-Billing : (Max : 2 mb) (*Format File :
                                                 jpeg,png,pdf,jpg,gif,svg)</label>
                                             <input type="file" name="gambar" id="gambar" class="form-control">
 
+                                            <label>Nominal:</label>
+                                            <input type="number" name="nominal" id="nominal" class="form-control" min="0">
+
+                                            <script>
+                                                $(document).ready(function() {
+                                                    $('#nominal').on('input', function() {
+                                                        var val = $(this).val();
+                                                        if (val < 0) {
+                                                            $(this).val(0);
+                                                        }
+                                                    });
+                                                });
+                                            </script>
                                         </div>
 
                                         <div class="form-group">
@@ -1646,10 +1667,28 @@
                             cache: false,
                             processData: false,
                             success: function(data) {
-                                window.location = lk;
+                                // window.location = lk;
                             }
                         })
 
+                        
+                        var grkId = "{{ $pengajuan->grk->id ?? '' }}";
+                        var nominal = $('#nominal').val();
+                        $.ajax({
+                            url: `{{ url('grk/verifikasi/${grkId}/insert-price') }}`,
+                            method: "PUT",
+                            data: {
+                                nominal: nominal,
+                                _token: "{{ csrf_token() }}"
+                            },
+                            success: function(response) {
+                                // Optionally handle success, e.g. reload or show a message
+                                window.location = lk;
+                            },
+                            error: function(xhr) {
+                                alert('Gagal menyimpan nominal harga');
+                            }
+                        });
 
                     });
 

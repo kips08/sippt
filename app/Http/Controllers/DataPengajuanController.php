@@ -1127,6 +1127,16 @@ class DataPengajuanController extends Controller
 				// 		->get();
 				// 	}
 				// }else{
+					$next_approver = DB::table('tbl_approval')
+									->select('*')
+									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
+									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+									->where('users.status' ,'=','1')
+									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+									->get();
 				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 					$data_inbox_penyelia = DB::table('tbl_inbox')
 									->select('tbl_inbox.*','tbl_level.nama_level')
@@ -1147,18 +1157,31 @@ class DataPengajuanController extends Controller
 									->where('users.id', $data_inbox_penyelia[0]->approval_by)
 									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
 									->first();
+					if($obj->urutan == 12){
+						$prev_approver_penyelia = DB::table('tbl_approval')
+										->select('users.id')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										->where('users.id', $data_inbox_penyelia[0]->approval_by)
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->first();
+						$next_approver = DB::table('tbl_approval')
+										->select('*')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->get();
+					}
 				}
 				// }else{
-					$next_approver = DB::table('tbl_approval')
-									->select('*')
-									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
-									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
-									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
-									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
-									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
-									->where('users.status' ,'=','1')
-									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
-									->get();
 				// }
 				// }
 				// dd($next_approver);

@@ -1694,23 +1694,23 @@
                                         @endif
                                     @else
                                         @if ($oto->spm == 1)
-                                            @if ($pengajuan->spm > 0 && $val_lab->count == 0)
-                                                @if (!empty($role_urutan))
-                                                    @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-                                                        <div class="box-footer"
-                                                            style="height:30px; float:right; margin-top: 5px;">
-                                                            <button type="button" class="btn btn-danger btn_rej"
-                                                                style="margin-left:390px; width: 90px;"><i
-                                                                    class="glyphicon glyphicon-remove fa fa-times"></i>
-                                                                Reject</button>
+                                            <div class="box-footer"
+                                                style="height:30px; float:right; margin-top: 5px;">
+                                                <button type="button" class="btn btn-danger btn_rej"
+                                                    style="margin-left:390px; width: 90px;"><i
+                                                        class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                    Reject</button>
+                                                @if ($pengajuan->spm > 0 && $val_lab->count == 0)
+                                                    @if (!empty($role_urutan))
+                                                        @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
                                                             <button type="button" class="btn btn-success btn_appr"
                                                                 style="width: 110px;"><i class="fa fa-check"></i>
                                                                 Approve</button>
-                                                        </div>
+                                                        @endif
                                                     @endif
                                                 @endif
-
-                                            @endif
+                                            </div>
+                                                    
                                         @else
                                             @if ($val_lab->count == 0)
                                                 @if (!empty($role_urutan))

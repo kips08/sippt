@@ -978,13 +978,15 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 
 							@if(!empty($role_urutan))
 
-							@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara !='' ) 
-							<div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
-								<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px; width: 90px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-								<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>
-							</div>
+								@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3) 
+									<div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
+										<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px; width: 90px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+										@if($no_berita_acara !='')
+											<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>											
+										@endif
+									</div>
 
-							@endif
+								@endif
 							@endif
 						</td>
 					</tr>

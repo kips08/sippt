@@ -1377,7 +1377,12 @@
 
                          <tr>
                             <td>
-                                Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                                @php
+                                    $nominal = !empty($pengajuan->grk->nominal)
+                                        ? 'Rp ' . number_format($pengajuan->grk->nominal, 0, ',', '.')
+                                        : '-';
+                                @endphp
+                                Nominal : <b>{{ $nominal }}</b>
                             </td>
                         </tr>
 

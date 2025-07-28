@@ -563,22 +563,22 @@
         ->select(
             DB::raw(
                 "max(case when (
-                            select LENGTH(max(substr(no_berita_acara,15)))  
-                            from `tbl_uji_kalibrasi` 
-                            where `id_satker` = 4 
-                            and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
-                            and `no_berita_acara` is not null limit 1) = 6 
-                    then
-                        substr(no_berita_acara,15) 
-                    else 
-                        case when 
-                            (LENGTH(substr(no_berita_acara,17))) = 6
+                                select LENGTH(max(substr(no_berita_acara,15)))  
+                                from `tbl_uji_kalibrasi` 
+                                where `id_satker` = 4 
+                                and DATE_FORMAT(created_at, '%Y') = DATE_FORMAT(NOW(), '%Y')
+                                and `no_berita_acara` is not null limit 1) = 6 
                         then
-                            substr(no_berita_acara,17)
-                        ELSE 
-                            0
-                        end
-                    end) as no_berita_acara",
+                            substr(no_berita_acara,15) 
+                        else 
+                            case when 
+                                (LENGTH(substr(no_berita_acara,17))) = 6
+                            then
+                                substr(no_berita_acara,17)
+                            ELSE 
+                                0
+                            end
+                        end) as no_berita_acara",
             ),
         )
         ->where('id_satker', $id_satker)
@@ -1456,7 +1456,7 @@
                                                             class="glyphicon glyphicon-remove"></i>
                                                         Reject</button>
                                                     <!-- <button type="button" class="btn btn-success btn_appr"><i
-                                                                                                class="fa fa-check"></i> Approve</button> -->
+                                                                                                    class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                             @endif
                                         @endif
@@ -1486,16 +1486,16 @@
                                         $date_point = '';
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                        <span class="text">Completed<br/>' .
+                                                                                                                                <span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span></li>';
                                         }
                                         if ($status == 2) {
                                             echo '<li style="background:#dd4b39 !important; font-size:12px; color:#fff;">
-                                                                                        <span class="text">Rejected<br/>' .
+                                                                                                                                <span class="text">Rejected<br/>' .
                                                 $updated_at .
                                                 '</span>
-                                                                                         </li>';
+                                                                                                                                 </li>';
                                         }
                                         foreach ($history as $ph) {
                                             $date_point = '';
@@ -1538,7 +1538,7 @@
                                         
                                         if ($status == 4) {
                                             echo '<li style="background:#00a65a !important; font-size:12px; color:#fff;">
-                                                                                        <span class="text">Completed<br/>' .
+                                                                                                                                <span class="text">Completed<br/>' .
                                                 $updated_at .
                                                 '</span></li>';
                                         } else {
@@ -1586,7 +1586,12 @@
 
                             <tr>
                                 <td>
-                                    Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                                    @php
+                                        $nominal = !empty($pengajuan->grk->nominal)
+                                            ? 'Rp ' . number_format($pengajuan->grk->nominal, 0, ',', '.')
+                                            : '-';
+                                    @endphp
+                                    Nominal : <b>{{ $nominal }}</b>
                                 </td>
                             </tr>
 

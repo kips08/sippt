@@ -973,7 +973,7 @@
                                                                                                 Download File
                                                                                             </a>
                                                                                         @endif
-                                                                                        @if ($pengajuan->next_urutan == 5)
+                                                                                        @if ($pengajuan->next_urutan == 4)
                                                                                             <input type="hidden"
                                                                                                 name="documents[{{ $loop->index }}][id]"
                                                                                                 value="{{ $document->id }}"
@@ -992,7 +992,7 @@
                                                                             @endforeach
                                                                         @endif
                                                                     </tbody>
-                                                                    @if ($pengajuan->next_urutan == 5)
+                                                                    @if ($pengajuan->next_urutan == 4)
                                                                         <tfoot>
                                                                             <tr>
                                                                                 <td colspan="3">
@@ -1377,7 +1377,12 @@
 
                          <tr>
                             <td>
-                                Nominal : <b>{{ $pengajuan->grk->nominal ?? '-' }}</b>
+                                @php
+                                    $nominal = !empty($pengajuan->grk->nominal)
+                                        ? 'Rp ' . number_format($pengajuan->grk->nominal, 0, ',', '.')
+                                        : '-';
+                                @endphp
+                                Nominal : <b>{{ $nominal }}</b>
                             </td>
                         </tr>
 

@@ -1057,7 +1057,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 									</p>
 									
 									
-									@if($pengajuan->adendum == 0)
+									@if($pengajuan->adendum == 0 && $file_ba_adendum)
 										<div class="box-footer" style="height:30px; float:right;">
 											<button type="button" class="btn btn-success btn_apprs"><i class="fa fa-check"></i> Approve</button>
 										</div>

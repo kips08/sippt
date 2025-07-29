@@ -492,31 +492,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 
 
 
-										@if($type == '01')
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $company_pengusul;?></label>
-												</td>
-											</tr>
-
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>Alamat Perusahaan</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_company_pengusul;?></label>
-												</td>
-											</tr>
-
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>No Telepon</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $phone_company_pengusul;?></label>
-												</td>
-											</tr>
-										@endif
+										
 						
 
 										<tr style="vertical-align:middle;">
@@ -1057,7 +1033,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 									</p>
 									
 									
-									@if($pengajuan->adendum == 0 && $file_ba_adendum)
+									@if($pengajuan->adendum == 0 && $file_ba_adendum == 1)
 										<div class="box-footer" style="height:30px; float:right;">
 											<button type="button" class="btn btn-success btn_apprs"><i class="fa fa-check"></i> Approve</button>
 										</div>

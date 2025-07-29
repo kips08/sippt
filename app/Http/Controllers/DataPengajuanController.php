@@ -4132,7 +4132,8 @@ class DataPengajuanController extends Controller
 		$uji = DB::table('tbl_uji_kalibrasi')
 				->where('id_pengajuan', $id_pengajuan)
 				->update([
-					'adendum' => 0
+					'adendum' => 0,
+					'file_ba_adendum' => 1
 				]);
 			
 		// if($uji){

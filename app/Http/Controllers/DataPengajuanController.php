@@ -2686,7 +2686,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2715,7 +2715,7 @@ class DataPengajuanController extends Controller
 
 					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2749,7 +2749,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2778,7 +2778,7 @@ class DataPengajuanController extends Controller
 
 					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(

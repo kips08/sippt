@@ -173,7 +173,7 @@
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
                                             // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 16) {
+                                    } elseif ($pengajuan->next_urutan == 15) {
                                         $approverPeninjau = collect($pengajuan->grk_peninjau)->pluck('user_id')->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approverPeninjau) {
                                             return in_array($item->id_user, $approverPeninjau);
@@ -183,7 +183,7 @@
                                             // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 17) {
+                                    } elseif ($pengajuan->next_urutan == 16) {
                                         $lastApproval = collect($history)->where('urutan', 16)->first();
                                         foreach ($next_approver as $key => $n) {
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
@@ -192,7 +192,7 @@
                                                 echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label >' . $name . '</label><br>';
                                             }
                                         }
-                                    } elseif ($pengajuan->next_urutan == 18) {
+                                    } elseif ($pengajuan->next_urutan == 17) {
                                         $approversGrk = collect($pengajuan->grk_approval)->where('role', 'ketua')->pluck('user_id')->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
                                             return in_array($item->id_user, $approversGrk);

@@ -1903,6 +1903,22 @@
                                 <td style='text-align:left;vertical-align:middle'>
 
                                     <?php
+                                        $data_sample_asli = DB::table('tbl_uji_sample')
+                                                                    ->select('tbl_uji_sample.*', 'users.name as nama_user')
+                                                                    ->join('users', 'tbl_uji_sample.cetak_asli_by', '=', 'users.id')
+                                                                    ->where('id_pengajuan', $id_pengajuan)->get();
+                                        
+                                        if ($data_sample_asli) {
+                                            foreach ($data_sample_asli as $rows_asli) {
+                                                if ($rows_asli->cetak_asli_by != null) {
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                                } else {
+                                                }
+                                            }
+                                        }
+                                    ?>
+                                    <br>
+                                    <?php
                                     //$no_billing
                                     if ($file_lhu2) {
                                         // if($file_lhu2 == 'TTE'){

@@ -2016,7 +2016,22 @@
 
                         <tr>
                             <td style='text-align:left;vertical-align:middle'>
-
+                                <?php
+                                    $data_sample_asli = DB::table('tbl_uji_sample')
+                                                                ->select('tbl_uji_sample.*', 'users.name as nama_user')
+                                                                ->join('users', 'tbl_uji_sample.cetak_asli_by', '=', 'users.id')
+                                                                ->where('id_pengajuan', $id_pengajuan)->get();
+                                    
+                                    if ($data_sample_asli) {
+                                        foreach ($data_sample_asli as $rows_asli) {
+                                            if ($rows_asli->cetak_asli_by != null) {
+                                                echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                            } else {
+                                            }
+                                        }
+                                    }
+                                ?>
+                                <br>
                                 <?php if (($status != 4 && $next_urutan > 13) || ($status != 2 && $next_urutan > 13)) {
                                     //$no_billing
                                     if ($file_lhu2) {
@@ -2026,7 +2041,7 @@
                                             foreach ($data_sample as $rows) {
                                                 if ($rows->lhu_tte_user_kanan != null) {
                                                     if ($rows->status_tte_kanan == 0) {
-                                                        echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE oleh ' . $rows->nama_user . '</i><br>';
+                                                        echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b> oleh ' . $rows->nama_user . '</i><br>';
                                                     } else {
                                                         $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                         $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2079,7 +2094,7 @@
                                         foreach ($data_sample_adendum as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2121,7 +2136,7 @@
                                         foreach ($data_sample as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2160,7 +2175,7 @@
                                         foreach ($data_sample_adendum as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';

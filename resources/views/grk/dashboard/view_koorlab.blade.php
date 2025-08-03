@@ -173,7 +173,7 @@
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
                                             // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 16) {
+                                    } elseif ($pengajuan->next_urutan == 15) {
                                         $approverPeninjau = collect($pengajuan->grk_peninjau)->pluck('user_id')->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approverPeninjau) {
                                             return in_array($item->id_user, $approverPeninjau);
@@ -183,7 +183,7 @@
                                             // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
                                             echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
-                                    } elseif ($pengajuan->next_urutan == 17) {
+                                    } elseif ($pengajuan->next_urutan == 16) {
                                         $lastApproval = collect($history)->where('urutan', 16)->first();
                                         foreach ($next_approver as $key => $n) {
                                             $name = $lastApproval->name == $n->name ? '<b>' . $n->name . '</b>' : $n->name;
@@ -192,7 +192,7 @@
                                                 echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ' . $hidden . '><label >' . $name . '</label><br>';
                                             }
                                         }
-                                    } elseif ($pengajuan->next_urutan == 18) {
+                                    } elseif ($pengajuan->next_urutan == 17) {
                                         $approversGrk = collect($pengajuan->grk_approval)->where('role', 'ketua')->pluck('user_id')->toArray();
                                         $nextApprover = collect($next_approver)->filter(function ($item) use ($approversGrk) {
                                             return in_array($item->id_user, $approversGrk);
@@ -200,7 +200,7 @@
                                         foreach ($nextApprover as $key => $n) {
                                             $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                             // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
-                                            echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
+                                            echo '<input type="checkbox" name="approver[]" checked disabled value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                         }
                                     } else {
                                         foreach ($next_approver as $key => $n) {
@@ -1485,7 +1485,7 @@
                                                         @if ($pengajuan->next_urutan == 16 && $ketuaPeninjau->user_id == Auth::user()->id && $peninjauNoApprove == 0)
                                                             <button type="button"
                                                                 class="btn btn-sm btn-danger generate-ba-tinjauan">
-                                                                Gernerate Berita
+                                                                Generate Berita
                                                                 Acara Tinjauan Mandiri</button>
                                                         @endif
                                                     </th>
@@ -2479,71 +2479,71 @@
                 });
             });
 
-            $('.generate-ba-peninjau').click(function() {
-                let isValid = true
-                $('.needs-validation-ba input[required]').each(function() {
-                    if (!$(this).val().trim()) {
-                        isValid = false;
-                        $(this).addClass('is-invalid')
-                    } else {
-                        $(this).removeClass('is-invalid')
-                    }
-                });
+            // $('.generate-ba-peninjau').click(function() {
+            //     let isValid = true
+            //     $('.needs-validation-ba input[required]').each(function() {
+            //         if (!$(this).val().trim()) {
+            //             isValid = false;
+            //             $(this).addClass('is-invalid')
+            //         } else {
+            //             $(this).removeClass('is-invalid')
+            //         }
+            //     });
 
-                $('.needs-validation-ba select[required]').each(function() {
-                    if (!$(this).val()) {
-                        isValid = false;
-                        $(this).addClass('is-invalid')
-                    } else {
-                        $(this).removeClass('is-invalid')
-                    }
-                });
-                if (!isValid) return false;
-                $('.generate-ba-peninjau').attr('disabled', true);
-                $('.generate-ba-peninjau').html(
-                    '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
-                );
+            //     $('.needs-validation-ba select[required]').each(function() {
+            //         if (!$(this).val()) {
+            //             isValid = false;
+            //             $(this).addClass('is-invalid')
+            //         } else {
+            //             $(this).removeClass('is-invalid')
+            //         }
+            //     });
+            //     if (!isValid) return false;
+            //     $('.generate-ba-peninjau').attr('disabled', true);
+            //     $('.generate-ba-peninjau').html(
+            //         '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>'
+            //     );
 
-                var nomor_surat = $('#nomor_surat_ba').val();
-                var tanggal_ba_peninjau = $('#tanggal_ba_peninjau').val();
-                var menerbitkan_ba = $('#menerbitkan_ba').is(':checked') ? true : false;
-                let ba_deskripsi = $('#ba_deskripsi').val();
-                if (ba_deskripsi == 'Lainnya') {
-                    ba_deskripsi = $('#ba_deskripsi_lainnya').val();
-                }
-                if (!tanggal_ba_peninjau) {
-                    alert('Tanggal BA tidak boleh kosong');
-                    return;
-                }
-                $('.generate-ba-peninjau').prop('disabled', true);
-                var id = "{{ $pengajuan->grk->id }}";
-                var url = `{{ URL('grk/verifikasi/${id}/generate-ba-peninjau') }}`;
-                $.ajax({
-                    url: url,
-                    type: 'POST',
-                    data: {
-                        tanggal: tanggal_ba_peninjau,
-                        menerbitkan_ba: menerbitkan_ba,
-                        ba_deskripsi: ba_deskripsi,
-                        nomor_surat: nomor_surat,
-                        _token: "{{ csrf_token() }}"
-                    },
-                    success: function(response) {
-                        $('#modal_surat_tugas').modal('hide');
-                        $("#id_text").html('<b>Success,</b> Generate BA berhasil');
-                        $("#success-alert").fadeTo(2000, 500).slideUp(500,
-                            function() {
-                                $("#success-alert").alert('close');
-                                location.reload();
-                            });
-                    },
-                    error: function() {
-                        alert('Terjadi Kesalahan Harap Coba Lagi')
-                        $('.generate-ba-peninjau').html('Generate');
-                        $('.generate-ba-peninjau').attr('disabled', false);
-                    }
-                });
-            });
+            //     var nomor_surat = $('#nomor_surat_ba').val();
+            //     var tanggal_ba_peninjau = $('#tanggal_ba_peninjau').val();
+            //     var menerbitkan_ba = $('#menerbitkan_ba').is(':checked') ? true : false;
+            //     let ba_deskripsi = $('#ba_deskripsi').val();
+            //     if (ba_deskripsi == 'Lainnya') {
+            //         ba_deskripsi = $('#ba_deskripsi_lainnya').val();
+            //     }
+            //     if (!tanggal_ba_peninjau) {
+            //         alert('Tanggal BA tidak boleh kosong');
+            //         return;
+            //     }
+            //     $('.generate-ba-peninjau').prop('disabled', true);
+            //     var id = "{{ $pengajuan->grk->id }}";
+            //     var url = `{{ URL('grk/verifikasi/${id}/generate-ba-peninjau') }}`;
+            //     $.ajax({
+            //         url: url,
+            //         type: 'POST',
+            //         data: {
+            //             tanggal: tanggal_ba_peninjau,
+            //             menerbitkan_ba: menerbitkan_ba,
+            //             ba_deskripsi: ba_deskripsi,
+            //             nomor_surat: nomor_surat,
+            //             _token: "{{ csrf_token() }}"
+            //         },
+            //         success: function(response) {
+            //             $('#modal_surat_tugas').modal('hide');
+            //             $("#id_text").html('<b>Success,</b> Generate BA berhasil');
+            //             $("#success-alert").fadeTo(2000, 500).slideUp(500,
+            //                 function() {
+            //                     $("#success-alert").alert('close');
+            //                     location.reload();
+            //                 });
+            //         },
+            //         error: function() {
+            //             alert('Terjadi Kesalahan Harap Coba Lagi')
+            //             $('.generate-ba-peninjau').html('Generate');
+            //             $('.generate-ba-peninjau').attr('disabled', false);
+            //         }
+            //     });
+            // });
 
             $('.btn_analis').click(function() {
                 var id_analis2 = 0;

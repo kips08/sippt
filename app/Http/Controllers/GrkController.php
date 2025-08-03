@@ -568,7 +568,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
             $view = 'grk/dashboard/view_koorlab';
 
             return view(
@@ -775,7 +775,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' && $current_urutan == 17)) {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -911,7 +911,7 @@ class GrkController extends Controller
 
             #update inbox untuk approve
             $inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
-        } else if ((substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && ($status == 3 || $status == 4)) {
+        } else if ((substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && ($status == 3 || $status == 4)) {
 
             #update inbox untuk approve
             if ($current_urutan == 17) {
@@ -943,7 +943,7 @@ class GrkController extends Controller
                     (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
                     substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  
                     substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || 
-                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi' ||
+                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' ||
                     substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && $current_urutan == 17
                 )
             ) {

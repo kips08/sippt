@@ -1411,6 +1411,7 @@ class ParameterUjiController extends Controller
 		$st = !empty($request->st) ? $request->st : 0;
 		$id_analis = !empty($request->id_analis) ? $request->id_analis : 0;
 		$id_pengajuan = !empty($request->id_pengajuan) ? $request->id_pengajuan : 0;
+		$catatan_reject = !empty($request->catatan_reject) ? $request->catatan_reject : '';
 
 		$req = $request->all();
 		$pengajuan = DB::table('tbl_uji_kalibrasi')->select('kode_uji')->where('id_pengajuan', $id_pengajuan)->first();
@@ -1430,6 +1431,10 @@ class ParameterUjiController extends Controller
 
 
 		$data_3 = array('st' => $st);
+
+		if($catatan_reject != ''){
+			$data_3['catatan_reject'] = $catatan_reject;
+		}
 
 		$save = DB::table('tbl_jadwalkomite')->where('id_tr', $id)->update($data_3);
 

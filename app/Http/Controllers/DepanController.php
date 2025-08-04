@@ -725,9 +725,18 @@ class DepanController extends Controller
 
 			if ($request->has('export')) {
 				if ($request->input('export') == 'xls' || $request->input('export') == 'pdf') {
-					$selectExcel = array();
-					$pengajuanExcel = DB::table('tbl_uji_kalibrasi as uk')
-						->distinct()
+					$idsPengajuan = DB::table('tbl_uji_kalibrasi')
+						->where('id_satker', $idsatker)
+						->whereRaw("(status in (1,2,3) AND next_urutan > 0 OR status = 4 AND next_urutan = 0)")
+						->when($based != "", fn($query) => $query->whereBetween('created_at', [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()]))
+						->when($jenisPengujian != "All", fn($query) => $query->where('kode_uji', $jenisPengujian))
+						->when($listuser != "All", fn($query) => $query->whereIn('id_pengajuan', function ($q) use ($listuser) {
+							$q->select('id_pengajuan')
+							->from('tbl_inbox')
+							->where('approval_by', $listuser);
+						}))
+						->pluck('id_pengajuan');
+					$pengajuanExcels = DB::table('tbl_uji_kalibrasi as uk')
 						->select([
 							'uk.id_pengajuan',
 							'uk.no_berita_acara',
@@ -755,53 +764,34 @@ class DepanController extends Controller
 							'uk.tgl_ttd',
 							'uk.tgl_bayar',
 							'uk.status',
-							DB::raw("GROUP_CONCAT(DISTINCT up.kriteria_uji ORDER BY up.kriteria_uji SEPARATOR ', ') as parameter"),
-							DB::raw("SUM(up.tarif_kriteria_uji) as total_tarif_kriteria_uji"),
-							DB::raw("SUM(up.diskon_all) as total_diskon_all"),
 							'uk.spm',
 							'a.aktivitas',
 							'uk.uraian_pengujian',
 							'uk.created_by',
-							DB::raw("CASE 
-								WHEN uk.type = '01' THEN 'Industri' 
-								WHEN uk.type = '02' THEN 'Pemerintah' 
-								WHEN uk.type = '03' THEN 'WNI/Perorangan' 
-								WHEN uk.type = '04' THEN 'Mahasiswa' 
-								ELSE 'Lain-lain' 
+							DB::raw("CASE
+								WHEN uk.type = '01' THEN 'Industri'
+								WHEN uk.type = '02' THEN 'Pemerintah'
+								WHEN uk.type = '03' THEN 'WNI/Perorangan'
+								WHEN uk.type = '04' THEN 'Mahasiswa'
+								ELSE 'Lain-lain'
 							END as tipe")
 						])
 						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
 						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
 						->join('tbl_uji_sample as us', 'us.id_pengajuan', '=', 'uk.id_pengajuan')
 						->leftJoin('tbl_laboratorium as lab', 'lab.id_lab', '=', 'us.id_lab')
-						->join('tbl_uji_parameter as up', function ($join) {
-							$join->on('up.id_pengajuan', '=', 'uk.id_pengajuan')
-								->on('up.id_sample', '=', 'us.id_sample');
-						})
 						->leftJoin('tbl_approval as a', function ($join) {
 							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
 								->on('a.urutan', '=', 'uk.next_urutan');
 						})
-						->leftJoin('tbl_inbox as i', 'uk.id_pengajuan', '=', 'i.id_pengajuan')
-						->where('uk.id_satker', $idsatker)
-						->where('uk.status', '>', 0);
-					if ($based != "") {
-						$pengajuanExcel->whereBetween('uk.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-					}
-					if ($jenisPengujian != "All") {
-						$pengajuanExcel->where('uk.kode_uji', $jenisPengujian);
-					}
-					if ($listuser != "All") {
-						$pengajuanExcel->where('i.approval_by', $listuser);
-					}
-
-					$pengajuanExcels = $pengajuanExcel->groupBy([
-						'uk.no_berita_acara', 'uk.nama_kontak_pengusul', 'tb.nama_bayar', 'ju.jns_pengujian', 'uk.acuan',
-						'uk.merek_sample', 'uk.penerima_contoh', 'us.lokasi', 'us.latlot', 'us.latlot2', 'us.keterangan',
-						'us.nama_bahan', 'lab.nama_lab', 'uk.created_at', 'uk.updated_at', 'uk.tgl_pengujian',
-						'uk.tgl_ttd', 'uk.tgl_bayar', 'uk.spm', 'a.aktivitas', 'uk.uraian_pengujian', 'uk.created_by', 'uk.type'
-					])
-					->get();
+						->whereIn('uk.id_pengajuan', $idsPengajuan)
+						->groupBy([
+							'uk.id_pengajuan', 'uk.no_berita_acara', 'uk.nama_kontak_pengusul', 'tb.nama_bayar', 'ju.jns_pengujian',
+							'uk.acuan', 'uk.merek_sample', 'uk.penerima_contoh', 'us.lokasi', 'us.latlot', 'us.latlot2', 'us.keterangan',
+							'us.nama_bahan', 'lab.nama_lab', 'uk.created_at', 'uk.updated_at', 'uk.tgl_pengujian', 'uk.tgl_ttd',
+							'uk.tgl_bayar', 'uk.spm', 'a.aktivitas', 'uk.uraian_pengujian', 'uk.created_by', 'uk.type'
+						])
+						->get();
 
 					switch ($request->input('export')) {
 						case 'xls':

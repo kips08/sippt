@@ -484,7 +484,8 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -1662,8 +1663,8 @@
                                                             style="margin-left:390px;"><i
                                                                 class="glyphicon glyphicon-remove"></i>
                                                             Reject</button>
-                                                        <button type="button" class="btn btn-success btn_appr"><i
-                                                                class="fa fa-check"></i> Approve</button>
+                                                        <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                                class="fa fa-check"></i> Approve</button> -->
                                                     </div>
                                                 @endif
                                             @endif

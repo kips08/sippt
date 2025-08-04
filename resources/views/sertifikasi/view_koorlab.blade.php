@@ -707,8 +707,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													@endif
 													
 				@if($oto->huji == 1)
-				 <p class="card-text">
-                <table id="example88" class="table table-bordered table-striped">
+				 <p class="card-text" >
+                <table id="example88" class="table table-bordered table-striped" style="display: none;">
 					<thead><tr>
 					<th style="text-align:center; width:4%">No.</th>
 					<th style="text-align:center; width:30%">Parameter Uji</th>
@@ -1585,17 +1585,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];
@@ -1693,17 +1693,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];

@@ -1440,11 +1440,11 @@ $('.inputlamp').click(function(){
 					$('#confirm_appr').modal('hide');
 					var status = 'Reject';
 					$("#id_text").html('<b>Success,</b> Hasil uji ' + status);
-					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-						$("#success-alert").alert('close');
-						location.reload();
-						$("#no_app").attr("disabled", false);
-					});
+					// $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+					// 	$("#success-alert").alert('close');
+					$("#no_app").attr("disabled", false);
+					location.reload();
+					// });
 				},
 				error: function(XMLHttpRequest) {
 					console.log(XMLHttpRequest);

@@ -100,6 +100,8 @@
             $nama 			            =  strtoupper($datasatker->nama_satker); 
             $singkatan 			        =  !empty($datasatker->singkatan)? $datasatker->singkatan: ''; 
             $alamat 			        =  strtoupper($datasatker->alamat); 
+            $alamat_company_laporan 	= !empty($pengajuan->alamat_company_laporan)? $pengajuan->alamat_company_laporan: '';
+            $company_laporan 	= !empty($pengajuan->company_laporan)? $pengajuan->company_laporan: '';
             $alamat_company_pengusul 	= !empty($pengajuan->alamat_company_biaya)? $pengajuan->alamat_company_biaya: '';
             $no_berita_acara			= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: '';
             $ket_pengujian 			   = !empty($sample->keterangan)? $sample->keterangan : '';

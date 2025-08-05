@@ -340,13 +340,27 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 			</td>
 
             </tr>
-            <tr style="vertical-align:middle;">
+            <tr style="vertical-align:middle;display:none;">
                 <td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
                 <label style="color:#3A3838; font-weight:500;">{{$type_bayar}}</label>
                 </td>
             </tr>
+			<tr style="vertical-align:middle;">
+				<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+				<td width="2%" class="form-control-label"><label> :</label></td>
+				<td class="form-control-label">
+					@if (!empty($list_bayar))
+						@foreach ($list_bayar as $s)
+							<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+							{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+							<?php }else{ ?>
+							<?php } ?>
+						@endforeach
+					@endif
+				</td>
+			</tr>
 			@if($next_urutan == 2)
             <tr style="vertical-align:middle;">
                 <td width="25%" align="right" class="form-control-label"><label>Jadwal</label> </td>

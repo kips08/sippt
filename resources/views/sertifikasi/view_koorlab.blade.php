@@ -458,11 +458,25 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 											</tr>
 
-											<tr style="vertical-align:middle;">
+											<tr style="vertical-align:middle;display: none;">
 												<td width="22%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
 												<td width="2%" class="form-control-label"><label> :</label></td>
 												<td class="form-control-label">
 													<label style="color:#3A3838; font-weight:500;">{{ $pengajuan->type_bayar }}</label>
+												</td>
+											</tr>
+											<tr style="vertical-align:middle;">
+												<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+												<td width="2%" class="form-control-label"><label> :</label></td>
+												<td class="form-control-label">
+													@if (!empty($list_bayar))
+														@foreach ($list_bayar as $s)
+															<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+															{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+															<?php }else{ ?>
+															<?php } ?>
+														@endforeach
+													@endif
 												</td>
 											</tr>
 											<tr style="vertical-align:middle; display: none;">

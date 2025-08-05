@@ -1,6 +1,6 @@
 @extends('layouts/app')
-@section('title','Pelatihan')
-@section('judul_utama','Pelatihan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('judul_sub','Pelatihan')
 @section('isi')
 <style>

@@ -1,6 +1,6 @@
 @extends('layouts/app')
-@section('title','Kalibrasi')
-@section('judul_utama','Kalibrasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('judul_sub','Kalibrasi')
 @section('isi')
 <style>

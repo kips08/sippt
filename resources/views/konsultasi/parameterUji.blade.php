@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Konsultansi')
-@section('judul_utama','Konsultansi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 <div class="modal fade" role="dialog" id="confirm_del">
           <div class="modal-dialog" style="width:400px">

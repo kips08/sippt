@@ -238,7 +238,7 @@ $survey = !empty($oto->survey) ? $oto->survey   : 0;
 
 			<div class="modal-body">
                 <div class='alert alert-danger alert-dismissable' id="danger-alert" style="display: none;">
-                    <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
+                    <!-- <button type='button' class='close' data-dismiss='alert'>×</button> -->
                     <div id="err_text"><b>Error</b></div>
                 </div>
 				<label>Jadwal Berangkat</label>
@@ -1078,8 +1078,9 @@ $('.tambahjdw').click(function() {
 
 });
 
-$('.tbh_jdw').click(function() {
+$('.tbh_jdw').click(function(e) {
 	//alert('demo');
+	e.preventDefault();
 	var id = <?php echo $id_pengajuan; ?>;
 	var url = "{{ URL('pengajuan/insertJDW') }}";
 	var tgl_mulai = $('#tgl_mulai').val();
@@ -1092,11 +1093,14 @@ $('.tbh_jdw').click(function() {
 	var millisBetween = endDay.getTime() - startDay.getTime();
 	var days = Math.round(millisBetween / millisecondsPerDay);
 	days = days + 1;
-    if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
+    if(tgl_mulai == '' || tgl_mulai == null || endDay < startDay){
+        $("#err_text").html('<b>Jadwal Berangkat,</b> Harap di isi dengan benar.');
+        $("#danger-alert").show();
+		
+	}else if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
         $("#err_text").html('<b>Jadwal Pulang,</b> Harap di isi dengan benar.');
-        $("#danger-alert").fadeTo(2000, 500).slideUp(500, function() {
-            $("#danger-alert").alert('close');
-        });
+        $("#danger-alert").show();
+		
     } else {
     	$("#tbh_jdw").attr("disabled", true);
     	$.ajax({

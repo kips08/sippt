@@ -490,7 +490,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
 			<td class="form-control-label">
-			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian;?></label>
+			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 			</td>
 			</tr>
 

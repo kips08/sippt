@@ -11,6 +11,7 @@ use App\Exports\LaporanTransaksiKalibrasiExport;
 use App\Exports\LaporanTransaksiPengujian;
 use App\Exports\LaporanTransaksiPengujianMT;
 use App\Exports\LaporanTransaksiPengujianCS;
+use App\Exports\LaporanBatalTransaksiPengujianCS;
 use App\Exports\LaporanTransaksiPengujianBendahara;
 use App\Exports\LaporanTransaksiLHU;
 use App\Exports\LaporanBilling;
@@ -828,6 +829,80 @@ class DepanController extends Controller
 							break;
 					}
 
+				} elseif($request->input('export') == 'xls_cancel'){
+					$idsPengajuan = DB::table('tbl_uji_kalibrasi')
+						->where('id_satker', $idsatker)
+						->whereRaw("(status = 2 AND next_urutan = 0)")
+						->when($based != "", fn($query) => $query->whereBetween('created_at', [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()]))
+						->when($jenisPengujian != "All", fn($query) => $query->where('kode_uji', $jenisPengujian))
+						->when($listuser != "All", fn($query) => $query->whereIn('id_pengajuan', function ($q) use ($listuser) {
+							$q->select('id_pengajuan')
+							->from('tbl_inbox')
+							->where('approval_by', $listuser);
+						}))
+						->pluck('id_pengajuan');
+					$pengajuanExcels = DB::table('tbl_uji_kalibrasi as uk')
+						->select([
+							'uk.id_pengajuan',
+							'uk.no_berita_acara',
+							'uk.nama_kontak_pengusul',
+							'uk.alamat_kontak_pengusul',
+							'uk.hp_pengusul',
+							'uk.email_pengusul',
+							'tb.nama_bayar',
+							'ju.jns_pengujian',
+							'uk.acuan',
+							'uk.merek_sample',
+							'uk.penerima_contoh',
+							'us.lokasi',
+							'us.latlot as lat',
+							'us.latlot2 as lot',
+							'us.keterangan',
+							'us.nama_bahan as jenis_sample',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_sample ORDER BY us.kode_sample SEPARATOR ', ') as kode_sample"),
+							DB::raw("GROUP_CONCAT(DISTINCT us.ket_sample ORDER BY us.ket_sample SEPARATOR ', ') as ket_sample"),
+							'lab.nama_lab',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_lhu ORDER BY us.kode_lhu SEPARATOR ', ') as sertifikat"),
+							'uk.created_at',
+							'uk.updated_at',
+							'uk.tgl_pengujian',
+							'uk.tgl_ttd',
+							'uk.tgl_bayar',
+							'uk.status',
+							'uk.spm',
+							'a.aktivitas',
+							'uk.uraian_pengujian',
+							'uk.created_by',
+							DB::raw("CASE
+								WHEN uk.type = '01' THEN 'Industri'
+								WHEN uk.type = '02' THEN 'Pemerintah'
+								WHEN uk.type = '03' THEN 'WNI/Perorangan'
+								WHEN uk.type = '04' THEN 'Mahasiswa'
+								ELSE 'Lain-lain'
+							END as tipe")
+						])
+						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
+						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
+						->join('tbl_uji_sample as us', 'us.id_pengajuan', '=', 'uk.id_pengajuan')
+						->leftJoin('tbl_laboratorium as lab', 'lab.id_lab', '=', 'us.id_lab')
+						->leftJoin('tbl_approval as a', function ($join) {
+							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
+								->on('a.urutan', '=', 'uk.next_urutan');
+						})
+						->whereIn('uk.id_pengajuan', $idsPengajuan)
+						->groupBy([
+							'uk.id_pengajuan', 'uk.no_berita_acara', 'uk.nama_kontak_pengusul', 'tb.nama_bayar', 'ju.jns_pengujian',
+							'uk.acuan', 'uk.merek_sample', 'uk.penerima_contoh', 'us.lokasi', 'us.latlot', 'us.latlot2', 'us.keterangan',
+							'us.nama_bahan', 'lab.nama_lab', 'uk.created_at', 'uk.updated_at', 'uk.tgl_pengujian', 'uk.tgl_ttd',
+							'uk.tgl_bayar', 'uk.spm', 'a.aktivitas', 'uk.uraian_pengujian', 'uk.created_by', 'uk.type'
+						])
+						->get();
+
+					$namaFile = "Laporan Batal Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$user = User::find(Auth::user()->id);
+					$file = Excel::download(new LaporanBatalTransaksiPengujianCS($user->name, $request->tgl1, $request->tgl2, $pengajuanExcels, "", array()), $namaFile);
+					// dd('cs');
+					return $file;
 				} elseif ($request->input('export') == 'rekap_lab') {
 					$pengajuanExcel = DB::table('tbl_uji_sample')
 						->selectRaw(" DISTINCT

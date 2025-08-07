@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -238,7 +238,7 @@ $survey = !empty($oto->survey) ? $oto->survey   : 0;
 
 			<div class="modal-body">
                 <div class='alert alert-danger alert-dismissable' id="danger-alert" style="display: none;">
-                    <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
+                    <!-- <button type='button' class='close' data-dismiss='alert'>×</button> -->
                     <div id="err_text"><b>Error</b></div>
                 </div>
 				<label>Jadwal Berangkat</label>
@@ -340,13 +340,27 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 			</td>
 
             </tr>
-            <tr style="vertical-align:middle;">
+            <tr style="vertical-align:middle;display:none;">
                 <td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
                 <label style="color:#3A3838; font-weight:500;">{{$type_bayar}}</label>
                 </td>
             </tr>
+			<tr style="vertical-align:middle;">
+				<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+				<td width="2%" class="form-control-label"><label> :</label></td>
+				<td class="form-control-label">
+					@if (!empty($list_bayar))
+						@foreach ($list_bayar as $s)
+							<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+							{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+							<?php }else{ ?>
+							<?php } ?>
+						@endforeach
+					@endif
+				</td>
+			</tr>
 			@if($next_urutan == 2)
             <tr style="vertical-align:middle;">
                 <td width="25%" align="right" class="form-control-label"><label>Jadwal</label> </td>
@@ -471,7 +485,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 			<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
 			<td class="form-control-label">
-			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian;?></label>
+			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 			</td>
 			</tr>
 			<tr style="vertical-align:middle;">
@@ -949,7 +963,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						  <input type="hidden" name="dokumen" id="dokumen" class="form-control">
@@ -1078,8 +1092,9 @@ $('.tambahjdw').click(function() {
 
 });
 
-$('.tbh_jdw').click(function() {
+$('.tbh_jdw').click(function(e) {
 	//alert('demo');
+	e.preventDefault();
 	var id = <?php echo $id_pengajuan; ?>;
 	var url = "{{ URL('pengajuan/insertJDW') }}";
 	var tgl_mulai = $('#tgl_mulai').val();
@@ -1092,11 +1107,14 @@ $('.tbh_jdw').click(function() {
 	var millisBetween = endDay.getTime() - startDay.getTime();
 	var days = Math.round(millisBetween / millisecondsPerDay);
 	days = days + 1;
-    if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
+    if(tgl_mulai == '' || tgl_mulai == null || endDay < startDay){
+        $("#err_text").html('<b>Jadwal Berangkat,</b> Harap di isi dengan benar.');
+        $("#danger-alert").show();
+		
+	}else if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
         $("#err_text").html('<b>Jadwal Pulang,</b> Harap di isi dengan benar.');
-        $("#danger-alert").fadeTo(2000, 500).slideUp(500, function() {
-            $("#danger-alert").alert('close');
-        });
+        $("#danger-alert").show();
+		
     } else {
     	$("#tbh_jdw").attr("disabled", true);
     	$.ajax({

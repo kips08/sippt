@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Pengujian')
-@section('judul_utama', 'Pengujian')
-@section('judul_sub', 'Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
     <style>
         table.table-putih {
@@ -657,8 +657,8 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
                                 }
                             }
                             ?>
@@ -1694,23 +1694,23 @@
                                         @endif
                                     @else
                                         @if ($oto->spm == 1)
-                                            @if ($pengajuan->spm > 0 && $val_lab->count == 0)
-                                                @if (!empty($role_urutan))
-                                                    @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-                                                        <div class="box-footer"
-                                                            style="height:30px; float:right; margin-top: 5px;">
-                                                            <button type="button" class="btn btn-danger btn_rej"
-                                                                style="margin-left:390px; width: 90px;"><i
-                                                                    class="glyphicon glyphicon-remove fa fa-times"></i>
-                                                                Reject</button>
+                                            <div class="box-footer"
+                                                style="height:30px; float:right; margin-top: 5px;">
+                                                <button type="button" class="btn btn-danger btn_rej"
+                                                    style="margin-left:390px; width: 90px;"><i
+                                                        class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                    Reject</button>
+                                                @if ($pengajuan->spm > 0 && $val_lab->count == 0)
+                                                    @if (!empty($role_urutan))
+                                                        @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
                                                             <button type="button" class="btn btn-success btn_appr"
                                                                 style="width: 110px;"><i class="fa fa-check"></i>
                                                                 Approve</button>
-                                                        </div>
+                                                        @endif
                                                     @endif
                                                 @endif
-
-                                            @endif
+                                            </div>
+                                                    
                                         @else
                                             @if ($val_lab->count == 0)
                                                 @if (!empty($role_urutan))
@@ -2016,7 +2016,22 @@
 
                         <tr>
                             <td style='text-align:left;vertical-align:middle'>
-
+                                <?php
+                                    $data_sample_asli = DB::table('tbl_uji_sample')
+                                                                ->select('tbl_uji_sample.*', 'users.name as nama_user')
+                                                                ->join('users', 'tbl_uji_sample.cetak_asli_by', '=', 'users.id')
+                                                                ->where('id_pengajuan', $id_pengajuan)->get();
+                                    
+                                    if ($data_sample_asli) {
+                                        foreach ($data_sample_asli as $rows_asli) {
+                                            if ($rows_asli->cetak_asli_by != null) {
+                                                echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                            } else {
+                                            }
+                                        }
+                                    }
+                                ?>
+                                <br>
                                 <?php if (($status != 4 && $next_urutan > 13) || ($status != 2 && $next_urutan > 13)) {
                                     //$no_billing
                                     if ($file_lhu2) {
@@ -2026,7 +2041,7 @@
                                             foreach ($data_sample as $rows) {
                                                 if ($rows->lhu_tte_user_kanan != null) {
                                                     if ($rows->status_tte_kanan == 0) {
-                                                        echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE oleh ' . $rows->nama_user . '</i><br>';
+                                                        echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b> oleh ' . $rows->nama_user . '</i><br>';
                                                     } else {
                                                         $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                         $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2079,7 +2094,7 @@
                                         foreach ($data_sample_adendum as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2121,7 +2136,7 @@
                                         foreach ($data_sample as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
@@ -2160,7 +2175,7 @@
                                         foreach ($data_sample_adendum as $rows) {
                                             if ($rows->lhu_tte_user_kanan != null) {
                                                 if ($rows->status_tte_kanan == 0) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
                                                 } else {
                                                     $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                     $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';

@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
 	table.table-putih {
@@ -614,11 +614,25 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 							<label style="color:#3A3838; font-weight:500;"><?php echo $no_berita_acara; ?></label>
 						</td>
 					</tr>
-					<tr>
+					<tr style="vertical-align:middle;display: none;">
 						<td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
 							<label style="color:#3A3838; font-weight:500;">{{$pengajuan->type_bayar}}</label>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							@if (!empty($list_bayar))
+								@foreach ($list_bayar as $s)
+									<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+									{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+									<?php }else{ ?>
+									<?php } ?>
+								@endforeach
+							@endif
 						</td>
 					</tr>
 					<tr>
@@ -1409,7 +1423,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						</div>

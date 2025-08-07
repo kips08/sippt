@@ -660,6 +660,174 @@
 					@endif
 				</div>
 			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #829ae9ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['uji_profisiensi']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL PENYELENGGARA UJI PROFISIENSI</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['uji_profisiensi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['uji_profisiensi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['uji_profisiensi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['uji_profisiensi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['uji_profisiensi']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #af83e3ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['produsen_bahan_acuan']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL PRODUSEN BAHAN ACUAN</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['produsen_bahan_acuan']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['produsen_bahan_acuan']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['produsen_bahan_acuan']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['produsen_bahan_acuan']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['produsen_bahan_acuan']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #d48484ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['verifikasi']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL VERIFIKASI</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['verifikasi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['verifikasi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['verifikasi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['verifikasi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['verifikasi']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #5ab334ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['halal']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL HALAL</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['halal']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['halal']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['halal']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['halal']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['halal']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
 
 			<!-- <div class="col-lg-3 col-xs-6">
 				//small box
@@ -1357,10 +1525,10 @@ function reloadGauge(){
                     dataLabels: {
                         format: '<div style="text-align:center"><span style="font-size:25px;color:' +
                             ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
-                               '<span style="font-size:12px;color:silver">Juta (Rp.)</span></div>'
+                               '<span style="font-size:12px;color:silver"> (Rp.)</span></div>'
                     },
                     tooltip: {
-                        valueSuffix: ' Juta (Rp.)'
+                        valueSuffix: ' (Rp.)'
                     }
                 }]
             }));

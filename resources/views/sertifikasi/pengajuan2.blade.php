@@ -1,5 +1,5 @@
 @extends('layouts/app2')
-@section('title','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
 @section('judul_utama','Sertifikasi Profesi')
 @section('isi')
 <?php $level = Session::get('_LEVEL_NAME'); ?>

@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Teknologi Proses Mutu')
-@section('judul_utama','Teknologi Proses Mutu')
-@section('judul_sub','Teknologi Proses Mutu')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>

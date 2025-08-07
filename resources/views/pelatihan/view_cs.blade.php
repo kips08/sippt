@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Pelatihan')
-@section('judul_utama','Pelatihan')
-@section('judul_sub','Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -714,7 +714,7 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 							foreach ($next_approver as $key => $n) {
 								$val = '' .
 									$val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker;
-								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+								echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
 							}
 						}
 
@@ -2226,13 +2226,16 @@ $spm = !empty($pengajuan->spm) ? $pengajuan->spm : 0;
 
 									@if(!empty($role_urutan))
 
-									@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara !='' ) <div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
+								@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3) 
+									<div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
 										<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px; width: 90px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-										<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>
-					</div>
+										@if($no_berita_acara !='')
+											<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>											
+										@endif
+									</div>
 
-					@endif
-					@endif
+								@endif
+							@endif
 					</td>
 					</tr>
 					</table>

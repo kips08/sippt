@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Pengujian')
-@section('judul_utama', 'Pengujian')
-@section('judul_sub', 'Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
     <style>
         table.table-putih {
@@ -532,8 +532,8 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="'. $val . '"' . 'id="appr'.$n->id_approval.'" class="appr" checked disabled><label >'. $n->name.'</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label >' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="'. $val . '"' . 'id="appr'.$n->id_approval.'" class="appr" checked disabled><label >'. $n->name.'</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label >' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -647,6 +647,7 @@
     $file_lhu2 = !empty($pengajuan->file_lhu) ? $pengajuan->file_lhu : '';
     $file_lhu_adendum = !empty($pengajuan->file_lhu_adendum) ? $pengajuan->file_lhu_adendum : '';
     $updated_at = date('d-M-y H:i', strtotime($pengajuan->updated_at));
+
     $role_urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->where('urutan', $next_urutan)->first();
     $inbox = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('role', Session::get('_ROLEID'))->where('urutan', $next_urutan)->first();
     
@@ -685,33 +686,33 @@
     $lhuu = !empty($oto->lhu) ? $oto->lhu : 0;
     $samplee = !empty($oto->sample) ? $oto->sample : 0;
     
-    if ($status != 4) {
-        $jmlinbox = DB::table('tbl_inbox')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->where('status', 1)->get();
-        $jmlcek = $jmlinbox[0]->count;
-        if ($jmlcek == 0) {
-            //$list->user_id
-            $cek = DB::table('tbl_jadwalkomite')
-                ->where('id_pengajuan', $id_pengajuan)
-                ->whereIn('st', [1, 3])
-                ->groupby('user_id')
-                ->get();
-            if ($cek) {
-                foreach ($cek as $list) {
-                    DB::table('tbl_inbox')
-                        ->where('id_pengajuan', $id_pengajuan)
-                        ->where('urutan', 10)
-                        ->where('approval_by', $list->user_id)
-                        ->update(['status' => 1]);
-                }
-            }
-        }
-        $cekurutan = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('status', 1)->first();
-        if ($cekurutan->urutan != $next_urutan) {
-            DB::table('tbl_uji_kalibrasi')
-                ->where('id_pengajuan', $id_pengajuan)
-                ->update(['next_urutan' => $cekurutan->urutan]);
-        }
-    }
+    // if ($status != 4) {
+    //     $jmlinbox = DB::table('tbl_inbox')->select(DB::raw('count(id) as count'))->where('id_pengajuan', $id_pengajuan)->where('status', 1)->get();
+    //     $jmlcek = $jmlinbox[0]->count;
+    //     if ($jmlcek == 0) {
+    //         //$list->user_id
+    //         $cek = DB::table('tbl_jadwalkomite')
+    //             ->where('id_pengajuan', $id_pengajuan)
+    //             ->whereIn('st', [1, 3])
+    //             ->groupby('user_id')
+    //             ->get();
+    //         if ($cek) {
+    //             foreach ($cek as $list) {
+    //                 DB::table('tbl_inbox')
+    //                     ->where('id_pengajuan', $id_pengajuan)
+    //                     ->where('urutan', 10)
+    //                     ->where('approval_by', $list->user_id)
+    //                     ->update(['status' => 1]);
+    //             }
+    //         }
+    //     }
+    //     $cekurutan = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('status', 1)->first();
+    //     if ($cekurutan->urutan != $next_urutan) {
+    //         DB::table('tbl_uji_kalibrasi')
+    //             ->where('id_pengajuan', $id_pengajuan)
+    //             ->update(['next_urutan' => $cekurutan->urutan]);
+    //     }
+    // }
     $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('kode_sample')->first();
     ?>
     <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
@@ -1397,6 +1398,7 @@
                                 </tr>
                                 <tr>
                                     <td>
+                                        <?php //dd($next_urutan, $role_urutan->urutan, $inbox->status); ?>
                                         @if (!empty($role_urutan))
                                             @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
                                                 <?php
@@ -2199,7 +2201,7 @@
                 </div>
 
                 <div class="modal-body">
-                    <form role="form" id="form_usere_reject">
+                    <form role="form" >
                         {{ csrf_field() }}
                         <!-- text input -->
                         <input type="hidden" class="form-control" id="id_prm_reject" name="id_prm_reject" value="">

@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
 	table.table-putih {
@@ -458,11 +458,25 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 											</tr>
 
-											<tr style="vertical-align:middle;">
+											<tr style="vertical-align:middle;display: none;">
 												<td width="22%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
 												<td width="2%" class="form-control-label"><label> :</label></td>
 												<td class="form-control-label">
 													<label style="color:#3A3838; font-weight:500;">{{ $pengajuan->type_bayar }}</label>
+												</td>
+											</tr>
+											<tr style="vertical-align:middle;">
+												<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+												<td width="2%" class="form-control-label"><label> :</label></td>
+												<td class="form-control-label">
+													@if (!empty($list_bayar))
+														@foreach ($list_bayar as $s)
+															<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+															{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+															<?php }else{ ?>
+															<?php } ?>
+														@endforeach
+													@endif
 												</td>
 											</tr>
 											<tr style="vertical-align:middle; display: none;">
@@ -537,9 +551,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 												<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 												<td width="2%" class="form-control-label"><label> :</label></td>
 												<td class="form-control-label">
-													<label style="color:#3A3838; font-weight:500;">
-
-														<?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
+													<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 												</td>
 											</tr>
 											
@@ -707,8 +719,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													@endif
 													
 				@if($oto->huji == 1)
-				 <p class="card-text">
-                <table id="example88" class="table table-bordered table-striped">
+				 <p class="card-text" >
+                <table id="example88" class="table table-bordered table-striped" style="display: none;">
 					<thead><tr>
 					<th style="text-align:center; width:4%">No.</th>
 					<th style="text-align:center; width:30%">Parameter Uji</th>
@@ -1029,7 +1041,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						  <input type="hidden" name="dokumen" id="dokumen" class="form-control">
@@ -1440,11 +1452,11 @@ $('.inputlamp').click(function(){
 					$('#confirm_appr').modal('hide');
 					var status = 'Reject';
 					$("#id_text").html('<b>Success,</b> Hasil uji ' + status);
-					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-						$("#success-alert").alert('close');
-						location.reload();
-						$("#no_app").attr("disabled", false);
-					});
+					// $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+					// 	$("#success-alert").alert('close');
+					$("#no_app").attr("disabled", false);
+					location.reload();
+					// });
 				},
 				error: function(XMLHttpRequest) {
 					console.log(XMLHttpRequest);
@@ -1585,17 +1597,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];
@@ -1693,17 +1705,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];

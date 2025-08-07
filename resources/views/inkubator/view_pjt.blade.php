@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Inkubasi')
-@section('judul_utama','Inkubasi')
-@section('judul_sub','Inkubasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>

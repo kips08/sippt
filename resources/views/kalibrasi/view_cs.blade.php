@@ -1589,7 +1589,7 @@
                                                     style="margin-left:390px; width: 90px;"><i
                                                         class="glyphicon glyphicon-remove fa fa-times"></i>
                                                     Reject</button>
-                                                @if ($pengajuan->spm > 0 && $val_lab->count == 0)
+                                                @if ($pengajuan->spm > 0)
                                                     @if (!empty($role_urutan))
                                                         @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
                                                             <button type="button" class="btn btn-success btn_appr"

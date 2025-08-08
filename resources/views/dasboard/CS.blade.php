@@ -134,6 +134,10 @@
               <i class="fa fa-file-excel mr-1"></i>
               Excel
             </button>
+            <button class="btn btn-outline-secondary" type="button"  id="btnExcelCancel">
+              <i class="fa fa-file-excel mr-1"></i>
+              Excel Cancel Order
+            </button>
 			<button class="btn btn-outline-secondary" type="button"  id="btnPdf">
 					<i class="fa fa-file-pdf mr-1"></i> PDF
 				</button>
@@ -450,6 +454,12 @@
 	$('#btnExcel').click(function(){
 		if ($('#export').length) { $('#export').remove(); }
 		$('#form1').append('<input type="hidden" id="export" name="export" value="xls" />');
+		document.form1.target = "_blank";
+		document.form1.submit();
+	});
+	$('#btnExcelCancel').click(function(){
+		if ($('#export').length) { $('#export').remove(); }
+		$('#form1').append('<input type="hidden" id="export" name="export" value="xls_cancel" />');
 		document.form1.target = "_blank";
 		document.form1.submit();
 	});

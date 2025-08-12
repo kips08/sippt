@@ -291,6 +291,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', 4)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -299,6 +307,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -322,13 +338,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(), $user_id));
 
 			return response()->json([
 				'status' => 400,
@@ -443,6 +459,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -451,6 +475,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -514,6 +546,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -522,6 +562,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -545,13 +593,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 
 			return response()->json([
 				'status' => 400,
@@ -662,6 +710,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -670,6 +726,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -732,6 +796,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -740,6 +812,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -764,13 +844,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -916,6 +996,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -924,6 +1012,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -985,6 +1081,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -993,6 +1097,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1016,13 +1128,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1128,6 +1240,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1136,6 +1256,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1195,6 +1323,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1203,6 +1339,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1230,7 +1374,7 @@ class Api2Controller extends Controller
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'success'
+				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
@@ -1340,6 +1484,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1348,6 +1500,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1408,6 +1568,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1416,6 +1584,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1437,13 +1613,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1550,6 +1726,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1558,6 +1742,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1618,6 +1810,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1626,6 +1826,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1648,13 +1856,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1762,6 +1970,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1770,6 +1986,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1829,6 +2053,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1837,6 +2069,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -1860,13 +2100,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1972,6 +2212,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -1980,6 +2228,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2039,6 +2295,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2047,6 +2311,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2074,7 +2346,7 @@ class Api2Controller extends Controller
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'success'
+				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
@@ -2182,6 +2454,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2190,6 +2470,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2249,6 +2537,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2257,6 +2553,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2280,13 +2584,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2392,6 +2696,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2400,6 +2712,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2459,6 +2779,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2467,6 +2795,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2489,13 +2825,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2601,6 +2937,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2609,6 +2953,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2669,6 +3021,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2677,6 +3037,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2700,13 +3068,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2836,6 +3204,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2844,6 +3220,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2912,6 +3296,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -2920,6 +3312,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -2942,13 +3342,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3078,6 +3478,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3086,6 +3494,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3154,6 +3570,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3162,6 +3586,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3188,7 +3620,7 @@ class Api2Controller extends Controller
 			NotificationMessage::create([
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
-				'pesan' => $validator->errors()->first,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
 				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
@@ -3324,6 +3756,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3332,6 +3772,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3400,6 +3848,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3408,6 +3864,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3430,13 +3894,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 
 			return response()->json([
 				'status' => 400,
@@ -3570,6 +4034,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3578,6 +4050,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3646,6 +4126,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3654,6 +4142,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3676,13 +4172,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 
 			return response()->json([
 				'status' => 400,
@@ -3816,6 +4312,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3824,6 +4328,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3892,6 +4404,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -3900,6 +4420,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -3923,13 +4451,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -4062,6 +4590,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4070,6 +4606,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4138,6 +4682,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4146,6 +4698,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4169,13 +4729,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -4309,6 +4869,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4317,6 +4885,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4385,6 +4961,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4393,6 +4977,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4419,7 +5011,7 @@ class Api2Controller extends Controller
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'success'
+				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 
@@ -4555,6 +5147,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4563,6 +5163,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4630,6 +5238,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4638,6 +5254,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4664,7 +5288,7 @@ class Api2Controller extends Controller
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'success'
+				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 
@@ -4801,6 +5425,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4809,6 +5441,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4877,6 +5517,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -4885,6 +5533,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -4912,7 +5568,7 @@ class Api2Controller extends Controller
 				'user_id' => $user_id,
 				'no_order' => $request->no_order,
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'success'
+				'status' => 'failed'
 			]);
 			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
@@ -5047,6 +5703,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5055,6 +5719,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5123,6 +5795,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5131,6 +5811,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5154,13 +5842,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -5293,6 +5981,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5301,6 +5997,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5369,6 +6073,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5377,6 +6089,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5400,13 +6120,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -5554,6 +6274,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5562,6 +6290,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5630,6 +6366,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5638,6 +6382,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5661,13 +6413,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -5800,6 +6552,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5808,6 +6568,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5876,6 +6644,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -5884,6 +6660,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -5907,13 +6691,13 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -6046,6 +6830,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -6054,6 +6846,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -6122,6 +6922,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -6130,6 +6938,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
@@ -6151,13 +6967,13 @@ class Api2Controller extends Controller
 			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
-			// NotificationMessage::create([
-			// 	'user_id' => $user_id,
-			// 	'no_order' => $request->no_order,
-			// 	'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-			// 	'status' => 'failed'
-			// ]);
-			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -6286,6 +7102,14 @@ class Api2Controller extends Controller
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
 		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'Satker Tidak Ditemukan'
@@ -6294,6 +7118,14 @@ class Api2Controller extends Controller
 
 		$user = DB::table('users')->where('id', $user_id)->first();
 		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
+
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'

@@ -709,6 +709,7 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 									<a href="{{ $survey_balai->survey }}" target="_blank" class="btn btn-primary" rel="noopener noreferrer">Survey Balai</a>
 								@endif
 								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
 									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Permohonan Selesai</button>
 								</div>
 							@elseif($next_urutan <= 2)

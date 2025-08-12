@@ -1,6 +1,6 @@
 @extends('layouts/app')
-@section('title','Kalibrasi')
-@section('judul_utama','Kalibrasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('judul_sub','Kalibrasi')
 @section('isi')
 <style>
@@ -173,7 +173,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 								foreach($next_approver as $key => $n){
 									$val = ''.
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><label >' .$n->name.'</label><br>';
+									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label >' .$n->name.'</label><br>';
 								}
 							}
 
@@ -273,6 +273,7 @@ if($cekurutan->urutan <> $next_urutan)
 DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('next_urutan'=>$cekurutan->urutan));
 }
 }
+$jmlkode_lhu = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))->where('id_pengajuan', $id_pengajuan)->whereNull('kode_lhu')->first();
 
 ?>
 <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
@@ -670,29 +671,27 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 		<td>
 
 		@if(!empty($role_urutan))
-
-		@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-
-
-		<div class="box-footer" style="height:30px; float:right;">
-		<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-		<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-	    </div>
-
-
-
-        @else
-
-		<div class="box-footer" style="height:30px; float:right;">
-		<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
-		<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-	    </div>
-
-		@endif
-		@endif
-
-
-
+			@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
+				@if($oto->lhu == 1)
+					<div class="box-footer" style="height:30px; float:right;">
+						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+						@if($jmlkode_lhu->count == 0)
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+						@endif
+					</div>		
+				@else
+					<div class="box-footer" style="height:30px; float:right;">
+						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+					</div>		
+				@endif
+			@else
+				<div class="box-footer" style="height:30px; float:right;">
+					<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+				</div>
+			@endif
+        @endif
 
 		</td>
 		</tr>

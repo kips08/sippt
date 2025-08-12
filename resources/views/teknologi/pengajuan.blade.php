@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Teknologi Informasi')
-@section('judul_utama','Teknologi Informasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 <?php $level = Session::get('_LEVEL_NAME'); ?>
 
@@ -866,12 +866,9 @@
                 </div><!-- .card -->
 				
 				
-<!-- <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script> -->
+
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script> -->
 
 <script>
  $(document).ready(function () {
@@ -988,6 +985,11 @@ $('#tgl_pengujian').datetimepicker({
 		$('.jns_uji_error').text('');
 		$('.merek_error').text('');
 	
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
     	if(email <= 0 || email == '') {
 			$('.email_error').text('Email harus diisi');
 			return false;

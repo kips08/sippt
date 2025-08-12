@@ -56,7 +56,7 @@
 </div>
 
 <div class="modal fade" role="dialog" id="frm_user" style="overflow:hidden;">
-          <div class="modal-dialog modal-xl">
+          <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content">
               <div class="modal-header">
                <h4 class="modal-title"><p id="title_frm"></p></h4>
@@ -67,7 +67,7 @@
               </div>
 
               <div class="modal-body" style="padding-bottom:2px;">
-				<form role="form" id="form_users" autocomplete="off"  enctype="multipart/form-data">
+				<form action="{{ url('paket_params/create_paket') }}" method="post" role="form" id="form_users" autocomplete="off"  enctype="multipart/form-data">
 				{{ csrf_field() }}
                 <!-- text input -->
 
@@ -88,34 +88,7 @@
 									@endforeach
 								@endif
 						</select>
-					</div>					
-
-				
-					<div id="div_param" class="form-group" style="width: 100%;">
-						<div class="form-group">
-							<label>Kategori Peraturan</label><span class="label label-danger pull-right sample_uji_error"></span>
-							<!-- <select name="kategori_peraturan" id="kategori_peraturan" class="form-control" data-dependent="kategori_lvl1"> -->
-							<select name="kategori_peraturan" id="kategori_peraturan" class="form-control select2" data-dependent="kategori">
-									@if(!empty($kategori_peraturan))
-										<option selected value="">--Pilih Peraturan --</option>
-										@foreach($kategori_peraturan as $l3)
-											<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
-										@endforeach
-									@endif
-							</select>
-		                </div>
-
-						<div class="form-group">
-							<label>Kategori Parameter</label><span class="label label-danger pull-right sample_uji_error"></span>
-							<select name="kategori" id="kategori" class="form-control select2">
-									<option value="" disabled selected>Pilih Kategori</option>
-							</select>
-		                </div>
-
-						<div class="form-group">
-							<div class="form-group" id="showtableLayanan"></div>
-		               </div>
-					</div>
+					</div>										
 
                 </div>
 
@@ -125,7 +98,7 @@
 				<input type="hidden" name="id" id="id">
 				<input type="hidden" name="inc" id="inc" value="0">
                 <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-success yes_save">Save</button>
+                <button type="submit" class="btn btn-success">Save</button>
 			</div>
 		</form>
 		</div>
@@ -164,30 +137,35 @@
 
 				if(!empty($paket)){
 					foreach($paket as $n){
-						$deco = json_decode($n->param);
+						
+						$deco = explode(',', $n->params);
 						$ket = '<ul>';
-						for ($i=0; $i < count($deco) ; $i++) { 
-							$cek_data = DB::table('t_simponi')->where('id', $deco[$i])->first();
-				
-							$param2 = explode('|', $cek_data->ALIAS);
-							
-						   	$jml = count($param2);
-							if($jml == 4){
-								$param = $param2[2].'->'.$param2[3];
-							}elseif($jml == 3){
-								$param = $param2[1].'->'.$param2[2];
-							}elseif($jml == 2){
-								$param = $param2[0].'->'.$param2[1];	
-							}else{
-								$param = $param2[3].'->'.$param2[4];
-							}
-							
-							$ket .= '<li>'.$param.'</li>';
 
+						if($n->params == 0 || $n->params == '' || $n->params == null){
+							$ket .= '<li>Parameter Belum Dipilih</li>';
+						}else{
+							for ($i=0; $i < count($deco) ; $i++) { 
+					
+								$param2 = explode('|', $deco[$i]);
+								
+								$jml = count($param2);
+								if($jml == 4){
+									$param = $param2[2].'->'.$param2[3];
+								}elseif($jml == 3){
+									$param = $param2[1].'->'.$param2[2];
+								}elseif($jml == 2){
+									$param = $param2[0].'->'.$param2[1];	
+								}else{
+									$param = $param2[3].'->'.$param2[4];
+								}
+								
+								$ket .= '<li>'.$param.'</li>';
+	
+							}
 						}
 						$ket .= '</ul>';
 
-						$info = $n->id.'Þ'.$n->nama.'Þ'.$n->id_satker.'Þ'.$n->param;
+						$info = $n->id.'Þ'.$n->nama.'Þ'.$n->id_satker;
 
 						echo '<tr>';
 						echo '<td class="td-toggle-details pos-rel">
@@ -199,7 +177,8 @@
 						echo '<td style="vertical-align: middle;">'.$ket.'</td>'; 
 						echo '<td align="center" style="vertical-align: middle;">
 							<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-							<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+							<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash"></i> Delete</button></a>
+							<a href="'.url('paket_params/show/'.$n->id).'" title="Show" ><button class="btn btn-xs btn-primary"><i class="fa fa-eye"></i> Show</button></a></td>';
 						echo '</tr>';
 					}
 				}
@@ -349,7 +328,17 @@ $('.edit_user').click(function(){
 	$('#id').val(dt[0]);
 	$('#nama').val(dt[1]);
 	$('#id_satker').val(dt[2]);
-	$('#paket').val(dt[3]);
+	
+	$.ajax({
+		url : "{{ url('paket_params/show') }}",
+		type : "POST",
+		data : {id:dt[0], _token: "{{ csrf_token() }}"},
+		success:function(response){
+			var data = JSON.parse(response);
+			$('#kategori_peraturan').val(data[0].kode_peraturan).trigger('change');
+			kategori_peraturan(data[0].id);
+		}
+	});
 
 	$('#frm_user').modal({
 		backdrop: 'static',
@@ -416,24 +405,23 @@ function readLayanan(id,kategori) {
 	});
 }
 
-function get_kategori_peraturan(id, obj){
-
+function kategori_peraturan(param){
 	var _token				= $('input[name="_token"]').val();
-	var dependent 			= $(obj).data('dependent');
-	var kategori			= obj.value;
-	
 	$.ajax({
-		url : "{{ route('kategori_fetch') }}",
+		url : "{{ route('kategori_fetch2single') }}",
 		method: "POST",
-		data: {kode_peraturan:kategori, _token:_token},
+		data: {param:param,modul:'', _token:_token},
 		success:function(response){
-			$('#'+dependent+'-'+id).html(response);
+			$('#kategori').val(response).trigger('change');
+			
 		},
 		error:function(XMLHttpRequest, textStatus, errorThrown){
 			console.log(XMLHttpRequest);
 		}
 	});
-
+	setTimeout(() => {				
+		$('#parameter').val(param).trigger('change');
+	}, 3000);
 }
 
 function get_kategori(id, obj){

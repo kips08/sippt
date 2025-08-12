@@ -111,7 +111,18 @@
                 <div class="col-lg-6 col-sm-12 col-md-6">
 
                     <table class="table table-borderless table-reponsive table-putih" border="0" style="width: 100%;">
-
+                        <tr style="vertical-align: middle; display: none;">
+                            <td width="30%" align="right" class="form-control-label"><label>Nomor Order</label></td>
+                            <td width="2%" class="form-control-label"><label>:</label></td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-line">
+                                        <input type="hidden" name="no_berita_acara" id="no_berita_acara" class="form-control" value="">
+										<input type="hidden" name="ket_jns_pengujian" id="ket_jns_pengujian" class="form-control" value="Sertifikasi Mutu">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
                         @if($level == 'Pelanggan')
                             <tr style="vertical-align: middle;">
                                 <td width="35%" align="right" class="form-control-label"><label>Kode Pelanggan</label></td>
@@ -667,7 +678,7 @@
                             </td>
                         </tr>
 						 			
-							<tr style="vertical-align:middle;">
+							<tr style="vertical-align:middle;display:none;">
                             <td width="30%" align="right" class="form-control-label"><label>Dokumen (maksimal 5MB)</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td>
@@ -868,12 +879,12 @@
                 </div><!-- .card -->
 				
 				
-<!-- <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script> -->
+<!-- <script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+<script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
+<script src="{{ asset('assets/moment-with-locales.js') }}"></script> -->
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script> -->
+<!-- <script src="{{asset('assets/select2.min.js')}}" defer></script> -->
 
 <script>
  $(document).ready(function () {
@@ -1015,6 +1026,11 @@ $('#tgl_pengujian').datetimepicker({
 			return false;
 		  }
 
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
 
 		if(!(validateEmail(email))){
 			$('.email_error').text('Email tidak valid');

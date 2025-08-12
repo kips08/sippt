@@ -38,6 +38,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 
@@ -57,6 +58,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/dataorder" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -74,6 +76,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/pending" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 </div>
@@ -314,7 +317,14 @@
 						 $billing = URL('billing/'.$n->id_pengajuan.'/'.$n->no_billing);
 						 $link2 = '<a href="'.$billing.'" target="_blank" download><i class="icon-download-alt"> </i> Download Billing Simponi </a>' ;
 						 $link = '<a href="'.$download.'" target="_blank" download><i class="icon-download-alt"> </i> '.$n->no_billing.' </a>' ;	
-						echo '<tr>';
+
+						 if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
+							}
+
+						echo '<tr '.$bg.'>';
 						echo '<td class="td-toggle-details pos-rel">
                        			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                       		</td>';
@@ -359,7 +369,10 @@
 </div>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
 <script type="text/javascript">
 
     $("#success-alert").hide();
@@ -436,7 +449,7 @@ function getJml2(){
 		//	$("#totalbox2").text(rp);
 
 			var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID').format(pnbp);
 			//$('#pnbp').val(pnbp);
 			$("#totalbox2").text(rp);
 			//$("#tahun").text(tahun);
@@ -462,5 +475,5 @@ function getJml4(){
 }
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

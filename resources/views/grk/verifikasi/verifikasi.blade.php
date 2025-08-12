@@ -48,6 +48,18 @@
                                         <table class="table table-borderless table-reponsive table-putih" border="0"
                                             style="width: 100%;">
 
+                                            <tr style="vertical-align: middle; display: none;">
+                                                <td width="30%" align="right" class="form-control-label"><label>Nomor Order</label></td>
+                                                <td width="2%" class="form-control-label"><label>:</label></td>
+                                                <td>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <input type="hidden" name="no_berita_acara" id="no_berita_acara" class="form-control" value="">
+                                                            <input type="hidden" name="ket_jns_pengujian" id="ket_jns_pengujian" class="form-control" value="Verifikasi">
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
                                             @if ($level == 'Pelanggan')
                                                 <tr style="vertical-align: middle;">
                                                     <td width="35%" align="right" class="form-control-label">
@@ -329,7 +341,7 @@
                                         <table class="table table-borderless">
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Tanggal</label>
+                                                    <label>Tanggal*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td width="82%">
@@ -348,7 +360,7 @@
 
                                             <tr style="vertical-align: middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Balai Verifikasi</label>
+                                                    <label>Balai Verifikasi*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label>:</label></td>
                                                 <td>
@@ -359,7 +371,7 @@
                                                             <select name="satker" id="satker"
                                                                 class="form-control layanan select2"
                                                                 data-dependent="jns_uji" style="width: 70%;">
-                                                                <option value="0" selected>-Pilih Baristand-
+                                                                <option value="0" selected>-Pilih Balai Verifikasi-
                                                                 </option>
                                                                 @if (!empty($satker))
                                                                     @foreach ($satker as $s)
@@ -375,7 +387,7 @@
                                             </tr>
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jenis Pengajuan</label>
+                                                    <label>Jenis Pengajuan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -467,7 +479,7 @@
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
                                                     <label>
-                                                        Verifikasi GRK
+                                                        Verifikasi GRK*
                                                     </label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
@@ -485,7 +497,7 @@
                                             <tr style="vertical-align:middle;">
                                                 <span class="label text-danger form-text pull-right merk_error"></span>
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Acuan Peraturan</label>
+                                                    <label>Acuan Peraturan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -506,7 +518,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Ruang Lingkup yang di ajukan</label>
+                                                    <label>Ruang Lingkup yang di ajukan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -522,7 +534,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Uraian mengenai penawaran yang dikehendaki</label>
+                                                    <label>Uraian mengenai penawaran yang dikehendaki*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -551,7 +563,7 @@
                                                 <td colspan="3" align="left" class="form-control-label"
                                                     style="background-color:lightblue;">
                                                     <label>
-                                                        Informasi Organisasi
+                                                        Informasi Organisasi*
                                                     </label>
                                                     <input type="hidden" name="submission_type" value="verifikasi">
                                                 </td>
@@ -560,7 +572,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Nama Pemilik</label>
+                                                    <label>Nama Pemilik*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -579,7 +591,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Nama Pimpinan</label>
+                                                    <label>Nama Pimpinan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -598,7 +610,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Nama Penanggung Jawab Program</label>
+                                                    <label>Nama Penanggung Jawab Program*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -617,7 +629,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jumlah Fasilitas</label>
+                                                    <label>Jumlah Fasilitas*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -636,7 +648,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Kriteria Verifikasi</label>
+                                                    <label>Kriteria Verifikasi*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -672,7 +684,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Periode Pelaporan</label>
+                                                    <label>Periode Pelaporan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -713,7 +725,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jumlah Karyawan</label>
+                                                    <label>Jumlah Karyawan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -732,7 +744,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Deskripsi aktivitas perusahaan</label>
+                                                    <label>Deskripsi aktivitas perusahaan*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -770,7 +782,7 @@
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
                                                     <label>Batasan Organisasi (organizational
-                                                        boundary)</label>
+                                                        boundary)*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -802,7 +814,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Batasan Pelaporan (reporting boundary)</label>
+                                                    <label>Batasan Pelaporan (reporting boundary)*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -878,7 +890,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jenis Inventarisasi GRK</label>
+                                                    <label>Jenis Inventarisasi GRK*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -910,7 +922,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Jenis Emisi/Serapan GRK</label>
+                                                    <label>Jenis Emisi/Serapan GRK*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -983,7 +995,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Metodologi Pengumpulan Data</label>
+                                                    <label>Metodologi Pengumpulan Data*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -1029,7 +1041,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Tingkat Transfer Data</label>
+                                                    <label>Tingkat Transfer Data*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -1051,7 +1063,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Materialitas (materiality)</label>
+                                                    <label>Materialitas (materiality)*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>
@@ -1091,7 +1103,7 @@
 
                                             <tr style="vertical-align:middle;">
                                                 <td width="30%" align="right" class="form-control-label">
-                                                    <label>Tingkat Jaminan (level of assurance)</label>
+                                                    <label>Tingkat Jaminan (level of assurance)*</label>
                                                 </td>
                                                 <td width="2%" class="form-control-label"><label> :</label></td>
                                                 <td>

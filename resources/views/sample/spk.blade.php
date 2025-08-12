@@ -26,7 +26,6 @@
             font-family: Verdana, Arial, sans-serif;
         }
 		table{
-			width: 100%;
 			margin-left: 15px;
 			border-collapse: collapse;
 			empty-cells: show;
@@ -74,9 +73,9 @@
 			text-align: right;
 		}
 		table#tabel-hasil{
-			width: 90%;
-			margin-left: 30px;
+			width: 100%;
 			padding: 10px;
+			margin-left: 0px;
 		}
 		table#tabel-hasil tr th{
 			border: 1px solid black;
@@ -97,6 +96,7 @@
 		$qty_ppc = !empty($pengajuan->qty_ppc)? (int)$pengajuan->qty_ppc: 0;
 		$qty = !empty($pengajuan->qty_pengujian)? (int)$pengajuan->qty_pengujian: '';
 		$bsert = !empty($pengajuan->bsert)? $pengajuan->bsert: 0;
+		$spm = !empty($pengajuan->spm)? $pengajuan->spm: 0;
 		$email = !empty($datasatker->email)? $datasatker->email: '';
 		$website = !empty($datasatker->website)? $datasatker->website: '';
 		$nama_satker = !empty($datasatker->nama_satker)? $datasatker->nama_satker: '';
@@ -117,6 +117,41 @@
 		$tgl_penerimaan 			= !empty($pengajuan->created_at)? (date_format(date_create($pengajuan->created_at), 'd-m-Y')): '';
 		$tgl_mulai	= !empty($jdw->tgl_mulai)? date_format(date_create($jdw->tgl_mulai), 'd-m-Y'): '';
 		$tgl_berakhir	= !empty($jdw->tgl_berakhir)? (date_format(date_create($jdw->tgl_berakhir), 'd-m-Y')): '';
+
+		$tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
+		$tanpa_huruf_depan = substr($tanpa_increment_ba,2);	 
+		$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));  
+		$tgl = date("d",strtotime($pengajuan->created_at_kalibrasi)); 
+
+		$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));
+		$kode_ba = DB::table('tbl_uji_kalibrasi')
+						->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+						->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
+						->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+						->orderBy("id_pengajuan", "asc")
+						->get();
+						
+		$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
+		$index = array_search($pengajuan->id_pengajuan, $ids);
+
+		$kode_ba_parse = $index + 1;
+		$pjg = strlen($kode_ba_parse);
+
+		if ($pjg == 1) {
+			$inc = "000" . $kode_ba_parse;
+		} else if ($pjg == 2) {
+			$inc = "00" . $kode_ba_parse;
+		} else if ($pjg == 3) {
+			$inc = "0" . $kode_ba_parse;
+		} else {
+			$inc = $kode_ba_parse;
+		}
+
+		if($pengajuan->no_berita_acara != null || $pengajuan->no_berita_acara != "") {
+			$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
+		}else{
+			$nomor_final_internal = '';
+		}
 	?>
 
 	<div id="header" style="height:100px;">
@@ -127,7 +162,7 @@
   <div>
   <div>
   <br>
-  <table>
+  <table style="width: 100%;">
   
   <tr>
    <td colspan="5">
@@ -138,15 +173,17 @@
 	</tr>
   </table>
   </div>
- <p></p>
- <p></p>
- <br>
  <br>
   <div id="content">
-   	<table width="100%" cellpadding="0" cellspacing="0" style="margin-top: -1px;">
-	</table>
-	</td>
-	</tr>
+   	<table style="margin-top: -1px;">
+		<tr>
+			<td style="text-align: left;">Nomor Internal</td>
+			<td style="text-align: left;"> : <b>{{ $nomor_final_internal }}</b></td>
+		</tr>
+		<tr>
+			<td style="text-align: left;">SPM</td>
+			<td style="text-align: left;"> : <b>{{ $spm }}</b></td>
+		</tr>
 	</table>
 	<table id="tabel-hasil">
 		<tr>
@@ -177,16 +214,15 @@
     </table>
 	@if($pengajuan->kode_uji == '05')
 		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<!-- <tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+				</td>
+			</tr> -->
 			<tr>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
 					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA SS,</div>
-				</td>    
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
 					<br>
 					<br>
 					<br>
@@ -194,6 +230,7 @@
 					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
 				</td>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
 					<br>
 					<br>
 					<br>
@@ -206,23 +243,23 @@
 		</table>
 	@else
 		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
+			<!-- <tr>
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
+				</td>    
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
+				</td>
+			</tr> -->
 			<tr>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
 					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA PKIV,</div>
-				</td>    
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
-				</td>
-			</tr>
-			<tr>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
 					<br>
 					<br>
 					<br>
 					<br>
 					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
 				</td>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
+				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	 
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div> 
 					<br>
 					<br>
 					<br>

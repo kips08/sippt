@@ -4,7 +4,7 @@
     <title>
         Formulir Permohonan Verifikasi Gas Rumah Kaca
     </title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="{{ asset('assets/all.min.css') }}" rel="stylesheet" />
     <style>
         @page {
             margin-top: 50px;

@@ -264,7 +264,7 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label >' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked disabled><label >' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -1004,7 +1004,7 @@
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                         //$no_billing
                                         if ($file_lhu2 != 'TTE') {
-                                            echo 'File LHU :' . $link . '</br>';
+                                            echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                         }
                                         // }
                                     }

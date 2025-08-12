@@ -2,272 +2,159 @@
 
 namespace App\Exports;
 
-use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithCustomStartCell;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
-use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Support\Str;
 
-class LaporanTransaksiPengujianCS implements FromArray,WithCustomStartCell,
-ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
+class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
+    ShouldAutoSize, WithTitle, WithStyles, WithColumnFormatting, WithEvents
 {
-    /**
-    * @return \Illuminate\Support\Collection
-    */
-    // public function collection()
-    // {
-    //     //
-    // }
-    
-    public $namaPembuat = "";
-    public $tanggalAwal = "";
-    public $tanggalAkhir = "";
-    public $listTransaksi = "";
-    public $listDraft = array();
-    public $jnsRpt = "";
+    public $namaPembuat;
+    public $tanggalAwal;
+    public $tanggalAkhir;
+    public $listTransaksi;
+    public $jnsRpt;
     public $rowAkhir = 0;
 
-    public function __construct($namaPembuat,$tanggalAwal,$tanggalAkhir,$listTransaksi,$jnsRpt,$listDraft){
+    protected $paramMap = [];
+    protected $sertifikatMap = [];
+    protected $emailMap = [];
+    protected $kodePelangganMap = [];
+    protected $ketTarMap = [];
+    protected $inboxMap = [];
+
+    public function __construct($namaPembuat, $tanggalAwal, $tanggalAkhir, $listTransaksi, $jnsRpt, $listDraft)
+    {
         $this->namaPembuat = $namaPembuat;
         $this->tanggalAwal = $tanggalAwal;
         $this->tanggalAkhir = $tanggalAkhir;
         $this->listTransaksi = $listTransaksi;
-        $this->jnsRpt =$jnsRpt;
-        $this->listDraft = $listDraft;
+        $this->jnsRpt = $jnsRpt;
+
+        $idPengajuanList = collect($listTransaksi)->pluck('id_pengajuan')->unique();
+        $userIds = collect($listTransaksi)->pluck('created_by')->unique();
+
+        $this->paramMap = DB::table('tbl_uji_parameter')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
+        $this->sertifikatMap = DB::table('tbl_uji_sample')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
+        $this->emailMap = DB::table('users')->whereIn('id', $userIds)->pluck('email', 'id');
+        $this->kodePelangganMap = DB::table('tbl_pelanggan')->whereIn('emails', $this->emailMap->values())->pluck('kode_pelanggan', 'emails');
+        $this->ketTarMap = DB::table('tbl_jadwalkomite')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan')->map(fn($rows) => implode(', ', $rows->pluck('catatan_analis')->toArray()));
+        $this->inboxMap = DB::table('tbl_inbox')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
     }
 
-    public function array(): array{
+    private function generateNomorInternal($pengajuan)
+    {
+        $tglKalibrasi = date("Y-m-d", strtotime($pengajuan->created_at));
+        $bln = date("m", strtotime($tglKalibrasi));
+        $tgl = date("d", strtotime($tglKalibrasi));
 
-        $valueSheet = [];
-        $valueSheet[0] =  ["Laporan Transaksi Pengujian"];
-        $valueSheet[1] =  ["","","","","",""];
-        $valueSheet[2] =  ["Dibuat oleh : ",$this->namaPembuat];
-        $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
-        $valueSheet[4] =  ["Periode : ",$this->tanggalAwal ."  hingga  ".$this->tanggalAkhir,"","","",""];
-        $valueSheet[5] =  ["","","","","",""];
-       // dd($this->jnsRpt);
-        switch ($this->jnsRpt) {
-            case 'pengguna':
-                $valueSheet[6] =  ["No","Nomor Order","Tanggal Pengajuan","Jenis Pengajuan","Keterangan Uji","Jenis Tarif","Status Pengajuan"];
-                break;
-            default: //based on CS
-                $valueSheet[6] =  ["No","Nomor Order","Nomor Internal","ID Pelanggan","Nama Perusahaan","Jenis Pembayaran","Jenis Pelanggan","Jenis Pengajuan","Acuan Peraturan","Merek Contoh","Penerima Contoh","Lokasi","Lat","Lot","Ket. Lainnya","Jenis Sample","Kode Contoh","Keterangan Sample","Nama Labolatorium","No Sertifikat","Tanggal Masuk","Tanggal Bayar","Tanggal Pengujian","Tanggal Keluar","Tanggal Cetak Tanda Terima","Parameter","Keterangan Parameter","Jumlah Parameter","Tarif","Diskon","SPM","Status Terakhir","Keterangan Uji"];
-                break;
-        }
-        
-        $x=7;
-        $nomer =1;
+        $idsPengajuan = DB::table('tbl_uji_kalibrasi')
+            ->whereDate('created_at', $tglKalibrasi)
+            ->orderBy('id_pengajuan')
+            ->pluck('id_pengajuan')
+            ->toArray();
 
-        // foreach($this->listDraft as $drat){
+        $urutan = array_search($pengajuan->id_pengajuan, $idsPengajuan) + 1;
+        $increment = str_pad($urutan, 4, '0', STR_PAD_LEFT); // hasil: 0001 dst
 
-        //     switch ($this->jnsRpt) {
-        //         case 'pengguna':
-        //             $valueSheet[$x] =  
-        //                 [   $nomer,
-        //                     $drat->no_berita_acara,
-        //                     $drat->created_at,
-        //                     $drat->jns_pengujian,
-        //                     $drat->uraian_pengujian,
-        //                     "Draft",
-        //                 ];
-        //             break;
-        //         default:        
-            
-        //         $valueSheet[$x] =  
-        //             [   $nomer,
-        //                 $drat->no_berita_acara,
-        //                 $drat->created_at_kalibrasi,
-        //                 $drat->uraian_pengujian,
-        //                 $status
-        //             ];
-        //         break;
-        //     }
+        $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		  
+        $tanpaHurufDepan = substr($tanpa_increment_ba, 2); // BA2407120004 -> 2407120004
 
-        //     $x++;
-        //     $nomer++;
+        return $pengajuan->no_berita_acara
+            ? "IN{$tanpaHurufDepan}{$bln}{$tgl}{$increment}"
+            : '';
+    }
 
-        // }
-        //dd($this->listTransaksi);
-        foreach($this->listTransaksi as $trasaksi){
 
-            $nomor = substr($trasaksi->no_berita_acara,2, 18);  // returns "cde"
-            $digit = substr($trasaksi->no_berita_acara,17, 3); 
-            $digit2 = date("d",strtotime($trasaksi->created_at));	   
-            $nomor2 = "IN".$nomor.''.$digit2;
-            $digit3 = substr($nomor2,20, 2);
-            $nomor3 = substr($nomor2,0, -5);					   
-            $digit4 = $digit3 + $digit;
-            $nomor4 = $nomor3.''.$digit4;
-					
-            $date1 = strtotime($trasaksi->start);
-            if ($trasaksi->stat == 1) {
-                $sekarang = date('Y-m-d H:i:s');
-            } else {
-                $sekarang = $trasaksi->end;
-            }
-			$perusahaan = $trasaksi->nama_kontak_pengusul;
-			$total_bayar = $trasaksi->total_bayar;
-			if($trasaksi->ntpn == 1){
-			$ntpn = '';
-			}else
-			{
-			$ntpn = $trasaksi->ntpn;	
-			}
-            $tglbayar  = DB::table('tbl_bayar')->where('no_billing', $trasaksi-> no_billing)->first();
-		    if (is_null($tglbayar->tgl_bayar)){
-			$tbl_bayar = "-";	
-			}else{
-			$tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
-		    }
-			$parameter = DB::table('tbl_uji_parameter')
-            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->get();
-            $nosertificate = DB::table('tbl_uji_sample')
-            ->where('tbl_uji_sample.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->get();
-			$jml_param = DB::table('tbl_uji_parameter')
-            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->count();
-            $id_user 	= $trasaksi->created_by;
-		    $email = DB::table('users')->select('email')->where('id', $id_user )->first();
-		    $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
-			$param = '';
-            foreach($parameter as $Th){
-				$param2 = explode('->', $Th->kriteria_uji);
-				$jml = count($param2);
-				if($jml == 3){
-				$param = $param2[1].'->'.$param2[2];
-				}elseif($jml == 2)
-				{
-				$param = $param2[0].'->'.$param2[1];	
-				}
-				else{
-				$param = $param2[2].'->'.$param2[3];
-				}
-                $param = $param.','.PHP_EOL.''.$param;			  		   
-             }
-			$param = "" .substr($param, 2);
-			
-            $sertificate = '';	
-			$kode_lhu = '';
-			$kode_sample = '';
-			$jenis_sample = '';
-			$nama_sample = '';
-             foreach($nosertificate as $ph){
-               $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
-			   $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
-			   $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
-			   $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
-			   $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
-             }
-            $sertificate = "" .substr($sertificate, 2);
-			$kode_lhu = "" .substr($kode_lhu, 2);
-			$nama_sample = "" .substr($nama_sample, 2);
-			$kode_sample = "" .substr($kode_sample, 2);
-			$jenis_sample = "" .substr($kode_sample, 2);
-			
-            $date2 = strtotime($sekarang);
-            $diff = abs($date2 - $date1);
-            $years = floor($diff / (365 * 60 * 60 * 24));
-            $months = floor(($diff - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
-            $days = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24));
-            $hours = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24) / (60 * 60));
-            $minutes = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24 - $hours * 60 * 60) / 60);
-            $totalwaktu = $days * 60 * 24 + $hours * 60 + $minutes;
-            $lamakerja = round($totalwaktu / 60, 2);
+    public function array(): array
+    {
+        $sheet = [];
+        $sheet[] = ["Laporan Transaksi Pengujian"];
+        $sheet[] = ["", "", "", "", "", ""];
+        $sheet[] = ["Dibuat oleh:", $this->namaPembuat];
+        $sheet[] = ["Tanggal:", date('d-m-Y')];
+        $sheet[] = ["Periode:", "$this->tanggalAwal hingga $this->tanggalAkhir"];
+        $sheet[] = ["", "", "", "", "", ""];
 
-            $st = $trasaksi->waktu . "/" . $lamakerja . " -Jam";
-            
-            if ($trasaksi->status == 4) {
-                $status = "Sudah Selesai";
-            } else if ($trasaksi->status == 0) {
-                $status = "Draft";
-            } else {
-                $status = $trasaksi->aktivitas;
-            }
+        $headers = [
+            "No", "Nomor Order", "Nomor Internal", "Nama Perusahaan", "No Hp", "Email", "Alamat",
+            "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
+            "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
+            "Keterangan Sample", "Nama Labolatorium", "No Sertifikat", "Tanggal Masuk", "Tanggal Bayar",
+            "Tanggal Pengujian", "Tanggal Keluar", "Tanggal Cetak Tanda Terima", "Parameter",
+            "Keterangan Parameter", "Jumlah Parameter", "Tarif", "Diskon", "SPM", "Status Terakhir", "Keterangan Uji"
+        ];
 
-            $list_ketTar = DB::table('tbl_jadwalkomite')->select('catatan_analis')->where('id_pengajuan',$trasaksi->id_pengajuan)->get();
-            $kettar = '';
-            foreach ($list_ketTar as $row) {
-                $kettar .= $row->catatan_analis.', ';
-            }
+        $sheet[] = $headers;
 
-           //dd($this->jnsRpt);
-            switch ($this->jnsRpt) {
-                case 'pengguna':
-                    if ($trasaksi->state == 4) {
-                        $status = "Sudah Selesai";
-                    } else {
-                        $status = $trasaksi->output;
-                    }
-                    $valueSheet[$x] =  
-                        [   $nomer,
-                            $trasaksi->no_berita_acara,
-                            $trasaksi->created_at,
-                            $trasaksi->jns_pengujian,
-                            $trasaksi->uraian_pengujian,
-                            $status
-                        ];
-                    break;
+        $x = 7;
+        $nomer = 1;
+
+        foreach ($this->listTransaksi as $trx) {
+            $email = $this->emailMap[$trx->created_by] ?? '-';
+            $kode_pelanggan = $this->kodePelangganMap[$email] ?? '-';
+            $parameters = $this->paramMap[$trx->id_pengajuan] ?? collect();
+            $samples = $this->sertifikatMap[$trx->id_pengajuan] ?? collect();
+
+            $param = $parameters->pluck('kriteria_uji')
+                ->map(fn($k) => implode('->', array_slice(explode('->', $k), -2)))
+                ->implode(",\n");
+            $total_tarif = $parameters->sum('tarif_kriteria_uji');
+            $total_tarif = number_format($total_tarif, 0, ',', '.');
+            $total_tarif = Str::replace('.', ',', $total_tarif);
+            $total_diskon = $parameters->sum('diskon');
                 
-                default: //based on CS
-					//$sertificate = $trasaksi->nama_kontak_pengusul;				
-				  
-                    $valueSheet[$x] =  
-                        [   $nomer,
-                            $trasaksi->no_berita_acara,
-                            $nomor4,
-                            $kode_pelanggan->kode_pelanggan,
-							$trasaksi->nama_kontak_pengusul,
-							$trasaksi->nama_bayar,
-							$trasaksi->tipe,
-							$trasaksi->jns_pengujian,
-							$trasaksi->acuan,
-							$trasaksi->merek_sample,
-							$trasaksi->penerima_contoh,
-							$trasaksi->lokasi,
-							$trasaksi->lat,
-							$trasaksi->lot,
-							$trasaksi->keterangan,
-							$trasaksi->jenis_sample,
-							$trasaksi->kode_sample,
-							$trasaksi->ket_sample,
-							$trasaksi->nama_lab,
-							$trasaksi->sertifikat,
-							$trasaksi->created_at,
-							$trasaksi->tgl_bayar,
-							$trasaksi->tgl_pengujian,
-							$trasaksi->updated_at,
-							$trasaksi->tgl_ttd,
-							$trasaksi->parameter,
-                            $kettar,
-							'1',
-							$trasaksi->tarif_kriteria_uji,
-							$trasaksi->diskon_all.' %',
-							$trasaksi->spm,
-                            $status,
-                            $trasaksi->uraian_pengujian
-                        ];
-                    break;
-            }
+            $sertifikat = $samples->pluck('kode_lhu')->implode(",\n");
+            $kode_sample = $samples->pluck('kode_sample')->implode(",\n");
+            $ket_sample = $samples->pluck('ket_sample')->implode(",\n");
+            $jenis_sample = $samples->pluck('nama_bahan')->implode(",\n");
+
+            $createdAt = Carbon::parse($trx->created_at)->format('Y-m-d');
+            $tglBayar = $trx->tgl_bayar ? Carbon::parse($trx->tgl_bayar)->format('d-m-Y H:i:s') : '-';
+            $tglTtd = $trx->tgl_ttd ? Carbon::parse($trx->tgl_ttd)->format('d-m-Y') : '';
+
+            $inbox = $this->inboxMap[$trx->id_pengajuan] ?? collect();
+            $tglMasuk = optional($inbox->firstWhere('urutan', 9))->created_at;
+            $tglSelesai = optional($inbox->firstWhere('urutan', 13))->created_at;
+            $tglMasuk = $tglMasuk ? Carbon::parse($tglMasuk)->format('Y-m-d H:i:s') : '';
+            $tglSelesai = $tglSelesai ? Carbon::parse($tglSelesai)->format('Y-m-d H:i:s') : '';
+
+            $status = match ($trx->status) {
+                0 => 'Draft',
+                4 => 'Sudah Selesai',
+                default => $trx->aktivitas ?? 'Dalam Proses'
+            };
+
+            $catatanParam = $this->ketTarMap[$trx->id_pengajuan] ?? '-';
+            $nomor_internal = $this->generateNomorInternal($trx);
+
+            $sheet[] = [
+                $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->nama_kontak_pengusul,
+                $trx->hp_pengusul, $trx->email_pengusul, $trx->alamat_kontak_pengusul,
+                $trx->nama_bayar, $trx->tipe, $trx->jns_pengujian, $trx->acuan, $trx->merek_sample,
+                $trx->penerima_contoh, $trx->lokasi, $trx->lat, $trx->lot, $trx->keterangan,
+                $trx->jenis_sample, $kode_sample, $ket_sample, $trx->nama_lab, $sertifikat,
+                $createdAt, $tglBayar, $tglMasuk, $tglSelesai, $tglTtd,
+                $param, $catatanParam, count($parameters),
+                $total_tarif, $total_diskon . ' %',
+                $trx->spm, $status, $trx->uraian_pengujian
+            ];
 
             $x++;
-            $nomer++;
         }
 
-
         $this->rowAkhir = $x;
-
-        return $valueSheet;
+        return $sheet;
     }
 
     public function startCell(): string
@@ -277,86 +164,42 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
     public function title(): string
     {
-        $newDate = date('d-m-Y');
-        return "Lap-Pengujian-$newDate";
+        return "Lap-Pengujian-" . date('d-m-Y');
     }
 
     public function columnFormats(): array
     {
-        return [
-         //   'D' => NumberFormat::FORMAT_DATE_DDMMYYYY,
-         //   'H' => NumberFormat::FORMAT_DATE_DDMMYYYY,
-        ];
+        return [];
     }
 
     public function registerEvents(): array
     {
-        
         return [
-            AfterSheet::class    => function(AfterSheet $event) {
-
-                switch ($this->jnsRpt) {
-                    case 'pengguna':
-                        $stylest="B1:H1";
-                        break;
-                    default: //based on CS
-                        $stylest="B1:AG1";
-                        break;
-                }
-
-                
-                $event->sheet->getDelegate()->getStyle($stylest)
-                                ->getAlignment()
-                                ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-   
+            AfterSheet::class => function (AfterSheet $event) {
+                $event->sheet->getDelegate()->getStyle("B1:AJ1")
+                    ->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
             },
         ];
     }
 
     public function styles(Worksheet $sheet)
     {
-        
-        switch ($this->jnsRpt) {
-            case 'pengguna':
-                $mergeCells="B1:H1";
-                break;
-            default: //based on CS
-                $mergeCells="B1:AG1";
-                break;
-        }
-
-        $sheet->mergeCells($mergeCells);
-
-        $styleArray = [
+        $sheet->mergeCells("B1:AJ1");
+        $sheet->getStyle('B7:AJ' . $this->rowAkhir)->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '00000000'],
                 ],
             ],
-        ];
-
-        switch ($this->jnsRpt) {
-            case 'pengguna':
-                $sheet->getStyle('B7:H'.$this->rowAkhir)->applyFromArray($styleArray);
-                break;
-            default: //based on CS
-                $sheet->getStyle('B7:AG'.$this->rowAkhir)->applyFromArray($styleArray);
-				//$sheet->getStyle('C7:C')->getAlignment()->setWrapText(true);
-				//$sheet->getStyle('D1:D')->getAlignment()->setWrapText(true);
-				//$sheet->getStyle('E7:E')->getAlignment()->setWrapText(true);
-				//$sheet->getStyle('D7:D')->getAlignment()->setWrapText(true);
-                break;
-        }
+        ]);
 
         return [
-            // Style the first row as bold text.
-            1    => ['font' => ['bold' => true,'size' => 16]],
-            3    => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            4    => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            5    => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            7    => ['font' => ['bold' => true,'size' => 12]],
+            1 => ['font' => ['bold' => true, 'size' => 16]],
+            3 => ['font' => ['bold' => true, 'size' => 12, 'italic' => true]],
+            4 => ['font' => ['bold' => true, 'size' => 12, 'italic' => true]],
+            5 => ['font' => ['bold' => true, 'size' => 12, 'italic' => true]],
+            7 => ['font' => ['bold' => true, 'size' => 12]],
         ];
     }
-
 }

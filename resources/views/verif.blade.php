@@ -55,6 +55,8 @@
 					</tr>
 					
 				</table>
+			@elseif ($status == 422)
+				<h3>Dokumen Sudah Tidak Valid</h3>
 			@else
 				<h3>Dokumen Tidak Memiliki TTE atau Belum Dilakukan TTE</h3>
 			@endif	

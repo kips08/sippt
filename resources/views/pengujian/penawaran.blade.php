@@ -52,6 +52,9 @@
     $qty = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : '';
     $bsert = !empty($pengajuan->bsert) ? $pengajuan->bsert : 0;
     $type = !empty($pengajuan->type) ? $pengajuan->type : '';
+    $spm = !empty($pengajuan->spm) ? $pengajuan->spm : '';
+    $kode_uji = !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : '';
+    $merek_sample = !empty($pengajuan->merek_sample) ? $pengajuan->merek_sample : '';
     $email = !empty($datasatker->email) ? $datasatker->email : '';
     $website = !empty($datasatker->website) ? $datasatker->website : '';
     $nama_satker = !empty($datasatker->nama_satker) ? $datasatker->nama_satker : '';
@@ -113,6 +116,18 @@
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $no_berita_acara; ?></b></td>
                     </tr>
+                    @if($kode_uji != '03')
+                        <tr>
+                            <td width="25%">Merek Sample</td>
+                            <td width="2%">:</td>
+                            <td width="80%"><b><?php echo $merek_sample; ?></b></td>
+                        </tr>
+                    @endif
+                    <tr>
+                        <td width="25%">SPM (Hari)</td>
+                        <td width="2%">:</td>
+                        <td width="80%"><b><?php echo $spm; ?></b></td>
+                    </tr>
 
                 </table>
             </td>
@@ -140,13 +155,21 @@
                         $param = DB::table('tbl_uji_parameter')->where('id_sample', $sp->id_sample)->get();
                         $sub_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_sample', $sp->id_sample)->first();
                         $sub_bayar = $sub_bayar->jml;
-                    
+                        $lokas = $sp->lokasi;
+                        if ($kode_uji != '03') {
+                            $lokasi = !empty($sp->lokasi) ? 'Lokasi : '.$sp->lokasi : '';
+                        }else{
+                            $lokasi = !empty($sp->tempat_kalibrasi) ? 'Lokasi : '.$sp->tempat_kalibrasi : '';
+                        }
+
                         echo '<tr style="border-bottom-style: double;">
                         <td width="2%" style="padding-left: 3px;">' .
                             $no++ .
                             '<td colspan="5" ><b>' .
                             ucwords($sp->ket_sample) .
-                            '</b></td>
+                            '</b> <br>
+                             ' . $lokasi . '
+                            </td>
                     	</tr>
                     	<tr>
                     	<td width="2%" style="padding-left: 10px;">a.</td> <td width="20%" colspan="2">Parameter Uji</td>
@@ -188,14 +211,15 @@
                     } else {
                         $diskon = 0;
                     }
-                    $total_bayar = $total_bayar - ($diskon / 100) * $total_bayar;
+                    $total_bayar = $total_bayar;
+                    // $total_bayar = $total_bayar - ($diskon / 100) * $total_bayar;
                     $total = $total_bayar + $bsert;
-                    echo '<tr>
-                    	<td width="20%" colspan="4">Diskon.</td>
-                    	<td width="20%"><div class="uang">' .
-                        $diskon .
-                        '%</div></td>
-                    	</tr>';
+                    // echo '<tr>
+                    // 	<td width="20%" colspan="4">Diskon.</td>
+                    // 	<td width="20%"><div class="uang">' .
+                    //     $diskon .
+                    //     '%</div></td>
+                    // 	</tr>';
                     // echo '<tr>
                     // <td width="20%" colspan="4">Total Biaya Pengujian</td>
                     // <td width="20%"><div class="uang">Rp. '.number_format($total_bayar,0,',','.').'</div></td>

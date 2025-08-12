@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Pelatihan')
-@section('judul_utama','Pelatihan')
-@section('judul_sub','Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -883,7 +883,7 @@ $file_lhu_adendum = !empty($pengajuan->file_lhu_adendum) ? $pengajuan->file_lhu_
 								$download = URL('LHU/' . $file_lhu2);
 								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
 								//$no_billing
-								echo "File LHu :" . $link;
+								echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 							}
 
 							if($file_lhu_adendum){

@@ -132,6 +132,7 @@ class SampleController extends Controller
 		$latlot 			= !empty($request->input('latlot'))? $request->input('latlot') : '';	
 		$latlot2 			= !empty($request->input('latlot2'))? $request->input('latlot2'): '';
 		$kl_name_metode 			= !empty($request->input('kl_name_metode'))? $request->input('kl_name_metode'): '';
+		$bakumutu 			= !empty($request->input('bakumutu'))? $request->input('bakumutu'): '';
 
 		$save 			= 0;	    
 		if(empty($satuan))
@@ -149,6 +150,7 @@ class SampleController extends Controller
 							'latlot'				=> $latlot,
 							'latlot2'				=> $latlot2,	
 							'kl_name_metode'				=> $kl_name_metode,	
+							'bakumutu'				=> $bakumutu,	
 							//'ket_standart'			=> $ket_standart,							
 							'created_at' 			=> date('Y-m-d H:i:s'),
 							'created_by'			=> Auth::user()->id,
@@ -230,6 +232,7 @@ class SampleController extends Controller
 		$latlot 	= $request->input('latlot');
 		$latlot2 	= $request->input('latlot2');
 		$kl_name_metode 	= $request->input('kl_name_metode');
+		$bakumutu 	= $request->input('bakumutu');
 		$data 	= array(
 				'ket_sample' => $ket_sample,
 				'acuan'	   => $acuan,
@@ -238,6 +241,7 @@ class SampleController extends Controller
 				'latlot'	   => $latlot,
 				'latlot2'	   => $latlot2,
 				'kl_name_metode'	   => $kl_name_metode,
+				'bakumutu'	   => $bakumutu,
 		);		
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data);
 		echo $save;
@@ -253,6 +257,7 @@ class SampleController extends Controller
 		$lokasi 	= $request->input('lokasi');
 		$ket_standart 			= !empty($request->input('ket_standart'))? $request->input('ket_standart'): '';
 		$kl_name_metode 			= !empty($request->input('kl_name_metode'))? $request->input('kl_name_metode'): '';
+		$bakumutu 	= $request->input('bakumutu');
 		//dd($id_sample);
 		$data 	= array(
 				'ket_sample' => $ket_sample,
@@ -262,7 +267,8 @@ class SampleController extends Controller
 				'latlot2'	   => $latlot2,
 				'lokasi'	   => $lokasi,
 				'ket_standart'=> $ket_standart,
-				'kl_name_metode'	   => $kl_name_metode
+				'kl_name_metode'	   => $kl_name_metode,
+				'bakumutu'	   => $bakumutu
 		);		
 		$save = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->update($data);
 		echo $save;

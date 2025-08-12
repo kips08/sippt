@@ -32,13 +32,13 @@ Route::post('/kontak-store', 'PageController@kontakstore');
 Route::get('/tracking/{id}', 'PageController@tracking');
 Route::post('/trackingstore', 'PageController@trackingstore');
 // Route::get('/testmail', function () {
-	// $beautymail = app()->make(Snowfire\Beautymail\Beautymail::class);
-	// $beautymail->send('mail.welcome', [], function ($message) {
-		// $message
-			// ->from('noreply@kemenperin.go.id')
-			// // ->to('virgilistiandev613@gmail.com', 'John Smith')
-			// ->subject('Welcome!');
-	// });
+// $beautymail = app()->make(Snowfire\Beautymail\Beautymail::class);
+// $beautymail->send('mail.welcome', [], function ($message) {
+// $message
+// ->from('noreply@kemenperin.go.id')
+// // ->to('virgilistiandev613@gmail.com', 'John Smith')
+// ->subject('Welcome!');
+// });
 // });
 
 
@@ -55,6 +55,21 @@ Route::get('/tte/pdf-viewer/{filename}', function ($filename) {
 	//     'Content-Type' => 'application/pdf',
 	//     'Content-Disposition' => 'inline; filename="' . $filename . '"'
 	// ]);
+	if (!file_exists($path)) {
+		abort(404);
+	}
+
+	$content = file_get_contents($path);
+	return Response::make($content, 200, [
+		'Content-Type' => 'application/pdf',
+		'Content-Disposition' => 'inline; filename="' . $filename . '"'
+	]);
+});
+
+Route::get('/preview/{filename}', 'CetakController@preview');
+Route::get('/LHU/pdf-viewer/{filename}', function ($filename) {
+	$path = base_path() . '/public/LHU/preview/' . $filename;
+
 	if (!file_exists($path)) {
 		abort(404);
 	}
@@ -415,6 +430,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/demo', 'DemoController@index')->name('demo');
 
 	Route::get('/depan', 'DepanController@index')->name('depan');
+	Route::get('/depan/show/{id}', 'DepanController@show');
 	Route::get('/certs', 'DepanController@index')->name('certs');
 	Route::get('/nasional', 'DepanController@depan_admin')->name('nasional');
 	//pengujian
@@ -527,6 +543,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/acuan', 'AcuanController@index')->name('acuan');
 	Route::post('/acuan/store', 'AcuanController@simpan');
 	Route::post('/acuan/hapus', 'AcuanController@del');
+	Route::get('/acuan/list', 'AcuanController@getList');
 
 	Route::get('/ketelusuran', 'KetelusuranController@index')->name('ketelusuran');
 	Route::post('/ketelusuran/store', 'KetelusuranController@simpan');
@@ -549,8 +566,13 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/paket_param_analis/hapus', 'PaketParamAnalisController@del');
 
 	Route::get('/paket_params', 'PaketParamController@index')->name('paket_params');
+	Route::get('/paket_params/add', 'PaketParamController@tambah');
+	Route::get('/paket_params/show/{id}', 'PaketParamController@show');
+	Route::post('/paket_params/create_paket', 'PaketParamController@simpanPaket');
 	Route::post('/paket_params/store', 'PaketParamController@simpan');
+	Route::post('/paket_params/show', 'PaketParamController@getPaket');
 	Route::post('/paket_params/hapus', 'PaketParamController@del');
+	Route::post('/paket_params/hapus_param', 'PaketParamController@del_param');
 
 	Route::get('/tarif_kemenkeu', 'TarifKemenkeuController@index')->name('tarif_kemenkeu');
 	Route::post('/tarif_kemenkeu/store', 'TarifKemenkeuController@simpan');
@@ -832,6 +854,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/form52/{form_type}/{id}/{temp}', 'Cetak2Controller@GENT2');
 	Route::get('/form53/{form_type}/{id}/{temp}', 'Cetak2Controller@GENT2');
 
+
 	//sertifikasi
 	Route::get('/form6/{form_type}/{id}', 'Cetak3Controller@index');
 	Route::get('/form7/{form_type}/{id}', 'Cetak3Controller@GENT');
@@ -1006,7 +1029,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/adendum-lhu/sample/delete/{id}', 'DataPengajuanController@adendum_sample_delete');
 	Route::post('/adendum/upload_ba_adendum', 'DataPengajuanController@upload_ba_adendum');
 
-	Route::get("/lhu", "DepanController@lhu");
+	Route::get("/lhus", "DepanController@lhu");
 
 	Route::post('/dokumen/deleteById', 'UploadController@delDokumen');
 
@@ -1015,6 +1038,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::patch('/notifications/read_all', 'NotificationController@readAll');
 	Route::get('/notifications', 'NotificationController@index');
 
+	Route::put('/grk/verifikasi/{id}/insert-price', 'VerifikasiGrkController@insertPrice');
 	Route::post('/grk/verifikasi/{id}/generate-ba-peninjau', 'VerifikasiGrkController@generateBaPeninjau');
 	Route::post('/grk/verifikasi/{id}/upload-laporan-vv', 'VerifikasiGrkController@uploadLaporanVV');
 	Route::post('/grk/verifikasi/{id}/upload-pernyataan-vv', 'VerifikasiGrkController@uploadPernyatanVV');
@@ -1043,15 +1067,15 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/grk/verifikasi', 'VerifikasiGrkController@store');
 	Route::get('/grk/validasi', 'VerifikasiGrkController@indexValidasi');
 	Route::post('/grk/validasi', 'VerifikasiGrkController@storeValidasi');
-	
+
 	Route::post('/grk/upd-status', 'GrkController@upd_status');
 	Route::get('grk/view/{id}', 'GrkController@view');
 
 	Route::post('analis/getLamp', 'DataPengajuan3Controller@getLamp');
-	
+
 	Route::get('/setting/lhu-kalibrasi', 'SettingController@settingLHUKalibrasi');
 	Route::post('/setting/save-lhu-kalibrasi', 'SettingController@save_settingLHUKalibrasi');
-	
+
 	Route::get('/setting/survey-balai', 'SettingController@settingSurveyBalai');
 	Route::post('/setting/save-survey-balai', 'SettingController@save_settingSurveyBalai');
 
@@ -1105,6 +1129,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/mtarif2/import_xls', 'AsTarifController@import_xls');
 	Route::get('/mtarif2/activate/{ket}', 'AsTarifController@activate_tarif');
 
+	Route::get('/import-tarif/data', 'BluTarifController@getData');
+	Route::get('/import-tarif', 'BluTarifController@index');
+	Route::post('/import-tarif', 'BluTarifController@import');
+
 
 	Route::post('/DataPengajuan5/setmateri', 'DataPengajuan5Controller@set_materi');
 	Route::post('/DataPengajuan5/deletemateri', 'DataPengajuan5Controller@delete_materi');
@@ -1137,6 +1165,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('Upload/simponi', 'UploadController@Storesimponi')->name('Upload.simponi');
 	Route::post('cek/simponi', 'UploadController@Checksimponi')->name('Cek.simponi');
 	Route::get('/cetak/pelanggan', 'UsersController@Cetakpelanggan')->name('cetak.pelanggan');
+
+	Route::get('/metode/{id}/show', 'MetodeController@show');
+	Route::delete('/metode/{id}/delete', 'MetodeController@destroy');
+	Route::get('/metode/{type}/data', 'MetodeController@getData');
+	Route::get('/metode/list', 'MetodeController@getList');
+	Route::put('/metode/{id}', 'MetodeController@update');
+	Route::post('/metode/{type}', 'MetodeController@store');
+	Route::get('/metode/{type}', 'MetodeController@index');
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

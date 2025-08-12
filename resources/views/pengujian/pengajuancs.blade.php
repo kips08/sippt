@@ -355,6 +355,7 @@
                                                             value="Diterima dibagian penerimaan contoh setelah sample diambil oleh PPC">
                                                             Diterima dibagian penerimaan contoh setelah sample diambil oleh
                                                             PPC</option>
+                                                        <option value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro</option>
                                                         <option
                                                             value="Diterima dibagian penerimaan contoh setelah sample diantar oleh pelanggan">
                                                             Diterima dibagian penerimaan contoh setelah sample diantar oleh
@@ -679,11 +680,11 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="{{ url('assets/jquery.min.js') }}"></script>
+    <script src="{{ url('assets/jquery-ui.js') }}"></script>
     <link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
     <script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.7/js/select2.min.js"></script>
+    <script src="{{ url('assets/select2.min.js') }}"></script>
     <link href="{{ url('css/select2.min.css') }}" rel="stylesheet" type="text/css" />
     <script>
         $(document).ready(function() {
@@ -702,6 +703,7 @@
             var date_now = '<?php echo date('Y-m-d'); ?>';
 
             $('#tgl_pengujian').val(date_now).trigger('change');
+            $('#tgl_pengujian').attr('min', date_now);
 
 
             // $('#tgl_pengujian').datetimepicker({
@@ -749,10 +751,13 @@
                     return false;
                 }
 
-
-
                 if (jns_uji <= 0 || jns_uji == '') {
                     $('.jns_uji_error').text('Jenis Pengujian harus dipilih');
+                    return false;
+                }
+
+                if (type_bayar == null) {
+                    $('.type_bayar_error').text('harus diisi');
                     return false;
                 }
 

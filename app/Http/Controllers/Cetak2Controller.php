@@ -127,29 +127,29 @@ class Cetak2Controller extends Controller
 		set_time_limit(0);
 		$pengajuan  = DB::table('tbl_uji_sample')
 			->select('tbl_uji_sample.*', 'tbl_uji_kalibrasi.*')
-			->selectRaw("
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan 
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
-			
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
-		")
+			// 	->selectRaw("
+			// 	(SELECT tbl_inbox.updated_at 
+			// 	FROM tbl_inbox 
+			// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+			// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+			// 	WHERE tbl_inbox.urutan = tbl_approval.urutan 
+			// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
+			// 	AND tbl_inbox.status = 3 
+			// 	AND substr(nama_level,1,8)= 'Penyelia'
+			// 	AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
+				
+			// 	(SELECT tbl_inbox.updated_at 
+			// 	FROM tbl_inbox 
+			// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+			// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+			// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+			// 	WHERE tbl_inbox.urutan = tbl_approval.urutan
+			// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
+			// 	AND tbl_inbox.status = 3 
+			// 	AND substr(nama_level,1,6)= 'Analis'
+			// 	ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
+			// ")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)
 			->first();
@@ -319,29 +319,29 @@ class Cetak2Controller extends Controller
 		//dd('SALINAN');	   
 		$pengajuan  = DB::table('tbl_uji_sample')
 			->select('tbl_uji_sample.*', 'tbl_uji_kalibrasi.*')
-			->selectRaw("
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan 
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
+		// 	->selectRaw("
+		// 	(SELECT tbl_inbox.updated_at 
+		// 	FROM tbl_inbox 
+		// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+		// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+		// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+		// 	WHERE tbl_inbox.urutan = tbl_approval.urutan 
+		// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan 
+		// 	AND tbl_inbox.status = 3 
+		// 	AND substr(nama_level,1,8)= 'Penyelia'
+		// 	AND tbl_approval.analis = 1 limit 1) as tgl_terima_sample, 
 			
-			(SELECT tbl_inbox.updated_at 
-			FROM tbl_inbox 
-			JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-			JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
-			JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
-			WHERE tbl_inbox.urutan = tbl_approval.urutan
-			AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
-			AND tbl_inbox.status = 3 
-			AND substr(nama_level,1,8)= 'Penyelia'
-			AND tbl_approval.hasiluji_app = 1 limit 1) as tgl_kalibrasi 
-		")
+		// 	(SELECT tbl_inbox.updated_at 
+		// 	FROM tbl_inbox 
+		// 	JOIN tbl_uji_kalibrasi ON tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+		// 	JOIN tbl_approval ON tbl_approval.id_jns_uji = tbl_uji_kalibrasi.id_jenis_pengujian 
+		// 	JOIN tbl_level ON tbl_approval.role_id = tbl_level.id 
+		// 	WHERE tbl_inbox.urutan = tbl_approval.urutan
+		// 	AND tbl_uji_kalibrasi.id_pengajuan = tbl_uji_sample.id_pengajuan  
+		// 	AND tbl_inbox.status = 3 
+		// 	AND substr(nama_level,1,6)= 'Analis'
+		// 	ORDER BY tbl_inbox.id DESC limit 1) as tgl_kalibrasi 
+		// ")
 			->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_sample.id_sample', $id)
 			->first();
@@ -486,8 +486,16 @@ class Cetak2Controller extends Controller
 		}
 
 		$tampung_temp = explode("&", $temp);
-		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[1])->first();
-		$kop = 'kop/' . $temp_kop->kop;
+		// $temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[1])->first();
+		// $kop = 'kop/' . $temp_kop->kop;
+		// $tampung_temp = explode("&", $temp);
+		if($tampung_temp[9] > 0){
+			$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[9])->first();
+			$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+		}else{
+			$kop_lampiran = 'kosong';
+		}
+		
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id', $tampung_temp[2])->first();
 		$footer = 'footer/' . $temp_footer->footer;
 		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id', $tampung_temp[3])->first();
@@ -525,10 +533,14 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				// Tambahkan header jika file ada
-				$headerImagePath = public_path($kop); // Ganti dengan path header Anda
-				if (file_exists($headerImagePath)) {
-					$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+				if($kop_lampiran != 'kosong'){
+					if($totalPageNumber != 1){
+						// Tambahkan header jika file ada
+						$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
+						if (file_exists($headerImagePath)) {
+							$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+						}					
+					}				
 				}
 
 				// Tentukan posisi Y untuk nomor halaman (di atas footer)
@@ -559,26 +571,28 @@ class Cetak2Controller extends Controller
 		$outputPath = public_path('UJI/' . $filename);
 		$fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
 
-		if ($tampung_temp[0] == 't1') {
-			if ($sample->jml_print_elektro == 0) {
-				//salinan elektronik
-				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'lhu_original' => $filename, 'lhu_tte_user_kiri' => $user_kiri, 'lhu_tte_user_kanan' => $user_kanan, 'tgl_cetak_lhu' => $date_now));
-				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu' => 'TTE'));
-
-				//simpan
-				// $pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
-				// $pdf_simpan->setPaper('A4');
-				// file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
-				// Storage::put('LHU/ori/'.$filename, $pdf->output());
-				// Output hasil gabungan ke browser untuk diunduh
-				$paath = public_path('LHU/ori/' . $filename);
-				$fpdi->Output($paath, 'F'); // Simpan file gabungan ke disk
+		if ($sample->kode_lhu != null) {
+			if ($tampung_temp[0] == 't1') {
+				if ($sample->jml_print_elektro == 0) {
+					//salinan elektronik
+					DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'lhu_original' => $filename, 'lhu_tte_user_kiri' => $user_kiri, 'lhu_tte_user_kanan' => $user_kanan, 'tgl_cetak_lhu' => $date_now));
+					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu' => 'TTE'));
+	
+					//simpan
+					// $pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2]);
+					// $pdf_simpan->setPaper('A4');
+					// file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
+					// Storage::put('LHU/ori/'.$filename, $pdf->output());
+					// Output hasil gabungan ke browser untuk diunduh
+					$paath = public_path('LHU/ori/' . $filename);
+					$fpdi->Output($paath, 'F'); // Simpan file gabungan ke disk
+				} else {
+					DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'tgl_cetak_lhu' => $date_now));
+				}
 			} else {
-				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'tgl_cetak_lhu' => $date_now));
+				//asli cap basah
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print' => 1, 'tgl_cetak_lhu' => $date_now));
 			}
-		} else {
-			//asli cap basah
-			DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print' => 1, 'tgl_cetak_lhu' => $date_now));
 		}
 
 		// Mengirim file untuk diunduh
@@ -592,7 +606,8 @@ class Cetak2Controller extends Controller
 		// Buat PDF dari HTML menggunakan dompdf
 		$dompdfPath = $this->GENT($form_type, $id, $temp);
 		if (!file_exists($dompdfPath)) {
-			return response()->json(['error' => 'File not found.']);
+			// return response()->json(['error' => 'File not found.']);
+			return redirect()->back()->with('error', 'File tidak ditemukan.');
 		}
 
 		// Ambil data sample dari database
@@ -615,13 +630,18 @@ class Cetak2Controller extends Controller
 			if (file_exists($existingPdfPath)) {
 				$pdf_files[] = $existingPdfPath;
 			} else {
-				return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				// return response()->json(['error' => 'Second PDF file not found: ' . $value->file_name]);
+				return redirect()->back()->with('error', 'File tidak ditemukan.');
 			}
 		}
 
 		$tampung_temp = explode("&", $temp);
-		$temp_kop = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[1])->first();
-		$kop = 'kop/' . $temp_kop->kop;
+		if($tampung_temp[9] > 0){
+			$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id', $tampung_temp[9])->first();
+			$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
+		}else{
+			$kop_lampiran = 'kosong';
+		}
 		$temp_footer = DB::table('tbl_footer')->select('footer')->where('id', $tampung_temp[2])->first();
 		$footer = 'footer/' . $temp_footer->footer;
 		$temp_footnote = DB::table('tbl_footnote')->select('footnote')->where('id', $tampung_temp[3])->first();
@@ -656,10 +676,14 @@ class Cetak2Controller extends Controller
 				$fpdi->addPage();
 				$fpdi->useTemplate($templateId);
 
-				// Tambahkan header jika file ada
-				$headerImagePath = public_path($kop); // Ganti dengan path header Anda
-				if (file_exists($headerImagePath)) {
-					$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+				if($kop_lampiran != 'kosong'){
+					if($totalPageNumber != 1){
+						// Tambahkan header jika file ada
+						$headerImagePath = public_path($kop_lampiran); // Ganti dengan path header Anda
+						if (file_exists($headerImagePath)) {
+							$fpdi->Image($headerImagePath, 0, 0, 210, 35); // Sesuaikan posisi dan ukuran
+						}					
+					}
 				}
 
 				// Tentukan posisi Y untuk nomor halaman (di atas footer)
@@ -687,11 +711,13 @@ class Cetak2Controller extends Controller
 		}
 
 		// Output hasil gabungan ke browser untuk diunduh
-		$outputPath = public_path('UJI/' . $filename);
-		$fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
+		// $outputPath = public_path('UJI/' . $filename);
+		file_put_contents(base_path().'/public/LHU/preview/'.$filename,$fpdi->Output('S'));
+		// $fpdi->Output($outputPath, 'F'); // Simpan file gabungan ke disk
 
 		// Mengirim file untuk diunduh
-		return response()->download($outputPath)->deleteFileAfterSend(true);
+		// return response()->download($outputPath)->deleteFileAfterSend(true);
+		return redirect('preview/'.$filename);
 	}
 
 	public function cetak($id, $jml)

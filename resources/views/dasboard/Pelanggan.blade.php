@@ -42,6 +42,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 
@@ -59,6 +60,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/selesai" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -76,6 +78,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/pending" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
         <div class="col-lg-3 col-xs-6">
@@ -93,6 +96,7 @@
             <!-- <a href="{{ route('DataPengajuan') }}/tolak" class="small-box-footer">
               <i class="fa fa-arrow-circle-right"></i>
             </a> -->
+			<div class="small-box-footer"><br></div>
           </div>
         </div>
 </div>
@@ -410,7 +414,10 @@
 </div>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
 <script type="text/javascript">
 
 $('.tgl').datetimepicker({

@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Konsultansi')
-@section('judul_utama','Konsultansi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 
 <style>
@@ -302,8 +302,8 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
     </div>
   </div>
 </div>
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+<script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
 <script src="{{asset('theme2021/node_modules/select2/dist/js/select2.js')}}"></script>
 <script src="{{asset('theme2021/node_modules/chosen-js/chosen.jquery.js')}}"></script>
 <script src="{{asset('theme2021/node_modules/bootstrap-tagsinput/dist/bootstrap-tagsinput.js')}}"></script>

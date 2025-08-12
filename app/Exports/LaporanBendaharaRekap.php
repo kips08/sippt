@@ -58,7 +58,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["Periode : ",$this->tanggalAwal ."  hingga  ".$this->tanggalAkhir,"","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","Nomor Order","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Tanggal Bayar","Total Order","Total E-Billing"];
+        $valueSheet[6] =  ["No","Nomor Order","Kode LHU","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Tanggal Bayar","Tanggal TTE", "Tanggal Survey","Total Order","Total E-Billing"];
         
         $x=7;
         $nomer =1;
@@ -69,6 +69,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $valueSheet[$x] =  
                 [   $nomer,
                     $trasaksi->no_berita_acara,
+                    $trasaksi->kode_lhu,
                     $trasaksi->nama_kontak_pengusul,
                     $trasaksi->jenis_pelanggan,
                     $trasaksi->pengajuan,
@@ -82,6 +83,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $trasaksi->tgl_pengajuan,
                     $inbox->created_at,
                     $trasaksi->tgl_bayar,
+                    $trasaksi->tgl_tte,
+                    $trasaksi->tgl_survey,
                     ' '.$trasaksi->total_bayar,
                     ' '.$trasaksi->total_bayar,
                 ];
@@ -124,7 +127,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         return [
             AfterSheet::class    => function(AfterSheet $event) {
 
-                $stylest="B1:R1";
+                $stylest="B1:U1";
                 
                 $event->sheet->getDelegate()->getStyle($stylest)
                                 ->getAlignment()
@@ -137,7 +140,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public function styles(Worksheet $sheet)
     {
 
-        $mergeCells="B1:R1";
+        $mergeCells="B1:U1";
         $sheet->mergeCells($mergeCells);
 
         $styleArray = [
@@ -149,7 +152,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ],
         ];
         
-        $sheet->getStyle('B7:R'.$this->rowAkhir)->applyFromArray($styleArray);
+        $sheet->getStyle('B7:U'.$this->rowAkhir)->applyFromArray($styleArray);
           
         return [
             // Style the first row as bold text.

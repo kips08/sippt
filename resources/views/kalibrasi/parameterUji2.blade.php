@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Kalibrasi')
-@section('judul_utama','Kalibrasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 
 <style>
@@ -153,7 +153,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 								@if(!empty($kategori_peraturan))
 								<option selected value="">--Pilih Peraturan --</option>
 								@foreach($kategori_peraturan as $l3)
-								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
+								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} <?= isset($l3->no_peraturan)? ' | '.$l3->no_peraturan : '' ?></option>
 								@endforeach
 								@endif
 						</select>
@@ -307,8 +307,8 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
     </div>
   </div>
 </div>
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="{{asset('assets/jquery-1.9.1.js')}}"></script>
+<script src="{{asset('assets/jquery-ui.js')}}"></script>
 <script src="{{asset('theme2021/node_modules/select2/dist/js/select2.js')}}"></script>	
 <script src="{{asset('theme2021/node_modules/chosen-js/chosen.jquery.js')}}"></script>
  <script src="{{asset('theme2021/node_modules/bootstrap-tagsinput/dist/bootstrap-tagsinput.js')}}"></script>	
@@ -686,11 +686,13 @@ $('#kategori_peraturan').change(function(){
 		var _token				= $('input[name="_token"]').val();
 		var dependent 			= $(this).data('dependent');
 		var modul 				= 'kalibrasi';
+		var jns_tarif 		= '{{$jns_tarif}}';
+		var id_pengajuan 		= '{{$id_pengajuan}}';
 
 		$.ajax({
 			url : "{{ route('kategori_fetch') }}",
 			method: "POST",
-			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token},
+			data: {kode_peraturan:kode_peraturan,modul:modul, _token:_token, jns_tarif: jns_tarif,id_pengajuan:id_pengajuan},
 			success:function(response){
 				$('#'+dependent).html(response);
 			},

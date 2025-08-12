@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
 	table.table-putih {
@@ -188,9 +188,9 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
                     <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
                     <div id="err_text"><b>Error</b></div>
                 </div>
-				<label>Jadwal Berangkat</label>
+				<label>Jadwal Mulai</label>
 				<input type="text" id="tgl_mulai" name="tgl_mulai" class="form-control">
-				<label>Jadwal Pulang</label>
+				<label>Jadwal Selesai</label>
 				<input type="text" id="tgl_berakhir" name="tgl_berakhir" class="form-control">
 
 			</div>
@@ -614,11 +614,25 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 							<label style="color:#3A3838; font-weight:500;"><?php echo $no_berita_acara; ?></label>
 						</td>
 					</tr>
-					<tr>
+					<tr style="vertical-align:middle;display: none;">
 						<td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
 							<label style="color:#3A3838; font-weight:500;">{{$pengajuan->type_bayar}}</label>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							@if (!empty($list_bayar))
+								@foreach ($list_bayar as $s)
+									<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+									{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+									<?php }else{ ?>
+									<?php } ?>
+								@endforeach
+							@endif
 						</td>
 					</tr>
 					<tr>
@@ -723,10 +737,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 										$total = 0;
 										if (!empty($parameter_uji)) {
 											foreach ($parameter_uji as $n) {
+												$info = $n->id . 'Þ' . $n->jenis;
+												if ($n->jenis == 0) {
+													$param = '<button type="button" id="' . $info . '" class="btn btn-primary pull-left btn_edit_param2">Petugas </i></button>';
+												} else {
+													$param = '<button type="button" id="' . $info . '" class="btn btn-success pull-left btn_edit_param2">Non Petugas </i></button>';
+												} 
 												echo '<tr>';
 												echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 												echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
-												echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '</td>';
+												echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br>' . $param . '</td>';
 
 												echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
 
@@ -802,7 +822,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 									   <button type="button" class="btn btn-danger tambahppc" style="margin-left:10px; margin-bottom: 3px; width: 200px;display:none;"><i class="fas fa-user-alt"></i> Input Jumlah Petugas</button>
 										@endif
 										@if ($oto->spm == 1)
-										<button type="button" class="btn btn-danger tambahspm" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa  	far fa-calendar-alt"></i> Edit SPM</button>
+										<button type="button" class="btn btn-danger tambahspm" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa  	far fa-calendar-alt"></i> Input SPM</button>
 										@endif
 									</div>
 										<div class="row"style="display:none;">
@@ -1094,6 +1114,16 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 							@endif
 						</td>
 					</tr>
+					<tr>
+						<td>
+							<button type="button" class="btn btn-success" id="modal-lihat-spk"
+								style="margin-left:10px; width: 200px;" data-toggle="modal"
+								data-target="#unduh-spk-modal">
+								<i class="fa fa-download"></i>
+								Unduh SPK
+							</button>
+						</td>
+					</tr>
 				</table>
 			</div>
 			</form>
@@ -1105,6 +1135,42 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
             <input class="btn btn-primary btn-xs" type="submit" id="tbn_unduh_order">
     </form>
 
+</div>
+
+{{-- modal spk --}}
+<div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
+	data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					Unduh SPK
+				</h5>
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="form-group">
+					<div class="form-line">
+						<select name="footnote_id"
+							class="form-control select2 footnote" id="footnote-spk">
+							<option value="0" selected>
+								-Pilih Footnote-
+							</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary"
+					data-dismiss="modal">Kembali</button>
+				<button type="button" class="btn btn-primary" id="printk">Unduh
+					SPK</button>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div class="col-lg-3">
@@ -1248,7 +1314,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								$download = URL('LHU/' . $file_lhu2);
 								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
 								//$no_billing
-								echo "File LHu :" . $link;
+								echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 							} else {
 								if ($oto->upload == 1) {
 									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
@@ -1357,7 +1423,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						</div>
@@ -1486,12 +1552,38 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
   </div>
 </div>
 
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
+<div class="modal fade" role="dialog" id="modal_param2">
+	<div class="modal-dialog" style="width:370px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Edit Parameter</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">X</span></button>
+
+			</div>
+			<input type="hidden" name="id_param2" id="id_param2" value="">
+			<div class="modal-body">
+				<select id="jenis2" name="jenis2" class="form-control">
+					<option value="" disabled>Jenis Parameter</option>
+					<option value="0">Petugas</option>
+					<option value="1">Non Petugas</option>
+				</select>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-warning yes_param2" id="yes_param2">Update</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-content -->
+</div>
+<script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+<script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
+<script src="{{ asset('assets/moment-with-locales.js') }}"></script>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+<script src="{{asset('assets/select2.min.js')}}" defer></script>
 <script>
 	$(document).ready(function() {
 	$('#ModalEdit').on('show.bs.modal', function (event) {
@@ -1905,11 +1997,12 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			window.open(url, '_blank');
 		});
 		
-      		$('#printk').click(function() {
-			var akses = "{{$akses}}";
-			var id_pengajuan = "{{@$id_pengajuan}}";
+		$('#printk').click(function() {
+			var akses = "{{ $akses }}";
+			var id_pengajuan = "{{ @$id_pengajuan }}";
 			var form = '';
-			var url = "{{ URL('form/ik') }}/" + id_pengajuan;
+			var footnote_id = $('#footnote-spk').val();
+			var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
 			window.open(url, '_blank');
 		});
 		$('#printP').click(function() {
@@ -2109,7 +2202,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 			days = days + 1;
 
             if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
-                $("#err_text").html('<b>Jadwal Pulang,</b> Harap di isi dengan benar.');
+                $("#err_text").html('<b>Jadwal Mulai,</b> Harap di isi dengan benar.');
                 $("#danger-alert").fadeTo(2000, 500).slideUp(500, function() {
                     $("#danger-alert").alert('close');
                 });
@@ -2222,6 +2315,57 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 		return false;
 	});
 
+	$('.btn_edit_param2').click(function() {
+		var val = $(this).get(0).id;
+		var dt = val.split('Þ');
+		$('#id_param2').val(dt[0]);
+		$('#jenis2').val(dt[1]);
+		//alert(dt[1]);			
+		$('#modal_param2').modal({
+			backdrop: 'static',
+			keyboard: false
+		});
+		$('#modal_param2').modal('show');
+	});
+
+	
+	$('.yes_param2').click(function() {
+		//   alert('01');
+		var jenis = $('#jenis2').val();
+		var id_param = $('#id_param2').val();
+		var id = <?php echo $id_pengajuan; ?>;
+		$("#yes_param2").attr("disabled", true);
+
+		var url = "{{ URL('pengujian/editstore3') }}";
+		$.ajax({
+			data: {
+				id_param: id_param,
+				jenis: jenis,
+				_token: "{{ csrf_token() }}"
+			},
+			url: url,
+			type: 'POST',
+			url: url,
+			error: function(XMLHttpRequest) {
+				console.log(XMLHttpRequest)
+			},
+			success: function(response) {
+
+				if (response != 'taken') {
+
+					$('#frm_user').modal('hide');
+					$("#id_text").html('<b>Success,</b> INPUT SPM');
+					// $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+					// 	$("#success-alert").alert('close');
+					// 	location.reload();							
+					// });
+					$("#success-alert").show();
+					location.reload();
+				}
+			}
+		})
+	});
+
 	$(document).ready(function() {
 		$('#simbol').on('show.bs.modal', function (event) {
             var div = $(event.relatedTarget);
@@ -2236,5 +2380,23 @@ function simbol(value) {
 	var gabung = hasil+value;
 	$('#'+id).val(gabung);
 }
+
+$(document).ready(function() {
+	$.ajax({
+		url: '/footnote/list',
+		method: 'GET',
+		success: function(response) {
+			$('.footnote').empty();
+			$('.footnote').append('<option value="0" selected>-Pilih Footnote-</option>');
+			$.each(response.data, function(key, value) {
+				$('.footnote').append('<option value="' + value.id + '">' + value
+					.footnote + '</option>');
+			});
+		},
+		error: function(XMLHttpRequest, textStatus, errorThrown) {
+			console.log(XMLHttpRequest);
+		}
+	});
+});
 </script>
 @endsection

@@ -17,6 +17,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Milon\Barcode\DNS2D;
 use Illuminate\Support\Facades\URL;
 use App\Exports\LaporanOrderKonsultasi;
+use App\Jobs\SendWaNotification;
 use Carbon\Carbon;
 
 class DataPengajuanController extends Controller
@@ -740,8 +741,18 @@ class DataPengajuanController extends Controller
 										'urutan' 		=> (int)$val[2],
 										'created_at'	=> date('Y-m-d H:i:s')
 									);
-
-									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									$cek_inbox = DB::table('tbl_inbox')
+												->select('id')
+												->where('id_pengajuan', $id_pengajuan)
+												->where('approval_by', $val[0])
+												->where('role', $val[3])
+												->where('status', 1)
+												->where('urutan', $val[2])
+												->get();
+									if(count($cek_inbox) == 0){
+										$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									}
+									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 							}
 						}
@@ -762,8 +773,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s')
 							);
-
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 						}
 					}
 				}
@@ -784,8 +805,18 @@ class DataPengajuanController extends Controller
 									'urutan' 		=> (int)$val[2],
 									'created_at'	=> date('Y-m-d H:i:s')
 								);
-
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+											->select('id')
+											->where('id_pengajuan', $id_pengajuan)
+											->where('approval_by', $val[0])
+											->where('role', $val[3])
+											->where('status', 1)
+											->where('urutan', $val[2])
+											->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							}
 
 				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -805,8 +836,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s')
 							);
-
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							$cek_inbox = DB::table('tbl_inbox')
+									->select('id')
+									->where('id_pengajuan', $id_pengajuan)
+									->where('approval_by', $val[0])
+									->where('role', $val[3])
+									->where('status', 1)
+									->where('urutan', $val[2])
+									->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 						}
 					}
 				}
@@ -1086,6 +1127,16 @@ class DataPengajuanController extends Controller
 				// 		->get();
 				// 	}
 				// }else{
+					$next_approver = DB::table('tbl_approval')
+									->select('*')
+									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
+									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+									->where('users.status' ,'=','1')
+									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+									->get();
 				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 					$data_inbox_penyelia = DB::table('tbl_inbox')
 									->select('tbl_inbox.*','tbl_level.nama_level')
@@ -1106,18 +1157,31 @@ class DataPengajuanController extends Controller
 									->where('users.id', $data_inbox_penyelia[0]->approval_by)
 									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
 									->first();
+					if($obj->urutan == 12){
+						$prev_approver_penyelia = DB::table('tbl_approval')
+										->select('users.id')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										->where('users.id', $data_inbox_penyelia[0]->approval_by)
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->first();
+						$next_approver = DB::table('tbl_approval')
+										->select('*')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->get();
+					}
 				}
 				// }else{
-					$next_approver = DB::table('tbl_approval')
-									->select('*')
-									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
-									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
-									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
-									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
-									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
-									->where('users.status' ,'=','1')
-									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
-									->get();
 				// }
 				// }
 				// dd($next_approver);
@@ -2110,7 +2174,7 @@ class DataPengajuanController extends Controller
 					$diff = $jml_approver - $inbox[0]->approve;
 	
 	
-					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 						if ($cinbox[0]->approve == 1) {
 							$dt_updt = array('status' => 3, 'status_by'=>Auth::user()->id, 'next_urutan' => (int)$next[0]->urutan + (int)1,'jml_approver'=>$count_nextappr);
 							$dt_inbx = array('status' => 3,'updated_at'=>$tgl);
@@ -2170,7 +2234,7 @@ class DataPengajuanController extends Controller
 					$diff = $jml_approver - $inbox[0]->approve;
 	
 	
-					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor'  || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 						if ($cinbox[0]->approve == 1) {
 							$dt_updt = array('status' => 3, 'status_by'=>Auth::user()->id, 'next_urutan' => $next[0]->urutan,'jml_approver'=>$count_nextappr);
 							$dt_inbx = array('status' => 3,'updated_at'=>$tgl);
@@ -2251,7 +2315,7 @@ class DataPengajuanController extends Controller
 
 			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 			DB::table('tbl_uji_parameter')->where('id_pengajuan', $id_pengajuan)->update($dt_in);
 			}
 
@@ -2296,7 +2360,7 @@ class DataPengajuanController extends Controller
 		// event(new \App\Events\NotificationMessage('Informasi Approval', $userNotify->id));
 
 		//update workflow untuk current approver
-		if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') && $status == 3) {
+		if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator')  && $status == 3) {
 
 			#update inbox untuk approve
 			$inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
@@ -2319,7 +2383,7 @@ class DataPengajuanController extends Controller
 
 		if ($status > 1) {
 			//workflow inbox untuk next approver
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
 				if ($jml_approver > 1) { //cek jika urutan saat ini approver >
 					if ($diff > 0) {
@@ -2337,7 +2401,19 @@ class DataPengajuanController extends Controller
 									'urutan' 		=> (int)$val[2],
 									'created_at'	=> date('Y-m-d H:i:s') );
 
-									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+									if(count($cek_inbox) == 0){
+										$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+									}
+
+									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
 									$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 									NotificationMessage::create([
@@ -2370,8 +2446,20 @@ class DataPengajuanController extends Controller
 							'status' 		=> 1,
 							'urutan' 		=> (int)$val[2],
 							'created_at'	=> date('Y-m-d H:i:s') );
+							
+							$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+							if(count($cek_inbox) == 0){
+								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							}
 
-							$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							
 							$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 							NotificationMessage::create([
@@ -2406,7 +2494,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
@@ -2439,7 +2538,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 	
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
@@ -2464,7 +2574,18 @@ class DataPengajuanController extends Controller
 								'urutan' 		=> (int)$val[2],
 								'created_at'	=> date('Y-m-d H:i:s') );
 	
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								$cek_inbox = DB::table('tbl_inbox')
+										->select('id')
+										->where('id_pengajuan', $id_pengajuan)
+										->where('approval_by', $val[0])
+										->where('role', $val[3])
+										->where('status', 1)
+										->where('urutan', $val[2])
+										->get();
+								if(count($cek_inbox) == 0){
+									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+								}
+								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
@@ -2485,82 +2606,8 @@ class DataPengajuanController extends Controller
 		}
 
 		$satkerNotify = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
-		if(!empty($satkerNotify->wa_instance)){
-			$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));	 
-			$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));
-			$tgl = date("d",strtotime($pengajuan->created_at_kalibrasi));
-			$kode_ba = DB::table('tbl_uji_kalibrasi')
-							->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-							->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
-							->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
-							->orderBy("id_pengajuan", "asc")
-							->get();
-									
-			$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
-			$index = array_search($id_pengajuan, $ids);
-
-			$kode_ba_parse = $index + 1;
-			$pjg = strlen($kode_ba_parse);
-
-			if ($pjg == 1) {
-				$inc = "000" . $kode_ba_parse;
-			} else if ($pjg == 2) {
-				$inc = "00" . $kode_ba_parse;
-			} else if ($pjg == 3) {
-				$inc = "0" . $kode_ba_parse;
-			} else {
-				$inc = $kode_ba_parse;
-			}
-
-			$tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
-			$tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
-
-			if($pengajuan->no_berita_acara != null || $pengajuan->no_berita_acara != "") {
-				$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
-			}else{
-				$nomor_final_internal = '';
-			}
-
-			$pesan = '';
-			$pesan .= 'Order dengan nomor '.$pengajuan->no_berita_acara.' | '.$nomor_final_internal.' akan dilakukan ';
-			$pesan .= $next[0]->aktivitas;
-			$wa_satker = $satkerNotify->wa_instance;
-			foreach ($req['approver'] as $key => $value) {
-				$val = explode('Þ', $value);
-				
-				$data_user = DB::table('users')
-				->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-				->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-				->where('users.id', (int)$val[0])->first();
-				if(substr($data_user->nama_level,0,9) == 'Pelanggan'){
-					$data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
-					$no_hp = $data_pelanggan->hp;
-				}else{
-					$no_hp = $data_user->no_hp;
-				}
-				
-				$curl = curl_init();
-
-				curl_setopt_array($curl, array(
-					CURLOPT_URL => $wa_satker,
-					CURLOPT_RETURNTRANSFER => true,
-					CURLOPT_ENCODING => '',
-					CURLOPT_MAXREDIRS => 10,
-					CURLOPT_TIMEOUT => 0,
-					CURLOPT_FOLLOWLOCATION => true,
-					CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-					CURLOPT_CUSTOMREQUEST => 'POST',
-					CURLOPT_POSTFIELDS => 'no_ponsel=62'.$no_hp.'&pesan='.$pesan,
-					CURLOPT_HTTPHEADER => array(
-						'Content-Type: application/x-www-form-urlencoded'
-					),
-				));
-
-				$response = curl_exec($curl);
-
-				curl_close($curl);
-
-			}
+		if(!empty($satkerNotify->wa_instance) && !empty(env('WA_SERVER_URL'))){
+			SendWaNotification::dispatch($id_pengajuan, $pengajuan, $next, $req, $satkerNotify);
 		}
 
 		return redirect()->action('DataPengajuanController@index');
@@ -2609,6 +2656,11 @@ class DataPengajuanController extends Controller
 		$appr = 0;
 		
 		$vendor = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->first();
+		$next = DB::table('tbl_approval')
+					->select(DB::raw('min(urutan) as urutan,aktivitas'))
+					->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $urutan]])
+					->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')
+					->first();
 	
 		if($vendor->adendum < 5){
 			foreach ($req['approver'] as $key => $value) {
@@ -2634,7 +2686,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2650,8 +2702,20 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'failed',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2664,6 +2728,18 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan ' . $next->aktivitas;
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'failed',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				}
 			}else{
 				if($vendor->adendum == 0){
@@ -2673,7 +2749,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2689,8 +2765,20 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan menerima order( ADENDUM LHU )';
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'approve',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2703,18 +2791,21 @@ class DataPengajuanController extends Controller
 						'role_id'		=> Session::get('_ROLEID')
 					);
 					$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+
+					$notifMessage = 'Informasi dengan no ' . $vendor->no_berita_acara . ' akan menerima order( ADENDUM LHU )';
+					NotificationMessage::create([
+						'user_id' => $val[0],
+						'no_order' => $id_pengajuan,
+						'pesan' => $notifMessage,
+						'note' => $notes,
+						'status' => 'approve',
+						'category' => 'app'
+					]);
+
+					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				}
 			}
-
-			NotificationMessage::create([
-				'user_id' => $id_user,
-				'no_order' => $id_pengajuan,
-				'pesan' => 'Informasi Approval',
-				'note' => $notes,
-				'status' => 'approve',
-				'category' => 'app'
-			]);
-			event(new \App\Events\NotificationMessage('Informasi Approval', $id_user));
+			
 			if((int)$vendor->adendum+1 == 5 || (int)$vendor->adendum+1 == 1){
 				return redirect('DataPengajuan/adendum/'.$id_pengajuan);
 			}else{
@@ -3009,7 +3100,8 @@ class DataPengajuanController extends Controller
 				'satuan'=> $satuan,	
 				'standart'=> $standart,					
 				'metode_uji'=> $metode_uji,
-				'st'	=> 1
+				'st'	=> 1,
+				'catatan_reject'	=> null
 
 		);
 		//dd($id_prm);
@@ -4040,7 +4132,8 @@ class DataPengajuanController extends Controller
 		$uji = DB::table('tbl_uji_kalibrasi')
 				->where('id_pengajuan', $id_pengajuan)
 				->update([
-					'adendum' => 0
+					'adendum' => 0,
+					'file_ba_adendum' => 1
 				]);
 			
 		// if($uji){

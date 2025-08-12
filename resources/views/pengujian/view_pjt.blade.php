@@ -1,7 +1,7 @@
 @extends('layouts/app')
 @section('title','Pengujian')
 @section('judul_utama','Pengujian')
-@section('judul_sub','Pengajuan')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -383,7 +383,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 								foreach($next_approver as $key => $n){
 									$val = ''.
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><label >' .$n->name.'</label><br>';
+									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label >' .$n->name.'</label><br>';
 								}
 							}
 
@@ -851,17 +851,26 @@ $jmlkode_lhu = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as 
 		?>
 			
 		@if(!empty($role_urutan))
-		@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-		<div class="box-footer" style="height:30px; float:right;">
-		<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-		<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-		</div>		
-        @else
-		<div class="box-footer" style="height:30px; float:right;">
-		<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
-		<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
-	    </div>
-		@endif
+			@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
+				@if($oto->lhu == 1)
+					<div class="box-footer" style="height:30px; float:right;">
+						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+						@if($jmlkode_lhu->count == 0)
+							<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+						@endif
+					</div>		
+				@else
+					<div class="box-footer" style="height:30px; float:right;">
+						<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+						<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+					</div>		
+				@endif
+			@else
+				<div class="box-footer" style="height:30px; float:right;">
+					<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
+					<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>
+				</div>
+			@endif
         @endif
 		
 
@@ -1002,7 +1011,7 @@ $jmlkode_lhu = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as 
 			$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
 			//$no_billing
 			if($file_lhu2 != 'TTE'){
-				echo "File LHU :" . $link;
+				echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 			}
 			// echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';
 		// }

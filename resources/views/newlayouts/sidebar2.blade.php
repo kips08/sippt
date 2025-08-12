@@ -209,7 +209,8 @@
                             substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
+                            substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga')
                         <li class="nav-item">
                             <a href="{{ url('/') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
@@ -385,7 +386,7 @@
                     @endif
 
                     @if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
-                        <li class="nav-item has-treeview menu-open open">
+                        <li class="nav-item has-treeview menu-open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
                                 <span class="nav-text fadeable">
@@ -411,10 +412,12 @@
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
+                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
                         <li class="nav-item">
                             <a href="{{ url('/adendum-lhu') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
@@ -427,9 +430,10 @@
                     @endif
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
+                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
                         <li class="nav-item">
-                            <a href="{{ url('/lhu') }}" class="nav-link">
+                            <a href="{{ url('/lhus') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
                                 <span class="nav-text fadeable">
                                     <span>Laporan LHU</span>
@@ -506,7 +510,7 @@
                                     </ul>
                                 </div>
                             </li>
-                            <li class="nav-item has-treeview menu-open open">
+                            <li class="nav-item has-treeview menu-open">
                                 <a href="#" class="nav-link dropdown-toggle">
                                     <i class="nav-icon fa fa-cube"></i>
                                     <span class="nav-text fadeable">
@@ -686,7 +690,8 @@
                         @if (Session::get('_PENGAJUAN') > 0)
 
                             @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
-                                    substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
+                                    substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                                    substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
                                 <li class="nav-item has-treeview {{ Request::is('pengajuan*') ? 'active' : '' }}">
                                     <a href="{{ url('/pengajuan') }}" class="nav-link">
                                         <i class="nav-icon fa fa-cube"></i>
@@ -705,7 +710,7 @@
                                     </a>
                                     <b class="sub-arrow"></b>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -755,7 +760,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -785,7 +790,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -826,7 +831,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open open">
+                                <li class="nav-item has-treeview menu-open">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -933,9 +938,11 @@
 
                         @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 
                             <li class="nav-item has-treeview menu-open">
@@ -1304,6 +1311,20 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('metode/pengujian') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/pengujian') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Pengujian</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item {{ Request::is('metode/kalibrasi') ? 'active' : '' }}">
+                                            <a href="{{ url('/metode/kalibrasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Metode Kalibrasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                     @endif
                                 </ul>
                             </div>
@@ -1353,8 +1374,8 @@
 
                     @endif
 
-                    @if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor')
-                        <li class="nav-item has-treeview menu-open open">
+                    @if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator')
+                        <li class="nav-item has-treeview menu-open">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
                                 <span class="nav-text fadeable">
@@ -1403,8 +1424,10 @@
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                             Session::get('_LEVEL_NAME') == 'Admin' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara')
@@ -1480,7 +1503,8 @@
 
                     <!-- Added by sani -->
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
+                            substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
                                 <i class="nav-icon fa fa-edit"></i>
@@ -1529,8 +1553,10 @@
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                             Session::get('_LEVEL_NAME') == 'Admin')
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
@@ -1557,7 +1583,8 @@
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
-                            substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI')
+                            substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga')
                         <!-- <li class="nav-item {{ Request::is('persetujuan_tarif*') ? 'active open' : '' }}">
                       <a href="#" class="nav-link dropdown-toggle collapsed">
                           <i class="nav-icon fa fa-tag"></i>
@@ -1789,9 +1816,11 @@
                                 substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
-                                substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium')
+                                substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis')
                             <li class="nav-item">
                                 <a href="{{ url('tte') }}" class="nav-link">
                                     <i class="nav-icon fa fa-tachometer-alt"></i>

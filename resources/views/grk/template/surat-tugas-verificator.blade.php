@@ -74,7 +74,7 @@
 <body>
     <div class="header">
         <h1>
-            <b>PENUNJUKAN DAN KESANGGUPAN TIM {{ Str::upper($grk->submission_type)}}</b>
+            <b>PENUNJUKAN DAN KESANGGUPAN TIM {{ Str::upper($grk->submission_type) }}</b>
         </h1>
     </div>
     <div class="content">
@@ -83,7 +83,8 @@
             <tr>
                 <td style="width: 40%; border: none;">Dari</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ Str::title($grk->from_name) }} - Koordinator Lembagai Validasi Verifikasi</td>
+                <td style="border: none;">{{ Str::title($grk->from_name) }} - Koordinator Lembagai Validasi Verifikasi
+                </td>
             </tr>
             <tr>
                 <td style="width: 40%; border: none;">Kepada</td>
@@ -115,13 +116,17 @@
                 <td style="width: 10%; border: none;">Lingkup</td>
                 <td style="width: 5%; border: none;">:</td>
                 <td style="border: none;">
-                    <ul>
-                        @foreach ($grk->bt_pelaporan as $bt)
-                            <li>
-                                {{ $bt }}
-                            </li>
-                        @endforeach
-                    </ul>
+                    @if (count($grk->bt_pelaporan) > 0)
+                        <ul>
+                            @foreach ($grk->bt_pelaporan as $bt)
+                                <li>
+                                    {{ $bt }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p>-</p>
+                    @endif
                 </td>
             </tr>
             <tr>
@@ -132,7 +137,7 @@
             <tr>
                 <td style="width: 40%; border: none;">Waktu Pelaksanaan</td>
                 <td style="border: none;">:</td>
-                <td style="border: none;">{{ $grk->tgl_mulai_perbaikan }} s/d {{$grk->tgl_selesai_perbaikan}}</td>
+                <td style="border: none;">{{ $grk->tgl_mulai_perbaikan }} s/d {{ $grk->tgl_selesai_perbaikan }}</td>
             </tr>
         </table>
     </div>
@@ -159,9 +164,9 @@
         </div>
 
         <hr>
-        
-        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
-        <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
+
+        <p>1. Saya menyatakan {{ $grk->approve_desc }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        <p>2. Saya menyatakan {{ $grk->first_time_desc }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>
         <div class="footer">
@@ -178,15 +183,15 @@
                         <br>
                         <br>
                         <p style="text-align: center">
-                            {{ $grk_team->nama ?? $grk_team->witness_name}}
+                            {{ $grk_team->nama ?? $grk_team->witness_name }}
                         </p>
                     </td>
                 </tr>
             </table>
         </div>
     @else
-        <p>1. Saya menyatakan {{ $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup' }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
-        <p>2. Saya menyatakan {{ $grk->first_time == true ? 'tidak melakukan' : 'pernah' }} layanan konsultansi terkait
+        <p>1. Saya menyatakan {{ $grk->approve_desc }} ditunjuk sebagai Tim {{ $grk->submission_type }}</p>
+        <p>2. Saya menyatakan {{ $grk->first_time_desc }} layanan konsultansi terkait
             penyiapan atau
             penyajian klaim informasi lingkungan terhadap perusahaan ini dalam 2 (dua) tahun terakhir.</p>
         <div class="footer">
@@ -203,7 +208,7 @@
                         <br>
                         <br>
                         <p style="text-align: center">
-                            {{ $grk_team->nama ?? $grk_team->witness_name}}
+                            {{ $grk_team->nama ?? $grk_team->witness_name }}
                         </p>
                     </td>
                 </tr>

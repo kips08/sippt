@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Inkubator')
-@section('judul_utama','Inkubator')
-@section('judul_sub','Inkubator')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -978,13 +978,15 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 
 							@if(!empty($role_urutan))
 
-							@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara !='' ) 
-							<div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
-								<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px; width: 90px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
-								<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>
-							</div>
+								@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3) 
+									<div class="box-footer" style="height:30px; float:right; margin-top: 5px;">
+										<button type="button" class="btn btn-danger btn_rej" style="margin-left:390px; width: 90px;"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>
+										@if($no_berita_acara !='')
+											<button type="button" class="btn btn-success btn_appr" style="width: 110px;"><i class="fa fa-check"></i> Approve</button>											
+										@endif
+									</div>
 
-							@endif
+								@endif
 							@endif
 						</td>
 					</tr>
@@ -1146,7 +1148,7 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 								$download = URL('LHU/' . $file_lhu2);
 								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
 								//$no_billing
-								echo "File LHu :" . $link;
+								echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 							} else {
 								if ($oto->upload == 1) {
 									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';

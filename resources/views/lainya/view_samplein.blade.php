@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Jasa Lainnya')
+@section('title', $pengajuan->jns_pengujian)
 @section('judul_utama','Jasa Lainnya)
-@section('judul_sub','Jasa Lainnya')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style type="text/css">

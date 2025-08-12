@@ -183,7 +183,7 @@ class UploadController extends Controller
 	public function Checksimponi(Request $request)
     {
 		$idsatker = Session::get('_ID_SATKER');
-		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker)->first();
+		$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
 		$Kodesatker = $datasatker->KDSATKER;
 		
 		$id_pengajuan = $request->id_pengajuan;
@@ -233,97 +233,78 @@ class UploadController extends Controller
 
 	}		
 	public function Storesimponi(Request $request)
-    {
-	 	
-		$id_pengajuan = $request->id_pengajuan;
-		$idsatker = Session::get('_ID_SATKER');
-		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker)->first();
-		$datauser  = DB::table('tbl_uji_kalibrasi')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
-		if($datauser->tarif_baru == 'tidak'){
-			$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan');
-			$selected_param = DB::table('tbl_uji_parameter')
-			->select($select)
-			->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
-			/*	
-			->join("t_tarif", function ($join) {
-				$join->on("t_tarif.KDTARIF", "=", "tbl_uji_parameter.KODE_PARAM")
-					->on("t_tarif.JMLTARIF", "=", "tbl_uji_parameter.tarif_kriteria_uji");
-				//  ->on("t_tarif.KODE_PP", "=", "tbl_uji_parameter.KODE_PP");
-			}) 
-			**/	
+	{
+		// try {
+			$id_pengajuan = $request->id_pengajuan;
+			$idsatker = Session::get('_ID_SATKER');
+			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
+			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
 
-			->join("t_tarif", function ($join) {
+			if($datauser->tarif_baru == 'tidak'){
+				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan','tbl_uji_sample.ket_sample');
+				$selected_param = DB::table('tbl_uji_parameter')
+				->select($select)
+				->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
+				->join("t_tarif", function ($join) {
 					$join->on("t_tarif.KDTARIF", "=", "tbl_uji_parameter.KODE_PARAM")
-					->on("t_tarif.JMLTARIF", "=", "tbl_uji_parameter.tarif_kriteria_uji");
-					// ->on("t_tarif.KODE_PP", "=", "tbl_tarif.KODE_PP");
+						->on("t_tarif.JMLTARIF", "=", "tbl_uji_parameter.tarif_kriteria_uji");
 				}) 
-
-			->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)	
-			->get();
-		}else{
-			$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_simponi.kdtarif','tbl_uji_parameter.KODE_PP','t_simponi.kdmak','t_simponi.kode_peraturan','t_simponi.tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_simponi.kdmu','t_simponi.satuan');
-			$selected_param = DB::table('tbl_uji_parameter')
-			->select($select)
-			->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
-			/*	
-			->join("t_tarif", function ($join) {
-				$join->on("t_tarif.KDTARIF", "=", "tbl_uji_parameter.KODE_PARAM")
-					->on("t_tarif.JMLTARIF", "=", "tbl_uji_parameter.tarif_kriteria_uji");
-				//  ->on("t_tarif.KODE_PP", "=", "tbl_uji_parameter.KODE_PP");
-			}) 
-			**/	
-
-			// ->join("t_tarif", function ($join) {
-			// 		$join->on("t_tarif.KDTARIF", "=", "tbl_uji_parameter.KODE_PARAM")
-			// 		->on("t_tarif.JMLTARIF", "=", "tbl_uji_parameter.tarif_kriteria_uji");
-			// 		// ->on("t_tarif.KODE_PP", "=", "tbl_tarif.KODE_PP");
-			// 	}) lama
-
-			->join("t_simponi", function ($join) {
+				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)    
+				->get();
+			} else {
+				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_simponi.kdtarif','tbl_uji_parameter.KODE_PP','t_simponi.kdmak','t_simponi.kode_peraturan','t_simponi.tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_simponi.kdmu','t_simponi.satuan','tbl_uji_sample.ket_sample');
+				$selected_param = DB::table('tbl_uji_parameter')
+				->select($select)
+				->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
+				->join("t_simponi", function ($join) {
 					$join->on("t_simponi.kdtarif", "=", "tbl_uji_parameter.KODE_PARAM")
-					->on("t_simponi.tarif", "=", "tbl_uji_parameter.tarif_kriteria_uji");
+						->on("t_simponi.tarif", "=", "tbl_uji_parameter.tarif_kriteria_uji")
+						->on("t_simponi.kode_peraturan", "=", "tbl_uji_parameter.KODE_PP");
 				})
+				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)    
+				->get();
+			}
 
-			->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)	
-			->get();
-		}
-		
-		// dd($selected_param);
-		
-		$Kodesatker = $datasatker->KDSATKER;
-		$namapelanggan = $datauser->company_biaya;	
-		$namauser = substr($namapelanggan,0,50);	
-		$tgl =  Carbon::now()->addDays(7)->format('Y-m-d h:i:s'); 
-		//$newDateTime = Carbon::now()->addDays(5);
-		//dd($tgl);
-		$total = 0;
-		$i = 0;	
-		foreach($selected_param as $p)
-		{
-			$i = $i++;	
-			$req_detail = $req_detail.'#'.
-				$namauser.','. //nama_wajib_bayar
-				$p->kdtarif.','. //kode_tarif_simponi
-				$p->KODE_PP.','. //kode_PP_simponi
-				$p->kdmak.','. //kode_akun
-				$p->JMLTARIF.','. //nominal_tarif_pnbp
-				$p->kdmu.','. //volume
-				$p->satuan.','. //satuan_tarif
-				$p->JMLTARIF. //total_tarif_per_record
-				',01,51'; //kode_lokasi & kode_kabkota
-			$total = $total + $p->JMLTARIF;
-		}
-		//}
-		$ddd = $req_detail;
-		$ddd = substr($req_detail,1);
-		$ddd = explode("#",trim($ddd));
-		$dd2 = array();
-		foreach($ddd as $data) {
-			$newdata = explode(",",trim($data));
-			$dd2[] = $newdata;
-		}  
-		
-		$simponi_url = env('SIMPONI_URL'); 
+			// Proses detail
+			$Kodesatker = $datasatker->KDSATKER;
+			$namapelanggan = $datauser->company_biaya;    
+			$namauser = substr($namapelanggan,0,50);   
+			$nama_user_valid = preg_replace('/[^a-zA-Z\s]/', '', $namauser); 
+
+			$keterangan = $namauser.' '.$datauser->no_berita_acara.' '.$datauser->merek_sample;
+			$keterangan_batas = substr($keterangan,0,200); // Batasi panjang keterangan
+			$keterangan_valid = preg_replace('/[^a-zA-Z0-9\s]/', '', $keterangan_batas); // Hapus karakter non-alfanumerik
+			$tgl =  Carbon::now()->addDays(7)->format('Y-m-d h:i:s'); 
+			$total = 0;
+			$i = 0;    
+			$req_detail = ''; // Initialize req_detail as empty string
+			foreach($selected_param as $p) {
+				$i++;    
+				$req_detail .= '#'.
+					$nama_user_valid.','. // nama_wajib_bayar
+					$p->kdtarif.','. // kode_tarif_simponi
+					$p->KODE_PP.','. // kode_PP_simponi
+					$p->kdmak.','. // kode_akun
+					$p->JMLTARIF.','. // nominal_tarif_pnbp
+					$p->kdmu.','. // volume
+					$p->satuan.','. // satuan_tarif
+					$p->JMLTARIF.','. // total_tarif_per_record
+					'01'.','. // kode lokasi
+					'51'.','. //kode_kabkota
+					$keterangan_valid; // keterangan
+				$total += $p->JMLTARIF;
+			}
+
+			$ddd = substr($req_detail, 1);
+			$ddd = explode("#", trim($ddd));
+			$dd2 = [];
+			foreach($ddd as $data) {
+				$newdata = explode(",", trim($data));
+				$dd2[] = $newdata;
+			}  
+
+			// Prepare request data
+			$simponi_url = env('SIMPONI_URL'); 
 			$req_header = [
 				$id_pengajuan, // TR ID Kl
 				env('SIMPONI_USER'),  //User ID
@@ -331,12 +312,12 @@ class UploadController extends Controller
 				$tgl, //expire date
 				"019",   //KDDEPT -> kode kl
 				"07",   //KDUNIT -> kode eselon 1
-				$Kodesatker,  //KDSATKER
+				$Kodesatker.'',  //KDSATKER
 				"F", //pnbp fungsional
 				"1", //1 -> idr
 				$total, //nominal billing
-				$namauser, //nama_wajib_bayar
-				$Kodesatker,   //KDSATKER
+				$nama_user_valid, //nama_wajib_bayar
+				$Kodesatker.'',   //KDSATKER pemungut
 				"999999999999999", //npwp
 				"9999999999999999" //niks
 			];
@@ -344,110 +325,80 @@ class UploadController extends Controller
 				"header" => $req_header,
 				"detail" => $dd2
 			];
-			
-		// dd([
-		// 	'form_params' => [
-		// 		'simponi_req' =>  '{"method": "billingcode_v4","data": '.json_encode($req_data).'}',
-		// 	],
-		// ]);
-		$client = new \GuzzleHttp\Client();      
-		$response = $client->post($simponi_url, [
-			'form_params' => [
-				'simponi_req' =>  '{"method": "billingcode_v4","data": '.json_encode($req_data).'}',
-			],
-		]);	  
+
+
+			// Send POST request to Simponi
+			$client = new \GuzzleHttp\Client();      
+			$response = $client->post($simponi_url, [
+				'form_params' => [
+					'simponi_req' =>  '{"method": "billingcode_v5","data": '.json_encode($req_data).'}',
+				],
+			]);  
+
+			// Handle Simponi response
+			$statusCode = $response->getStatusCode();
+			$hasil = $response->getBody();
+			$array  = json_decode($hasil); 
 		
-		$statusCode = $response->getStatusCode();
-		$hasil = $response->getBody();
-		$array  = json_decode($hasil); 
-		// dd($statusCode, $array);
-		if ($statusCode >= 200 && $statusCode < 300) {
-			$dev = '{"method": "billingcode_v4","data": '.json_encode($req_data).'}';
-			$kode = $array->code; 
-			if($array->response->code == '00'){	
-				$g_billing = DB::table('tbl_uji_kalibrasi')->select('generate_billing')->where('id_pengajuan', $id_pengajuan)->first();
-				$plus_g_billing = (int)$g_billing->generate_billing + 1;	  
-				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('cara_bayar'=>1,'no_billing'=>$array->response->data[1],'generate_billing'=>$plus_g_billing,'jenis_billing' => 'simponi'));
-				
-				$data_file = array('trx_id' => $array->response->data[0],'id_pengajuan'=>$id_pengajuan,'kode_billing'=>$array->response->data[1],'total_bayar' => $total,'tgl_jam_billing'=>$array->response->data[2],'tgl_jam_expired_billing' => $array->response->data[3],'created_by' => Auth::user()->id,'file' => $hasil);
-				DB::table('tbl_billing')->insert($data_file); 
-			}else{
-				//buat log
-                $user_login = Auth::user();
-                $data = [
-                    'user_name' => $user_login->username,
-                    'id_satker' => $idsatker,
-                    'tanggal' => date("Y-m-d H:i:s"),
-                    'activity' => "Generate Simponi",
-                    'keterangan' => $hasil
-                ];
-                LogModel::create($data);
-				return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
-			}		
-		}else{
-			//buat log
-			$user_login = Auth::user();
-			$data = [
-				'user_name' => $user_login->username,
-				'id_satker' => $idsatker,
-				'tanggal' => date("Y-m-d H:i:s"),
-				'activity' => "Generate Simponi",
-				'keterangan' => $hasil
-			];
-			LogModel::create($data);
-			return response()->json(['status' => 'error', 'pesan'=>'masalah data kirim simponi']);
-		}
-		
-		//dd(is_null($request->file('gambar')));
-		if (is_null($request->file('gambar'))) {	
-			//buat log
-			$user_login = Auth::user();
-			$data = [
-				'user_name' => $user_login->username,
-				'id_satker' => $idsatker,
-				'tanggal' => date("Y-m-d H:i:s"),
-				'activity' => "Generate Simponi",
-				'keterangan' => 'Berhasil'
-			];
-			LogModel::create($data);	
-			return response()->json(['status'=>'success','message'=>'Berhasil']);		
-		}else
-		{
-			$uploadedFile = $request->file('gambar');
-			// $destinationPath = 'public/BA';
-            $destinationPath = 'BA';
-			$nama_file = $uploadedFile->getClientOriginalName();
-			$ext = $uploadedFile->getClientOriginalExtension();
-			$filename = time().$id_pengajuan.'.'.$ext;
-			$uploadedFile->move($destinationPath,$filename);				
-			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('file_billing'=>$filename));   
-			
-			//buat log
-			$user_login = Auth::user();
-			$data = [
-				'user_name' => $user_login->username,
-				'id_satker' => $idsatker,
-				'tanggal' => date("Y-m-d H:i:s"),
-				'activity' => "Generate Simponi",
-				'keterangan' => 'Berhasil'
-			];
-			LogModel::create($data);
-			return response()->json(['status'=>'success','message'=>'Berhasil']);
-		}		   
-		
-		//buat log
-		$user_login = Auth::user();
-		$data = [
-			'user_name' => $user_login->username,
-			'id_satker' => $idsatker,
-			'tanggal' => date("Y-m-d H:i:s"),
-			'activity' => "Generate Simponi",
-			'keterangan' => json_encode($validator->errors()->all())
-		];
-		LogModel::create($data);
-		return response()->json(['status' => 'error', 'pesan'=>$validator->errors()->all()]);
-     
-    }	  
+			if ($statusCode >= 200 && $statusCode < 300) {
+				$kode = $array->code; 
+				if($array->response->code == '00'){    
+					$g_billing = DB::table('tbl_uji_kalibrasi')->select('generate_billing')->where('id_pengajuan', $id_pengajuan)->first();
+					$plus_g_billing = (int)$g_billing->generate_billing + 1;   
+					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update([
+						'cara_bayar'=>1,
+						'no_billing'=>$array->response->data[1],
+						'generate_billing'=>$plus_g_billing,
+						'jenis_billing' => 'simponi'
+					]);
+
+					$data_file = [
+						'trx_id' => $array->response->data[0],
+						'id_pengajuan'=>$id_pengajuan,
+						'kode_billing'=>$array->response->data[1],
+						'total_bayar' => $total,
+						'tgl_jam_billing'=>$array->response->data[2],
+						'tgl_jam_expired_billing' => $array->response->data[3],
+						'created_by' => Auth::user()->id,
+						'file' => $hasil
+					];
+					DB::table('tbl_billing')->insert($data_file); 
+				} else {
+					throw new \Exception('Masalah data kirim simponi: '.$hasil);
+				}       
+			} else {
+				throw new \Exception('Masalah data kirim simponi, status code: ' . $statusCode);
+			}
+
+			// Handle file upload
+			if (is_null($request->file('gambar'))) {    
+				return response()->json(['status'=>'success','message'=>'Berhasil']);        
+			} else {
+				$uploadedFile = $request->file('gambar');
+				$destinationPath = 'BA';
+				$nama_file = $uploadedFile->getClientOriginalName();
+				$ext = $uploadedFile->getClientOriginalExtension();
+				$filename = time().$id_pengajuan.'.'.$ext;
+				$uploadedFile->move($destinationPath, $filename);                
+				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(['file_billing'=>$filename]);   
+				return response()->json(['status'=>'success','message'=>'Berhasil']);
+			}   
+
+		// } catch (\Exception $e) {
+		// 	// Log the exception
+		// 	$user_login = Auth::user();
+		// 	$data = [
+		// 		'user_name' => $user_login->username,
+		// 		'id_satker' => $idsatker,
+		// 		'tanggal' => date("Y-m-d H:i:s"),
+		// 		'activity' => "Generate Simponi",
+		// 		'keterangan' => $e->getMessage()
+		// 	];
+		// 	LogModel::create($data);
+
+		// 	return response()->json(['status' => 'error', 'pesan' => $e->getMessage()]);
+		// }
+	}	  
 	public function StoreUploadFile2(Request $request)
     {
 		$id_pengajuan = $request->id_pengajuan;
@@ -589,7 +540,7 @@ class UploadController extends Controller
 		$id_pengajuan = $request->id_pengajuan;
 		$ebayar = $request->ebayar;
 		$idsatker = DB::table('tbl_uji_kalibrasi')->select('id_satker')->where('id_pengajuan', $id_pengajuan)->first();
-		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $idsatker->id_satker)->first();
+		$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker->id_satker)->first();
 		$Kodesatker = $datasatker->KDSATKER;
 	 
 		$validator = Validator::make($request->all(), [
@@ -656,7 +607,13 @@ class UploadController extends Controller
 			// 	} 
 			// 	//-----------------------------------------------simponi-------------------------------------------------------------//
 			// }else{
-				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('bukti_bayar'=>$filename,'ntpn'=>$ntpn));
+				$data = array(
+					'bukti_bayar'=>$filename
+				);
+				if($ntpn != null){
+					$data['ntpn'] = $ntpn;
+				}
+				$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($data);
 				//	return redirect('DataPengajuan/view/'.$id_pengajuan);
 				return response()->json(['success'=>'Berhasil','message'=>'Berhasil']);		
 			// }

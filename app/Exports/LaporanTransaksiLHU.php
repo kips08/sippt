@@ -16,6 +16,8 @@ use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\AfterSheet;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use DateTime;
 
 class LaporanTransaksiLHU implements FromArray,WithCustomStartCell,
 ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
@@ -74,6 +76,10 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     ,"Total Parameter" //12
                     // ,"Tanggal LHU Selesai TTD" //13
                     ,"Tanggal LHU Diterima Pelanggan" //14
+                    ,"Tanggal Pembayaran" //15
+                    ,"Tanggal Request TTE" //16
+                    ,"Tanggal Selesai TTE" //17
+                    ,"Tanggal Survey" //18
                 ];
                 break;
         } 
@@ -111,35 +117,26 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         // }
         //dd($this->listTransaksi);
         foreach($this->listTransaksi as $trasaksi){
-
-            $nomor = substr($trasaksi->no_berita_acara,2, 18);  // returns "cde"
-            $digit = substr($trasaksi->no_berita_acara,17, 3); 
-            $digit2 = date("d",strtotime($trasaksi->created_at));	   
-            $nomor2 = "IN".$nomor.''.$digit2;
-            $digit3 = substr($nomor2,20, 2);
-            $nomor3 = substr($nomor2,0, -5);					   
-            $digit4 = $digit3 + $digit;
-            $nomor4 = $nomor3.''.$digit4;
-					
+		
             $date1 = strtotime($trasaksi->start);
             if ($trasaksi->stat == 1) {
                 $sekarang = date('Y-m-d H:i:s');
             } else {
                 $sekarang = $trasaksi->end;
             }
-			$perusahaan = $trasaksi->nama_kontak_pengusul;
-			$total_bayar = $trasaksi->total_bayar;
-			if($trasaksi->ntpn == 1){
-			$ntpn = '';
-			}else
-			{
-			$ntpn = $trasaksi->ntpn;	
-			}
+			// $perusahaan = $trasaksi->nama_kontak_pengusul;
+			// $total_bayar = $trasaksi->total_bayar;
+			// if($trasaksi->ntpn == 1){
+			// $ntpn = '';
+			// }else
+			// {
+			// $ntpn = $trasaksi->ntpn;	
+			// }
             $tglbayar  = DB::table('tbl_bayar')->where('no_billing', $trasaksi-> no_billing)->first();
 		    if (is_null($tglbayar->tgl_bayar)){
-			$tbl_bayar = "-";	
+			    $tbl_bayar = $trasaksi->tgl_bayar;	
 			}else{
-			$tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
+			    $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
 		    }
 			$parameter = DB::table('tbl_uji_parameter')
             ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
@@ -147,12 +144,12 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $nosertificate = DB::table('tbl_uji_sample')
             ->where('tbl_uji_sample.id_pengajuan', $trasaksi->id_pengajuan)	
             ->get();
-			$jml_param = DB::table('tbl_uji_parameter')
-            ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
-            ->count();
-            $id_user 	= $trasaksi->created_by;
-		    $email = DB::table('users')->select('email')->where('id', $id_user )->first();
-		    $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
+			// $jml_param = DB::table('tbl_uji_parameter')
+            // ->where('tbl_uji_parameter.id_pengajuan', $trasaksi->id_pengajuan)	
+            // ->count();
+            // $id_user 	= $trasaksi->created_by;
+		    // $email = DB::table('users')->select('email')->where('id', $id_user )->first();
+		    // $kode_pelanggan = DB::table('tbl_pelanggan')->select('kode_pelanggan')->where('emails', $email->email )->first();
 			$param = '';
             foreach($parameter as $Th){
 				$param2 = explode('->', $Th->kriteria_uji);
@@ -175,13 +172,13 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 			$kode_sample = '';
 			$jenis_sample = '';
 			$nama_sample = '';
-             foreach($nosertificate as $ph){
-               $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
-			   $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
-			   $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
-			   $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
-			   $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
-             }
+            foreach($nosertificate as $ph){
+                $sertificate = $sertificate.','.PHP_EOL.''.$ph->kode_lhu;
+                $kode_lhu = $kode_lhu.''.PHP_EOL.''.$ph->kode_lhu;
+                $nama_sample = $nama_sample.','.PHP_EOL.''.$ph->ket_sample;
+                $kode_sample = $kode_sample.','.PHP_EOL.''.$ph->kode_sample;
+                $jenis_sample = $jenis_sample.','.PHP_EOL.''.$ph->nama_bahan;			   
+            }
             $sertificate = "" .substr($sertificate, 2);
 			$kode_lhu = "" .substr($kode_lhu, 2);
 			$nama_sample = "" .substr($nama_sample, 2);
@@ -208,13 +205,29 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $status = $trasaksi->aktivitas;
             }
 
-            $list_ketTar = DB::table('tbl_jadwalkomite')->select('catatan_analis')->where('id_pengajuan',$trasaksi->id_pengajuan)->get();
-            $kettar = '';
-            foreach ($list_ketTar as $row) {
-                $kettar .= $row->catatan_analis.', ';
+            // $list_ketTar = DB::table('tbl_jadwalkomite')->select('catatan_analis')->where('id_pengajuan',$trasaksi->id_pengajuan)->get();
+            // $kettar = '';
+            // foreach ($list_ketTar as $row) {
+            //     $kettar .= $row->catatan_analis.', ';
+            // }
+            $tgl_lhu = $trasaksi->tgl_lhu ? date_format(date_create($trasaksi->tgl_lhu), 'Y-m-d h:i:s') : '';
+
+            $survey = DB::table('tbl_survey_answer')->select('created_at')
+                                                ->where('id_pengajuan', $trasaksi->id_pengajuan)->first();
+
+            $tte = DB::table('tbl_tte')->select('tgl_tte')
+                                ->where('no_order', $trasaksi->no_berita_acara)
+                                ->where('kode_sample', $trasaksi->kode_sample)
+                                ->where('status', 'Berhasil')
+                                ->orderBy('id', 'desc')
+                                ->first();
+ 
+            if ($tte == null && $tte->tgl_tte == null) {
+                $tgl_tte = '';
+            } else {
+                $tgl_tte = date_format(date_create($tte->tgl_tte), 'Y-m-d h:i:s');
             }
 
-           //dd($this->jnsRpt);
             switch ($this->jnsRpt) {
                 case 'pengguna':
                     if ($trasaksi->state == 4) {
@@ -240,7 +253,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         [   $nomer, //1
                             $trasaksi->kode_lhu, //2
 							$trasaksi->kode_sample, //3
-							$trasaksi->tgl_generate_lhu, //4
+							$tgl_lhu, //4
 							$trasaksi->start, //5
 							$trasaksi->tanggal_pengajuan, //6
 							$trasaksi->nama_kontak_pengusul, //7
@@ -250,7 +263,11 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$st, //11
 							$trasaksi->jumlah_param, //12
 							// $trasaksi->tgl_generate_lhu, //13
-							$trasaksi->tgl_terima //14
+							$trasaksi->tgl_terima, //14
+							$trasaksi->tbl_bayar, //15
+							$trasaksi->tgl_cetak_lhu, //16
+							$tgl_tte, //17
+							$survey->created_at, //18
                         ];
                     break;
             }
@@ -295,7 +312,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $stylest="B1:H1";
                         break;
                     default: //based on CS
-                        $stylest="B1:O1";
+                        $stylest="B1:R1";
                         break;
                 }
 
@@ -316,7 +333,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $mergeCells="B1:H1";
                 break;
             default: //based on CS
-                $mergeCells="B1:O1";
+                $mergeCells="B1:R1";
                 break;
         }
 
@@ -336,7 +353,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $sheet->getStyle('B7:H'.$this->rowAkhir)->applyFromArray($styleArray);
                 break;
             default: //based on CS
-                $sheet->getStyle('B7:O'.$this->rowAkhir)->applyFromArray($styleArray);
+                $sheet->getStyle('B7:R'.$this->rowAkhir)->applyFromArray($styleArray);
 				//$sheet->getStyle('C7:C')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('D1:D')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('E7:E')->getAlignment()->setWrapText(true);

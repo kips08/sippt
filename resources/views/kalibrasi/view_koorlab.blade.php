@@ -1,7 +1,7 @@
 @extends('layouts/app')
 @section('title', 'Kalibrasi')
 @section('judul_utama', 'Kalibrasi')
-@section('judul_sub', 'Pengajuan')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
     <style>
@@ -175,7 +175,7 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -517,7 +517,7 @@
                                                                 if (!empty($sample)) {
                                                                     foreach ($sample as $n) {
                                                                         $info = '';
-                                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor;
+                                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor . 'Þ' . $n->tempat_kalibrasi . 'Þ' . $n->keterangan;
                                                                 
                                                                         echo '<tr>';
                                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
@@ -680,7 +680,11 @@
                                                                             echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->catatan_analis . '</td>';
-                                                                            echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            if ($oto->analis_app == 1) {
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            } else {
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                            }                                                                            
                                                                             echo '</tr>';
                                                                         }
                                                                     }
@@ -972,15 +976,18 @@
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
 																->whereNull('tbl_uji_parameter.deleted_at')
 																->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
-																->where('tbl_uji_parameter.jenis', '0')
+																->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 																->get();
+                                            $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
+                                                            ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
+                                                            ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+                                                            ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
 															->where('tbl_jadwalkomite.st','2')->get();
-
-											if($oto->huji == 1){
-												if(count($analis_cek) == count($terima_cek)){
+											if($oto->huji == 1 && $oto->hasiluji == 0){
+												if(count($analis_cek) == count($jadwal_cek)){
 										?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -998,13 +1005,37 @@
                                                         style="margin-left:390px;"><i
                                                             class="glyphicon glyphicon-remove fa fa-times"></i>
                                                         Reject</button>
-                                                    <button type="button" class="btn btn-success btn_appr"><i
-                                                            class="fa fa-check"></i> Approve</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
                                                 </div>
                                                 <?php
 												}
-											}else{
+											}elseif($oto->huji == 1 && $oto->hasiluji == 1){
+												if(count($analis_cek) == count($terima_cek)){
 										?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button>
+                                                </div>
+                                        <?php 
+                                                }else{
+                                        ?>
+                                                <div class="box-footer" style="height:30px; float:right;">
+                                                    <button type="button" class="btn btn-danger btn_rej"
+                                                        style="margin-left:390px;"><i
+                                                            class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                        Reject</button>
+                                                    <!-- <button type="button" class="btn btn-success btn_appr"><i
+                                                            class="fa fa-check"></i> Approve</button> -->
+                                                </div>
+                                        <?php   
+                                                }
+                                            }else{
+                                        ?>
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
                                                         style="margin-left:390px;"><i
@@ -1015,7 +1046,7 @@
                                                             class="fa fa-check"></i> Approve</button>
                                                     <?php } ?>
                                                 </div>
-                                                <?php } ?>
+                                        <?php } ?>
                                             @else
                                                 <div class="box-footer" style="height:30px; float:right;">
                                                     <button type="button" class="btn btn-danger btn_rej"
@@ -1285,11 +1316,31 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Tempat Kalbrasi</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="tempat_kalibrasi" name="tempat_kalibrasi" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Alat</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Keterangan</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="keterangan" name="keterangan" class="form-control">
                             </div>
                         </div>
 
@@ -1478,6 +1529,18 @@
                                 <label><br>Pilih KOP</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop" id="kop" class="form-control">
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
+                                    <option value="0">Kosong</option>
                                     @if (!empty($kop))
                                         @foreach ($kop as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -1711,6 +1774,8 @@
                 $('#kl_titik').val(dt[8]);
                 $('#kl_name_metode').val(dt[9]);
                 $('#kl_nomor2').val(dt[11]);
+                $('#tempat_kalibrasi').val(dt[12]);
+                $('#keterangan').val(dt[13]);
                 $('#modal_param').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -1992,6 +2057,7 @@
                 var template = $('#template').val();
                 var id_pengajuan = "{{ $id_pengajuan }}";
                 var kop = $('#kop').val();
+                var kop_lampiran = $('#kop_lampiran').val();
                 var footer = $('#footer').val();
                 var footnote = $('#footnote').val();
                 var ttd_kiri = $('#ttd_kiri').val();
@@ -2004,12 +2070,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     }
                 } else {
@@ -2017,12 +2083,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                     }
                 }
@@ -2129,6 +2195,9 @@
             });
 
             $(".btn_delete_param").click(function() {
+                if (!confirm('Are you sure?')) {
+                    return false;
+                }
                 var id = $(this).attr('id');
                 // alert(id);
                 var url = "{{ url('analis/deleteParamByIdParam') }}";

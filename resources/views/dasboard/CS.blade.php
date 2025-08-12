@@ -11,8 +11,8 @@
 			<!-- small box -->
 			<div class="small-box bg-aqua">
 				<div class="inner">
-					<!-- <h3><label id="totalbox1"></label></h3> -->
-					<h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3>
+					<h3><label id="totalbox1">0</label><sup style="font-size: 20px"></sup></h3>
+					<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
 
 					<p>TOTAL ORDER</p>
 				</div>
@@ -22,6 +22,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}" class="small-box-footer">
 					<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 		</div>
 		<div class="col-lg-3 col-xs-6">
@@ -39,6 +40,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}/selesai" class="small-box-footer">
 					<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 		</div>
 		<div class="col-lg-3 col-xs-6">
@@ -48,7 +50,7 @@
 					<h3><label id="totalbox3">0</label><sup style="font-size: 20px"></sup></h3>
 					<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox3"></a></h3>-->
 
-					<p>TOTAL SERTIFIKAT</p>
+					<p>TOTAL ORDER PROSES</p>
 				</div>
 				<div class="icon">
 					<i class="fa fa-certificate"></i>
@@ -56,6 +58,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}/cert" class="small-box-footer">
 					<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 		</div>
 
@@ -131,6 +134,10 @@
               <i class="fa fa-file-excel mr-1"></i>
               Excel
             </button>
+            <button class="btn btn-outline-secondary" type="button"  id="btnExcelCancel">
+              <i class="fa fa-file-excel mr-1"></i>
+              Excel Cancel Order
+            </button>
 			<button class="btn btn-outline-secondary" type="button"  id="btnPdf">
 					<i class="fa fa-file-pdf mr-1"></i> PDF
 				</button>
@@ -165,6 +172,7 @@
 						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
 						<th style="text-align:center; width:4%">No.</th>
 						<th style="text-align:center; width:5%">Nomor Order<br>No. Internal</th>
+						<th style="text-align:center; width:5%">Nama Pelanggan</th>
 						<th style="text-align:center; width:17%">Tanggal Pengajuan</th>
 						<th style="text-align:center; width:17%">Jenis Pengujian</th>
 						<th style="text-align:center; width:17%">Keterangan Uji</th>
@@ -331,7 +339,7 @@
 						if($n->no_berita_acara != null || $n->no_berita_acara != "") {
 							$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
 						}else{
-						$nomor_final_internal = '';
+							$nomor_final_internal = '';
 						}
 
 						$cek_tte = DB::table('tbl_uji_sample')
@@ -362,12 +370,19 @@
 							$link2 = '<a href="'.$billing.'" target="_blank" download><i class="icon-download-alt"> </i> Download Billing Simponi </a>' ;
 							$link = '<a href="'.$download.'" target="_blank" download><i class="icon-download-alt"> </i> '.$n->no_billing.' </a>' ;	
 
-							echo '<tr>';
+							if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
+							}
+
+							echo '<tr '.$bg.'>';
 							echo '<td class="td-toggle-details pos-rel">
                        			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                       		</td>';
 							echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 							echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '<br>'.$nomor_final_internal.'</td>';
+							echo '<td style="vertical-align: middle;">' . $n->nama_kontak_pengusul . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->created_at_kalibrasi . '</td>';
 							echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->uraian_pengujian . '</td>';
@@ -407,7 +422,10 @@
 </div>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
 <script type="text/javascript">
 	$("#success-alert").hide();
 	$("input").attr("autocomplete", "off");
@@ -436,6 +454,12 @@
 	$('#btnExcel').click(function(){
 		if ($('#export').length) { $('#export').remove(); }
 		$('#form1').append('<input type="hidden" id="export" name="export" value="xls" />');
+		document.form1.target = "_blank";
+		document.form1.submit();
+	});
+	$('#btnExcelCancel').click(function(){
+		if ($('#export').length) { $('#export').remove(); }
+		$('#form1').append('<input type="hidden" id="export" name="export" value="xls_cancel" />');
 		document.form1.target = "_blank";
 		document.form1.submit();
 	});
@@ -510,7 +534,7 @@
 			},
 			success: function(response) {
 				if(response!=''){
-					$("#totalbox2").text(response);
+					$("#totalbox3").text(response);
 				}
 				
 				//$("#tahun").text(tahun);
@@ -546,29 +570,29 @@
 
 
 
-	function getJml4() {
-		var url = "{{ route('data_request') }}";
+	// function getJml4() {
+	// 	var url = "{{ route('data_request') }}";
 
-		$.ajax({
-			data: {
-				dataRequest: 'cert',
-				_token: "{{ csrf_token() }}",
-			},
-			url: url,
-			type: 'POST',
-			// dataType:'json',
-			error: function(XMLHttpRequest) {
-				console.log(XMLHttpRequest);
-			},
-			success: function(response) {
+	// 	$.ajax({
+	// 		data: {
+	// 			dataRequest: 'cert',
+	// 			_token: "{{ csrf_token() }}",
+	// 		},
+	// 		url: url,
+	// 		type: 'POST',
+	// 		// dataType:'json',
+	// 		error: function(XMLHttpRequest) {
+	// 			console.log(XMLHttpRequest);
+	// 		},
+	// 		success: function(response) {
 
-				if(response!=''){
-					$("#totalbox3").text(response);
-				}
+	// 			if(response!=''){
+	// 				$("#totalbox3").text(response);
+	// 			}
 				
-			}
-		});
-	}
+	// 		}
+	// 	});
+	// }
 	// function getJml3(){
 	//     var url = '';
 
@@ -587,5 +611,5 @@
 	// }
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

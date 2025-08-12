@@ -257,8 +257,8 @@ $survey = !empty($oto->survey) ? $oto->survey   : 0;
 								foreach($next_approver as $key => $n){
 									$val = ''.
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-									// echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
-									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><label>' .$n->name.'</label><br>';
+									echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
+									// echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><label>' .$n->name.'</label><br>';
 								}
 							}
 
@@ -709,6 +709,7 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 									<a href="{{ $survey_balai->survey }}" target="_blank" class="btn btn-primary" rel="noopener noreferrer">Survey Balai</a>
 								@endif
 								<div class="box-footer" style="height:30px; float:right;">
+									<button type="button" class="btn btn-danger btn_rej" style="margin-left:370px;"><i class="glyphicon glyphicon-remove"></i> Reject</button>
 									<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Permohonan Selesai</button>
 								</div>
 							@elseif($next_urutan <= 2)
@@ -966,7 +967,7 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 				$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
 				//$no_billing
 				if($file_lhu2 != 'TTE'){
-					echo "File LHU :" . $link;
+					echo '<p class="text-break">File LHU :' . $link . '</p></br>';
 				}
 			// }
 		}
@@ -1071,7 +1072,8 @@ $ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : '';
 							@if($pengajuan->jenis_billing != 'simponi')
 						  <div class="form-group">
 						  <label>NTPN </label>
-						  <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>>
+						  <!-- <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>> -->
+						  <input type="text" name="ntpn" id="ntpn" class="form-control" maxlength="16"  <?php if($pengajuan->jenis_billing != 'simponi'){ echo'required'; } ?>>
 						  </div>
 						  @endif
 						  <div class="form-group">

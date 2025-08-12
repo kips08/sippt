@@ -158,7 +158,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 										<option value="">-- Pilih Paket --</option>
 										@if(!empty($paket_param))
 											@foreach($paket_param as $p)
-												<option value="{{$p->param}}">{{$p->nama}}</option>
+												<option value="{{$p->id}}">{{$p->nama}}</option>
 											@endforeach
 										@endif
 									</select>
@@ -178,7 +178,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 								@if(!empty($kategori_peraturan))
 								<option selected value="">--Pilih Peraturan --</option>
 								@foreach($kategori_peraturan as $l3)
-								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
+								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} <?= isset($l3->no_peraturan)? ' | '.$l3->no_peraturan : '' ?></option>
 								@endforeach
 								@endif
 						</select>
@@ -201,6 +201,7 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
 
 						<input type="hidden" name="id_pengajuan" id="id_pengajuan" value="{{@$id_pengajuan}}">
 						<input type="hidden" name="sample_satker" id="sample_satker" value="{{$satker}}">
+						<input type="hidden" name="jns_tarif" id="jns_tarif" value="{{$jns_tarif}}">
 						<span class="label label-danger pull-right al_prs_error"></span>
 						<div class="form-group">
 
@@ -364,8 +365,8 @@ $val_lab1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id_pengajuan)->g
     </div>
   </div>
 </div>
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
+<script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
 <script src="{{asset('theme2021/node_modules/select2/dist/js/select2.js')}}"></script>	
 <script src="{{asset('theme2021/node_modules/chosen-js/chosen.jquery.js')}}"></script>
  <script src="{{asset('theme2021/node_modules/bootstrap-tagsinput/dist/bootstrap-tagsinput.js')}}"></script>	
@@ -787,7 +788,6 @@ $("#check").click(function(e){
 	// debugger;
 	var chkboxes = $("#example89").find("tr input[type='checkbox']:checked");
 	var checkBoxVals = chkboxes.map(function(){ return $(this).val(); }).toArray();
-	console.log(checkBoxVals);
 
 })
 $('#kategori_peraturan').change(function(){
@@ -796,11 +796,13 @@ $('#kategori_peraturan').change(function(){
 		//alert('dev');
 		var kode_peraturan 		= $(this).val();
 		var modul 				= 'pengujian';
+		var jns_tarif 		= '{{$jns_tarif}}';
+		var id_pengajuan 		= '{{$id_pengajuan}}';
 
 		$.ajax({
 			url : "{{ route('kategori_fetch') }}",
 			method: "POST",
-			data: {kode_peraturan:kode_peraturan,modul:modul, _token: "{{ csrf_token() }}"},
+			data: {kode_peraturan:kode_peraturan,modul:modul, _token: "{{ csrf_token() }}", jns_tarif: jns_tarif,id_pengajuan:id_pengajuan},
 			success:function(response){
 				$('#'+dependent).html(response);
 			},

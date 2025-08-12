@@ -10,8 +10,8 @@
           <!-- small box -->
           <div class="small-box bg-aqua">
             <div class="inner">
-              <!-- <h3><label id="totalbox1"></label></h3> -->
-              <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3>
+              <h3><label id="totalbox1"></label><sup style="font-size: 20px"></sup></h3>
+              <!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3> -->
 
               <p>TOTAL ORDER</p>
             </div>
@@ -271,7 +271,10 @@
 
 </div>	
 </div>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
 <script type="text/javascript">
 $("#success-alert").hide();
 	$("input").attr("autocomplete", "off"); 
@@ -399,5 +402,5 @@ function getJml4(){
 // }
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

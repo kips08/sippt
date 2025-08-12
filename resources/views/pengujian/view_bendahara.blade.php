@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Pengujian')
-@section('judul_utama', 'Pengujian')
-@section('judul_sub', 'Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
     <style>
         table.table-putih {
@@ -287,8 +287,8 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label>' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label>' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -343,6 +343,7 @@
     $akses = Session::get('_AKSES');
     $lunas = !empty($pengajuan->lunas) ? (int) $pengajuan->lunas : 0;
     $bsert = !empty($pengajuan->bsert) ? (int) $pengajuan->bsert : 0;
+    $jns_tarif = !empty($pengajuan->jns_tarif) ? $pengajuan->jns_tarif : '';
     
     $updated_at = date('d-M-y H:i', strtotime($pengajuan->updated_at));
     $role_urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->where('urutan', $next_urutan)->first();
@@ -400,7 +401,7 @@
 
                             <tr class="header_kolom">
 
-                                <th style="vertical-align: middle; text-align:center">Ringkasan Order</th>
+                                <th style="vertical-align: middle; text-align:center">Ringkasan Orders</th>
                                 {{-- <td>
 
 		   </td> --}}
@@ -820,15 +821,15 @@
                                                 @endif
                                             @else
                                                 @if ($oto->upload == 1)
-                                                    @if ($no_billing)
                                                         <div class="box-footer" style="height:30px; float:right;">
-                                                            <button type="button" class="btn btn-danger btn_rej"
-                                                                style="margin-left:390px;"><i
-                                                                    class="glyphicon glyphicon-remove"></i> Reject</button>
-                                                            <button type="button" class="btn btn-success btn_appr"><i
-                                                                    class="fa fa-check"></i> Approve</button>
+                                                                <button type="button" class="btn btn-danger btn_rej"
+                                                                    style="margin-left:390px;"><i
+                                                                        class="glyphicon glyphicon-remove"></i> Reject</button>
+                                                            @if ($no_billing)
+                                                                <button type="button" class="btn btn-success btn_appr"><i
+                                                                        class="fa fa-check"></i> Approve</button>
+                                                            @endif
                                                         </div>
-                                                    @endif
                                                 @else
                                                     <div class="box-footer" style="height:30px; float:right;">
                                                         <button type="button" class="btn btn-danger btn_rej"
@@ -1046,11 +1047,14 @@
           } else {
               echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:0px;">UPLOAD E-Billing </button>';
           }
-          if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
-              echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
-          } else {
-              echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
-          }
+          
+            if($jns_tarif != 'blu'){
+                if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
+                    echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+                } else {
+                    echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
+                }
+            }
 
           if ($file_billing && $jenis_billing == 'manual') {
               $download = '';
@@ -1073,15 +1077,18 @@
               if ($next_urutan == 4) {
                   echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE E-Billing </button>';
               }
-              if ($oto->upload == 1) {
-                  if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
-                      echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
-                  } else {
-                      echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
-                  }
-                  echo '</br>';
-                  echo '</br>';
-              }
+              
+                if($jns_tarif != 'blu'){
+                    if ($oto->upload == 1) {
+                        if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
+                            echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+                        } else {
+                            echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
+                        }
+                        echo '</br>';
+                        echo '</br>';
+                    }
+                }
               // }else{
               // 	if($next_urutan == 5){
               // 		echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE E-Billing </button>';
@@ -1096,11 +1103,14 @@
                   } else {
                       echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:0px;">UPLOAD E-Billing </button>';
                   }
-                  if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
-                      echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
-                  } else {
-                      echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
-                  }
+                  
+                    if($jns_tarif != 'blu'){
+                        if ($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0) {
+                            echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+                        } else {
+                            echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';
+                        }                
+                    }
               }
           }
 

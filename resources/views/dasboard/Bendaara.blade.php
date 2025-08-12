@@ -38,6 +38,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}" class="small-box-footer">
 				<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 			</div>
 
@@ -57,6 +58,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}/dataorder" class="small-box-footer">
 				<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 			</div>
 			<div class="col-lg-3 col-xs-6">
@@ -74,6 +76,7 @@
 				<!-- <a href="{{ route('DataPengajuan') }}/pending" class="small-box-footer">
 				<i class="fa fa-arrow-circle-right"></i>
 				</a> -->
+				<div class="small-box-footer"><br></div>
 			</div>
 			</div>
 	</div>
@@ -191,6 +194,7 @@
 			<th style="text-align:center; width:10%">Keterangan Uji</th>
 			<th style="text-align:center; width:10%">Tgl Mulai</th>
 			<th style="text-align:center; width:10%">Billing</th>
+			<th style="text-align:center; width:10%">Nominal</th>
 			<th style="text-align:center; width:10%">E-Billing</th>
 			<th style="text-align:center; width:10%">Status Terakhir</th>
 			<th style="text-align:center; width:10%">SLA/Waktu Selesai</th>
@@ -344,7 +348,13 @@
 							$stat = 'Lunas';
 						}
 
-						echo '<tr>';
+						if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
+							}
+
+						echo '<tr '.$bg.'>';
 						echo '<td class="td-toggle-details pos-rel">
                        			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                       		</td>';
@@ -357,16 +367,17 @@
 						echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->start.'</td>';
 						if($n->no_billing){ //cara_bayar
-									  if($n->cara_bayar == 1){
-									echo '<td style="vertical-align: middle;">'.$n->no_billing.'<br>'.$link2.' </td>';
-									  }else
-									  {
-									echo '<td style="vertical-align: middle;">'.$link.' </td>';  
-									  } 
-									}else
-									{								
-									echo '<td style="vertical-align: middle;">Belum Ada Pembayaran</td>';	
-									}
+							if($n->cara_bayar == 1){
+								echo '<td style="vertical-align: middle;">'.$n->no_billing.'<br>'.$link2.' </td>';
+							}else
+							{
+								echo '<td style="vertical-align: middle;">'.$link.' </td>';  
+							} 
+						}else
+						{								
+							echo '<td style="vertical-align: middle;">Belum Ada Pembayaran</td>';	
+						}
+						echo '<td style="vertical-align: middle;">'.'Rp ' . number_format($n->total_bayar, 0, ',', '.').' </td>';
 						echo '<td style="vertical-align: middle;">'.$stat.' </td>';
 						echo '<td style="vertical-align: middle;">'.$status.' </td>';
 						echo '<td style="vertical-align: middle;">'.$st.'</td>';
@@ -389,7 +400,10 @@
 </div>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
 <script type="text/javascript">
 
     $("#success-alert").hide();
@@ -507,5 +521,5 @@ function getJml4(){
 }
 </script>
 
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

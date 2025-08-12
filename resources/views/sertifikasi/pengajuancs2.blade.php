@@ -1030,11 +1030,11 @@
 <div class="box-footer" style="height:30px;">
 </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="{{asset('assets/jquery.min.js')}}"></script>
+<script src="{{asset('assets/jquery-ui.js')}}"></script>
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.7/js/select2.min.js"></script>
+<script src="{{asset('assets/select2.min.js')}}" defer></script>
 <link href="{{url('css/select2.min.css')}}" rel="stylesheet" type="text/css" />
 <script>
  $(document).ready(function () {
@@ -1086,6 +1086,11 @@ $('#btn_save').click(function(){
 	$('.email_error').text('');
 	$('.jns_uji_error').text('');
 
+
+    if (type_bayar == null) {
+        $('.type_bayar_error').text('harus diisi');
+        return false;
+    }
 
    if(merek_sample == '') {
 		$('.merek_error').text('harus diisi');

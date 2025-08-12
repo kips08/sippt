@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -308,6 +308,7 @@ $jml_approver = !empty($pengajuan->jml_approver) ? (int)$pengajuan->jml_approver
 $akses = Session::get('_AKSES');
 $lunas = !empty($pengajuan->lunas) ? (int)$pengajuan->lunas : 0;
 $bsert = !empty($pengajuan->bsert) ? (int)$pengajuan->bsert : 0;
+$jns_tarif = !empty($pengajuan->jns_tarif) ? $pengajuan->jns_tarif : '';
 
 $updated_at = date("d-M-y H:i", strtotime($pengajuan->updated_at));
 $role_urutan = DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->where('urutan', $next_urutan)->first();
@@ -369,13 +370,27 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			</td>
 
             </tr>
-            <tr style="vertical-align:middle;">
+            <tr style="vertical-align:middle;display:none;">
                 <td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
                 <label style="color:#3A3838; font-weight:500;">{{$type_bayar}}</label>
                 </td>
             </tr>
+			<tr style="vertical-align:middle;">
+				<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+				<td width="2%" class="form-control-label"><label> :</label></td>
+				<td class="form-control-label">
+					@if (!empty($list_bayar))
+						@foreach ($list_bayar as $s)
+							<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+							{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+							<?php }else{ ?>
+							<?php } ?>
+						@endforeach
+					@endif
+				</td>
+			</tr>
 			</table>
 			</td>
 		</tr>
@@ -489,7 +504,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
 			<td class="form-control-label">
-			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian;?></label>
+			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 			</td>
 			</tr>
 
@@ -818,16 +833,17 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 				if($next_urutan == 7){
 					echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE E-Billing </button>';
 				}
-				if($oto->upload == 1){
-					if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
-						echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
-					}else
-					{
-						echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
-					}	
-					echo "</br>";
-					echo "</br>";
-				
+				if($jns_tarif != 'blu'){
+					if($oto->upload == 1){
+						if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
+							echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+						}else
+						{
+							echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
+						}	
+						echo "</br>";
+						echo "</br>";				
+					}
 				}
 				
 			}else
@@ -838,12 +854,14 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 					}else{
 						echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:0px;">UPLOAD E-Billing </button>';
 					}
-					if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
-						echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
-					}else
-					{
-						echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
-					}	
+					if($jns_tarif != 'blu'){
+						if($cek_simponi == 0 && $cek_simponi2 == 0 && $cek_simponi3 == 0){
+							echo '<button type="button" class="btn btn-success pull-left" id="upload2b" name="upload2b" style="margin-left:0px;" >SIMPONI</button>';
+						}else
+						{
+							echo '<button type="button" class="btn btn-success pull-left" id="upload2c" name="upload2b" style="margin-left:0px;" >CEK KODE SIMPONI</button>';	
+						}	
+					}
 				}
 			}
 			if($file_billing && $jenis_billing == 'manual'){

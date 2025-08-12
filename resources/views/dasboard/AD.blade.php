@@ -660,6 +660,174 @@
 					@endif
 				</div>
 			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #829ae9ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['uji_profisiensi']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL PENYELENGGARA UJI PROFISIENSI</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['uji_profisiensi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['uji_profisiensi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['uji_profisiensi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['uji_profisiensi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['uji_profisiensi']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #af83e3ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['produsen_bahan_acuan']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL PRODUSEN BAHAN ACUAN</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['produsen_bahan_acuan']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['produsen_bahan_acuan']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['produsen_bahan_acuan']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['produsen_bahan_acuan']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['produsen_bahan_acuan']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #d48484ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['verifikasi']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL VERIFIKASI</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['verifikasi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['verifikasi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['verifikasi']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['verifikasi']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['verifikasi']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
+			<div class="col-lg-3 col-xs-6">
+				<!-- small box -->
+				<div class="small-box" style="background-color: #5ab334ff;">
+					<div class="inner">
+						<h3><label >{{@$dash['data']['order']['halal']}}</label></h3>
+						<!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1">0</a></h3> -->
+
+						<p>TOTAL HALAL</p>
+					</div>
+					<div class="icon">
+						<i class="ion ion-bag"></i>
+					</div>
+					<hr>
+					@if($jenis_insert == 'transaksi')
+					<div class="inner">
+						<center><h4>SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['selesai']['halal']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_selesai']['halal']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					<div class="inner" style="color:red;font-weight:bold;">
+						<center><h4>BELUM SELESAI</h4></center>
+						<div class="form-group row" id="flex-con">
+							<h4 id="f-left"><label id="">{{@$dash['data']['belum']['halal']}}</label> Order</h4>
+							<h4 id="f-right"><label id="">{{@$dash['data']['sert_belum']['halal']}}</label> Sertifikat</h4>
+						</div>
+					</div>
+					<hr>
+					@endif
+					<div class="inner">
+						<h1><label >{{@$dash['data']['sample']['halal']}}</label></h1>
+						<p>SAMPLE</p>
+					</div>
+					@if($jenis_insert == 'transaksi')
+					<!-- <a href="{{ route('DataPengajuan11') }}" class="small-box-footer">
+						<i class="fa fa-arrow-circle-right"></i>
+					</a> -->
+					@endif
+				</div>
+			</div>
 
 			<!-- <div class="col-lg-3 col-xs-6">
 				//small box
@@ -998,7 +1166,7 @@
 		<div class="row pt-3">
 			<div class="col-md-12">
 				<div class="table-responsive">
-					<table id="example88" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+					<table id="example89" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
 					<thead>
 						<tr>
 						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>						
@@ -1123,6 +1291,7 @@
 							echo '<td style="vertical-align: middle;">'. number_format($n->total_bayar, 0,",","."). '</td>';                 
 							echo '<td style="vertical-align: middle;">'.$status . '</td>';	
 							echo '<td style="vertical-align: middle;">'.$sla . '</td>';	
+							echo '<td style="vertical-align: middle;"></td>';	
 							echo '</tr>';
 						}
 						}
@@ -1253,12 +1422,12 @@
 
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/highcharts-more.js"></script>
-<script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
-<script src="https://code.highcharts.com/maps/modules/drilldown.js"></script>
-<link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet" type="text/css" />
-<link href="https://netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet" type="text/css" />
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
+<link href="{{ asset('assets/1.12.1-jquery-ui.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/3.2.1-font-awesome.css') }}" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
 $(document).ready(function(){  
  // alert('dev');
@@ -1356,10 +1525,10 @@ function reloadGauge(){
                     dataLabels: {
                         format: '<div style="text-align:center"><span style="font-size:25px;color:' +
                             ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
-                               '<span style="font-size:12px;color:silver">Juta (Rp.)</span></div>'
+                               '<span style="font-size:12px;color:silver"> (Rp.)</span></div>'
                     },
                     tooltip: {
-                        valueSuffix: ' Juta (Rp.)'
+                        valueSuffix: ' (Rp.)'
                     }
                 }]
             }));
@@ -1376,7 +1545,7 @@ function reloadGauge(){
   	}
 	
 
-function DeleteRpt(id){		
+	function DeleteRpt(id){		
 		$.ajax({
             url: "{{url('destroy-rpt-kalibrasi')}}/" + id,
             type: "GET",
@@ -1394,7 +1563,10 @@ function DeleteRpt(id){
 
 	$("#success-alert").hide();
 	$("input").attr("autocomplete", "off");
-	$(function() {
+	$(document).ready(function() {
+		$('#example89').dataTable({
+			responsive: true
+		});
 		$('#example88').dataTable({
 			responsive: true
 		});
@@ -1512,18 +1684,18 @@ function getJml3(){
         success:function(response){   
             //error_log('sarwo');
            // debugger;
-            console.log(response);			
+            // console.log(response);			
           	var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID').format(pnbp);
 			$('#pnbp').val(pnbp);	
-      if(rp==''){
-        rp="0";
-      }
+			if(rp==''){
+				rp="0";
+			}
 			$("#totalbox4").text(rp);	
             //error_log			
         }
     });
 }
 </script>
-<!--<script src="https://code.highcharts.com/mapdata/countries/id/id-all.js"></script>-->
+ 
 @endsection

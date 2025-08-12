@@ -684,7 +684,7 @@
                             </td>
                         </tr>
 						 			
-							<tr style="vertical-align:middle;">
+							<tr style="vertical-align:middle;display:none;">
                             <td width="30%" align="right" class="form-control-label"><label>Dokumen (maksimal 5MB)</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td>
@@ -1039,6 +1039,11 @@ $('#tgl_pengujian').datetimepicker({
 			return false;
 		  }
 
+
+        if (type_bayar == null) {
+            $('.type_bayar_error').text('harus diisi');
+            return false;
+        }
 
 		if(!(validateEmail(email))){
 			$('.email_error').text('Email tidak valid');

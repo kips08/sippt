@@ -492,31 +492,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 
 
 
-										@if($type == '01')
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>Nama Perusahaan</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $company_pengusul;?></label>
-												</td>
-											</tr>
-
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>Alamat Perusahaan</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $alamat_company_pengusul;?></label>
-												</td>
-											</tr>
-
-											<tr style="vertical-align:middle;">
-												<td width="25%" align="right" class="form-control-label"><label>No Telepon</label> </td>
-												<td width="2%" class="form-control-label"><label> :</label></td>
-												<td class="form-control-label">
-												<label style="color:#3A3838; font-weight:500;"><?php echo $phone_company_pengusul;?></label>
-												</td>
-											</tr>
-										@endif
+										
 						
 
 										<tr style="vertical-align:middle;">
@@ -1057,7 +1033,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 									</p>
 									
 									
-									@if($pengajuan->adendum == 0)
+									@if($pengajuan->adendum == 0 && $file_ba_adendum == 1)
 										<div class="box-footer" style="height:30px; float:right;">
 											<button type="button" class="btn btn-success btn_apprs"><i class="fa fa-check"></i> Approve</button>
 										</div>
@@ -1428,6 +1404,18 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 											@endif
 										</select>
 									</div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
+                                    <option value="0">Kosong</option>
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
 									<div class="form-group">
 									<label><br>Pilih Judul</label><span class="label label-danger pull-right sample_uji_error"></span>
 									<select name="judul" id="judul" class="form-control">
@@ -2008,6 +1996,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 					var template		= $('#template').val();
 					var id_pengajuan 	= "{{$id_pengajuan}}";
 					var kop				= $('#kop').val();
+					var kop_lampiran = $('#kop_lampiran').val();
 					var footer 			= $('#footer').val();
 					var footnote 		= $('#footnote').val();
 					var ttd_kiri 		= $('#ttd_kiri').val();
@@ -2022,12 +2011,12 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 					
 					if (opsi == 2) {
 						if(template == 't1'){
-						var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+						var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 						window.open(url, '_blank');
 						$('#confirm_printlhu').modal('hide');
 						}else
 						{
-						var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+						var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 						window.open(url, '_blank');
 						$('#confirm_printlhu').modal('hide');	
 						}
@@ -2036,12 +2025,12 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 				{
 					//alert('dev');
 						if(template == 't1'){
-						var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+						var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 						window.open(url, '_blank');
 						$('#confirm_printlhu').modal('hide');
 						}else
 						{
-						var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi;
+						var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
 						window.open(url, '_blank');
 						$('#confirm_printlhu').modal('hide');	
 						}

@@ -295,9 +295,7 @@ $jml_sample = $ceksample->count;
 
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="{{url('js/jquery-ui.js')}}"></script>
-
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="{{asset('assets/jquery-ui.js')}}"></script>
 
 
 <script type="text/javascript">

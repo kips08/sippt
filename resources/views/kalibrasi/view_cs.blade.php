@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title', 'Pengujian')
-@section('judul_utama', 'Pengujian')
-@section('judul_sub', 'Pengajuan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
     <style>
         table.table-putih {
@@ -87,7 +87,7 @@
         <div class="modal-dialog" style="width:370px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title"><strong>Tambah Laboratorium</strong></h4>
+                    <h4 class="modal-title"><strong>Laboratorium</strong></h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">×</span></button>
                 </div>
@@ -119,7 +119,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Tambah</button>
+                    <button type="button" class="btn btn-warning tbh_lab" id="tbh_lab">Submit</button>
                 </div>
             </div>
             <!-- /.modal-content -->
@@ -499,8 +499,8 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" checked><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    // echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" ><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             }
                             
@@ -846,7 +846,7 @@
                                     </td>
                                 </tr>
                                 @if (!empty($pengajuan->tempat_kalibrasi))
-                                    <tr style="vertical-align:middle;">
+                                    <!-- <tr style="vertical-align:middle;">
                                         <td width="15%" align="right" class="form-control-label">
                                             <label>
                                                 Tempat Kalibrasi
@@ -857,7 +857,7 @@
                                             <input type="text" name="tempat_kalibrasi" id="tempat_kalibrasi"
                                                 class="form-control" value="{{ $pengajuan->tempat_kalibrasi }}">
                                         </td>
-                                    </tr>
+                                    </tr> -->
                                 @endif
                                 <tr style="vertical-align:middle;">
                                     <td width="25%" align="right" class="form-control-label"><label>Keterangan
@@ -1022,7 +1022,7 @@
                                                 if (!empty($sample)) {
                                                     foreach ($sample as $n) {
                                                         $info = '';
-                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor;
+                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->kl_pabrik . 'Þ' . $n->kl_tipe . 'Þ' . $n->kl_seri . 'Þ' . $n->kl_resolusi . 'Þ' . $n->kl_kapasitas . 'Þ' . $n->kl_titik . 'Þ' . $n->kl_name_metode . 'Þ' . $n->kl_val_metode . 'Þ' . $n->kl_nomor . 'Þ' . $n->tempat_kalibrasi . 'Þ' . $n->keterangan;
                                                 
                                                         echo '<tr>';
                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
@@ -1217,7 +1217,7 @@
                                                 @if ($oto->spm == 1)
                                                     <button type="button" class="btn btn-danger tambahspm"
                                                         style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i
-                                                            class="fa  	far fa-calendar-alt"></i> Edit SPM</button>
+                                                            class="fa  	far fa-calendar-alt"></i> Input SPM</button>
                                                 @endif
                                             </div>
                                             <div class="row" style="display:none;">
@@ -1299,7 +1299,7 @@
 
                             <tr style="vertical-align:middle;">
                                 <td width="100%" align="right" colspan="3" class="form-control-label">
-                                    @if ($jmlkode_samplek > 0 && $samplee == 1)
+                                    @if ($jmlkode_samplek > 0 && $samplee == 1 && $val_lab->count == 0)
                                         <button type="button" id='<?= $id_pengajuan ?>'
                                             class="btn btn-primary pull-left x_sample_all"><i class="fa fa-barcode"></i>
                                             Generate Kode Alat ALL</button>
@@ -1313,6 +1313,7 @@
                                                     <th style="text-align:center; width:20%">Nomor Kalibrasi</th>
                                                     <th style="text-align:center; width:27%">Keterangan Alat</th>
                                                     <th style="text-align:center; width:27%">Nama Laboratorium</th>
+                                                    <th style="text-align:center; width:27%">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1344,15 +1345,28 @@
                                                         echo '<td style="vertical-align: middle;">' . $lab->kl_nomor . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $lab->ket_sample . '</td>';
                                                         echo '<td style="vertical-align: middle;">';
-                                                        if ($lab->id_lab == 0) {
-                                                            if ($samplee == 1) {
-                                                                echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            } else {
-                                                                echo '<button type="button" class="btn btn-warning pull-left disabled" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
-                                                            }
+                                                
+                                                        if ($lab->id_lab == 0 && $samplee == 1) {
+                                                            echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-plus"></i> Tambah Laboratorium </button>';
                                                             echo '</td>';
                                                         } else {
                                                             echo $lab->nama_lab;
+                                                            echo '</td>';
+                                                        }
+                                                
+                                                        echo '<td style="vertical-align: middle;">';
+                                                        if ($lab->id_lab == 0) {
+                                                            echo '</td>';
+                                                        } else {
+                                                            if ($status == 4) {
+                                                            } else {
+                                                                
+                                                                if ($next_urutan == 7 && $samplee == 1) {
+                                                                    echo '<button type="button" class="btn btn-success pull-left tambahlab" style="width : 200px;"><i class="fa fa-pencil"></i> Edit Laboratorium </button>';
+                                                                } else {
+                                                                }
+                                                            }
+                                                            echo '</td>';
                                                         }
                                                         echo '</tr>';
                                                     }
@@ -1569,23 +1583,22 @@
                                         @endif
                                     @else
                                         @if ($oto->spm == 1)
-                                            @if ($pengajuan->spm > 0)
-                                                @if (!empty($role_urutan))
-                                                    @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
-                                                        <div class="box-footer"
-                                                            style="height:30px; float:right; margin-top: 5px;">
-                                                            <button type="button" class="btn btn-danger btn_rej"
-                                                                style="margin-left:390px; width: 90px;"><i
-                                                                    class="glyphicon glyphicon-remove fa fa-times"></i>
-                                                                Reject</button>
+                                            <div class="box-footer"
+                                                style="height:30px; float:right; margin-top: 5px;">
+                                                <button type="button" class="btn btn-danger btn_rej"
+                                                    style="margin-left:390px; width: 90px;"><i
+                                                        class="glyphicon glyphicon-remove fa fa-times"></i>
+                                                    Reject</button>
+                                                @if ($pengajuan->spm > 0)
+                                                    @if (!empty($role_urutan))
+                                                        @if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $no_berita_acara != '')
                                                             <button type="button" class="btn btn-success btn_appr"
                                                                 style="width: 110px;"><i class="fa fa-check"></i>
                                                                 Approve</button>
-                                                        </div>
+                                                        @endif
                                                     @endif
                                                 @endif
-
-                                            @endif
+                                            </div>
                                         @else
                                             @if (!empty($role_urutan))
 
@@ -1863,6 +1876,13 @@
 
                                     </td>
                                 </tr>
+                                <tr>
+                                    <td style='text-align:left;vertical-align:middle'>
+                                        <button type="button" class="btn btn-success" id="previewlhu"
+                                            style="margin-left:10px;">PREVIEW LHU</button>
+
+                                    </td>
+                                </tr>
 
                                 <tr>
                                     <td style='text-align:left;vertical-align:middle'>
@@ -1882,6 +1902,22 @@
                             <tr>
                                 <td style='text-align:left;vertical-align:middle'>
 
+                                    <?php
+                                        $data_sample_asli = DB::table('tbl_uji_sample')
+                                                                    ->select('tbl_uji_sample.*', 'users.name as nama_user')
+                                                                    ->join('users', 'tbl_uji_sample.cetak_asli_by', '=', 'users.id')
+                                                                    ->where('id_pengajuan', $id_pengajuan)->get();
+                                        
+                                        if ($data_sample_asli) {
+                                            foreach ($data_sample_asli as $rows_asli) {
+                                                if ($rows_asli->cetak_asli_by != null) {
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                                } else {
+                                                }
+                                            }
+                                        }
+                                    ?>
+                                    <br>
                                     <?php
                                     //$no_billing
                                     if ($file_lhu2) {
@@ -1928,7 +1964,7 @@
                                         $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                         //$no_billing
                                         if ($file_lhu2 != 'TTE') {
-                                            echo 'File LHU :' . $link . '</br>';
+                                            echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                         }
                                         if ($oto->upload == 1) {
                                             echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE LHU </button>';
@@ -1940,7 +1976,7 @@
                                         // $download = URL('LHU/' . $file_lhu2);
                                         // $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu2 . ' </a>';
                                         // //$no_billing
-                                        // echo "File LHU :" . $link;
+                                        // echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                     } else {
                                         if ($oto->upload == 1) {
                                             echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD LHU </button>';
@@ -1990,14 +2026,14 @@
                         <div class="col-md-12">
                             <label>Jenis Tampilan :</label><span
                                 class="label label-danger pull-right layanan_uji_error"></span><br>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_asli" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi1" value="1"
                                         checked="checked">
                                     Asli
                                 </label>
                             </div>
-                            <div class="radio-inline">
+                            <div class="radio-inline" id="jenis_tampilan_salinan" style="display: none;">
                                 <label>
                                     <input type="radio" name="opsiLayanan" id="opsi2" value="2">
                                     Salinan<br>
@@ -2033,6 +2069,18 @@
                                 <label><br>Pilih KOP</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop" id="kop" class="form-control">
+                                    @if (!empty($kop))
+                                        @foreach ($kop as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><br>Pilih KOP Lampiran</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="kop_lampiran" id="kop_lampiran" class="form-control">
+                                    <option value="0">Kosong</option>
                                     @if (!empty($kop))
                                         @foreach ($kop as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -2265,11 +2313,31 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Tempat Kalbrasi</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="tempat_kalibrasi" name="tempat_kalibrasi" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Alat</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="ket_sample" name="ket_sample" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Keterangan</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="keterangan" name="keterangan" class="form-control">
                             </div>
                         </div>
 
@@ -2486,6 +2554,8 @@
                 $('#kl_titik').val(dt[8]);
                 $('#kl_name_metode').val(dt[9]);
                 $('#kl_nomor2').val(dt[11]);
+                $('#tempat_kalibrasi').val(dt[12]);
+                $('#keterangan').val(dt[13]);
                 $('#modal_param').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -2567,11 +2637,6 @@
                 //});
             });
             $('.x_sample').click(function() {
-                $('#gen_kode').modal({
-                    backdrop: 'static',
-                    keyboard: false
-                });
-                $('#gen_kode').modal('show');
                 var val = $(this).get(0).id;
                 var dt = val.split('Þ');
                 var id_sample = dt[0];
@@ -2582,6 +2647,11 @@
                     alert('Kode Laboratorium yg dipilih pada pengajuan ini masih kosong');
                     return false;
                 }
+                $('#gen_kode').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#gen_kode').modal('show');
                 //	$('.update_sample').click(function(){
                 var url = "{{ URL('pengajuan/gen_sample') }}";
                 $("#update_sample").attr("disabled", true);
@@ -2717,6 +2787,22 @@
                     keyboard: false
                 });
                 $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_asli').show();
+                
+                $('#opsi1').attr('checked', true);
+                $('#opsi2').attr('checked', false);
+            });
+            $('#previewlhu').click(function() {
+                //alert('dev');
+                $('#confirm_printlhu').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+                $('#confirm_printlhu').modal('show');
+                $('#jenis_tampilan_salinan').show();
+                
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', true);
             });
 
             $('.printlhu3').click(function() {
@@ -2725,6 +2811,7 @@
                 var template = $('#template').val();
                 var id_pengajuan = "{{ $id_pengajuan }}";
                 var kop = $('#kop').val();
+                var kop_lampiran = $('#kop_lampiran').val();
                 var footer = $('#footer').val();
                 var footnote = $('#footnote').val();
                 var ttd_kiri = $('#ttd_kiri').val();
@@ -2739,13 +2826,13 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                         $('#confirm_printlhu').modal('hide');
                     } else {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
                         $('#confirm_printlhu').modal('hide');
                     }
@@ -2754,7 +2841,7 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
 
                         $('.cancellhu').attr('disabled', true);
@@ -2768,7 +2855,7 @@
                     } else {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
                         window.open(url, '_blank');
 
                         $('.cancellhu').attr('disabled', true);
@@ -2802,6 +2889,8 @@
 
             $('#confirm_printlhu').on('hidden.bs.modal', function() {
                 window.location.reload();
+                $('#opsi1').attr('checked', false);
+                $('#opsi2').attr('checked', false);
             })
             $('#upload2').click(function() {
                 var id_pengajuan = "{{ @$id_pengajuan }}";
@@ -3181,7 +3270,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                                 $("#success-alert").alert('close');
                                 location.reload();
@@ -3271,7 +3360,7 @@
                         if (response != 'taken') {
 
                             $('#frm_user').modal('hide');
-                            $("#id_text").html('<b>Success,</b> EDIT SPM');
+                            $("#id_text").html('<b>Success,</b> INPUT SPM');
                             $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
                                 $("#success-alert").alert('close');
                                 location.reload();
@@ -3287,10 +3376,10 @@
                 var kl_nomor = $('#kl_nomor').val();
                 var id = <?php echo $id_pengajuan; ?>;
                 var url = "{{ URL('pengajuan/updateLAB2') }}";
-                if (kl_nomor == '') {
-                    alert('Isi nomor ');
-                    return false
-                }
+                // if (kl_nomor == '') {
+                //     alert('Isi nomor ');
+                //     return false
+                // }
                 $("#tbh_lab").attr("disabled", true);
                 $.ajax({
                     data: {

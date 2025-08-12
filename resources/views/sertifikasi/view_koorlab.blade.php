@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
 	table.table-putih {
@@ -35,14 +35,19 @@
 		border: 1px solid white;
 		/* padding: 5px; */
 	}
+
+	.select2-container .select2-results__option--highlighted {
+		background-color: #007bff; /* Saat di-hover */
+		color: white;
+	}
 </style>
 
 <?php
 $jml_sample  = !empty($pengajuan->qty_pengujian) ? (int) $pengajuan->qty_pengujian : 0;
 $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 ?>
-<div class="modal fade" role="dialog" id="modalana">
-	<div class="modal-dialog" style="width:370px">
+<div class="modal fade" role="dialog" id="modalana" style="overflow:hidden;">
+	<div class="modal-dialog" style="width:600px">
 		<div class="modal-content">
 			<div class="modal-header">
 				<h4 class="modal-title"><strong>Tambah Team Audit</strong></h4>
@@ -53,7 +58,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 
 			<div class="modal-body" id="div_keterangan">
 				<div class='alert alert-warning alert-dismissable mb-3 p-1'>
-                    <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai)</small>
+                    <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai</small>
                 </div>
 				<button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>
 			</div>
@@ -453,11 +458,25 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 											</tr>
 
-											<tr style="vertical-align:middle;">
+											<tr style="vertical-align:middle;display: none;">
 												<td width="22%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
 												<td width="2%" class="form-control-label"><label> :</label></td>
 												<td class="form-control-label">
 													<label style="color:#3A3838; font-weight:500;">{{ $pengajuan->type_bayar }}</label>
+												</td>
+											</tr>
+											<tr style="vertical-align:middle;">
+												<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+												<td width="2%" class="form-control-label"><label> :</label></td>
+												<td class="form-control-label">
+													@if (!empty($list_bayar))
+														@foreach ($list_bayar as $s)
+															<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+															{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+															<?php }else{ ?>
+															<?php } ?>
+														@endforeach
+													@endif
 												</td>
 											</tr>
 											<tr style="vertical-align:middle; display: none;">
@@ -532,9 +551,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 												<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 												<td width="2%" class="form-control-label"><label> :</label></td>
 												<td class="form-control-label">
-													<label style="color:#3A3838; font-weight:500;">
-
-														<?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
+													<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 												</td>
 											</tr>
 											
@@ -617,7 +634,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			$info1 = $h->id_tr;     echo '<tr>';
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
+																			echo '<td style="vertical-align: middle;"><b>' . $h->name . '</b> - '. $h->nama_level .' </td>';
 																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';	
 																			echo '</tr>';
 																		}
@@ -702,8 +719,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													@endif
 													
 				@if($oto->huji == 1)
-				 <p class="card-text">
-                <table id="example88" class="table table-bordered table-striped">
+				 <p class="card-text" >
+                <table id="example88" class="table table-bordered table-striped" style="display: none;">
 					<thead><tr>
 					<th style="text-align:center; width:4%">No.</th>
 					<th style="text-align:center; width:30%">Parameter Uji</th>
@@ -956,10 +973,10 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 								</tr>
 								@if (Session::get('_WLHU') > 0)
 								@if ($next_urutan > 9)
-								<tr class="header_kolom">
+								<tr class="header_kolom" style="display:none;">
 									<th style="vertical-align: middle; text-align:left">PRINT HASIL </th>
 								</tr>
-								<tr>
+								<tr style="display:none;">
 									<td style='text-align:left;vertical-align:middle'>
 											@if($status != 4 || $status != 2)
 										<button type="button" class="btn btn-success" id="printlhu" style="margin-left:10px;">PRINT HASIL</button>
@@ -1024,7 +1041,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						  <input type="hidden" name="dokumen" id="dokumen" class="form-control">
@@ -1074,12 +1091,10 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 	<!-- /.modal-dialog -->
 </div>
 
-<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.9.0/moment-with-locales.js"></script>
-<link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
-<script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js" defer></script>
+<!-- Select2 -->
+<script src="{{ url('lte/plugins/select2/js/select2.full.min.js') }}"></script>
+<link href="{{ url('assets/datetimepicker/jquery.datetimepicker.css') }}" rel="stylesheet" type="text/css" />
+<script src="{{ url('assets/datetimepicker/jquery.datetimepicker.js') }}"></script>
 <script>
     function cekaudit(obj) {
         var idx = $(obj).parents().parents().index();
@@ -1091,16 +1106,16 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
             tampungs.push(a.value);
         }
 
-        var nil = $(obj).val();
-        if(tampungs.filter(e => e == nil).length > 1) {
-            alert('Team audit telah dipilih sebelumnya');
-            $('#div_keterangan').children('div:eq('+(idx-1)+')').remove();
-            return false;
-        }
+        // var nil = $(obj).val();
+        // if(tampungs.filter(e => e == nil).length > 1) {
+        //     alert('Team audit telah dipilih sebelumnya');
+        //     $('#div_keterangan').children('div:eq('+(idx-1)+')').remove();
+        //     return false;
+        // }
     }
 
 	$(document).ready(function() {
-		var keterang = '<div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
+		var keterang = '<div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control select2" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
 		
 		<?php if(!empty($analis)){ ?>
 			<?php foreach($analis as $analisas){ ?>
@@ -1114,6 +1129,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			html = keterang.trim(); // Never return a space text node as a result
 			para.innerHTML = html;	
 			document.getElementById("div_keterangan").appendChild(para);
+			$('.select2').select2();
 		});
 
 		var date_now = '<?php echo date('d/m/Y'); ?>';
@@ -1436,11 +1452,11 @@ $('.inputlamp').click(function(){
 					$('#confirm_appr').modal('hide');
 					var status = 'Reject';
 					$("#id_text").html('<b>Success,</b> Hasil uji ' + status);
-					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-						$("#success-alert").alert('close');
-						location.reload();
-						$("#no_app").attr("disabled", false);
-					});
+					// $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+					// 	$("#success-alert").alert('close');
+					$("#no_app").attr("disabled", false);
+					location.reload();
+					// });
 				},
 				error: function(XMLHttpRequest) {
 					console.log(XMLHttpRequest);
@@ -1581,17 +1597,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];
@@ -1689,17 +1705,17 @@ $('.inputlamp').click(function(){
 			var jml_st = <?php echo $jml_st; ?>;
 			var jml_rjt = <?php echo $jml_rjt; ?>;
 
-			if (jml_st > 0) {
-				alert('Hasil uji belum selesai, pilih approve atau reject');
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_st > 0) {
+			// 	alert('Hasil uji belum selesai, pilih approve atau reject');
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
-			if (jml_rjt > 0) {
-				alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
-				$('#confirm_appr_skip').modal('hide');
-				return false
-			}
+			// if (jml_rjt > 0) {
+			// 	alert("Ada hasil uji yang di reject,klik reject agar kembali ke tahap sebelumnya");
+			// 	$('#confirm_appr_skip').modal('hide');
+			// 	return false
+			// }
 
 
 			var approver = [];

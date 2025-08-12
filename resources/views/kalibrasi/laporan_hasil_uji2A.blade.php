@@ -154,8 +154,8 @@
     $kl_resolusi = !empty($sample->kl_resolusi) ? $sample->kl_resolusi : '';
     $tgl_pengujian = !empty($pengajuan->tgl_pengujian) ? date_format(date_create($pengajuan->tgl_pengujian), 'd-m-Y') : '';
     $tgl_penerimaan = !empty($sample->tgl_terima) ? date_format(date_create($sample->tgl_terima), 'd-m-Y') : '';
-    $tgl_terima_sample = !empty($pengajuan->tgl_terima_sample) ? Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->day . ' ' . Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->monthName . ' ' . Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->year : '';
-    $tgl_kalibrasi = !empty($pengajuan->tgl_kalibrasi) ? Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->day . ' ' . Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->monthName . ' ' . Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->year : '';
+    // $tgl_terima_sample = !empty($pengajuan->tgl_terima_sample) ? Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->day . ' ' . Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->monthName . ' ' . Carbon::parse($pengajuan->tgl_terima_sample)->locale('id')->year : '';
+    // $tgl_kalibrasi = !empty($pengajuan->tgl_kalibrasi) ? Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->day . ' ' . Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->monthName . ' ' . Carbon::parse($pengajuan->tgl_kalibrasi)->locale('id')->year : '';
     
     $kl_name_standart = !empty($sample->kl_name_standart) ? $sample->kl_name_standart : '';
     $kl_val_standart = !empty($sample->kl_val_standart) ? $sample->kl_val_standart : '';
@@ -166,14 +166,14 @@
     
     $kode_lhu = DB::table('tbl_uji_sample')->where('sample_satker', $id_satker)->whereNotNull('kode_lhu')->latest()->first();
     
-    $tgl_ana = DB::table('tbl_history_pengajuan')->where('id_pengajuan', $no_pengajuan)->where('urutan', 7)->latest()->first();
-    $tgl_samp = DB::table('tbl_history_pengajuan')->where('id_pengajuan', $no_pengajuan)->where('urutan', 6)->latest()->first();
+    $tgl_ana = DB::table('tbl_history_pengajuan')->where('id_pengajuan', $no_pengajuan)->where('urutan', 10)->latest()->first();
+    $tgl_samp = DB::table('tbl_history_pengajuan')->where('id_pengajuan', $no_pengajuan)->where('urutan', 8)->latest()->first();
     
     $kode_lab = DB::table('tbl_uji_parameter')->join('tbl_laboratorium', 'tbl_laboratorium.id_koorlab', '=', 'tbl_uji_parameter.id_koorlab')->groupBy('tbl_uji_parameter.id_koorlab')->where('tbl_uji_parameter.id_pengajuan', $no_pengajuan)->first();
     // echo $kode_lab->kode_lab;
     $kode_lhu = $kode_lhu->kode_lhu;
-    $tgl_analisis = date_format(date_create($tgl_ana->created_at), 'd-m-Y');
-    $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd-m-Y');
+    $tgl_analisis = date_format(date_create($tgl_ana->created_at), 'd F Y');
+    $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd F Y');
     
     $kan = !empty($pengajuan->kan) ? $pengajuan->kan : '';
     
@@ -209,9 +209,9 @@
                     style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
             @endif
 
-            <!-- <img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;"> -->
-            <div style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;">
-                &nbsp;</div>
+            <img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
+            <!-- <div style="width: 100%; height: 150px; margin-right: 70px;margin-top: -30px; background-color: white;">
+                &nbsp;</div> -->
 
 
             <div align="center">
@@ -318,19 +318,19 @@
                     <td width="40%" class="info-text info-text-left ">Tanggal Diterima Alat /<span
                             class="text-en">Date of Acceptance</span></td>
                     <td width="2%" class="info-text">:</td>
-                    <td class="info-text"><?php echo $tgl_terima_sample; ?></td>
+                    <td class="info-text"><?php echo $tgl_sampe; ?></td>
                 </tr>
                 <tr>
                     <td width="40%" class="info-text info-text-left ">Tanggal Kalibrasi /<span
                             class="text-en">Date of Calibration</span></td>
                     <td width="2%" class="info-text">:</td>
-                    <td class="info-text"><?php echo $tgl_kalibrasi; ?></td>
+                    <td class="info-text"><?php echo $tgl_analisis; ?></td>
                 </tr>
                 <tr>
                     <td width="40%" class="info-text info-text-left ">Tempat Kalibrasi /<span
                             class="text-en">Place of Calibration</span></td>
                     <td width="2%" class="info-text">:</td>
-                    <td class="info-text">{{ $pengajuan->tempat_kalibrasi }}</td>
+                    <td class="info-text">{{ $sample->tempat_kalibrasi }}</td>
                 </tr>
 
 

@@ -43,12 +43,20 @@ class GrkController extends Controller
             ->get();
 
         $history = DB::table('tbl_history_pengajuan')
-            ->select('tbl_history_pengajuan.*', 'tbl_level.nama_level', 'users.name')
-            ->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-            ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
-            ->where('id_pengajuan', $id_pengajuan)
-            ->orderBy('tbl_history_pengajuan.id')
-            ->get();
+				->select('tbl_history_pengajuan.*','users.name')
+				->selectRaw("
+					CASE
+						WHEN tbl_history_pengajuan.role_id is null THEN 
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
+						ELSE
+							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
+					END as nama_level
+				")
+				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+				->where('id_pengajuan', $id_pengajuan)
+				->orderBy('tbl_history_pengajuan.id')
+				->get();
 
         $select = [
             'tbl_jadwalkomite.*',
@@ -90,9 +98,11 @@ class GrkController extends Controller
             ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
             ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id')
             ->where('tbl_inbox.id_pengajuan', $id_pengajuan)
+            ->where('urutan', '=', $pengajuan->next_urutan)
             ->where('tbl_inbox.status', 1)
             ->orderBy('tbl_inbox.id')
             ->get();
+
         $urut = $status->first();
 
         $statuse = DB::table('tbl_approval')
@@ -102,7 +112,6 @@ class GrkController extends Controller
             ->get();
 
         $select = ['tbl_uji_sample.*'];
-
         $sample = DB::table('tbl_uji_sample')
             ->select($select)
             ->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
@@ -116,29 +125,9 @@ class GrkController extends Controller
         $footnote = DB::table('tbl_footnote')->where('tbl_footnote.id_satker', $pengajuan->id_satker)->get();
         $ttd = DB::table('tbl_ttd')->where('tbl_ttd.id_satker', $pengajuan->id_satker)->get();
 
-        $select = ['users.*'];
-        $analis = DB::table('users')->select($select)
-            ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-            ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->where('users.akses', 'analis')
-            ->where('users.status', '1')
-            ->whereNull('users.deleted_at')
-            ->get();
-
-        $select = ['users.*'];
-        $ppc = DB::table('users')->select($select)
-            ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-            ->where('tbl_level.kode_satker', $pengajuan->id_satker)
-            ->where('users.akses', 'analis')
-            ->where('users.status', '1')
-            ->whereNull('users.deleted_at')
-            ->get();
-
-        $alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();
-        $files = DB::table('tbl_file_ujikalibrasi')->where('id_pengajuan', $id_pengajuan)->get();
 
         if (!empty($pengajuan->next_urutan)) {
-            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
+            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
                 ->whereNull('deleted_at')
                 ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                 ->where('urutan', '>', $pengajuan->next_urutan)
@@ -148,14 +137,14 @@ class GrkController extends Controller
         } else {
             ///*********		
             if ($pengajuan->kode_uji == 06) {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
                     ->whereNull('deleted_at')
                     ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                     ->where('urutan', '=', 23)
                     ->get();
                 $obj = $next_step->first();
             } else {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
                     ->whereNull('deleted_at')
                     ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                     ->where('urutan', '=', 15)
@@ -165,6 +154,57 @@ class GrkController extends Controller
             ///*********
         }
 
+
+
+        $select = ['users.*'];
+        $analis = DB::table('users')->select($select)
+            ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+            ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
+            ->where('tbl_level.kode_satker', $pengajuan->id_satker)
+            ->where('tbl_role_permissions.role_id', $obj->role_id)
+            // ->whereIn('tbl_role_permissions.role_id', function($query){
+            //     $query->select('id')
+            //         ->from('tbl_level')
+            //         ->where(function ($querys) {
+            //             $querys->where('nama_level','LIKE','%Auditor%')
+            //                     ->orWhere('nama_level','LIKE','%Analis%')
+            //                     ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
+            //                     ->orWhere('nama_level','LIKE','%Tim Penilai%')
+            //                     ->orWhere('nama_level','LIKE','%Lead Auditor%');
+            //         });
+            // })
+            // ->where('users.akses', 'analis')
+            ->where('users.status', '1')
+            ->whereNull('users.deleted_at')
+            ->get();
+
+        $select = ['users.*'];
+        $ppc = DB::table('users')->select($select)
+            ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+            ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
+            ->where('tbl_level.kode_satker', $pengajuan->id_satker)
+            ->where('tbl_role_permissions.role_id', $obj->role_id)
+            // ->whereIn('tbl_role_permissions.role_id', function($query){
+            //     $query->select('id')
+            //         ->from('tbl_level')
+            //         ->where(function ($querys) {
+            //             $querys->where('nama_level','LIKE','%Auditor%')
+            //                     ->orWhere('nama_level','LIKE','%Analis%')
+            //                     ->orWhere('nama_level','LIKE','%Verifikator/Validator%')
+            //                     ->orWhere('nama_level','LIKE','%Tim Penilai%')
+            //                     ->orWhere('nama_level','LIKE','%Lead Auditor%');
+            //         });
+            // })
+            // ->where('users.akses', 'analis')
+            // ->where('users.akses', 'analis')
+            ->where('users.status', '1')
+            ->whereNull('users.deleted_at')
+            ->get();
+
+        $alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();
+        $files = DB::table('tbl_file_ujikalibrasi')->where('id_pengajuan', $id_pengajuan)->get();
+
+        
         $total_bayar = DB::table('tbl_uji_parameter')
             ->select(DB::raw('sum(tarif_kriteria_uji) as jml'))
             ->where('id_pengajuan', $id_pengajuan)
@@ -173,6 +213,8 @@ class GrkController extends Controller
 
         $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
         $next_approver = DB::table('tbl_approval')
+			->select($sel)
+			->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
             ->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
             ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
             ->where('users.status', '=', '1')
@@ -191,10 +233,11 @@ class GrkController extends Controller
         $stat = $next_approver2->first();
 
         if ($pengajuan->kode_uji == 18) {
-            if ($obj->urutan == 5 || $obj->urutan == 7 || $obj->urutan == 14 || $obj->urutan == 21) {
+            if ($obj->urutan == 4 || $obj->urutan == 6 || $obj->urutan == 13 || $obj->urutan == 20) {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
                 $next_approver = DB::table('tbl_approval')
                     ->select($sel)
+                    ->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
                     ->where('users.status', '=', '1')
                     ->whereNull('tbl_approval.deleted_at')
                     ->where('urutan', $obj->urutan)
@@ -204,11 +247,15 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
+					->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                     ->join('users', 'tbl_approval.role_id', '=', 'users.level')
+                    ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
                     ->get();
             } else {
                 $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
-                $next_approver = DB::table('tbl_approval')->select($sel)
+                $next_approver = DB::table('tbl_approval')
+                    ->select($sel)
+                    ->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
                     ->where('users.status', '=', '1')
                     ->whereNull('tbl_approval.deleted_at')
                     ->where('urutan', $obj->urutan)
@@ -217,7 +264,8 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
-                    ->join('users', 'tbl_approval.role_id', '=', 'users.level')
+                    ->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+					->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
                     ->get();
             }
             $KATEGORI_EMISI = [
@@ -311,7 +359,7 @@ class GrkController extends Controller
         }
 
         foreach ($next_approver as $key => $value) {
-            if ($value->role_id == 74) {
+            if (substr($value->nama_level,0,6) == 'Analis' || substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                 $select = ['tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*'];
                 $selected = DB::table('tbl_uji_kalibrasi')
                     ->select($select)
@@ -326,6 +374,7 @@ class GrkController extends Controller
             }
         }
 
+
         // Hasil Konsultasi
         $hasilJasaLainnyaExist = DB::table('tbl_hasil_konsultasi')
             ->select('*')
@@ -333,7 +382,7 @@ class GrkController extends Controller
             ->first();
         // END ## Hasil Konsultasi  
         //untuk blade 
-        if (Session::get('_AKSES') == 'analis') {
+        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
             $select2 = [
                 'tbl_jadwalkomite.*',
@@ -367,7 +416,7 @@ class GrkController extends Controller
             $view = 'grk/dashboard/view_analisa';
 
             return view($view, ['pengajuan' => $pengajuan, 'history' => $history, 'statuse' => $status, 'sample' => $sample, 'parameter_uji' => $parameter_uji, 'next_approver' => $next_approver, 'hasil_param' => $hasil_param, 'oto' => $stat, 'selected_param' => $selected_param, 'total_bayar' => $total_bayar, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'ttd' => $ttd]);
-        } else if (Session::get('_AKSES') == 'pengguna') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan') {
             $view = 'grk/dashboard/view_pelanggan';
             $survey_balai = DB::table('tbl_satuankerja')
                 ->select('survey')
@@ -395,7 +444,7 @@ class GrkController extends Controller
                     'survey_balai' => $survey_balai
                 ]
             );
-        } else if (Session::get('_AKSES') == 'bendahara') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara') {
             $view = 'grk/dashboard/view_bendahara';
             $select = [
                 'tbl_uji_parameter.ID as IDI',
@@ -465,7 +514,7 @@ class GrkController extends Controller
                     'tbl_e_billing' => $tbl_e_billing
                 ]
             );
-        } else if (Session::get('_AKSES') == 'pjt') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
             $view = 'grk/dashboard/view_pjt';
 
             return view(
@@ -491,7 +540,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'cs') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
             $view = 'grk/dashboard/view_cs';
 
             return view(
@@ -519,34 +568,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'kasielab') {;
-            return view(
-                'lainya/view_kasie',
-                [
-                    'pengajuan' => $pengajuan,
-                    'statuse' => $status,
-                    'pic_ppc' => $pic_ppc,
-                    'list_ppc' => $list_ppc,
-                    'ppc' => $ppc,
-                    'pic_ppc' => $pic_ppc,
-                    'idjadwal' => $idjadwal,
-                    'lab' => $lab,
-                    'alat' => $alat,
-                    'sample' => $sample,
-                    'sample2' => $sample,
-                    'history' => $history,
-                    'files' => $files,
-                    'parameter_uji' => $parameter_uji,
-                    'next_approver' => $next_approver,
-                    'oto' => $stat,
-                    'total_bayar' => $total_bayar,
-                    'kop' => $kop,
-                    'footer' => $footer,
-                    'footnote' => $footnote,
-                    'ttd' => $ttd
-                ]
-            );
-        } else if (Session::get('_AKSES') == 'koorlab') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
             $view = 'grk/dashboard/view_koorlab';
 
             return view(
@@ -569,7 +591,7 @@ class GrkController extends Controller
                     'ttd' => $ttd
                 ]
             );
-        } else if (Session::get('_AKSES') == 'kepalabalai') {
+        } else if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 
             return view(
                 'lainya/view_kalab',
@@ -592,88 +614,6 @@ class GrkController extends Controller
                     'oto' => $stat,
                     'total_bayar' => $total_bayar,
                     'hasil_jasa_lainnya_exist' => $hasilJasaLainnyaExist,
-                    'kop' => $kop,
-                    'footer' => $footer,
-                    'footnote' => $footnote,
-                    'ttd' => $ttd
-                ]
-            );
-        } else if (Session::get('_AKSES') == 'kasiu') {
-            return view(
-                'lainya/view_kasiu',
-                [
-                    'pengajuan' => $pengajuan,
-                    'statuse' => $status,
-                    'pic_ppc' => $pic_ppc,
-                    'list_ppc' => $list_ppc,
-                    'ppc' => $ppc,
-                    'jdwl' => $pic_ppc,
-                    'idjadwal' => $idjadwal,
-                    'lab' => $lab,
-                    'alat' => $alat,
-                    'sample' => $sample,
-                    'sample2' => $sample,
-                    'history' => $history,
-                    'files' => $files,
-                    'parameter_uji' => $parameter_uji,
-                    'next_approver' => $next_approver,
-                    'oto' => $stat,
-                    'total_bayar' => $total_bayar,
-                    'kop' => $kop,
-                    'footer' => $footer,
-                    'footnote' => $footnote,
-                    'ttd' => $ttd
-                ]
-            );
-        } else if (Session::get('_AKSES') == 'ppc') {
-
-            return view(
-                'lainya/view_ppc',
-                [
-                    'pengajuan' => $pengajuan,
-                    'statuse' => $status,
-                    'pic_ppc' => $pic_ppc,
-                    'ppc' => $ppc,
-                    'jdwl' => $pic_ppc,
-                    'list_ppc' => $list_ppc,
-                    'alat' => $alat,
-                    'idjadwal' => $idjadwal,
-                    'lab' => $lab,
-                    'listalat' => $listalat,
-                    'sample' => $sample,
-                    'sample2' => $sample,
-                    'history' => $history,
-                    'files' => $files,
-                    'parameter_uji' => $parameter_uji,
-                    'next_approver' => $next_approver,
-                    'oto' => $stat,
-                    'total_bayar' => $total_bayar,
-                    'kop' => $kop,
-                    'footer' => $footer,
-                    'footnote' => $footnote,
-                    'ttd' => $ttd
-                ]
-            );
-        } else if (Session::get('_AKSES') == 'gudang') {
-            return view(
-                'lainya/view_gudang',
-                [
-                    'pengajuan' => $pengajuan,
-                    'statuse' => $status,
-                    'pic_ppc' => $pic_ppc,
-                    'ppc' => $ppc,
-                    'jdwl' => $pic_ppc,
-                    'idjadwal' => $idjadwal,
-                    'lab' => $lab,
-                    'listalat' => $listalat,
-                    'sample' => $sample,
-                    'sample2' => $sample,
-                    'history' => $history,
-                    'files' => $files,
-                    'parameter_uji' => $parameter_uji,
-                    'next_approver' => $next_approver,
-                    'oto' => $stat,
-                    'total_bayar' => $total_bayar,
                     'kop' => $kop,
                     'footer' => $footer,
                     'footnote' => $footnote,
@@ -773,7 +713,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis') {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array('status' => 3, 'status_by' => Auth::user()->id, 'next_urutan' => (int)$next[0]->urutan + (int)1, 'jml_approver' => $count_nextappr);
                             $dt_inbx = array('status' => 3, 'updated_at' => $tgl);
@@ -835,7 +775,7 @@ class GrkController extends Controller
                     $diff = $jml_approver - $inbox[0]->approve;
 
 
-                    if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
+                    if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' && $current_urutan == 17)) {
                         if ($cinbox[0]->approve == 1) {
                             $dt_updt = array(
                                 'status' => 3,
@@ -876,7 +816,6 @@ class GrkController extends Controller
                 }
             }
         }
-
         //update reject
         if ($status == 2) {
             if ($urutan > 1) {
@@ -922,7 +861,7 @@ class GrkController extends Controller
                 ->where('id_pengajuan', $id_pengajuan)
                 ->update($dt_updt);
 
-            if (Session::get('_AKSES') == 'analis') {
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                 DB::table('tbl_uji_parameter')
                     ->where('id_pengajuan', $id_pengajuan)
                     ->update($dt_in);
@@ -937,13 +876,14 @@ class GrkController extends Controller
 
         //array data untuk tabel history
         $data = array(
-            'id_pengajuan'    => $id_pengajuan,
-            'urutan'        => $urutan,
-            'status'        => $nilai,
-            'status_by'        => Auth::user()->id,
-            'notes'            => $notes,
-            'created_at'    => $tgl
-        );
+			'id_pengajuan'	=> $id_pengajuan,
+			'urutan'		=> $urutan,
+			'status'		=> $nilai,
+			'status_by'		=> Auth::user()->id,
+			'notes'			=> $notes,
+			'created_at'	=> $tgl,
+			'role_id'		=> Session::get('_ROLEID')
+		);
         $history     = DB::table('tbl_history_pengajuan')->insert($data);
         if ($status == 3) {
             $subjek = "Approve";
@@ -967,11 +907,11 @@ class GrkController extends Controller
         // event(new \App\Events\NotificationMessage('Informasi Approval', $userNotify->id));
 
         //update workflow untuk current approver
-        if ((Session::get('_AKSES') == 'analis') && $status == 3) {
+        if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') && $status == 3) {
 
             #update inbox untuk approve
             $inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
-        } else if ((Session::get('_AKSES') == 'koorlab') && ($status == 3 || $status == 4)) {
+        } else if ((substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && ($status == 3 || $status == 4)) {
 
             #update inbox untuk approve
             if ($current_urutan == 17) {
@@ -991,11 +931,22 @@ class GrkController extends Controller
             }
         }
 
-
+        
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (Session::get('_AKSES') == 'analis' || (Session::get('_AKSES') == 'koorlab' && $current_urutan == 17)) {
-
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+                substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || 
+                (
+                    (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+                    substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  
+                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || 
+                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' ||
+                    substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && $current_urutan == 17
+                )
+            ) {
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
                     if ($diff > 0) {
                         if (isset($req['approver'])) {
@@ -1204,7 +1155,8 @@ class GrkController extends Controller
 
                 $data_user = DB::table('users')
                     ->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-                    ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+                    ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
+                    ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
                     ->where('users.id', (int)$val[0])->first();
                 if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                     $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();

@@ -22,7 +22,7 @@ class AutoCompleteController extends Controller
 	public function autocomplete3(Request $request)
     {
   	$search = $request->get('term');
-	$result = DB::table('uji_parameter')->select('kriteria_uji')->where('kriteria_uji', 'LIKE', '%'. $search. '%')->get();
+	$result = DB::table('tbl_uji_parameter')->select('kriteria_uji')->where('kriteria_uji', 'LIKE', '%'. $search. '%')->get();
     return response()->json($result);
     } 
 	

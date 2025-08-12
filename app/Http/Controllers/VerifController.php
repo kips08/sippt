@@ -19,17 +19,22 @@ class VerifController extends Controller
         // $this->middleware('auth');
     }
 	
-	public function verif($id,$sample){
-		$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->where('kode_sample',$sample)->first();
+	public function verif($id,$kode_sample){
+		$sample = DB::table('tbl_uji_sample')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
 		if($sample->lhu_tte == null){
 			return view('verif',['status' => '404']);
+		}
+		$sample_adendum = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
+		
+		if(isset($sample_adendum) && $sample_adendum->lhu_tte == null){
+			return view('verif',['status' => '422']);
 		}
 		$file = base_path().'/public/LHU/sign/'.$sample->lhu_tte;
 		// $file = URL('LHU/sign/'.$sample->lhu_tte);
 		
 		$result = array();
 
-		$api_url = "http://10.1.0.243/api/sign/verify";
+		$api_url = "http://10.1.0.254/api/sign/verify";
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);
@@ -89,8 +94,8 @@ class VerifController extends Controller
 
 	}
 
-	public function verif_adendum($id,$sample){
-		$sample = DB::table('tbl_uji_sample_adendum')->where('id_sample',$id)->where('kode_sample',$sample)->first();
+	public function verif_adendum($id,$kode_sample){
+		$sample = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
 		if($sample->lhu_tte == null){
 			return view('verif',['status' => '404']);
 		}
@@ -99,7 +104,7 @@ class VerifController extends Controller
 		
 		$result = array();
 
-		$api_url = "http://10.1.0.243/api/sign/verify";
+		$api_url = "http://10.1.0.254/api/sign/verify";
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);

@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
     table.table-putih{
@@ -67,7 +67,7 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 						 
 						  <input type="hidden" name="id_pengajuan" value ="{{$pengajuan->id_pengajuan}}" class="form-control">						   
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
 						  <input type="text" name="doket" id="doket" class="form-control">
 						  <input type="hidden" name="dokumen" id="dokumen" class="form-control">
@@ -540,13 +540,27 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 
             </tr>
 
-            <tr style="vertical-align:middle;">
+            <tr style="vertical-align:middle;display: none;">
                 <td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
                 <label style="color:#3A3838; font-weight:500;">{{ $pengajuan->type_bayar }}</label>
                 </td>
             </tr>
+			<tr style="vertical-align:middle;">
+				<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+				<td width="2%" class="form-control-label"><label> :</label></td>
+				<td class="form-control-label">
+					@if (!empty($list_bayar))
+						@foreach ($list_bayar as $s)
+							<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+							{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+							<?php }else{ ?>
+							<?php } ?>
+						@endforeach
+					@endif
+				</td>
+			</tr>
 
 			{{-- </table>
 			</td>
@@ -637,7 +651,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			<td width="25%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
 			<td class="form-control-label">
-			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian;?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
+			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 			</td>
 			</tr>
 

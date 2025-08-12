@@ -1,7 +1,7 @@
 @extends('layouts/app')
 @section('title','Pengujian')
 @section('judul_utama','Pengujian')
-@section('judul_sub','Pengajuan')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <?php
 //$total_bayar 	= !empty($pengajuan->total_bayar) ? (int)$pengajuan->total_bayar : 0;

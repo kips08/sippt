@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Teknologi Informasi')
-@section('judul_utama','Teknologi Informasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 <?php $level = Session::get('_LEVEL_NAME'); ?>
 

@@ -64,7 +64,7 @@ class VerifikasiGrkController extends Controller
                 'pelanggan' => $pelanggan,
                 'kontrak' => $kontrak
             ]);
-        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
@@ -91,7 +91,7 @@ class VerifikasiGrkController extends Controller
     {
         $akses = Session::get('_AKSES');
         $user = Auth::user();
-        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ? $request->id_pelanggan ?? 0 : $user->id;
 
         $id_kontak = $request->kode_pelanggan ?? 0;
         $id_kontrak = $request->kontrak ?? 0;
@@ -478,7 +478,7 @@ class VerifikasiGrkController extends Controller
                 'pelanggan' => $pelanggan,
                 'kontrak' => $kontrak
             ]);
-        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+        } elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
             $pelanggan = DB::table('tbl_pelanggan')
                 ->leftJoin('users', 'users.email', 'tbl_pelanggan.emails')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
@@ -505,7 +505,7 @@ class VerifikasiGrkController extends Controller
     {
         $akses = Session::get('_AKSES');
         $user = Auth::user();
-        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ? $request->id_pelanggan ?? 0 : $user->id;
+        $id_pelanggan = substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif' ? $request->id_pelanggan ?? 0 : $user->id;
 
         $id_kontak = $request->kode_pelanggan ?? 0;
         $id_kontrak = $request->kontrak ?? 0;
@@ -1965,16 +1965,16 @@ class VerifikasiGrkController extends Controller
 
         $grk->tgl_mulai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->start_date_revision)->format('d/m/Y'));
         $grk->tgl_selesai_perbaikan = $this->fomartDateHuman(Carbon::parse($grk->end_date_revision)->format('d/m/Y'));
-        
+
         $grk->is_approve = $grk_team->is_approve;
-        if(!empty($grk_team->is_approve)){
+        if (!empty($grk_team->is_approve)) {
             $grk->approve_desc = $grk->is_approve == 'approve' ? 'sanggup' : 'tidak sanggup';
         } else {
             $grk->approve_desc = 'sanggup/tidak sanggup';
         }
 
         $grk->first_time = $grk_team->first_time;
-        if(!empty($grk_team->first_time)){
+        if (!empty($grk_team->first_time)) {
             $grk->first_time_desc = $grk->first_time ? 'tidak melakukan' : 'pernah';
         } else {
             $grk->first_time_desc = 'tidak melakukan/pernah';
@@ -2014,5 +2014,17 @@ class VerifikasiGrkController extends Controller
             ]);
 
         return redirect('grk/view/' . $grk->tbl_uji_kalibrasi_id);
+    }
+
+    public function insertPrice(Request $request, $id)
+    {
+        $grk = DB::table('tbl_grk')->where('id', $id)->first();
+        
+        DB::table('tbl_grk')->where('id', $id)->update([
+            'nominal' => $request->nominal,
+            'updated_at' => Carbon::now()
+        ]);
+
+        return response()->json(['message' => 'Harga berhasil diupdate']);
     }
 }

@@ -225,6 +225,7 @@ class DataPengajuan4Controller extends Controller
 
             $jenis_aju 		= !empty($pengajuan->kode_uji)? $pengajuan->kode_uji : 0;
             $type_bayar 		= !empty($pengajuan->type_bayar)? $pengajuan->type_bayar : '';
+			$list_bayar = DB::table('tbl_type_bayar')->where('kode','01')->where('deleted_at', null)->get();
 			
             $select = array('tbl_uji_parameter.*','users.name','tbl_uji_sample.*');
 			$parameter_uji = DB::table('tbl_uji_parameter')->select($select)
@@ -533,29 +534,29 @@ class DataPengajuan4Controller extends Controller
 
 				$view = 'sertifikasi/input_hasil_analisa';			
 			
-				return view($view,['pengajuan' => $pengajuan,'history'=>$history,'statuse'=>$status,'sample'=>$sample, 'parameter_uji' => $parameter_uji,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt , 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'hasil_param'=>$hasil_param,'oto'=>$stat, 'selected_param'=>$selected_param,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
+				return view($view,['pengajuan' => $pengajuan,'history'=>$history,'statuse'=>$status,'sample'=>$sample, 'parameter_uji' => $parameter_uji,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt , 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'hasil_param'=>$hasil_param,'oto'=>$stat, 'selected_param'=>$selected_param,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'list_bayar' => $list_bayar]);
 			}
 			else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan'){
 				$survey_balai = DB::table('tbl_satuankerja')->select('survey')->where('id_satker', $pengajuan->id_satker)->first();
 				$view = 'sertifikasi/view_pelanggan';
 			
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'survey_balai' => $survey_balai]);
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'survey_balai' => $survey_balai,'list_bayar' => $list_bayar]);
 			}
             else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara'){
 				$view = 'sertifikasi/view_bendahara';	
 				$tbl_e_billing = DB::table('tbl_billing')->where('id_pengajuan',$id_pengajuan)->orderBy('id','desc')->first();
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample2'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'tbl_e_billing'=>$tbl_e_billing]);
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample2'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'tbl_e_billing'=>$tbl_e_billing,'list_bayar' => $list_bayar]);
 			}
 			else if (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){		
 				$view = 'sertifikasi/view_pjt';			
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'lab'=>$lab,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'lab'=>$lab,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'list_bayar' => $list_bayar]);
 			}
 			else if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan'){			
 			
 				$view = 'sertifikasi/view_cs';
 				
 				
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample2'=>$sample,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'lab'=>$lab,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'simbol' => $simbol]);
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample2'=>$sample,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'lab'=>$lab,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'simbol' => $simbol,'list_bayar' => $list_bayar]);
 			}
 				// else if (Session::get('_AKSES') == 'kasielab'){
 
@@ -563,15 +564,15 @@ class DataPengajuan4Controller extends Controller
 				// 	return view('sample/view_kasie',['pengajuan' => $pengajuan,'statuse'=>$status,'pic_ppc'=>$pic_ppc,'list_ppc'=>$list_ppc,'ppc'=>$ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'idjadwal'=>$idjadwal,'lab'=>$lab,'alat'=>$alat,'sample'=>$sample,'sample2'=>$sample,'hasiluji'=>$hasil_param2,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
 
 				// }
-            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi'){
+            else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi'){
 				$view = 'sertifikasi/view_koorlab';
 				// dd($jdwl);
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'hasiluji'=>$hasil_param2,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'pic_ppc'=>$pic_ppc,'history'=>$history,'files'=>$files,'analis'=>$analis, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver, 'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'hasiluji'=>$hasil_param2,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'pic_ppc'=>$pic_ppc,'history'=>$history,'files'=>$files,'analis'=>$analis, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver, 'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'list_bayar' => $list_bayar]);
 
 			}
 			else if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai'){
 				//('01');
-				return view('sertifikasi/view_kalab',['pengajuan' => $pengajuan,'statuse'=>$status,'pic_ppc'=>$pic_ppc,'list_ppc'=>$list_ppc,'ppc'=>$ppc,'jdwl'=>$pic_ppc,'idjadwal'=>$idjadwal,'lab'=>$lab,'alat'=>$alat,'sample'=>$sample,'sample2'=>$sample,'hasiluji'=>$hasil_param2,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
+				return view('sertifikasi/view_kalab',['pengajuan' => $pengajuan,'statuse'=>$status,'pic_ppc'=>$pic_ppc,'list_ppc'=>$list_ppc,'ppc'=>$ppc,'jdwl'=>$pic_ppc,'idjadwal'=>$idjadwal,'lab'=>$lab,'alat'=>$alat,'sample'=>$sample,'sample2'=>$sample,'hasiluji'=>$hasil_param2,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'list_bayar' => $list_bayar]);
 
             }
 				// else if (Session::get('_AKSES') == 'kasiu'){
@@ -589,7 +590,7 @@ class DataPengajuan4Controller extends Controller
 				// }
 			else{
 				//dd('01');	
-				return view('view_pengajuan',['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd]);
+				return view('view_pengajuan',['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'list_bayar' => $list_bayar]);
 			}
 	}
 

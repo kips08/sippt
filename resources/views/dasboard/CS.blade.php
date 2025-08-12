@@ -134,6 +134,10 @@
               <i class="fa fa-file-excel mr-1"></i>
               Excel
             </button>
+            <button class="btn btn-outline-secondary" type="button"  id="btnExcelCancel">
+              <i class="fa fa-file-excel mr-1"></i>
+              Excel Cancel Order
+            </button>
 			<button class="btn btn-outline-secondary" type="button"  id="btnPdf">
 					<i class="fa fa-file-pdf mr-1"></i> PDF
 				</button>
@@ -366,7 +370,13 @@
 							$link2 = '<a href="'.$billing.'" target="_blank" download><i class="icon-download-alt"> </i> Download Billing Simponi </a>' ;
 							$link = '<a href="'.$download.'" target="_blank" download><i class="icon-download-alt"> </i> '.$n->no_billing.' </a>' ;	
 
-							echo '<tr>';
+							if($n->approval_by == AUTH::user()->id && $n->role_id == Session::get('_ROLEID')){
+								$bg = 'style="background-color: #d1e7dd;"';
+							}else{
+								$bg = '';
+							}
+
+							echo '<tr '.$bg.'>';
 							echo '<td class="td-toggle-details pos-rel">
                        			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                       		</td>';
@@ -444,6 +454,12 @@
 	$('#btnExcel').click(function(){
 		if ($('#export').length) { $('#export').remove(); }
 		$('#form1').append('<input type="hidden" id="export" name="export" value="xls" />');
+		document.form1.target = "_blank";
+		document.form1.submit();
+	});
+	$('#btnExcelCancel').click(function(){
+		if ($('#export').length) { $('#export').remove(); }
+		$('#form1').append('<input type="hidden" id="export" name="export" value="xls_cancel" />');
 		document.form1.target = "_blank";
 		document.form1.submit();
 	});

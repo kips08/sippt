@@ -1213,6 +1213,7 @@ class ParameterUjiController extends Controller
 		//dd($request->id);
 		try {
 
+			DB::table("tbl_jadwalkomite")->where("id_param", $request->id)->delete();
 			DB::table("tbl_uji_parameter")->where("id", $request->id)->delete();
 
 			return response()->json(["status" => "200", "pesan" => "Berhasil"]);

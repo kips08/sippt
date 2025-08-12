@@ -1127,6 +1127,16 @@ class DataPengajuanController extends Controller
 				// 		->get();
 				// 	}
 				// }else{
+					$next_approver = DB::table('tbl_approval')
+									->select('*')
+									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
+									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+									->where('users.status' ,'=','1')
+									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+									->get();
 				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 					$data_inbox_penyelia = DB::table('tbl_inbox')
 									->select('tbl_inbox.*','tbl_level.nama_level')
@@ -1147,18 +1157,31 @@ class DataPengajuanController extends Controller
 									->where('users.id', $data_inbox_penyelia[0]->approval_by)
 									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
 									->first();
+					if($obj->urutan == 12){
+						$prev_approver_penyelia = DB::table('tbl_approval')
+										->select('users.id')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										->where('users.id', $data_inbox_penyelia[0]->approval_by)
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->first();
+						$next_approver = DB::table('tbl_approval')
+										->select('*')
+										->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+										->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
+										->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+										->whereNull('tbl_approval.deleted_at')->where('urutan', 11)
+										->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
+										->where('users.status' ,'=','1')
+										//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
+										->get();
+					}
 				}
 				// }else{
-					$next_approver = DB::table('tbl_approval')
-									->select('*')
-									->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
-									->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
-									->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
-									->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
-									->where('id_jns_uji', '=',$pengajuan->id_jenis_pengujian)			
-									->where('users.status' ,'=','1')
-									//->leftjoin('users', 'tbl_approval.role_id', '=', 'users.level')
-									->get();
 				// }
 				// }
 				// dd($next_approver);
@@ -2151,7 +2174,7 @@ class DataPengajuanController extends Controller
 					$diff = $jml_approver - $inbox[0]->approve;
 	
 	
-					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 						if ($cinbox[0]->approve == 1) {
 							$dt_updt = array('status' => 3, 'status_by'=>Auth::user()->id, 'next_urutan' => (int)$next[0]->urutan + (int)1,'jml_approver'=>$count_nextappr);
 							$dt_inbx = array('status' => 3,'updated_at'=>$tgl);
@@ -2211,7 +2234,7 @@ class DataPengajuanController extends Controller
 					$diff = $jml_approver - $inbox[0]->approve;
 	
 	
-					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+					if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor'  || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 						if ($cinbox[0]->approve == 1) {
 							$dt_updt = array('status' => 3, 'status_by'=>Auth::user()->id, 'next_urutan' => $next[0]->urutan,'jml_approver'=>$count_nextappr);
 							$dt_inbx = array('status' => 3,'updated_at'=>$tgl);
@@ -2292,7 +2315,7 @@ class DataPengajuanController extends Controller
 
 			$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 			DB::table('tbl_uji_parameter')->where('id_pengajuan', $id_pengajuan)->update($dt_in);
 			}
 
@@ -2337,7 +2360,7 @@ class DataPengajuanController extends Controller
 		// event(new \App\Events\NotificationMessage('Informasi Approval', $userNotify->id));
 
 		//update workflow untuk current approver
-		if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') && $status == 3) {
+		if ((substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator')  && $status == 3) {
 
 			#update inbox untuk approve
 			$inbox_upd = DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('approval_by', Auth::user()->id)->update($dt_inbx);
@@ -2360,7 +2383,7 @@ class DataPengajuanController extends Controller
 
 		if ($status > 1) {
 			//workflow inbox untuk next approver
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
 				if ($jml_approver > 1) { //cek jika urutan saat ini approver >
 					if ($diff > 0) {
@@ -2663,7 +2686,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2692,7 +2715,7 @@ class DataPengajuanController extends Controller
 
 					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -2726,7 +2749,7 @@ class DataPengajuanController extends Controller
 						'adendum_approve' => $appr, 
 						// 'no_surat_adendum' =>  $no_surat_adendum, 
 						// 'keterangan_adendum' => $keterangan_adendum,
-						// 'file_ba_adendum' => $filename, 
+						'file_ba_adendum' => 0, 
 						// 'tgl_adendum' => $tgl
 					);
 
@@ -2755,7 +2778,7 @@ class DataPengajuanController extends Controller
 
 					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 				} else{
-					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr);
+					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					
 					$data = array(
@@ -4109,7 +4132,8 @@ class DataPengajuanController extends Controller
 		$uji = DB::table('tbl_uji_kalibrasi')
 				->where('id_pengajuan', $id_pengajuan)
 				->update([
-					'adendum' => 0
+					'adendum' => 0,
+					'file_ba_adendum' => 1
 				]);
 			
 		// if($uji){

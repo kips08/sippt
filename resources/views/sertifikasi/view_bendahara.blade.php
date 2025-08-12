@@ -1,7 +1,7 @@
 @extends('layouts/app')
-@section('title','Sertifikasi')
-@section('judul_utama','Sertifikasi')
-@section('judul_sub','Sertifikasi')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
 <style>
@@ -370,13 +370,27 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			</td>
 
             </tr>
-            <tr style="vertical-align:middle;">
+            <tr style="vertical-align:middle;display:none;">
                 <td width="25%" align="right" class="form-control-label"><label>Tipe Order</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
                 <label style="color:#3A3838; font-weight:500;">{{$type_bayar}}</label>
                 </td>
             </tr>
+			<tr style="vertical-align:middle;">
+				<td width="25%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
+				<td width="2%" class="form-control-label"><label> :</label></td>
+				<td class="form-control-label">
+					@if (!empty($list_bayar))
+						@foreach ($list_bayar as $s)
+							<?php if($pengajuan->type_bayar == $s->kode_bayar){ ?>
+							{{ $s->kode_bayar }} - {{ $s->nama_bayar }}
+							<?php }else{ ?>
+							<?php } ?>
+						@endforeach
+					@endif
+				</td>
+			</tr>
 			</table>
 			</td>
 		</tr>
@@ -490,7 +504,7 @@ DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(arr
 			<td width="15%" align="right" class="form-control-label"><label>Jenis Pengajuan</label> </td>
 			<td width="2%" class="form-control-label"><label> :</label></td>
 			<td class="form-control-label">
-			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian;?></label>
+			<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 			</td>
 			</tr>
 

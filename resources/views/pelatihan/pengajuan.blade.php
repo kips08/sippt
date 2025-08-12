@@ -1,6 +1,6 @@
 @extends('layouts/app2')
-@section('title','Pelatihan')
-@section('judul_utama','Pelatihan')
+@section('title', $pengajuan->jns_pengujian)
+@section('judul_utama', $pengajuan->jns_pengujian)
 @section('isi')
 
                 <div class="card">

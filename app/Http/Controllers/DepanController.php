@@ -11,6 +11,7 @@ use App\Exports\LaporanTransaksiKalibrasiExport;
 use App\Exports\LaporanTransaksiPengujian;
 use App\Exports\LaporanTransaksiPengujianMT;
 use App\Exports\LaporanTransaksiPengujianCS;
+use App\Exports\LaporanBatalTransaksiPengujianCS;
 use App\Exports\LaporanTransaksiPengujianBendahara;
 use App\Exports\LaporanTransaksiLHU;
 use App\Exports\LaporanBilling;
@@ -325,7 +326,7 @@ class DepanController extends Controller
 				$view = view('dasboard/ADMIN', ['target' => $target, 'hasil' => $hasil, 'pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'dash' => $dash]);
 			}
 
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			$select = [
@@ -340,6 +341,8 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.status as stat',
 				'tbl_inbox.updated_at as end',
+				'tbl_inbox.approval_by',
+				'tbl_approval.role_id',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
 				'tbl_grk.end_date_deskreview',
@@ -586,8 +589,19 @@ class DepanController extends Controller
 			// } 
 		elseif (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 			//dd('demo');
-			$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
-			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
+			$select = array(
+				'tbl_uji_kalibrasi.*'
+				, 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian'
+				, 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi'
+				, 'tbl_inbox.created_at as start'
+				, 'tbl_inbox.updated_at as end'
+				, 'tbl_inbox.status as stat'
+				, 'tbl_inbox.approval_by'
+				, 'tbl_approval.*'
+				, 'tbl_jns_uji.jns_pengujian'
+			);
+			// $select = array('tbl_uji_kalibrasi.*'
+			// , 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -646,7 +660,7 @@ class DepanController extends Controller
 				}
 			}
 			$view = view('dasboard/Balai', ['pengajuan' => $pengajuan, 'draf' => $pengajuan2, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$select = array(
@@ -656,6 +670,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -814,6 +829,80 @@ class DepanController extends Controller
 							break;
 					}
 
+				} elseif($request->input('export') == 'xls_cancel'){
+					$idsPengajuan = DB::table('tbl_uji_kalibrasi')
+						->where('id_satker', $idsatker)
+						->whereRaw("(status = 2 AND next_urutan = 0)")
+						->when($based != "", fn($query) => $query->whereBetween('created_at', [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()]))
+						->when($jenisPengujian != "All", fn($query) => $query->where('kode_uji', $jenisPengujian))
+						->when($listuser != "All", fn($query) => $query->whereIn('id_pengajuan', function ($q) use ($listuser) {
+							$q->select('id_pengajuan')
+							->from('tbl_inbox')
+							->where('approval_by', $listuser);
+						}))
+						->pluck('id_pengajuan');
+					$pengajuanExcels = DB::table('tbl_uji_kalibrasi as uk')
+						->select([
+							'uk.id_pengajuan',
+							'uk.no_berita_acara',
+							'uk.nama_kontak_pengusul',
+							'uk.alamat_kontak_pengusul',
+							'uk.hp_pengusul',
+							'uk.email_pengusul',
+							'tb.nama_bayar',
+							'ju.jns_pengujian',
+							'uk.acuan',
+							'uk.merek_sample',
+							'uk.penerima_contoh',
+							'us.lokasi',
+							'us.latlot as lat',
+							'us.latlot2 as lot',
+							'us.keterangan',
+							'us.nama_bahan as jenis_sample',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_sample ORDER BY us.kode_sample SEPARATOR ', ') as kode_sample"),
+							DB::raw("GROUP_CONCAT(DISTINCT us.ket_sample ORDER BY us.ket_sample SEPARATOR ', ') as ket_sample"),
+							'lab.nama_lab',
+							DB::raw("GROUP_CONCAT(DISTINCT us.kode_lhu ORDER BY us.kode_lhu SEPARATOR ', ') as sertifikat"),
+							'uk.created_at',
+							'uk.updated_at',
+							'uk.tgl_pengujian',
+							'uk.tgl_ttd',
+							'uk.tgl_bayar',
+							'uk.status',
+							'uk.spm',
+							'a.aktivitas',
+							'uk.uraian_pengujian',
+							'uk.created_by',
+							DB::raw("CASE
+								WHEN uk.type = '01' THEN 'Industri'
+								WHEN uk.type = '02' THEN 'Pemerintah'
+								WHEN uk.type = '03' THEN 'WNI/Perorangan'
+								WHEN uk.type = '04' THEN 'Mahasiswa'
+								ELSE 'Lain-lain'
+							END as tipe")
+						])
+						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
+						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
+						->join('tbl_uji_sample as us', 'us.id_pengajuan', '=', 'uk.id_pengajuan')
+						->leftJoin('tbl_laboratorium as lab', 'lab.id_lab', '=', 'us.id_lab')
+						->leftJoin('tbl_approval as a', function ($join) {
+							$join->on('a.id_jns_uji', '=', 'uk.id_jenis_pengujian')
+								->on('a.urutan', '=', 'uk.next_urutan');
+						})
+						->whereIn('uk.id_pengajuan', $idsPengajuan)
+						->groupBy([
+							'uk.id_pengajuan', 'uk.no_berita_acara', 'uk.nama_kontak_pengusul', 'tb.nama_bayar', 'ju.jns_pengujian',
+							'uk.acuan', 'uk.merek_sample', 'uk.penerima_contoh', 'us.lokasi', 'us.latlot', 'us.latlot2', 'us.keterangan',
+							'us.nama_bahan', 'lab.nama_lab', 'uk.created_at', 'uk.updated_at', 'uk.tgl_pengujian', 'uk.tgl_ttd',
+							'uk.tgl_bayar', 'uk.spm', 'a.aktivitas', 'uk.uraian_pengujian', 'uk.created_by', 'uk.type'
+						])
+						->get();
+
+					$namaFile = "Laporan Batal Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$user = User::find(Auth::user()->id);
+					$file = Excel::download(new LaporanBatalTransaksiPengujianCS($user->name, $request->tgl1, $request->tgl2, $pengajuanExcels, "", array()), $namaFile);
+					// dd('cs');
+					return $file;
 				} elseif ($request->input('export') == 'rekap_lab') {
 					$pengajuanExcel = DB::table('tbl_uji_sample')
 						->selectRaw(" DISTINCT
@@ -1003,7 +1092,7 @@ class DepanController extends Controller
 			// 	}
 			// 	$view = view('dasboard/KASIU', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
 			// } 
-		elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$select = array(
 				'tbl_uji_kalibrasi.*',
@@ -1012,6 +1101,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -1087,7 +1177,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/CS', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordiantor Sertifikasi') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 			// dd('kasielab');
 			$select = array(
 				'tbl_uji_kalibrasi.*',
@@ -1096,6 +1186,7 @@ class DepanController extends Controller
 				'tbl_inbox.created_at as start',
 				'tbl_inbox.updated_at as end',
 				'tbl_inbox.status as stat',
+				'tbl_inbox.approval_by',
 				'tbl_approval.*',
 				'tbl_jns_uji.jns_pengujian',
 				'tbl_grk.start_date_deskreview',
@@ -1174,7 +1265,7 @@ class DepanController extends Controller
 						case 'xls':
 							$namaFile = "Laporan Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 							$user = User::find(Auth::user()->id);
-							if ($MT == 'Manajer/Pengelola Laboratorium') {
+							if ($MT == 'Manajer/Pengelola Laboratorium' || $MT == 'Manajer Teknis') {
 								$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian', 'tbl_uji_parameter.id as id_uji_param', 'tbl_uji_parameter.id_sample', 'tbl_uji_parameter.kriteria_uji', 'tbl_uji_parameter.metode_uji', 'tbl_uji_parameter.hasil_analisa', 'tbl_uji_parameter.satuan', 'tbl_uji_parameter.bakumutu');
 								$pengajuanfMT = DB::table('tbl_uji_kalibrasi')->select($select)
 									->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -1651,6 +1742,7 @@ class DepanController extends Controller
 					'tbl_inbox.created_at as start',
 					'tbl_inbox.updated_at as end',
 					'tbl_inbox.status as stat',
+					'tbl_inbox.approval_by',
 					'tbl_approval.*',
 					'tbl_jns_uji.jns_pengujian',
 					'tbl_grk.start_date_deskreview',
@@ -1939,9 +2031,9 @@ class DepanController extends Controller
 
 				$hasil = DB::table('tbl_uji_kalibrasi')
 					->select(DB::raw('sum(total_bayar) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where(DB::raw('YEAR(tbl_uji_kalibrasi.tgl_pengujian)'), '=', $tahun)
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
+					// ->where(DB::raw('YEAR(tbl_uji_kalibrasi.tgl_pengujian)'), '=', $tahun)
+					// ->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 			} else {
 				$pengajuanf = DB::table('tbl_uji_kalibrasi')
 					->select($select)
@@ -1996,7 +2088,7 @@ class DepanController extends Controller
 				$hasil = DB::table('tbl_uji_kalibrasi')
 					->select(DB::raw('sum(total_bayar) as count'))
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where(DB::raw('YEAR(tbl_uji_kalibrasi.created_at)'), '=', $tahun)
+					// ->where(DB::raw('YEAR(tbl_uji_kalibrasi.created_at)'), '=', $tahun)
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 				//->where('rpt_uji_kalibrasi.kode_uji', '01');	
 
@@ -2013,7 +2105,11 @@ class DepanController extends Controller
 
 				$order->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 
+				$hasil->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+
 				$sample->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
+
+				$target->where('tbl_jns_uji.kode_uji', $jenisPengujian);
 			}
 
 			if ($based != "") {
@@ -2030,6 +2126,8 @@ class DepanController extends Controller
 
 					$order->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
+					$hasil->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
 					$sample->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				}
@@ -2043,6 +2141,8 @@ class DepanController extends Controller
 					$pelanggan1->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 					$order->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+					
+					$hasil->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 					$sample->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 				}
@@ -2104,7 +2204,7 @@ class DepanController extends Controller
 			}
 		} elseif ($jenis_insert == 'api' || $jenis_insert == 'upload' || $jenis_insert == 'semuanon') {
 
-			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 				$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 				//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -2112,57 +2212,57 @@ class DepanController extends Controller
 					->select($select)
 					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext")
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('rpt_uji_kalibrasi.kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				$pnbp = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('sum(total_bayar) as count'))
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('rpt_uji_kalibrasi.kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				$target = DB::table('tbl_jns_uji')
 					->select(DB::raw('sum(tbl_jns_uji_target.target_external) as count'))
 					->join('tbl_jns_uji_target', 'tbl_jns_uji_target.id_pengujian', 'tbl_jns_uji.id_pengujian')
-					->where('tbl_jns_uji.id_satker', $idsatker)
-					->where('tbl_jns_uji.kode_uji', '01');
+					->where('tbl_jns_uji.id_satker', $idsatker);
+					// ->where('tbl_jns_uji.kode_uji', '01');
 
 				$hasil = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('sum(total_bayar) as count'))
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('rpt_uji_kalibrasi.kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				//dd($target);	
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('kode_uji', '01');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
-					->where('kode_uji', '01');
+					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')");
+					// ->where('kode_uji', '01');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
-					->where('kode_uji', '01');
+					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')");
+					// ->where('kode_uji', '01');
 
 				$order = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('count(id_pengajuan) as count'))
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('rpt_uji_kalibrasi.kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				$sample = DB::table('rpt_uji_kalibrasi')
 					->select(DB::raw('sum(jml_sample) as count'))
 					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
-					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-					->where('rpt_uji_kalibrasi.kode_uji', '01');
+					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+					// ->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 
 
@@ -2292,8 +2392,6 @@ class DepanController extends Controller
 
 				$sample->where('rpt_uji_kalibrasi.st', $kode_metode);
 
-				$hasil->where('rpt_uji_kalibrasi.st', $kode_metode);
-
 			}
 
 			if ($jenisPengujian != 'All') {
@@ -2312,6 +2410,8 @@ class DepanController extends Controller
 				$sample->where('rpt_uji_kalibrasi.kode_uji', $jenisPengujian);
 
 				$hasil->where('rpt_uji_kalibrasi.kode_uji', $jenisPengujian);
+
+				$target->where('tbl_jns_uji.kode_uji', $jenisPengujian);
 			}
 
 			if ($based != "") {
@@ -2330,11 +2430,13 @@ class DepanController extends Controller
 
 					$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
+					$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
 					$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 					$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-					$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+					// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 				}
 				if ($based == "selesai") {
 					$pengajuanf->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
@@ -2348,12 +2450,14 @@ class DepanController extends Controller
 					$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 					$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+					
+					$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);				
 
 					$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 					$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-					$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+					// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 				}
 			}
 
@@ -2465,6 +2569,7 @@ class DepanController extends Controller
 				'sample' => $sample,
 				'jenis_insert' => $jenis_insert,
 				'idsatker' => $idsatker,
+				'jenisPengujian' => $jenisPengujian,
 				'tgl1' => $tgl1,
 				'tgl2' => $tgl2,
 				'dash' => $dash
@@ -2609,7 +2714,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/ADENDUM', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
@@ -2678,7 +2783,7 @@ class DepanController extends Controller
 			}
 
 			$view = view('dasboard/ADENDUM', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+		} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
@@ -3075,7 +3180,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -3291,12 +3396,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 			if ($based == "selesai") {
 				$pengajuanf->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
@@ -3310,12 +3417,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -3469,7 +3578,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -3679,12 +3788,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -3699,12 +3810,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -3869,7 +3982,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
@@ -4246,12 +4359,14 @@ class DepanController extends Controller
 				$pelanggan1->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -4264,12 +4379,14 @@ class DepanController extends Controller
 				$pelanggan1->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -4418,7 +4535,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -4625,12 +4742,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -4645,12 +4764,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -4798,7 +4919,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5003,12 +5124,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -5023,12 +5146,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -5175,7 +5300,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5385,12 +5510,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -5405,12 +5532,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -5557,7 +5686,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -5766,12 +5895,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -5786,12 +5917,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -5928,7 +6061,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -6141,12 +6274,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -6161,12 +6296,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -6304,7 +6441,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -6515,12 +6652,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -6535,12 +6674,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -6678,7 +6819,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -6887,12 +7028,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -6907,12 +7050,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -7050,7 +7195,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -7264,12 +7409,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -7284,12 +7431,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -7439,7 +7588,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
@@ -7813,12 +7962,14 @@ class DepanController extends Controller
 				$pelanggan1->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 
 			}
 			if ($based == "selesai") {
@@ -7831,12 +7982,14 @@ class DepanController extends Controller
 				$pelanggan1->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -7989,7 +8142,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -8205,12 +8358,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 			if ($based == "selesai") {
 				$pengajuanf->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
@@ -8224,12 +8379,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -8386,7 +8543,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -8602,12 +8759,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 			if ($based == "selesai") {
 				$pengajuanf->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
@@ -8621,12 +8780,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -8783,7 +8944,7 @@ class DepanController extends Controller
 
 		//dd($tgl2);
 		//DB::enableQueryLog();
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			$select = array('rpt_uji_kalibrasi.*', 'tbl_satuankerja.*');
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 
@@ -8999,12 +9160,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 			if ($based == "selesai") {
 				$pengajuanf->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
@@ -9018,12 +9181,14 @@ class DepanController extends Controller
 				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
-				$hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
 		}
 
@@ -9402,9 +9567,9 @@ class DepanController extends Controller
 					];
 				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_') {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 					$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status','>',0)->get();
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
@@ -9461,7 +9626,7 @@ class DepanController extends Controller
 					// 	->get()->count();
 
 					
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 					// $dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status', '>', 0)->get();
 					
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
@@ -9506,7 +9671,7 @@ class DepanController extends Controller
 						$dataReq = $dataReqs->orderBy('tbl_inbox.id', 'DESC')
 									->get();
 
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
 					// 	->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9697,7 +9862,7 @@ class DepanController extends Controller
 					//$dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(qty) as count'))->where('sample_satker', $idsatker)->get();
 					//new
 					$dataReq = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->where('id_satker', $idsatker)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 					//lama
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9721,14 +9886,14 @@ class DepanController extends Controller
 						$dataReq = [
 							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
 						];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//lama
 					// $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as count'))
 					// ->where('sample_satker', $idsatker)
 					// ->get();
 					//baru
 					$dataReq = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->where('id_satker', $idsatker)->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 					//lama
 					// $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
 					//   ->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')				  
@@ -9781,7 +9946,7 @@ class DepanController extends Controller
 					->get();
 				break;
 			case 'sampleon':
-				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+				if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
 
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -9806,7 +9971,7 @@ class DepanController extends Controller
 						$dataReq = [
 							(object) ["count" => $dataReqs->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]
 						];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 
 					//  $dataReq = DB::table('tbl_uji_sample')->select(DB::raw('count(DISTINCT tbl_uji_sample.id_sample) as count'))
 					//   ->join('tbl_uji_parameter', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
@@ -9919,7 +10084,7 @@ class DepanController extends Controller
 									->get();
 									
 						
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif') {
 					//$dataReq = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as count'))->where('id_satker', $idsatker)->where('status','>',0)->get();
 					$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					$count = DB::table('tbl_uji_kalibrasi')->select($select)
@@ -9946,7 +10111,7 @@ class DepanController extends Controller
 					$dataReq = [
 						(object) ["count" => $count]
 					];
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 					// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*');
 					// $count = DB::table('tbl_uji_kalibrasi')->select($select)
 					// 	->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -10102,7 +10267,7 @@ class DepanController extends Controller
 						->where('tbl_inbox.status', 1)
 						->groupBy('tbl_uji_kalibrasi.id_pengajuan')
 						->get();
-				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+				} elseif (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') {
 
 					$dataReqs = DB::table('tbl_uji_kalibrasi')->select(DB::raw('count(tbl_uji_kalibrasi.id_pengajuan) as count'))
 						->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
@@ -10815,6 +10980,131 @@ class DepanController extends Controller
 
 		$data['order'] = array_merge($data['order'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
+	
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+			->where('tbl_uji_kalibrasi.kode_uji', '16')
+
+			->where('tbl_uji_kalibrasi.status', '>', 0);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['order'] = array_merge($data['order'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+			->where('tbl_uji_kalibrasi.kode_uji', '17')
+
+			->where('tbl_uji_kalibrasi.status', '>', 0);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['order'] = array_merge($data['order'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+			->where('tbl_uji_kalibrasi.kode_uji', '18')
+
+			->where('tbl_uji_kalibrasi.status', '>', 0);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['order'] = array_merge($data['order'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+			->where('tbl_uji_kalibrasi.kode_uji', '19')
+
+			->where('tbl_uji_kalibrasi.status', '>', 0);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['order'] = array_merge($data['order'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
 		return $data;
 	}
 	public function getDataRequestDashboardTotalSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
@@ -11364,6 +11654,150 @@ class DepanController extends Controller
 
 		$data['selesai'] = array_merge($data['selesai'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '16')
+
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			});
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['selesai'] = array_merge($data['selesai'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '17')
+
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			});
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['selesai'] = array_merge($data['selesai'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '18')
+
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			});
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['selesai'] = array_merge($data['selesai'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+			})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '19')
+
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			});
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['selesai'] = array_merge($data['selesai'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
 		return $data;
 	}
 	public function getDataRequestDashboardTotalSertifikatSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
@@ -11882,6 +12316,142 @@ class DepanController extends Controller
 
 
 		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '16')
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			})
+
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '17')
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			})
+
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '18')
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			})
+
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '19')
+			->where(function ($query) {
+				$query->whereNotNull("file_lhu")
+					->orwhere('tbl_uji_kalibrasi.status', 4);
+			})
+
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
@@ -12402,6 +12972,142 @@ class DepanController extends Controller
 
 		$data['belum'] = array_merge($data['belum'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+		})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '16')
+
+			->whereNull("file_lhu")
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['belum'] = array_merge($data['belum'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+		})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '17')
+
+			->whereNull("file_lhu")
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['belum'] = array_merge($data['belum'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+		})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '18')
+
+			->whereNull("file_lhu")
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['belum'] = array_merge($data['belum'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->leftjoin("tbl_approval", function ($join) {
+				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+		})
+
+			->where('tbl_uji_kalibrasi.kode_uji', '19')
+
+			->whereNull("file_lhu")
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['belum'] = array_merge($data['belum'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
 		return $data;
 	}
 	public function getDataRequestDashboardTotalSertifikatBelumSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
@@ -12890,6 +13596,134 @@ class DepanController extends Controller
 
 		$data['sert_belum'] = array_merge($data['sert_belum'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '16')
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+
+			->whereNull("file_lhu")
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_belum'] = array_merge($data['sert_belum'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '17')
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+
+			->whereNull("file_lhu")
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_belum'] = array_merge($data['sert_belum'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '18')
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+
+			->whereNull("file_lhu")
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_belum'] = array_merge($data['sert_belum'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+			->where('tbl_uji_kalibrasi.kode_uji', '19')
+			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+
+			->whereNull("file_lhu")
+			->whereNotNull('tbl_uji_sample.kode_lhu');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+
+		$data['sert_belum'] = array_merge($data['sert_belum'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
 		return $data;
 	}
 	public function getDataRequestDashboardTotalSample($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
@@ -13333,6 +14167,114 @@ class DepanController extends Controller
 
 
 		$data['sample'] = array_merge($data['sample'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
+
+		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+
+			->where('tbl_uji_kalibrasi.kode_uji', '16');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+
+			->where('tbl_uji_kalibrasi.kode_uji', '17');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
+
+		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+
+			->where('tbl_uji_kalibrasi.kode_uji', '18');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
+
+		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+
+
+			->where('tbl_uji_kalibrasi.kode_uji', '19');
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		}
+		if ($based != "") {
+			if ($based == "pengajuan") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "mulai") {
+				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "order") {
+				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
 
 		return $data;
 	}
@@ -13823,6 +14765,134 @@ class DepanController extends Controller
 
 		$data['order'] = array_merge($data['order'], ["rancang" => $rancang->groupBy('rpt_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
+		$uji_profisiensi = DB::table('rpt_uji_kalibrasi')->select('rpt_uji_kalibrasi.id_pengajuan')->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '16');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$uji_profisiensi->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['order'] = array_merge($data['order'], ["uji_profisiensi" => $uji_profisiensi->groupBy('rpt_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$produsen_bahan_acuan = DB::table('rpt_uji_kalibrasi')->select('rpt_uji_kalibrasi.id_pengajuan')->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '17');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$produsen_bahan_acuan->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['order'] = array_merge($data['order'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('rpt_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$verifikasi = DB::table('rpt_uji_kalibrasi')->select('rpt_uji_kalibrasi.id_pengajuan')->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '18');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$verifikasi->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['order'] = array_merge($data['order'], ["verifikasi" => $verifikasi->groupBy('rpt_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
+		$halal = DB::table('rpt_uji_kalibrasi')->select('rpt_uji_kalibrasi.id_pengajuan')->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '19');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$halal->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$halal->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['order'] = array_merge($data['order'], ["halal" => $halal->groupBy('rpt_uji_kalibrasi.id_pengajuan')->get()->count()]);
+
 		return $data;
 	}
 	public function getDataRequestDashboardAPITotalSample($based, $tgl1, $tgl2, $jenisPengujian, $idsatker, $jenis_insert)
@@ -14312,6 +15382,134 @@ class DepanController extends Controller
 		}
 
 		$data['sample'] = array_merge($data['sample'], ["rancang" => $rancang->first()->count ?? 0]);
+
+		$uji_profisiensi = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '16');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$uji_profisiensi->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$uji_profisiensi->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["uji_profisiensi" => $uji_profisiensi->first()->count ?? 0]);
+
+		$produsen_bahan_acuan = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '17');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$produsen_bahan_acuan->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$produsen_bahan_acuan->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->first()->count ?? 0]);
+
+		$verifikasi = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '18');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$verifikasi->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$verifikasi->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["verifikasi" => $verifikasi->first()->count ?? 0]);
+
+		$halal = DB::table('rpt_uji_kalibrasi')->select(DB::raw('sum(jml_sample) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
+			->where('rpt_uji_kalibrasi.kode_uji', '19');
+
+
+		if ($idsatker > 0 && $idsatker != 'All') {
+			$halal->where('rpt_uji_kalibrasi.id_satker', $idsatker);
+		}
+
+		if ($based != "") {
+			if ($based == "order") {
+				$halal->whereBetween('rpt_uji_kalibrasi.tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			if ($based == "selesai") {
+				$halal->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+		}
+
+		if ($jenis_insert != "semuanon") {
+			if ($jenis_insert == 'api') {
+				$kode_metode = 1;
+			} elseif ($jenis_insert == 'upload') {
+				$kode_metode = 2;
+			} else {
+				$kode_metode = 3;
+			}
+
+			$halal->where('rpt_uji_kalibrasi.st', $kode_metode);
+
+		}
+
+		$data['sample'] = array_merge($data['sample'], ["halal" => $halal->first()->count ?? 0]);
 
 
 		return $data;

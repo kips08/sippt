@@ -1,7 +1,7 @@
 @extends('layouts/app')
 @section('title','Pengujian')
 @section('judul_utama','Pengujian')
-@section('judul_sub','Pengajuan')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 <style>
     table.table-putih{
@@ -246,9 +246,9 @@
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
 									// echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
 									if($prev_approver_penyelia->id == $n->id){
-										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><b><label>' .$n->name.'</label></b><br>';
+										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><b><label>' .$n->name.'</label></b><br>';
 									}else{
-										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" ><b><label>' .$n->name.'</label></b><br>';
+										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" checked disabled><label>' .$n->name.'</label><br>';
 									}
 								}
 							}
@@ -354,6 +354,12 @@ $acuan 			= !empty($pengajuan->acuan) ? (string)$pengajuan->acuan : '';
 $updated_at = date("d-M-y H:i", strtotime($pengajuan->updated_at));
 $role_urutan 	= DB::table('tbl_approval')->select('urutan')->where('id_jns_uji', $id_jenis_pengujian)->where('role_id', Session::get('_ROLEID'))->where('id_satker', $id_satker)->whereNull('deleted_at')->first();
 
+if($next_urutan == $role_urutan->urutan){
+	$next_urutan = $next_urutan;
+}elseif ($next_urutan == 11) {
+	$next_urutan = 10;
+}else{}
+
 $inbox		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('role', Session::get('_ROLEID'))->where('approval_by', Session::get('_ID'))->where('urutan', $next_urutan)->latest()->first();
 
 $next = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $next_urutan]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
@@ -389,15 +395,15 @@ $jml_input_analis = DB::table('tbl_jadwalkomite')->select(DB::raw('count(id_tr) 
 ->where('st',0)
 ->get();
 $jml_input_analis = $jml_input_analis[0]->count;
-if($status <> 4)
-{
-$jmlinbox		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('status', 1);
-$cekurutan		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('status', 1)->first();
-if($cekurutan->urutan <> $next_urutan)
-{
-DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('next_urutan'=>$cekurutan->urutan));
-}
-}
+// if($status <> 4)
+// {
+// $jmlinbox		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('status', 1);
+// $cekurutan		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('status', 1)->first();
+// if($cekurutan->urutan <> $next_urutan)
+// {
+// DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(array('next_urutan'=>$cekurutan->urutan));
+// }
+// }
 
 $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->get();
 
@@ -660,6 +666,13 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 															<label>{{$status}}</label>
 
 														@endif
+													@elseif ($next_urutan == 11 && $inbox->status < 3)
+														@if($oto->isihasiluji == 1 && $s->st != 2)
+															<button type="button" id="{{$info}}" class="btn btn-success pull-left inputhasil"><i class="fa fa-file-text"></i> Input Hasil Uji </button>
+														@else
+															<label>{{$status}}</label>
+
+														@endif
 													@else
 														<label>{{$status}}</label>
 													@endif
@@ -735,6 +748,14 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 					@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
 						<div  style="height:30px; float:right;">
 							<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>	
+							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
+								@if($inbox)
+								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>									
+								@endif
+							@endif								
+						</div>
+					@elseif ($next_urutan == 11 && $inbox->status < 3)
+						<div  style="height:30px; float:right;">
 							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
 								@if($inbox)
 								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>									

@@ -1,7 +1,7 @@
 @extends('layouts/app')
 @section('title', 'Kalibrasi')
 @section('judul_utama', 'Kalibrasi')
-@section('judul_sub', 'Pengajuan')
+@section('judul_sub',$pengajuan->ket_jns_pengujian)
 @section('isi')
 
     <style>
@@ -175,7 +175,7 @@
                             } elseif ($next_approver->count() == 1) {
                                 foreach ($next_approver as $key => $n) {
                                     $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
+                                    echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" checked disabled><label for="appr' . $n->id_approval . '">' . $n->name . '</label><br>';
                                 }
                             }
                             

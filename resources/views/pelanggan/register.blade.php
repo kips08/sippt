@@ -161,8 +161,8 @@
         <div class="flex-m w-full m-b-10">
             <div class="wrap-login100-form-btn2 mx-auto d-block m-t-2 ">
                 <div class="login100-form-bgbtn"></div>
-                <!-- <button type="submit" class="login100-form-btn2" style="color: white;" disabled>REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button> -->
-                <button type="submit" class="login100-form-btn2" style="color: white;" >REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button>
+                <button type="submit" class="login100-form-btn2" style="color: white;" disabled>REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button>
+                <!-- <button type="submit" class="login100-form-btn2" style="color: white;" >REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button> -->
             </div>
         </div>
         <div class="flex-m w-full m-b-20">

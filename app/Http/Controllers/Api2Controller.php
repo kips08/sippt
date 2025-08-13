@@ -286,18 +286,17 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
 		$user_id = Auth::user()->id;
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', 4)->first();
-		if ($cek_satker == null) {
+		if (!$cek_satker) {
 			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+				'user_id' => $user_id,
+				'no_order' => null,
+				'pesan' => 'Satker Tidak Ditemukan',
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
 
 			return response()->json([
 				'status' => 404,
@@ -306,21 +305,25 @@ class Api2Controller extends Controller
 		}
 
 		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
+		if (!$user) {
 			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+				'user_id' => $user_id,
+				'no_order' => null,
+				'pesan' => 'User Tidak Ditemukan',
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('User Tidak Ditemukan', $user_id));
 
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-		$token = Str::random(64);
+
+		// Pastikan request data dalam bentuk array
+		$dataArray = $request->has('bulk') && is_array($request->bulk)
+			? $request->bulk
+			: [$request->all()]; // Jika single, bungkus jadi array
 
 		$rules = [
 			'no_order' => 'required',
@@ -330,124 +333,152 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required'
 		];
 
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
+		$result = [
+			'success_count' => 0,
+			'error_count' => 0,
+			'details' => []
+		];
 
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
+		foreach ($dataArray as $item) {
+			$validator = Validator::make($item, $rules);
 
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(), $user_id));
+			if ($validator->fails()) {
+				$message = 'Error No Order: ' . ($item['no_order'] ?? '-') . ' - ' . $validator->errors()->first();
+				$result['error_count']++;
+				$result['details'][] = [
+					'no_order' => $item['no_order'] ?? null,
+					'status' => 'failed',
+					'message' => $validator->errors()->first()
+				];
 
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '01')->first();
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_uji;
-			$insert->ket_pengujian = $request->keterangan_lainya;
-			$insert->uraian_pengujian = $request->uraian_pengujian;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
-			$insert->kode_uji = "01";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Pengujian dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage('Data Berhasil di tambah', $user_id));
-
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Pengujian No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
+					'no_order' => $item['no_order'] ?? null,
 					'pesan' => $message,
 					'status' => 'failed'
 				]);
 				event(new \App\Events\NotificationMessage($message, $user_id));
 
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
+				continue;
 			}
 
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
+			$cek = DB::table('rpt_uji_kalibrasi')
+				->select(DB::raw('count(id_pengajuan) as jml'))
+				->where('no_berita_acara', $item['no_order'])
 				->where('id_satker', $id)
 				->where('kode_uji', '01')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->first();
 
-			if ($tes == 1) {
-				$message = 'Pengujian dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage('Data Berhasil di ubah', $user_id));
+			if ($cek->jml == 0) {
+				// Insert baru
+				$insert = new ApiModel;
+				$insert->no_berita_acara = $item['no_order'];
+				$insert->nama_pelanggan = $item['nama_pelanggan'];
+				$insert->jenis_pelanggan = $item['jenis_pelanggan'] ?? null;
+				$insert->id_satker = $id;
+				$insert->tanggal = date('Y-m-d', strtotime($item['tanggal_order']));
+				$insert->tanggal_selesai = date('Y-m-d', strtotime($item['tanggal_selesai']));
+				$insert->merek_sample = $item['keterangan_uji'];
+				$insert->ket_pengujian = $item['keterangan_lainya'] ?? null;
+				$insert->uraian_pengujian = $item['uraian_pengujian'] ?? null;
+				$insert->total_bayar = $item['total_bayar'] ?? 0;
+				$insert->jml_sample = $item['jml_sample'];
+				$insert->kode_uji = "01";
+				$insert->st = "1";
+				$insert->created_by = $user_id;
 
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
+				if ($insert->save()) {
+					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Tambahkan';
+					$result['success_count']++;
+					$result['details'][] = [
+						'no_order' => $item['no_order'],
+						'status' => 'success',
+						'message' => 'Berhasil ditambahkan'
+					];
+
+					NotificationMessage::create([
+						'user_id' => $user_id,
+						'no_order' => $item['no_order'],
+						'pesan' => $message,
+						'status' => 'success'
+					]);
+					event(new \App\Events\NotificationMessage($message, $user_id));
+
+				} else {
+					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Tambahkan';
+					$result['error_count']++;
+					$result['details'][] = [
+						'no_order' => $item['no_order'],
+						'status' => 'failed',
+						'message' => 'Gagal menambahkan'
+					];
+
+					NotificationMessage::create([
+						'user_id' => $user_id,
+						'no_order' => $item['no_order'],
+						'pesan' => $message,
+						'status' => 'failed'
+					]);
+					event(new \App\Events\NotificationMessage($message, $user_id));
+				}
 			} else {
-				$message = 'Pengujian No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				// Update data
+				$update = DB::table('rpt_uji_kalibrasi')
+					->where('no_berita_acara', $item['no_order'])
+					->where('id_satker', $id)
+					->where('kode_uji', '01')
+					->update([
+						'updated_by' => $user_id,
+						'nama_pelanggan' => $item['nama_pelanggan'],
+						'jenis_pelanggan' => $item['jenis_pelanggan'] ?? null,
+						'tanggal' => date('Y-m-d', strtotime($item['tanggal_order'])),
+						'tanggal_selesai' => date('Y-m-d', strtotime($item['tanggal_selesai'])),
+						'merek_sample' => $item['keterangan_uji'],
+						'ket_pengujian' => $item['keterangan_lainya'] ?? null,
+						'uraian_pengujian' => $item['uraian_pengujian'] ?? null,
+						'total_bayar' => $item['total_bayar'] ?? 0,
+						'jml_sample' => $item['jml_sample'],
+						'updated_at2' => $tgl
+					]);
 
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				if ($update) {
+					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Ubah';
+					$result['success_count']++;
+					$result['details'][] = [
+						'no_order' => $item['no_order'],
+						'status' => 'success',
+						'message' => 'Berhasil diubah'
+					];
 
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
+					NotificationMessage::create([
+						'user_id' => $user_id,
+						'no_order' => $item['no_order'],
+						'pesan' => $message,
+						'status' => 'success'
+					]);
+					event(new \App\Events\NotificationMessage($message, $user_id));
+
+				} else {
+					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Ubah';
+					$result['error_count']++;
+					$result['details'][] = [
+						'no_order' => $item['no_order'],
+						'status' => 'failed',
+						'message' => 'Gagal diubah'
+					];
+
+					NotificationMessage::create([
+						'user_id' => $user_id,
+						'no_order' => $item['no_order'],
+						'pesan' => $message,
+						'status' => 'failed'
+					]);
+					event(new \App\Events\NotificationMessage($message, $user_id));
+				}
 			}
-
 		}
+
+		return response()->json($result);
 	}
 
 	public function post_nonaktif_pengujian2($id = 0, Request $request)

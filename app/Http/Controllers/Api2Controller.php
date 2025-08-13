@@ -320,10 +320,23 @@ class Api2Controller extends Controller
 			], 404);
 		}
 
-		// Pastikan request data dalam bentuk array
-		$dataArray = $request->has('bulk') && is_array($request->bulk)
-			? $request->bulk
-			: [$request->all()]; // Jika single, bungkus jadi array
+		$dataArray = [];
+		if ($request->has('bulk')) {
+			$bulk = $request->input('bulk');
+
+			if (is_array($bulk)) {
+				$dataArray = $bulk;
+			} elseif (is_string($bulk)) {
+				$decoded = json_decode($bulk, true);
+				if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+					$dataArray = $decoded;
+				}
+			}
+		}
+
+		if (empty($dataArray)) {
+			$dataArray = [$request->all()];
+		}
 
 		$rules = [
 			'no_order' => 'required',
@@ -377,7 +390,7 @@ class Api2Controller extends Controller
 				$insert->jenis_pelanggan = $item['jenis_pelanggan'] ?? null;
 				$insert->id_satker = $id;
 				$insert->tanggal = date('Y-m-d', strtotime($item['tanggal_order']));
-				$insert->tanggal_selesai = date('Y-m-d', strtotime($item['tanggal_selesai']));
+				$insert->tanggal_selesai = !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null;
 				$insert->merek_sample = $item['keterangan_uji'];
 				$insert->ket_pengujian = $item['keterangan_lainya'] ?? null;
 				$insert->uraian_pengujian = $item['uraian_pengujian'] ?? null;
@@ -432,7 +445,7 @@ class Api2Controller extends Controller
 						'nama_pelanggan' => $item['nama_pelanggan'],
 						'jenis_pelanggan' => $item['jenis_pelanggan'] ?? null,
 						'tanggal' => date('Y-m-d', strtotime($item['tanggal_order'])),
-						'tanggal_selesai' => date('Y-m-d', strtotime($item['tanggal_selesai'])),
+						'tanggal_selesai' => !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null,
 						'merek_sample' => $item['keterangan_uji'],
 						'ket_pengujian' => $item['keterangan_lainya'] ?? null,
 						'uraian_pengujian' => $item['uraian_pengujian'] ?? null,

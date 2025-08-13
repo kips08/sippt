@@ -360,6 +360,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://js.pusher.com/5.0/pusher.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{{-- <script src="
+https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
+"></script> --}}
 <script type="text/javascript">
     const userId = @json(Auth::user()->id);
     const Toast = Swal.mixin({
@@ -373,6 +376,28 @@
             toast.onmouseleave = Swal.resumeTimer;
         }
     });
+
+    // create a connection, and register listeners
+    // const init = async function() {
+    //     // if the connection doesn't resolve, an exception is thrown
+    //     // a real app would allow configuring the URL
+    //     const conn = await nats.connect({
+    //         url: `{{env(NATS_HOST) . ':' . env(NATS_PORT)}}`,
+    //         payload: Payload.JSON
+    //     })
+
+    //     // handle errors sent by the gnatsd - permissions errors, etc.
+    //     conn.addEventListener('error', (ex) => {
+    //         addEntry(`Received error from NATS: ${ex}`)
+    //     })
+
+    //     // the chat application listens for messages sent under the subject 'chat'
+    //     conn.subscribe('test', (msg) => {
+    //         console.log(msg)
+    //     })
+    //     return conn
+    // }
+
 
     // Initialize Pusher
     Pusher.logToConsole = false;
@@ -418,7 +443,15 @@
                             true ? null : 'unread')
                         .replace("{message}", item.pesan)
                         .replace("{category}", item.category)
-                        .replace("{created_at}", new Date(item.created_at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+                        .replace("{created_at}", new Date(item.created_at).toLocaleString(
+                            'id-ID', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit'
+                            }))
                         .replace("{id}", item.id)
                 });
 
@@ -480,7 +513,15 @@
                                 true ? null : 'unread')
                             .replace("{message}", item.pesan)
                             .replace("{category}", item.category)
-                            .replace("{created_at}", new Date(item.created_at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+                            .replace("{created_at}", new Date(item.created_at)
+                                .toLocaleString('id-ID', {
+                                    day: '2-digit',
+                                    month: '2-digit',
+                                    year: 'numeric',
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                    second: '2-digit'
+                                }))
                             .replace("{id}", item.id)
                     });
 

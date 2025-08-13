@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Service\NatsService;
 use App\Models\NotificationMessage;
 use Auth;
 use Illuminate\Http\Request;
@@ -82,5 +83,11 @@ class NotificationController extends Controller
             'Content-Type' => 'application/x-www-form-urlencoded'
             ]
         ]);
+    }
+
+    public function sendNotifNats(){
+        $natService = new NatsService();
+        $natService->publish('test', 'hellow');
+        
     }
 }

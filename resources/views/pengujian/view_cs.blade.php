@@ -889,27 +889,27 @@
         $bln = date("m",strtotime($pengajuan->created_at));  
         $tgl = date("d",strtotime($pengajuan->created_at));  
 
-        $kode_ba = DB::table('tbl_uji_kalibrasi')
+        $inc_no_order = DB::table('tbl_uji_kalibrasi')
                 ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
                 ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
                 ->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
                 ->orderBy("id_pengajuan", "asc")
                 ->get();
                 
-        $ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
+        $ids = array_column(json_decode(json_encode($inc_no_order)), 'id_pengajuan');
         $index = array_search($pengajuan->id_pengajuan, $ids);
 
-        $kode_ba_parse = $index + 1;
-        $pjg = strlen($kode_ba_parse);
+        $inc_no_order_parse = $index + 1;
+        $pjg = strlen($inc_no_order_parse);
 
         if ($pjg == 1) {
-            $inc = "000" . $kode_ba_parse;
+            $inc = "000" . $inc_no_order_parse;
         } else if ($pjg == 2) {
-            $inc = "00" . $kode_ba_parse;
+            $inc = "00" . $inc_no_order_parse;
         } else if ($pjg == 3) {
-            $inc = "0" . $kode_ba_parse;
+            $inc = "0" . $inc_no_order_parse;
         } else {
-            $inc = $kode_ba_parse;
+            $inc = $inc_no_order_parse;
         }
 
         $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   

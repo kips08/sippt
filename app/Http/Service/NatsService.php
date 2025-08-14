@@ -5,7 +5,6 @@ namespace App\Http\Service;
 
 use Basis\Nats\Client;
 use Basis\Nats\Configuration;
-use Basis\Nats\Message;
 
 class NatsService
 {

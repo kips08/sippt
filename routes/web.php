@@ -1175,8 +1175,6 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/metode/{type}', 'MetodeController@index');
 });
 
-Route::get("test-dummy-notif", "NotificationController@sendNotifNats");
-
 Route::get("/forgetpassword", 'ForgotPasswordController@index');
 Route::post("/forgetpassword", 'ForgotPasswordController@postEmail');
 Route::get("/resetpassword/{token}", "ResetPasswordController@index");

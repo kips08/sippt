@@ -17,6 +17,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Milon\Barcode\DNS2D;
 use Illuminate\Support\Facades\URL;
 use App\Exports\LaporanOrderKonsultasi;
+use App\Http\Service\NatsService;
 use App\Jobs\SendWaNotification;
 use Carbon\Carbon;
 
@@ -2425,7 +2426,8 @@ class DataPengajuanController extends Controller
 										'category' => 'app'
 									]);
 
-									event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+									// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+									(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 								}
 							}
 						}
@@ -2471,7 +2473,8 @@ class DataPengajuanController extends Controller
 								'category' => 'app'
 							]);
 
-							event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+							// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+							(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 						}
 					}
 				}
@@ -2516,7 +2519,8 @@ class DataPengajuanController extends Controller
 									'category' => 'app'
 								]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 
 							}
 
@@ -2560,7 +2564,8 @@ class DataPengajuanController extends Controller
 									'category' => 'app'
 								]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 							}
 						}else{
 							foreach ($req['approver'] as $key => $value) {
@@ -2596,7 +2601,8 @@ class DataPengajuanController extends Controller
 									'category' => 'app'
 								]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 							}
 						}						
 
@@ -2713,7 +2719,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2739,7 +2746,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				}
 			}else{
 				if($vendor->adendum == 0){
@@ -2776,7 +2784,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2802,7 +2811,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				}
 			}
 			

@@ -252,7 +252,7 @@
             </ul>
         </div>
 
-        <div class="notification-body" style="max-height: 100%; overflow-y: auto;">
+        <div class="notification-body">
             <!-- Notification Item -->
             <div class="notification-item d-flex align-items-start">
                 {{-- <div class="mr-3">
@@ -287,6 +287,11 @@
         z-index: 1050;
         border-radius: 8px;
         transition: all 0.4s ease-in-out;
+    }
+
+    .notification-body{
+        overflow: auto;
+        max-height: 100vh;
     }
 
     .notification-sidebar.hidden {
@@ -377,44 +382,17 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
         }
     });
 
-    // create a connection, and register listeners
-    // const init = async function() {
-    //     // if the connection doesn't resolve, an exception is thrown
-    //     // a real app would allow configuring the URL
-    //     const conn = await nats.connect({
-    //         url: `{{env(NATS_HOST) . ':' . env(NATS_PORT)}}`,
-    //         payload: Payload.JSON
-    //     })
+    const socket = new WebSocket("ws://localhost:3000");
 
-    //     // handle errors sent by the gnatsd - permissions errors, etc.
-    //     conn.addEventListener('error', (ex) => {
-    //         addEntry(`Received error from NATS: ${ex}`)
-    //     })
+    socket.onopen = () => {
+        //
+    };
 
-    //     // the chat application listens for messages sent under the subject 'chat'
-    //     conn.subscribe('test', (msg) => {
-    //         console.log(msg)
-    //     })
-    //     return conn
-    // }
-
-
-    // Initialize Pusher
-    Pusher.logToConsole = false;
-
-    let pusher = new Pusher('09bfc4c164d268fa3a52', {
-        cluster: 'ap1',
-        encrypted: true,
-    });
-
-    // Subscribe to the notification channel
-    let channel = pusher.subscribe(`user.${userId}`);
-
-    // Listen for the NewNotification event
-    channel.bind('notification-msg', function(data) {
+    socket.onmessage = (event) => {
+        // Bisa update DOM
         Toast.fire({
             icon: "info",
-            title: data.message
+            title: event.data
         });
 
         const messageTemplate = `
@@ -482,7 +460,27 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                 console.error(xhr.responseText);
             }
         });
-    });
+    };
+
+    socket.onclose = () => {
+        //
+    };
+
+    // Initialize Pusher
+    // Pusher.logToConsole = false;
+
+    // let pusher = new Pusher('09bfc4c164d268fa3a52', {
+    //     cluster: 'ap1',
+    //     encrypted: true,
+    // });
+
+    // Subscribe to the notification channel
+    // let channel = pusher.subscribe(`user.${userId}`);
+
+    // Listen for the NewNotification event
+    // channel.bind('notification-msg', function(data) {
+        
+    // });
 
     $(document).ready(function() {
         function fetch(data = {}) {

@@ -382,7 +382,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
         }
     });
 
-    const socket = new WebSocket("ws://localhost:3000");
+    const socket = new WebSocket("ws://localhost:5006");
 
     socket.onopen = () => {
         //

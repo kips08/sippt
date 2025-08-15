@@ -320,6 +320,21 @@ class TteController extends Controller
 				];
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				return 'pass';
+			}elseif(isset($body['status_code']) && $body['status_code'] == 2021){
+				$data_tte = [
+					'tgl_order' => $sample->tgl_order,
+					'no_order' => $sample->no_berita_acara,
+					'kode_sample' => $sample->kode_sample,
+					'kode_lhu' => $sample->kode_lhu,
+					'nama_bahan' => $sample->nama_bahan,
+					'ket_sample' => $sample->ket_sample,
+					'status' => 'Gagal',
+					'deskripsi' => 'Akun Tidak Aktif',
+					'id_satker' => $sample->sample_satker,
+					'created_by' => $user_id
+				];
+				$save_tte = DB::table('tbl_tte')->insert($data_tte);
+				return 'akun';
 			}elseif(isset($body['status_code']) && $body['status_code'] == 2011){
 				$data_tte = [
 					'tgl_order' => $sample->tgl_order,

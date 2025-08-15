@@ -36,25 +36,27 @@ services:
         networks:
             - internal
     
-    database:
-        image: mysql:8.0.31
-        container_name: sippt_db
-        restart: unless-stopped
-        tty: true
-        volumes:
+    # database:
+    #     image: mysql:8.0.31
+    #     container_name: sippt_db
+    #     restart: unless-stopped
+    #     tty: true
+    #     volumes:
             #- ./mysql/data:/var/lib/mysql
-            - mysql-data:/var/lib/mysql:rw
-            - ./mysql/dmp:/dump
-            - ./mysql/conf/mysql.cnf:/etc/mysql/conf.d/mysql.cnf
-        environment:
-            MYSQL_DATABASE: "${DB_DATABASE}"
-            MYSQL_PASSWORD: "${DB_PASSWORD}"
-            MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
-        ports:
-            - "3307:3306"
+            # - mysql-data:/var/lib/mysql:rw
+            # - ./mysql/dmp:/dump
+            # - ./mysql/conf/mysql.cnf:/etc/mysql/conf.d/mysql.cnf
+        # environment:
+        #     MYSQL_DATABASE: "${DB_DATABASE}"
+        #     MYSQL_PASSWORD: "${DB_PASSWORD}"
+        #     MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
+        # ports:
+        #     - "3307:3306"
         #command: bash -c "chmod 644 /etc/mysql/conf.d/mysql.cnf"
-        networks:
-            - internal
+        # networks:
+        #     - internal
+    # mysql-data:
+    #     driver: local
 
     queue:
         container_name: sippt_queue
@@ -72,6 +74,32 @@ services:
             - database
         networks:
             - internal
-volumes:
-    mysql-data:
-        driver: local
+
+            
+    nats-server:
+        image: nats:latest
+        container_name: sippt_nats
+        restart: always
+        ports:
+            - "4222:4222"  # client
+            - "8222:8222"  # monitoring
+        volumes:
+            - ./nats.conf:/etc/nats/nats.conf
+            - ./nats-data:/data/jetstream
+        command: ["--config", "/etc/nats/nats.conf"]
+        networks:
+            - internal
+
+    ws-gateway:
+        image: node:20
+        container_name: sippt_ws_gateway
+        working_dir: /app
+        volumes:
+            - ./ws-server.js:/app/ws-server.js
+        command: sh -c "npm init -y && npm install ws nats && node ws-server.js"
+        depends_on:
+            - nats-server
+        ports:
+            - "3000:3000"
+        networks:
+            - internal

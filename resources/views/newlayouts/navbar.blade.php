@@ -252,7 +252,7 @@
             </ul>
         </div>
 
-        <div class="notification-body" style="max-height: 100%; overflow-y: auto;">
+        <div class="notification-body">
             <!-- Notification Item -->
             <div class="notification-item d-flex align-items-start">
                 {{-- <div class="mr-3">
@@ -287,6 +287,11 @@
         z-index: 1050;
         border-radius: 8px;
         transition: all 0.4s ease-in-out;
+    }
+
+    .notification-body{
+        overflow: auto;
+        max-height: 100vh;
     }
 
     .notification-sidebar.hidden {
@@ -360,6 +365,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://js.pusher.com/5.0/pusher.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{{-- <script src="
+https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
+"></script> --}}
 <script type="text/javascript">
     const userId = @json(Auth::user()->id);
     const Toast = Swal.mixin({
@@ -374,22 +382,17 @@
         }
     });
 
-    // Initialize Pusher
-    Pusher.logToConsole = false;
+    const socket = new WebSocket("ws://localhost:3000");
 
-    let pusher = new Pusher('09bfc4c164d268fa3a52', {
-        cluster: 'ap1',
-        encrypted: true,
-    });
+    socket.onopen = () => {
+        //
+    };
 
-    // Subscribe to the notification channel
-    let channel = pusher.subscribe(`user.${userId}`);
-
-    // Listen for the NewNotification event
-    channel.bind('notification-msg', function(data) {
+    socket.onmessage = (event) => {
+        // Bisa update DOM
         Toast.fire({
             icon: "info",
-            title: data.message
+            title: event.data
         });
 
         const messageTemplate = `
@@ -418,7 +421,15 @@
                             true ? null : 'unread')
                         .replace("{message}", item.pesan)
                         .replace("{category}", item.category)
-                        .replace("{created_at}", new Date(item.created_at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+                        .replace("{created_at}", new Date(item.created_at).toLocaleString(
+                            'id-ID', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit'
+                            }))
                         .replace("{id}", item.id)
                 });
 
@@ -449,7 +460,27 @@
                 console.error(xhr.responseText);
             }
         });
-    });
+    };
+
+    socket.onclose = () => {
+        //
+    };
+
+    // Initialize Pusher
+    // Pusher.logToConsole = false;
+
+    // let pusher = new Pusher('09bfc4c164d268fa3a52', {
+    //     cluster: 'ap1',
+    //     encrypted: true,
+    // });
+
+    // Subscribe to the notification channel
+    // let channel = pusher.subscribe(`user.${userId}`);
+
+    // Listen for the NewNotification event
+    // channel.bind('notification-msg', function(data) {
+        
+    // });
 
     $(document).ready(function() {
         function fetch(data = {}) {
@@ -480,7 +511,15 @@
                                 true ? null : 'unread')
                             .replace("{message}", item.pesan)
                             .replace("{category}", item.category)
-                            .replace("{created_at}", new Date(item.created_at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+                            .replace("{created_at}", new Date(item.created_at)
+                                .toLocaleString('id-ID', {
+                                    day: '2-digit',
+                                    month: '2-digit',
+                                    year: 'numeric',
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                    second: '2-digit'
+                                }))
                             .replace("{id}", item.id)
                     });
 

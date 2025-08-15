@@ -3842,7 +3842,7 @@ class DepanController extends Controller
 		$hasil = $hasil[0]->count;
 		$produk1 = 0;
 		$produk2 = 0;
-		$hasil = $hasil[0]->count;
+		
 		if ($sample == null) {
 			$sample = 0;
 		}

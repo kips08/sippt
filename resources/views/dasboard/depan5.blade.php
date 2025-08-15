@@ -1,7 +1,7 @@
 @extends('layouts.app')
-@section('title', Dashboard Inspeksi Teknis')
+@section('title', 'Dashboard Inspeksi Teknis')
 @section('judul_utama','Dashboard')
-@section('judul_sub',Inspeksi Teknis)
+@section('judul_sub','Inspeksi Teknis')
 <link href="{{url('highcarts/code/css/highcharts.css')}}" rel="stylesheet" type="text/css" />
 @section('isi')
 <!-- Modal -->

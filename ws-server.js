@@ -1,15 +1,19 @@
+import dotenv from "dotenv";
+dotenv.config({path: './.env'}); // <-- load .env
+
 import WebSocket, { WebSocketServer } from "ws";
 import { connect } from "nats";
 import { parse } from 'url';
 
-const wss = new WebSocketServer({ port: 3000 });
-console.log("WebSocket server listening on port 3000");
+// Pakai dari .env
+const wss = new WebSocketServer({ port: parseInt(process.env.WSS_PORT || "5006") });
+console.log(`WebSocket server listening on port ${process.env.WSS_PORT}`);
 
-// Connect ke NATS
+// Connect ke NATS pakai env
 const nc = await connect({
-    servers: "nats-server:4222",
-    user: "sippt_nats",
-    pass: "N^bWN4C~uj@m59e9",
+    servers: process.env.NATS_URL + ':' + process.env.NATS_PORT,
+    user: process.env.NATS_USERNAME,
+    pass: process.env.NATS_SECRET,
 });
 console.log("Connected to NATS");
 

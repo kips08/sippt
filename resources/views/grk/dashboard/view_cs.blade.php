@@ -1592,7 +1592,7 @@
                                             foreach ($statuse as $ph1) {
                                                 $status_name = 'Menunggu Dari';
                                                 if ($ph1->urutan == 1) {
-                                                    $statuse = 'Admin Eksekutif ';
+                                                    $statuse =  $ph1->nama_level;
                                                 } else {
                                                     $statuse = $ph1->name . " - $ph1->nama_level";
                                                 }

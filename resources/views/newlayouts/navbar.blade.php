@@ -384,13 +384,15 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
 
 
     const WS_URL  = "{{ env('WS_URL') }}";
-    const socket = new WebSocket(WS_URL);
+    const socket = new WebSocket(WS_URL + `?userId=${userId}`);
 
     socket.onopen = () => {
         //
+        console.log("WebSocket connection established");
     };
 
     socket.onmessage = (event) => {
+        console.log("New message received:", event.data);
         // Bisa update DOM
         Toast.fire({
             icon: "info",

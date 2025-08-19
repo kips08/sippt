@@ -20,7 +20,7 @@ console.log("Connected to NATS");
 // Subscribe ke NATS subject
 wss.on('connection', async (ws, req) => {
     const userId = parse(req.url, true).query.userId;
-    const sub = nc.subscribe(`notificactions.${userId}`);
+    const sub = nc.subscribe(`notifications.${userId}`);
     for await (const m of sub) {
         ws.send(m.data.toString());
     }

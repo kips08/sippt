@@ -2384,6 +2384,7 @@ class DataPengajuanController extends Controller
 		}
 
 
+		$nextApprovalActivity = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan, aktivitas'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','=', $urutan + 1]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
 		if ($status > 1) {
 			//workflow inbox untuk next approver
 			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
@@ -2419,10 +2420,10 @@ class DataPengajuanController extends Controller
 									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
 									$toNotif = " no " . $pengajuan->no_berita_acara;
-									if(isEmpty($pengajuan->no_berita_acara) || $pengajuan->no_berita_acara == '' || $pengajuan->no_berita_acara == null){
+									if($pengajuan->no_berita_acara == null){
 										$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 									}
-									$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $next[0]->aktivitas;
+									$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 									NotificationMessage::create([
 										'user_id' => $val[0],
 										'no_order' => $id_pengajuan,
@@ -2470,10 +2471,10 @@ class DataPengajuanController extends Controller
 							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							
 							$toNotif = " no " . $pengajuan->no_berita_acara;
-							if(isEmpty($pengajuan->no_berita_acara) || $pengajuan->no_berita_acara == '' || $pengajuan->no_berita_acara == null){
+							if($pengajuan->no_berita_acara == null){
 								$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 							}
-							$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $next[0]->aktivitas;
+							$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 							NotificationMessage::create([
 								'user_id' => $val[0],
 								'no_order' => $id_pengajuan,
@@ -2520,10 +2521,10 @@ class DataPengajuanController extends Controller
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$toNotif = " no " . $pengajuan->no_berita_acara;
-								if(isEmpty($pengajuan->no_berita_acara) || $pengajuan->no_berita_acara == '' || $pengajuan->no_berita_acara == null){
+								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}
-								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $next[0]->aktivitas;
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
 									'no_order' => $id_pengajuan,
@@ -2569,10 +2570,10 @@ class DataPengajuanController extends Controller
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$toNotif = " no " . $pengajuan->no_berita_acara;
-								if(isEmpty($pengajuan->no_berita_acara) || $pengajuan->no_berita_acara == '' || $pengajuan->no_berita_acara == null){
+								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}
-								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $next[0]->aktivitas;
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
 									'no_order' => $id_pengajuan,
@@ -2610,10 +2611,10 @@ class DataPengajuanController extends Controller
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								$toNotif = " no " . $pengajuan->no_berita_acara;
-								if(isEmpty($pengajuan->no_berita_acara) || $pengajuan->no_berita_acara == '' || $pengajuan->no_berita_acara == null){
+								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}
-								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $next[0]->aktivitas;
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
 									'no_order' => $id_pengajuan,

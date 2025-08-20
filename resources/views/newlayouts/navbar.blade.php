@@ -384,13 +384,15 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
 
 
     const WS_URL  = "{{ env('WS_URL') }}";
-    const socket = new WebSocket(WS_URL);
+    const socket = new WebSocket(WS_URL + `?userId=${userId}`);
 
     socket.onopen = () => {
         //
+        console.log("WebSocket connection established");
     };
 
     socket.onmessage = (event) => {
+        console.log("New message received:", event.data);
         // Bisa update DOM
         Toast.fire({
             icon: "info",
@@ -406,6 +408,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                     <p class="mb-1">{message}</p>
                     <div class="d-flex align-items-center mb-2">
                         <span class="badge badge-info badge-category">{category}</span>
+                        <span class="badge badge-info badge-category">{module}</span>
                         <small class="text-muted ml-2">{created_at}</small>
                     </div>
                 </div>
@@ -433,6 +436,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                                 second: '2-digit'
                             }))
                         .replace("{id}", item.id)
+                        .replace("{module}", item.module ? item.module : 'N/A');
                 });
 
                 $('.notification-body').append(messageItems);
@@ -495,6 +499,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                         <p class="mb-1">{message}</p>
                         <div class="d-flex align-items-center mb-2">
                             <span class="badge badge-info badge-category">{category}</span>
+                            <span class="text-muted ml-2">{module}</span>
                             <small class="text-muted ml-2">{created_at}</small>
                         </div>
                     </div>
@@ -523,6 +528,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                                     second: '2-digit'
                                 }))
                             .replace("{id}", item.id)
+                            .replace("{module}", item.module ? item.module : 'N/A');
                     });
 
                     $('.notification-body').append(messageItems);

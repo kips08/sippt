@@ -141,14 +141,16 @@
                 <div id="hs" name="hs" >
 				 <label>Hasil Pengujian</label>
 				 <div class="input-group">
-				 	<input type="text" class="form-control" id="hasiluji" name="hasiluji">
+				 	<!-- <input type="text" class="form-control" id="hasiluji" name="hasiluji"> -->
+					<textarea class="form-control" id="hasiluji" name="hasiluji" rows="3" autocomplete="on"></textarea>
 					<span class="input-group-btn">
 						<button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="hasiluji">Simbol</button>
 					</span>
 				</div>
 				 <label>Persyaratan/Baku Mutu</label>
 				 <div class="input-group">
-				 	<input type="text" class="form-control" id="standart" name="standart">
+				 	<!-- <input type="text" class="form-control" id="standart" name="standart"> -->
+					<textarea class="form-control" id="standart" name="standart" rows="3" autocomplete="on"></textarea>
 					<span class="input-group-btn">
 						<button type="button" class="btn btn-default" data-toggle="modal" data-target="#simbol" data-id="standart">Simbol</button>
 					</span>

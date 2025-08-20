@@ -2365,7 +2365,7 @@
                 var analis = `
                     <div class="form-group">
                         <label for="">Analis</label>
-                        <select name="analis" id="analis" class="form-control search_analis">
+                        <select name="analis" id="analis" class="form-control search_analis" required>
                             <option value="0">Pilih Analis</option>
                             <?php foreach ($analis as $data_analis){ ?>
                                 <option value="{{ $data_analis->id }}">{{ $data_analis->name }} -
@@ -2508,6 +2508,10 @@
                 var tampungs = "";
                 for (var i = 0; i < id_analis2.length; i++) {
                     var a = id_analis2[i];
+                    if (a.value == 0) {
+                        alert('Pilih Analis terlebih dahulu');
+                        return false;
+                    }
                     tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
                 }
 
@@ -3595,4 +3599,15 @@
             });
         });
     </script>
+
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: '{{ session('error') }}',
+            });
+        </script>
+    @endif
+
 @endsection

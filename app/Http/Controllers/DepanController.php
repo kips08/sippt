@@ -3045,7 +3045,13 @@ class DepanController extends Controller
 							(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) 
 						else '' end as tgl_terima,
 					(select jns_pengujian from tbl_jns_uji where tbl_jns_uji.kode_uji = tbl_uji_kalibrasi.kode_uji limit 1) as jns_pengujian,
-					'' as lama_penyelesaian
+					'' as lama_penyelesaian,
+					(select kode_pelanggan 
+						from users 
+						join tbl_pelanggan on tbl_pelanggan.emails = users.email 
+						where users.id = tbl_uji_kalibrasi.created_by 
+						limit 1
+					) as kode_pelanggan
 				")
 			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_kalibrasi.id_satker', $idsatker)

@@ -93,19 +93,51 @@ class UsersController extends Controller
 			return abort(401);
 		}
 	}
-    public function pelanggan(){
+    public function pelanggan(Request $request){
 		//dd('dev');
-		 $level = Session::get('_LEVEL_NAME');
-		 $akses = Session::get('_AKSES');
-		 $satker = Session::get('_KODESATKER');
-		 $akses = DB::table('tbl_akses')->get();
+		$level = Session::get('_LEVEL_NAME');
+		$akses = Session::get('_AKSES');
+		$kode_satker = Session::get('_KODESATKER');
+		$akses = DB::table('tbl_akses')->get();
+		
+		$tgl1 = date('01-m-Y'); //awal bulan
+		// $tgl1 =  Carbon::now()->addMonthsNoOverflow(-1)->format(date('01-m-Y'));
+		if ($request->has('tgl1')) {
+			$tgl1 = $request->input('tgl1');
+			session(['idx-tgl1' => $tgl1]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-tgl1')) {
+				$tgl1 = $request->session()->get('idx-tgl1', date(date('01-m-Y')));
+			}
+		}
+		// $tgl2 =  Carbon::now()->addMonthsNoOverflow(1)->format('t-m-Y');
+		$tgl2 = date('t-m-Y');  //akhir bulan
+		if ($request->has('tgl2')) {
+			$tgl2 = $request->input('tgl2');
+			session(['idx-tgl2' => $tgl2]); //save to session
+		} else {
+			//load from session
+			if ($request->session()->has('idx-tgl2')) {
+				$tgl2 = $request->session()->get('idx-tgl2', date('t-m-Y'));
+			}
+		}
+		
 		if(Session::get('_USERS') > 0){
     		$select		= array('users.*','tbl_pelanggan.*', 'tbl_level.nama_level');
-			$users 	= DB::table('users')->select($select)->where('users.deleted_at', null)
+			$users 	= DB::table('users')
+			->select($select)
+			->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
 			->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
 			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
-			 ->get();
+			->where('users.deleted_at', null)
+			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'");
+			
+			if ($request->has('tgl1') && $request->has('tgl2')) {
+				$users = $users->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
+			}else{
+				$users = $users->get();
+			}
 
             $jenisPelanggan = DB::table("tbl_jenis_pelanggan")->get();
 			$negara = DB::table('tbl_negara')->where('deleted_at', null)->orderBy('created_at', 'ASC')->get();
@@ -113,11 +145,39 @@ class UsersController extends Controller
 			$level = DB::table('tbl_level')
 			->select('tbl_level.id','tbl_level.nama_level','tbl_level.kode_satker')
 			->leftJoin('tbl_satuankerja','tbl_satuankerja.id_satker','=','tbl_level.kode_satker')
-			->where('tbl_level.id_satker', $satker)
+			->where('tbl_level.id_satker', $kode_satker)
 			->where('tbl_level.deleted_at', null)
 			->get();
 
-			return view('user2',['users' => $users,'level' => $level,'akses' => $akses, "jenisPelanggan" => $jenisPelanggan,'negara' => $negara]);
+			if ($request->has('export')) {
+				switch ($request->input('export')) {
+					case 'xls':
+							$satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
+							$namaFile = "Laporan List Pelanggan.xlsx";
+							$user = User::find(Auth::user()->id); 
+							$data = DB::table('users')
+										->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker, users.status")
+										->join('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
+										->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
+										->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+										->where('users.deleted_at', null)
+										->where('tbl_satuankerja.id_satker', $kode_satker);
+
+							if ($request->has('tgl1') && $request->has('tgl2')) {
+								$data = $data->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
+							}else{
+								$data = $data->get();
+							}
+
+							$file = Excel::download(new LaporanPelanggan($user->name, $data), $namaFile);
+
+							return $file;
+						break;
+					default:
+						break;
+				}
+			}
+			return view('user2',['users' => $users,'level' => $level,'akses' => $akses, "jenisPelanggan" => $jenisPelanggan,'negara' => $negara,'tgl1' => $tgl1, 'tgl2' => $tgl2]);
 		}else{
 			// return response()->json(['error' => 'Unauthenticated.'], 401);
 			return abort(401);
@@ -125,22 +185,6 @@ class UsersController extends Controller
 	}
 	function Cetakpelanggan(){
 		ini_set('max_execution_time', 0);
-		$kode_satker = Session::get('_KODESATKER');
-		$satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
-		$namaFile = "Laporan List Pelanggan.xlsx";
-		$user = User::find(Auth::user()->id); 
-		$data = DB::table('users')
-					->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker, users.status")
-					->join('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
-					->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where('users.deleted_at', null)
-					->where('tbl_satuankerja.id_satker', $kode_satker)
-					->get();
-
-		$file = Excel::download(new LaporanPelanggan($user->name, $data), $namaFile);
-
-		return $file;
 	}
 	
     public function Profile(){

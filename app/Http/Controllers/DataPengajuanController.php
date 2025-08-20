@@ -2430,7 +2430,8 @@ class DataPengajuanController extends Controller
 										'pesan' => $notifMessage,
 										'note' => $notes,
 										'status' => strtolower($subjek),
-										'category' => 'app'
+										'category' => 'app',
+										'module' => $pengajuan->jns_pengujian
 									]);
 
 									// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
@@ -2481,7 +2482,8 @@ class DataPengajuanController extends Controller
 								'pesan' => $notifMessage,
 								'note' => $notes,
 								'status' => strtolower($subjek),
-								'category' => 'app'
+								'category' => 'app',
+								'module' => $pengajuan->jns_pengujian
 							]);
 
 							// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
@@ -2526,13 +2528,14 @@ class DataPengajuanController extends Controller
 								}
 								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
-									'user_id' => $val[0],
-									'no_order' => $id_pengajuan,
-									'pesan' => $notifMessage,
-									'note' => $notes,
-									'status' => strtolower($subjek),
-									'category' => 'app'
-								]);
+										'user_id' => $val[0],
+										'no_order' => $id_pengajuan,
+										'pesan' => $notifMessage,
+										'note' => $notes,
+										'status' => strtolower($subjek),
+										'category' => 'app',
+										'module' => $pengajuan->jns_pengujian
+									]);
 
 								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
 								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
@@ -2580,7 +2583,8 @@ class DataPengajuanController extends Controller
 									'pesan' => $notifMessage,
 									'note' => $notes,
 									'status' => strtolower($subjek),
-									'category' => 'app'
+									'category' => 'app',
+									'module' => $pengajuan->jns_pengujian
 								]);
 
 								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
@@ -2621,7 +2625,8 @@ class DataPengajuanController extends Controller
 									'pesan' => $notifMessage,
 									'note' => $notes,
 									'status' => strtolower($subjek),
-									'category' => 'app'
+									'category' => 'app',
+									'module' => $pengajuan->jns_pengujian
 								]);
 
 								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));

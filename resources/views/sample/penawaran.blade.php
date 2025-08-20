@@ -59,9 +59,11 @@
     $website = !empty($datasatker->website) ? $datasatker->website : '';
     $nama_satker = !empty($datasatker->nama_satker) ? $datasatker->nama_satker : '';
     
-    $alamat = !empty($pengajuan->alamat_kontak_pengusul) ? $pengajuan->alamat_kontak_pengusul : '';
-    
     $nama = !empty($pengajuan->nama_kontak_pengusul) ? $pengajuan->nama_kontak_pengusul : '';
+    $alamat = !empty($pengajuan->alamat_kontak_pengusul) ? $pengajuan->alamat_kontak_pengusul : '';
+    $nama_penerima = !empty($pengajuan->company_laporan) ? $pengajuan->company_laporan : '';
+    $alamat_penerima = !empty($pengajuan->alamat_company_laporan) ? $pengajuan->alamat_company_laporan : '';
+
     $no_berita_acara = !empty($pengajuan->no_berita_acara) ? $pengajuan->no_berita_acara : '';
     $kode_pelanggan = !empty($pelanggan->kode_pelanggan) ? $pelanggan->kode_pelanggan : '';
     
@@ -102,14 +104,24 @@
                         <td width="80%"><b><?php echo $kode_pelanggan; ?></b></td>
                     </tr>
                     <tr>
-                        <td width="25%">Nama</td>
+                        <td width="25%">Nama Pelanggan</td>
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $nama; ?></b></td>
                     </tr>
                     <tr>
-                        <td width="25%">Alamat</td>
+                        <td width="25%">Alamat Pelanggan</td>
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $alamat; ?></b></td>
+                    </tr>
+                    <tr>
+                        <td width="25%">Nama Penerima</td>
+                        <td width="2%">:</td>
+                        <td width="80%"><b><?php echo $nama_penerima; ?></b></td>
+                    </tr>
+                    <tr>
+                        <td width="25%">Alamat Penerima</td>
+                        <td width="2%">:</td>
+                        <td width="80%"><b><?php echo $alamat_penerima; ?></b></td>
                     </tr>
                     <tr>
                         <td width="25%">Nomor Order</td>

@@ -99,29 +99,8 @@ class UsersController extends Controller
 		$akses = Session::get('_AKSES');
 		$kode_satker = Session::get('_KODESATKER');
 		$akses = DB::table('tbl_akses')->get();
-		
-		$tgl1 = date('01-m-Y'); //awal bulan
-		// $tgl1 =  Carbon::now()->addMonthsNoOverflow(-1)->format(date('01-m-Y'));
-		if ($request->has('tgl1')) {
-			$tgl1 = $request->input('tgl1');
-			session(['idx-tgl1' => $tgl1]); //save to session
-		} else {
-			//load from session
-			if ($request->session()->has('idx-tgl1')) {
-				$tgl1 = $request->session()->get('idx-tgl1', date(date('01-m-Y')));
-			}
-		}
-		// $tgl2 =  Carbon::now()->addMonthsNoOverflow(1)->format('t-m-Y');
-		$tgl2 = date('t-m-Y');  //akhir bulan
-		if ($request->has('tgl2')) {
-			$tgl2 = $request->input('tgl2');
-			session(['idx-tgl2' => $tgl2]); //save to session
-		} else {
-			//load from session
-			if ($request->session()->has('idx-tgl2')) {
-				$tgl2 = $request->session()->get('idx-tgl2', date('t-m-Y'));
-			}
-		}
+		$tgl1 = $request->input('tgl1');
+		$tgl2 = $request->input('tgl2');
 		
 		if(Session::get('_USERS') > 0){
     		$select		= array('users.*','tbl_pelanggan.*', 'tbl_level.nama_level');
@@ -133,7 +112,7 @@ class UsersController extends Controller
 			->where('users.deleted_at', null)
 			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'");
 			
-			if ($request->has('tgl1') && $request->has('tgl2')) {
+			if ($tgl1 != null && $tgl2 != null) {
 				$users = $users->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
 			}else{
 				$users = $users->get();
@@ -157,13 +136,14 @@ class UsersController extends Controller
 							$user = User::find(Auth::user()->id); 
 							$data = DB::table('users')
 										->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker, users.status")
+										->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
 										->join('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
 										->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
 										->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
 										->where('users.deleted_at', null)
 										->where('tbl_satuankerja.id_satker', $kode_satker);
 
-							if ($request->has('tgl1') && $request->has('tgl2')) {
+							if ($tgl1 != null && $tgl2 != null) {
 								$data = $data->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
 							}else{
 								$data = $data->get();

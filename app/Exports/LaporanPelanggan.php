@@ -50,7 +50,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["","","","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","ID Pelanggan","Nama Satker","Nama Lengkap","Kategori","No NIK/NPWP/KTM","No Handphone","Negara","Provinsi","Kabupaten/Kota","Alamat","Berkas KTP/NPWP/KTM (Link dokumen download)","Nama Narahubung","No Handphone Narahubung","Email","Latitude","Longtitude","Password Akun","Status"];
+        $valueSheet[6] =  ["No","ID Pelanggan","Nama Satker","Tanggal Daftar","Nama Lengkap","Kategori","No NIK/NPWP/KTM","No Handphone","Negara","Provinsi","Kabupaten/Kota","Alamat","Berkas KTP/NPWP/KTM (Link dokumen download)","Nama Narahubung","No Handphone Narahubung","Email","Latitude","Longtitude","Password Akun","Status"];
         
         $x=7;
         $nomer =1;
@@ -81,6 +81,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 [   $nomer,
                     $trasaksi->kode_pelanggan,
                     $trasaksi->nama_satker,
+                    $trasaksi->tgl_daftar,
                     $trasaksi->nama_pelanggan,
                     $type,
                     $trasaksi->NIK.' ',

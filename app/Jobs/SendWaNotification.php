@@ -80,14 +80,23 @@ class SendWaNotification implements ShouldQueue
             $data_user = DB::table('users')
                 ->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
                 ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-                ->where('users.id', (int)$val[0])->first();
+                ->where('users.id', (int)$val[0])
+                ->first();
+
             if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                 $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
                 $no_hp = "62" . $data_pelanggan->hp;
                 $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';
-            } else {
+            } else if (
+                substr($data_user->nama_level, 0, 8) == 'Penyelia' ||
+                substr($data_user->nama_level, 0, 6) == 'Anilis' ||
+                substr($data_user->nama_level, 0, 30) == 'Manajer/Pengelola Jasa Teknis'
+            ) {
                 $no_hp = "62" . $data_user->no_hp;
                 $pesan .= $nomor_final_internal . ' akan dilakukan ';
+            } else {
+                $no_hp = "62" . $data_user->no_hp;
+                $pesan .= $nomor_final_internal . ' & ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
             }
 
             $pesan .= $this->next[0]->aktivitas . '';

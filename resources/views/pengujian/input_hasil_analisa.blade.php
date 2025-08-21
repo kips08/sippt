@@ -358,8 +358,10 @@ $role_urutan 	= DB::table('tbl_approval')->select('urutan')->where('id_jns_uji',
 
 if($next_urutan == $role_urutan->urutan){
 	$next_urutan = $next_urutan;
+	$urutan_tolak = $next_urutan;
 }elseif ($next_urutan == 11) {
 	$next_urutan = 10;
+	$urutan_tolak = 11;
 }else{}
 
 $inbox		= DB::table('tbl_inbox')->where('id_pengajuan', $id_pengajuan)->where('role', Session::get('_ROLEID'))->where('approval_by', Session::get('_ID'))->where('urutan', $next_urutan)->latest()->first();
@@ -747,7 +749,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
       //  echo $inbox->status;
 				?>
 				@if(!empty($role_urutan))
-					@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3)
+					@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $urutan_tolak == $role_urutan->urutan)
 						<div  style="height:30px; float:right;">
 							<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>	
 							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
@@ -756,7 +758,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 								@endif
 							@endif								
 						</div>
-					@elseif ($next_urutan == 11 && $inbox->status < 3)
+					@elseif ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $urutan_tolak == 11)
 						<div  style="height:30px; float:right;">
 							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
 								@if($inbox)

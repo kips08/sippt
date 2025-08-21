@@ -289,7 +289,7 @@
         transition: all 0.4s ease-in-out;
     }
 
-    .notification-body{
+    .notification-body {
         overflow: auto;
         max-height: 100vh;
     }
@@ -383,7 +383,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
     });
 
 
-    const WS_URL  = "{{ env('WS_URL') }}";
+    const WS_URL = "{{ env('WS_URL') }}";
     const socket = new WebSocket(WS_URL + `?userId=${userId}`);
 
     socket.onopen = () => {
@@ -406,9 +406,9 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                 </div>
                 <div>
                     <p class="mb-1">{message}</p>
-                    <div class="d-flex align-items-center mb-2">
+                    <div class="d-flex align-items-center mb-2 gap-2">
                         <span class="badge badge-info badge-category">{category}</span>
-                        <span class="badge badge-info badge-category">{module}</span>
+                        <span class="badge badge-info badge-module ml-2">{module}</span>
                         <small class="text-muted ml-2">{created_at}</small>
                     </div>
                 </div>
@@ -485,7 +485,7 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
 
     // Listen for the NewNotification event
     // channel.bind('notification-msg', function(data) {
-        
+
     // });
 
     $(document).ready(function() {
@@ -497,9 +497,9 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                     </div>
                     <div>
                         <p class="mb-1">{message}</p>
-                        <div class="d-flex align-items-center mb-2">
+                        <div class="d-flex align-items-center mb-2 gap-2">
                             <span class="badge badge-info badge-category">{category}</span>
-                            <span class="text-muted ml-2">{module}</span>
+                            <span class="badge badge-info badge-module ml-2">{module}</span>
                             <small class="text-muted ml-2">{created_at}</small>
                         </div>
                     </div>

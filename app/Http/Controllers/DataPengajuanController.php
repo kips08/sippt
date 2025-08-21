@@ -2148,7 +2148,8 @@ class DataPengajuanController extends Controller
 		
 		$pengajuan = DB::table('tbl_uji_kalibrasi')->select($select)->selectRaw("tbl_uji_kalibrasi.created_at as created_at_kalibrasi")->where('id_pengajuan', $id_pengajuan)->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')->first();
 		$id_pelanggan 	= $pengajuan->id_kontak_pengusul;
-		$jenisPengajuanName = $pengajuan->jns_pengujian;
+		$jnsPengajuan = DB::table('tbl_jns_uji')->select('jns_pengujian', 'id_pengujian')->where('id_pengujian', $id_jenis_pengujian)->first();
+		$jenisPengajuanName = $jnsPengajuan->jns_pengujian;
 		$email = DB::table('tbl_pelanggan')->select(DB::raw('emails'))->where('id_pelanggan', $id_pelanggan )->get()->first();
 		$email_to = $email->emails;
 		

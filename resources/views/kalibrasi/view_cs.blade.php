@@ -1955,7 +1955,7 @@
                                         if ($data_sample_asli) {
                                             foreach ($data_sample_asli as $rows_asli) {
                                                 if ($rows_asli->cetak_asli_by != null) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . ' pada tanggal ' . date('d-m-Y H:i:s', strtotime($rows_asli->tgl_cetak_asli)) . '</i><br>';
                                                 } else {
                                                 }
                                             }

@@ -361,7 +361,8 @@ class TteController extends Controller
 					'status' => 'Gagal',
 					'deskripsi' => 'Error',
 					'id_satker' => $sample->sample_satker,
-					'created_by' => $user_id
+					'created_by' => $user_id,
+					'response' => $body
 				];
 				$save_tte = DB::table('tbl_tte')->insert($data_tte);
 				return 'error';

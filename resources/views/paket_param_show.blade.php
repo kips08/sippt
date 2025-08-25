@@ -115,10 +115,10 @@
 			<tbody class="pos-rel">
 				<?php
 					$x =1;
-
+					$total = 0;
 					if(!empty($detail)){
 						foreach($detail as $n){	
-
+							$total += $n->harga;
 							echo '<tr>';
 							echo '<td class="td-toggle-details pos-rel">
 									<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
@@ -126,12 +126,16 @@
 							echo '<td align="center" style="vertical-align: middle;">'.$x++.'.</td>';
 							echo '<td style="vertical-align: middle;">'.$n->kode_peraturan.'</td>'; 
 							echo '<td style="vertical-align: middle;">'.$n->ALIAS.'</td>'; 
-							echo '<td style="vertical-align: middle;">'.$n->harga.'</td>'; 
+							echo '<td style="vertical-align: middle;">Rp'.number_format($n->harga,0,',','.').'</td>'; 
 							echo '<td align="center" style="vertical-align: middle;">
 								<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
 							echo '</tr>';
 						}
 					}
+					echo '<tr>';
+					echo '<td colspan="4" align="right"><b>Total</b></td>';
+					echo '<td align="right"><b>'.number_format($total,0,',','.').'</b></td>';
+					echo '</tr>';
 				?>
 			</tbody>
 

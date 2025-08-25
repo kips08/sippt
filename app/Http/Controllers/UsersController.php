@@ -99,24 +99,43 @@ class UsersController extends Controller
 		$akses = Session::get('_AKSES');
 		$kode_satker = Session::get('_KODESATKER');
 		$akses = DB::table('tbl_akses')->get();
-		$tgl1 = $request->input('tgl1');
-		$tgl2 = $request->input('tgl2');
+		$tgl1_daftar = $request->input('tgl1_daftar');
+		$tgl2_daftar = $request->input('tgl2_daftar');
+		$tgl1_transaksi = $request->input('tgl1_transaksi');
+		$tgl2_transaksi = $request->input('tgl2_transaksi');
+
+		if($kode_satker > 0 ){
+			$satker = $kode_satker;
+		}else{
+			$satker = $request->input('satker');
+		}
 		
 		if(Session::get('_USERS') > 0){
+			$satkers = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
+
     		$select		= array('users.*','tbl_pelanggan.*', 'tbl_level.nama_level');
 			$users 	= DB::table('users')
-			->select($select)
-			->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
-			->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
-			->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-			->where('users.deleted_at', null)
-			->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'");
+					->select($select)
+					->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
+					->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
+					->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+					->where('users.deleted_at', null)
+					->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'");
 			
-			if ($tgl1 != null && $tgl2 != null) {
-				$users = $users->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
-			}else{
-				$users = $users->get();
+			
+			if ($tgl1_daftar != null && $tgl2_daftar != null) {
+				$users = $users->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1_daftar, $tgl2_daftar]);
 			}
+
+			if ($tgl1_transaksi != null && $tgl2_transaksi != null && $satker > 0) {
+				$users = $users
+						->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
+						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+						->where('tbl_satuankerja.id_satker', $kode_satker)
+						->whereBetween(DB::raw("date_format(tbl_uji_kalibrasi.created_at, '%Y-%m-%d')"), [$tgl1_transaksi, $tgl2_transaksi]);
+			}
+
+			$users = $users->groupBy('users.id')->get();
 
             $jenisPelanggan = DB::table("tbl_jenis_pelanggan")->get();
 			$negara = DB::table('tbl_negara')->where('deleted_at', null)->orderBy('created_at', 'ASC')->get();
@@ -131,23 +150,46 @@ class UsersController extends Controller
 			if ($request->has('export')) {
 				switch ($request->input('export')) {
 					case 'xls':
-							$satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
+							// $satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
 							$namaFile = "Laporan List Pelanggan.xlsx";
 							$user = User::find(Auth::user()->id); 
 							$data = DB::table('users')
-										->selectRaw("DISTINCT tbl_pelanggan.*,tbl_satuankerja.nama_satker, users.status")
-										->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
-										->join('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
-										->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
-										->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-										->where('users.deleted_at', null)
-										->where('tbl_satuankerja.id_satker', $kode_satker);
+								->select(
+									'tbl_pelanggan.*',
+									'tbl_satuankerja.nama_satker',
+									'users.status',
+									DB::raw("DATE_FORMAT(users.created_at, '%d-%m-%Y') as tgl_daftar")
+								)
+								->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
+								->join('tbl_level', 'tbl_level.id', '=', 'users.level')
+								->whereNull('users.deleted_at')
+								->whereRaw("SUBSTRING(tbl_level.nama_level,1,9) = 'Pelanggan'");
 
-							if ($tgl1 != null && $tgl2 != null) {
-								$data = $data->whereBetween(DB::raw("date_format(users.created_at, '%Y-%m-%d')"), [$tgl1, $tgl2])->get();
-							}else{
-								$data = $data->get();
+							// filter daftar (users.created_at)
+							if ($tgl1_daftar && $tgl2_daftar) {
+								$data->whereBetween(DB::raw("DATE(users.created_at)"), [$tgl1_daftar, $tgl2_daftar]);
 							}
+
+							// filter transaksi + satker
+							if ($tgl1_transaksi && $tgl2_transaksi && $satker > 0) {
+								$data->addSelect(
+									DB::raw("COUNT(tbl_uji_kalibrasi.id_pengajuan) as total_pengajuan"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 0 THEN 1 ELSE 0 END) as draft"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 1 THEN 1 ELSE 0 END) as `order`"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 2 AND tbl_uji_kalibrasi.next_urutan = 0 THEN 1 ELSE 0 END) as cancel"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 2 AND tbl_uji_kalibrasi.next_urutan > 0 THEN 1 ELSE 0 END) as reject"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 3 THEN 1 ELSE 0 END) as proses"),
+									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 4 THEN 1 ELSE 0 END) as selesai")
+								)
+								->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
+								->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+								->where('tbl_satuankerja.id_satker', $satker) // konsisten: pakai $satker
+								->whereBetween(DB::raw("DATE(tbl_uji_kalibrasi.created_at)"), [$tgl1_transaksi, $tgl2_transaksi]);
+							}
+
+							// pastikan unik per user
+							$data = $data->groupBy('users.id')->get();
+
 
 							$file = Excel::download(new LaporanPelanggan($user->name, $data), $namaFile);
 
@@ -157,7 +199,21 @@ class UsersController extends Controller
 						break;
 				}
 			}
-			return view('user2',['users' => $users,'level' => $level,'akses' => $akses, "jenisPelanggan" => $jenisPelanggan,'negara' => $negara,'tgl1' => $tgl1, 'tgl2' => $tgl2]);
+			return view('user2',
+				[
+					'users' => $users,
+					'level' => $level,
+					'akses' => $akses,
+					'jenisPelanggan' => $jenisPelanggan,
+					'negara' => $negara,
+					'satkers' => $satkers,
+					'satker' => $satker,
+					'tgl1_daftar' => $tgl1_daftar,
+					'tgl2_daftar' => $tgl2_daftar,
+					'tgl1_transaksi' => $tgl1_transaksi,
+					'tgl2_transaksi' => $tgl2_transaksi
+				]
+			);
 		}else{
 			// return response()->json(['error' => 'Unauthenticated.'], 401);
 			return abort(401);

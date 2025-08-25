@@ -198,15 +198,51 @@
 					
 						<div class="form-group row">
 							<div class="col-md-2">
-								<label for="tgl1" class="mb-0">
-								Tanggal
+								<label for="tgl1_daftar" class="mb-0">
+								Satker
+								</label>
+							</div>
+							<div class="col-md-6">
+								<select name="satker" id="satker" 
+									class="form-control" 
+									style="{{ $satker > 0 ? 'pointer-events:none;' : '' }}">
+									<option value="">-- Semua Satker --</option>
+									@foreach ($satkers as $s)
+										<option value="{{ $s->id_satker }}" {{ $s->id_satker == $satker ? 'selected' : '' }}>
+											{{ $s->nama_satker }}
+										</option>
+									@endforeach
+								</select>
+
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<div class="col-md-2">
+								<label for="tgl1_daftar" class="mb-0">
+								Tanggal Daftar
 								</label>
 							</div>
 							<div class="col-md-6">
 								<div class="input-group">
-									<input class="form-control tgl datepicker" name="tgl1" id="tgl1" placeholder="Tgl Awal"  type="date" value="{{$tgl1}}" > 
+									<input class="form-control tgl datepicker" name="tgl1_daftar" id="tgl1_daftar" placeholder="Tgl Awal"  type="date" value="{{$tgl1_daftar}}" > 
 									<span class="input-group-text">s/d</span>
-									<input class="form-control tgl datepicker" name="tgl2" id="tgl2" placeholder="Tgl Akhir"  type="date"  value="{{$tgl2}}" > 
+									<input class="form-control tgl datepicker" name="tgl2_daftar" id="tgl2_daftar" placeholder="Tgl Akhir"  type="date"  value="{{$tgl2_daftar}}" > 
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group row">
+							<div class="col-md-2">
+								<label for="tgl1_transaksi" class="mb-0">
+								Tanggal Transaksi
+								</label>
+							</div>
+							<div class="col-md-6">
+								<div class="input-group">
+									<input class="form-control tgl datepicker" name="tgl1_transaksi" id="tgl1_transaksi" placeholder="Tgl Awal"  type="date" value="{{$tgl1_transaksi}}" > 
+									<span class="input-group-text">s/d</span>
+									<input class="form-control tgl datepicker" name="tgl2_transaksi" id="tgl2_transaksi" placeholder="Tgl Akhir"  type="date"  value="{{$tgl2_transaksi}}" > 
 								</div>
 							</div>
 						</div>
@@ -216,6 +252,11 @@
 								<button class="btn btn-outline-primary" type="button" id="btnFilter">
 									<i class="fa fa-search mr-1"></i>
 									Filter
+								</button>
+
+								<button class="btn btn-outline-secondary" type="button"  id="btnReset">
+									<i class="fa fa-undo mr-1"></i>
+									Reset
 								</button>
 
 								<button class="btn btn-outline-secondary" type="button"  id="btnExcel">
@@ -599,6 +640,11 @@
 		$('#form1').append('<input type="hidden" id="export" name="export" value="xls" />');
 		document.form1.target = "_blank";
 		document.form1.submit();
+	});
+
+	$('#btnReset').click(function(){
+		document.form1.target = "_self";
+		window.location.href = "{{ url('user/pelanggan') }}";
 	});
 
 	$('.add_user').click(function() {

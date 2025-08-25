@@ -174,9 +174,15 @@ class UsersController extends Controller
 								$data->whereBetween(DB::raw("DATE(users.created_at)"), [$tgl1_daftar, $tgl2_daftar]);
 							}
 
-							// filter transaksi + satker
-							if ($tgl1_transaksi && $tgl2_transaksi && $satker > 0) {
+							if($satker > 0){
 								$data->addSelect('tbl_satuankerja.nama_satker')
+								->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+								->where('tbl_satuankerja.id_satker', $satker);
+							}
+
+							// filter transaksi + satker
+							if ($tgl1_transaksi && $tgl2_transaksi) {
+								$data
 								->addSelect(
 									DB::raw("COUNT(tbl_uji_kalibrasi.id_pengajuan) as total_pengajuan"),
 									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 0 THEN 1 ELSE 0 END) as draft"),
@@ -187,8 +193,6 @@ class UsersController extends Controller
 									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 4 THEN 1 ELSE 0 END) as selesai")
 								)
 								->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
-								->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-								->where('tbl_satuankerja.id_satker', $satker) // konsisten: pakai $satker
 								->whereBetween(DB::raw("DATE(tbl_uji_kalibrasi.created_at)"), [$tgl1_transaksi, $tgl2_transaksi]);
 							}
 

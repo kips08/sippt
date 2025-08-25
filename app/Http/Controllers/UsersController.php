@@ -120,7 +120,7 @@ class UsersController extends Controller
 					->selectRaw(" date_format(users.created_at, '%d-%m-%Y') as tgl_daftar")
 					->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
 					->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-					->where('users.deleted_at', null)
+					// ->where('users.deleted_at', null)
 					->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'");
 			
 			
@@ -132,7 +132,7 @@ class UsersController extends Controller
 				$users = $users
 						->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-						->where('tbl_satuankerja.id_satker', $kode_satker)
+						->where('tbl_satuankerja.id_satker', $satker)
 						->whereBetween(DB::raw("date_format(tbl_uji_kalibrasi.created_at, '%Y-%m-%d')"), [$tgl1_transaksi, $tgl2_transaksi]);
 			}
 
@@ -166,7 +166,7 @@ class UsersController extends Controller
 								)
 								->leftJoin('tbl_pelanggan', 'tbl_pelanggan.emails', '=', 'users.email')
 								->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-								->whereNull('users.deleted_at')
+								// ->whereNull('users.deleted_at')
 								->whereRaw("SUBSTRING(tbl_level.nama_level,1,9) = 'Pelanggan'");
 
 							// filter daftar (users.created_at)
@@ -176,7 +176,7 @@ class UsersController extends Controller
 
 							// filter transaksi + satker
 							if ($tgl1_transaksi && $tgl2_transaksi && $satker > 0) {
-								$data->select('tbl_satuankerja.nama_satker')
+								$data->addSelect('tbl_satuankerja.nama_satker')
 								->addSelect(
 									DB::raw("COUNT(tbl_uji_kalibrasi.id_pengajuan) as total_pengajuan"),
 									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 0 THEN 1 ELSE 0 END) as draft"),
@@ -194,7 +194,6 @@ class UsersController extends Controller
 
 							// pastikan unik per user
 							$data = $data->groupBy('users.id')->get();
-
 
 							$file = Excel::download(new LaporanPelanggan($user->name, $data), $namaFile);
 

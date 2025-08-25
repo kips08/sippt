@@ -65,11 +65,11 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $valueSheet[6] =  ["No" //1
                     ,"No. LHU" //2
                     ,"Kode Pelanggan" //3
+                    ,"Nama Perusahaan" //8
                     ,"Kode Contoh" //4
                     ,"Tanggal Selesai LHU" //5
                     ,"Tanggal Pengajuan" //6
                     ,"Tanggal Pengujian" //7
-                    ,"Nama Perusahaan" //8
                     ,"Jenis Contoh" //9
                     ,"No Order" //10
                     ,"SPM" //11
@@ -254,11 +254,11 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         [   $nomer, //1
                             $trasaksi->kode_lhu, //2
                             $trasaksi->kode_pelanggan, //3
+							$trasaksi->nama_kontak_pengusul, //8
 							$trasaksi->kode_sample, //4
 							$tgl_lhu, //5
 							$trasaksi->start, //6
 							$trasaksi->tanggal_pengajuan, //7
-							$trasaksi->nama_kontak_pengusul, //8
 							$trasaksi->ket_sample, //9
 							$trasaksi->no_berita_acara, //10
 							$trasaksi->spm, //11

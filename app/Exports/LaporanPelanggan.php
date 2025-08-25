@@ -52,9 +52,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[5] =  ["","","","","",""];
         $valueSheet[6] =  [
             "No", // 1
-            "Kode Pelanggan", // 2
             "Nama Satker", // 3
             "Tanggal Daftar", // 4
+            "Kode Pelanggan", // 2
             "Nama Lengkap", // 5
             "Kategori", // 6
             "No NIK/NPWP/KTM", // 7
@@ -107,9 +107,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
             $valueSheet[$x] =  
                 [   $nomer, // 1
-                    $trasaksi->kode_pelanggan, // 2
                     $trasaksi->nama_satker, // 3
                     $trasaksi->tgl_daftar, // 4
+                    $trasaksi->kode_pelanggan, // 2
                     $trasaksi->nama_pelanggan, // 5
                     $type, // 6
                     $trasaksi->NIK.' ', // 7

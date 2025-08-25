@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendWaNotification;
 use App\Models\NotificationMessage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -43,8 +44,8 @@ class GrkController extends Controller
             ->get();
 
         $history = DB::table('tbl_history_pengajuan')
-				->select('tbl_history_pengajuan.*','users.name')
-				->selectRaw("
+            ->select('tbl_history_pengajuan.*', 'users.name')
+            ->selectRaw("
 					CASE
 						WHEN tbl_history_pengajuan.role_id is null THEN 
 							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = users.level)
@@ -52,11 +53,11 @@ class GrkController extends Controller
 							(SELECT nama_level FROM tbl_level WHERE tbl_level.id = tbl_history_pengajuan.role_id)
 					END as nama_level
 				")
-				->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
-				// ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
-				->where('id_pengajuan', $id_pengajuan)
-				->orderBy('tbl_history_pengajuan.id')
-				->get();
+            ->leftJoin('users', 'tbl_history_pengajuan.status_by', '=', 'users.id')
+            // ->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+            ->where('id_pengajuan', $id_pengajuan)
+            ->orderBy('tbl_history_pengajuan.id')
+            ->get();
 
         $select = [
             'tbl_jadwalkomite.*',
@@ -127,7 +128,7 @@ class GrkController extends Controller
 
 
         if (!empty($pengajuan->next_urutan)) {
-            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+            $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'), 'role_id')
                 ->whereNull('deleted_at')
                 ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                 ->where('urutan', '>', $pengajuan->next_urutan)
@@ -137,14 +138,14 @@ class GrkController extends Controller
         } else {
             ///*********		
             if ($pengajuan->kode_uji == 06) {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'), 'role_id')
                     ->whereNull('deleted_at')
                     ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                     ->where('urutan', '=', 23)
                     ->get();
                 $obj = $next_step->first();
             } else {
-                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'),'role_id')
+                $next_step = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'), 'role_id')
                     ->whereNull('deleted_at')
                     ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
                     ->where('urutan', '=', 15)
@@ -204,7 +205,7 @@ class GrkController extends Controller
         $alat = DB::table('tbl_persediaan_alat_dan_mesin')->where('kode_satker', $pengajuan->id_satker)->get();
         $files = DB::table('tbl_file_ujikalibrasi')->where('id_pengajuan', $id_pengajuan)->get();
 
-        
+
         $total_bayar = DB::table('tbl_uji_parameter')
             ->select(DB::raw('sum(tarif_kriteria_uji) as jml'))
             ->where('id_pengajuan', $id_pengajuan)
@@ -213,8 +214,8 @@ class GrkController extends Controller
 
         $sel = ['tbl_approval.*', 'users.id as id_user', 'users.*'];
         $next_approver = DB::table('tbl_approval')
-			->select($sel)
-			->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
+            ->select($sel)
+            ->selectRaw('(select nama_level from tbl_level where tbl_level.id = tbl_approval.role_id) as nama_level')
             ->whereNull('tbl_approval.deleted_at')->where('urutan', $obj->urutan)
             ->where('id_jns_uji', '=', $pengajuan->id_jenis_pengujian)
             ->where('users.status', '=', '1')
@@ -247,7 +248,7 @@ class GrkController extends Controller
                         '=',
                         $pengajuan->id_jenis_pengujian
                     )
-					->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
+                    ->whereRaw("SUBSTRING(nama_level,1,9) = 'Pelanggan'")
                     ->join('users', 'tbl_approval.role_id', '=', 'users.level')
                     ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
                     ->get();
@@ -265,7 +266,7 @@ class GrkController extends Controller
                         $pengajuan->id_jenis_pengujian
                     )
                     ->join('tbl_role_permissions', 'tbl_approval.role_id', '=', 'tbl_role_permissions.role_id')
-					->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
+                    ->join('users', 'tbl_role_permissions.user_id', '=', 'users.id')
                     ->get();
             }
             $KATEGORI_EMISI = [
@@ -359,7 +360,7 @@ class GrkController extends Controller
         }
 
         foreach ($next_approver as $key => $value) {
-            if (substr($value->nama_level,0,6) == 'Analis' || substr($value->nama_level,0,7) == 'Auditor' || substr($value->nama_level,0,11) == 'Tim Penilai' || substr($value->nama_level,0,12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
+            if (substr($value->nama_level, 0, 6) == 'Analis' || substr($value->nama_level, 0, 7) == 'Auditor' || substr($value->nama_level, 0, 11) == 'Tim Penilai' || substr($value->nama_level, 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
                 $select = ['tbl_uji_kalibrasi.*', 'tbl_jadwalkomite.*'];
                 $selected = DB::table('tbl_uji_kalibrasi')
                     ->select($select)
@@ -689,6 +690,9 @@ class GrkController extends Controller
         $email_to = $email->emails;
         $grk = DB::table('tbl_grk')->where('tbl_uji_kalibrasi_id', $id_pengajuan)->first();
 
+        $nextApprovalActivity = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan, aktivitas'))->where([['deleted_at', null], ['id_jns_uji', $id_jenis_pengujian], ['urutan', '=', $urutan + 1]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
+        $jnsPengajuan = DB::table('tbl_jns_uji')->select('jns_pengujian', 'id_pengujian')->where('id_pengujian', $id_jenis_pengujian)->first();
+        $jenisPengajuanName = $jnsPengajuan->jns_pengujian;
         if ($count_nextappr == 0 && $status != 2 && $next[0]->urutan != null) {
             return redirect('DataPengajuan/view/' . $id_pengajuan);
         }
@@ -876,14 +880,14 @@ class GrkController extends Controller
 
         //array data untuk tabel history
         $data = array(
-			'id_pengajuan'	=> $id_pengajuan,
-			'urutan'		=> $urutan,
-			'status'		=> $nilai,
-			'status_by'		=> Auth::user()->id,
-			'notes'			=> $notes,
-			'created_at'	=> $tgl,
-			'role_id'		=> Session::get('_ROLEID')
-		);
+            'id_pengajuan'    => $id_pengajuan,
+            'urutan'        => $urutan,
+            'status'        => $nilai,
+            'status_by'        => Auth::user()->id,
+            'notes'            => $notes,
+            'created_at'    => $tgl,
+            'role_id'        => Session::get('_ROLEID')
+        );
         $history     = DB::table('tbl_history_pengajuan')->insert($data);
         if ($status == 3) {
             $subjek = "Approve";
@@ -931,20 +935,21 @@ class GrkController extends Controller
             }
         }
 
-        
+
         if ($status > 1) {
             //workflow inbox untuk next approver
-            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
-                substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' || 
+            if (
+                substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' ||
+                substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' ||
+                substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' ||
+                substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' ||
+                substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator' ||
                 (
-                    (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
-                    substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||  
-                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' || 
-                    substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' ||
-                    substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && $current_urutan == 17
+                    (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Operasional Sertifikasi' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 23) == 'Koordinator Sertifikasi' ||
+                        substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis') && $current_urutan == 17
                 )
             ) {
                 if ($jml_approver > 1) { //cek jika urutan saat ini approver >
@@ -1033,17 +1038,23 @@ class GrkController extends Controller
                                 );
 
                                 $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-                                $notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+                                $toNotif = " no " . $pengajuan->no_berita_acara;
+                                if ($pengajuan->no_berita_acara == null) {
+                                    $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                                }
+                                $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
                                 NotificationMessage::create([
                                     'user_id' => $val[0],
                                     'no_order' => $id_pengajuan,
                                     'pesan' => $notifMessage,
                                     'note' => $notes,
                                     'status' => strtolower($subjek),
-                                    'category' => 'app'
+                                    'category' => 'app',
+                                    'module' => $jenisPengajuanName
                                 ]);
 
-                                event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                (new NatsService())->publish('notifications.' . $val[0], $notifMessage);
                             }
 
                             //$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -1065,17 +1076,23 @@ class GrkController extends Controller
                                 );
 
                                 $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-                                $notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+                                $toNotif = " no " . $pengajuan->no_berita_acara;
+                                if ($pengajuan->no_berita_acara == null) {
+                                    $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                                }
+                                $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
                                 NotificationMessage::create([
                                     'user_id' => $val[0],
                                     'no_order' => $id_pengajuan,
                                     'pesan' => $notifMessage,
                                     'note' => $notes,
                                     'status' => strtolower($subjek),
-                                    'category' => 'app'
+                                    'category' => 'app',
+                                    'module' => $jenisPengajuanName
                                 ]);
 
-                                event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                (new NatsService())->publish('notifications.' . $val[0], $notifMessage);
                             }
                         } else {
                             foreach ($req['approver'] as $key => $value) {
@@ -1091,17 +1108,23 @@ class GrkController extends Controller
                                 );
 
                                 $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-                                $notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+                                $toNotif = " no " . $pengajuan->no_berita_acara;
+                                if ($pengajuan->no_berita_acara == null) {
+                                    $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                                }
+                                $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
                                 NotificationMessage::create([
                                     'user_id' => $val[0],
                                     'no_order' => $id_pengajuan,
                                     'pesan' => $notifMessage,
                                     'note' => $notes,
                                     'status' => strtolower($subjek),
-                                    'category' => 'app'
+                                    'category' => 'app',
+                                    'module' => $jenisPengajuanName
                                 ]);
 
-                                event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                (new NatsService())->publish('notifications.' . $val[0], $notifMessage);
                             }
                         }
                     }
@@ -1110,81 +1133,8 @@ class GrkController extends Controller
         }
 
         $satkerNotify = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
-        if (!empty($satkerNotify->wa_instance)) {
-            $tgl_order = date("Y-m-d", strtotime($pengajuan->created_at_kalibrasi));
-            $bln = date("m", strtotime($pengajuan->created_at_kalibrasi));
-            $tgl = date("d", strtotime($pengajuan->created_at_kalibrasi));
-            $kode_ba = DB::table('tbl_uji_kalibrasi')
-                ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-                ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")
-                ->groupBy('id_pengajuan', DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
-                ->orderBy("id_pengajuan", "asc")
-                ->get();
-
-            $ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
-            $index = array_search($id_pengajuan, $ids);
-
-            $kode_ba_parse = $index + 1;
-            $pjg = strlen($kode_ba_parse);
-
-            if ($pjg == 1) {
-                $inc = "000" . $kode_ba_parse;
-            } else if ($pjg == 2) {
-                $inc = "00" . $kode_ba_parse;
-            } else if ($pjg == 3) {
-                $inc = "0" . $kode_ba_parse;
-            } else {
-                $inc = $kode_ba_parse;
-            }
-
-            $tanpa_increment_ba = substr($pengajuan->no_berita_acara, 0, 14);
-            $tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
-
-            if ($pengajuan->no_berita_acara != null || $pengajuan->no_berita_acara != "") {
-                $nomor_final_internal = "IN" . $tanpa_huruf_depan . $bln . $tgl . $inc;
-            } else {
-                $nomor_final_internal = '';
-            }
-
-            $pesan = '';
-            $pesan .= 'Order dengan nomor ' . $pengajuan->no_berita_acara . ' | ' . $nomor_final_internal . ' akan dilakukan ';
-            $pesan .= $next[0]->aktivitas;
-            $wa_satker = $satkerNotify->wa_instance;
-            foreach ($req['approver'] as $key => $value) {
-                $val = explode('Þ', $value);
-
-                $data_user = DB::table('users')
-                    ->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-                    ->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
-                    ->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
-                    ->where('users.id', (int)$val[0])->first();
-                if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
-                    $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
-                    $no_hp = $data_pelanggan->hp;
-                } else {
-                    $no_hp = $data_user->no_hp;
-                }
-
-                $curl = curl_init();
-                curl_setopt_array($curl, array(
-                    CURLOPT_URL => $wa_satker,
-                    CURLOPT_RETURNTRANSFER => true,
-                    CURLOPT_ENCODING => '',
-                    CURLOPT_MAXREDIRS => 10,
-                    CURLOPT_TIMEOUT => 0,
-                    CURLOPT_FOLLOWLOCATION => true,
-                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                    CURLOPT_CUSTOMREQUEST => 'POST',
-                    CURLOPT_POSTFIELDS => 'no_ponsel=62' . $no_hp . '&pesan=' . $pesan,
-                    CURLOPT_HTTPHEADER => array(
-                        'Content-Type: application/x-www-form-urlencoded'
-                    ),
-                ));
-
-                $response = curl_exec($curl);
-
-                curl_close($curl);
-            }
+        if (!empty($satkerNotify->wa_instance) && !empty(env('WA_SERVER_URL'))) {
+            SendWaNotification::dispatch($id_pengajuan, $pengajuan, $next, $req, $satkerNotify);
         }
 
         return redirect()->action('DataPengajuanController@index');

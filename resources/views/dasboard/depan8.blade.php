@@ -172,8 +172,8 @@
       </div>
     </div>
   </div> 
-    <div class="row">               
-
+  <br>
+  <div class="row">
           <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-red">
@@ -190,8 +190,10 @@
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
             </div>
-          </div>
-		   <div class="col-lg-4 col-xs-6">
+          </div>   
+          
+        
+		      <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-blue">
               <div class="inner">
@@ -203,31 +205,33 @@
               <div class="icon">
                 <i class="ion ion-erlenmeyer-flask-bubbles"></i>
               </div>
-              <!-- <a href="#" class="small-box-footer">
+              <!-- <a href="{{url('plg-detail/01')}}" class="small-box-footer">
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
             </div>
           </div>
-		<div class="col-lg-4 col-xs-6">          
+
+		  
+		  <div class="col-lg-4 col-xs-6">          
           <a href="#">
             <div id="container-speed" style="width: 350px; height: 170px; float: left"></div>
           </a>           
 		   <input type="hidden" value="" name="plan" id="plan">
 		    <input type="hidden" value="" name="pnbp" id="pnbp">        
          </div>
-  </div>  
-  
-  
-  <div class="row">
-            <div class="col-lg-4 col-xs-6">
+		 
+		 
+   </div>  
+   <div class="row">
+          <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-green">
               <div class="inner">
-			  <?php 
-			  // $pnbp = $pnbp/1000;
-			  $pnbp 	= 'Rp '.number_format($pnbp,0,',','.'); ?>
-              <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
-          <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
+			          <?php 
+              // $pnbp = $pnbp/1000;
+              $pnbp 	= 'Rp '.number_format($pnbp,0,',','.'); ?>
+                <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
+            <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
                   
                 <p>Nilai PNBP (Rp.)</p>
               </div>
@@ -238,17 +242,16 @@
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
             </div>
-          </div>
-         
+          </div>     
           
+      
           <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-blue">
               <div class="inner">
-			    <h3><label id="totalbox11">{{$pelanggan}}</label></h3>
+			      <h3><label id="totalbox11">{{$pelanggan}}</label></h3>
                  <!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3>-->
-                <p>INDUSTRI : {{$pelanggan1}}  || NON INDUSTRI : {{$pelanggan2}} 
-				</p>
+                <p>INDUSTRI : {{$pelanggan1}}  || NON INDUSTRI : {{$pelanggan2}} </p>
               </div>
               <div class="icon">
 			  
@@ -258,7 +261,7 @@
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
             </div>
-          </div>  
+          </div>
 
 		  <div class="col-lg-4 col-xs-6">
 		   <table class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
@@ -278,7 +281,7 @@
 				?>
 			  </tbody>
 			 </table>			  
-		  </div>		  
+		  </div>
   </div>  
 	
   <div class="row pt-3">

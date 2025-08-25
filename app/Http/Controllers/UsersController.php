@@ -95,6 +95,7 @@ class UsersController extends Controller
 	}
     public function pelanggan(Request $request){
 		//dd('dev');
+		set_time_limit(0);
 		$level = Session::get('_LEVEL_NAME');
 		$akses = Session::get('_AKSES');
 		$kode_satker = Session::get('_KODESATKER');
@@ -151,12 +152,15 @@ class UsersController extends Controller
 				switch ($request->input('export')) {
 					case 'xls':
 							// $satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
+							if($tgl1_transaksi == null || $tgl2_transaksi == null){
+								$tgl1_transaksi = date('Y-m-01');
+								$tgl2_transaksi = date('Y-m-t');
+							}
 							$namaFile = "Laporan List Pelanggan.xlsx";
 							$user = User::find(Auth::user()->id); 
 							$data = DB::table('users')
 								->select(
 									'tbl_pelanggan.*',
-									'tbl_satuankerja.nama_satker',
 									'users.status',
 									DB::raw("DATE_FORMAT(users.created_at, '%d-%m-%Y') as tgl_daftar")
 								)
@@ -172,7 +176,8 @@ class UsersController extends Controller
 
 							// filter transaksi + satker
 							if ($tgl1_transaksi && $tgl2_transaksi && $satker > 0) {
-								$data->addSelect(
+								$data->select('tbl_satuankerja.nama_satker')
+								->addSelect(
 									DB::raw("COUNT(tbl_uji_kalibrasi.id_pengajuan) as total_pengajuan"),
 									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 0 THEN 1 ELSE 0 END) as draft"),
 									DB::raw("SUM(CASE WHEN tbl_uji_kalibrasi.status = 1 THEN 1 ELSE 0 END) as `order`"),

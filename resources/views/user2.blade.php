@@ -206,7 +206,7 @@
 								<select name="satker" id="satker" 
 									class="form-control" 
 									style="{{ $satker > 0 ? 'pointer-events:none;' : '' }}">
-									<option value="">-- Semua Satker --</option>
+									<option value="0">-- Semua Satker --</option>
 									@foreach ($satkers as $s)
 										<option value="{{ $s->id_satker }}" {{ $s->id_satker == $satker ? 'selected' : '' }}>
 											{{ $s->nama_satker }}

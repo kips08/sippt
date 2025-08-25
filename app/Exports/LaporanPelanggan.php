@@ -107,7 +107,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
             $valueSheet[$x] =  
                 [   $nomer, // 1
-                    $trasaksi->nama_satker, // 3
+                    $trasaksi->nama_satker ?? '', // 3
                     $trasaksi->tgl_daftar, // 4
                     $trasaksi->kode_pelanggan, // 2
                     $trasaksi->nama_pelanggan, // 5

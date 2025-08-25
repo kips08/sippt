@@ -104,7 +104,7 @@
 		<table id="example88" class="table table-responsive table-bordered table-striped" style="width: 100%;">
 			<thead>
 				<tr>			
-				<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
+				<!-- <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                  -->
 				<th style="text-align:center; width:5%">No.</th>
 				<th style="text-align:center; width:15%">Kode Peraturan</th>
 				<th style="text-align:center; width:15%">Parameter</th>
@@ -120,21 +120,19 @@
 						foreach($detail as $n){	
 							$total += $n->harga;
 							echo '<tr>';
-							echo '<td class="td-toggle-details pos-rel">
-									<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-								</td>';
 							echo '<td align="center" style="vertical-align: middle;">'.$x++.'.</td>';
 							echo '<td style="vertical-align: middle;">'.$n->kode_peraturan.'</td>'; 
 							echo '<td style="vertical-align: middle;">'.$n->ALIAS.'</td>'; 
-							echo '<td style="vertical-align: middle;">Rp'.number_format($n->harga,0,',','.').'</td>'; 
+							echo '<td  align="right">Rp'.number_format($n->harga,0,',','.').'</td>'; 
 							echo '<td align="center" style="vertical-align: middle;">
 								<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
 							echo '</tr>';
 						}
 					}
 					echo '<tr>';
-					echo '<td colspan="4" align="right"><b>Total</b></td>';
-					echo '<td align="right"><b>'.number_format($total,0,',','.').'</b></td>';
+					echo '<td colspan="3" align="right"><b>Total</b></td>';
+					echo '<td align="right"><b>Rp'.number_format($total,0,',','.').'</b></td>';
+					echo '<td></td>';
 					echo '</tr>';
 				?>
 			</tbody>

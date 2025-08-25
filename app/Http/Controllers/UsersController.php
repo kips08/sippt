@@ -152,10 +152,10 @@ class UsersController extends Controller
 				switch ($request->input('export')) {
 					case 'xls':
 							// $satker = DB::table('tbl_satuankerja')->select('id_provinsi')->where('id_satker',$kode_satker)->first();
-							if($tgl1_transaksi == null || $tgl2_transaksi == null){
-								$tgl1_transaksi = date('Y-m-01');
-								$tgl2_transaksi = date('Y-m-t');
-							}
+							// if($tgl1_transaksi == null || $tgl2_transaksi == null){
+							// 	$tgl1_transaksi = date('Y-m-01');
+							// 	$tgl2_transaksi = date('Y-m-t');
+							// }
 							$namaFile = "Laporan List Pelanggan.xlsx";
 							$user = User::find(Auth::user()->id); 
 							$data = DB::table('users')

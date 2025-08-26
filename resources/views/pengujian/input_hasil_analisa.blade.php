@@ -399,6 +399,13 @@ $jml_input_analis = DB::table('tbl_jadwalkomite')->select(DB::raw('count(id_tr) 
 ->where('st',0)
 ->get();
 $jml_input_analis = $jml_input_analis[0]->count;
+
+$jml_input_analis_tolak = DB::table('tbl_jadwalkomite')->select(DB::raw('count(id_tr) as count'))
+->where('id_pengajuan', $id_pengajuan)
+->where('user_id', Auth::user()->id)
+->where('st',3)
+->get();
+$jml_input_analis_tolak = $jml_input_analis_tolak[0]->count;
 // if($status <> 4)
 // {
 // $jmlinbox		= DB::table('tbl_inbox')->where('id_pengajuan',$id_pengajuan)->where('status', 1);
@@ -752,7 +759,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 					@if ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $urutan_tolak == $role_urutan->urutan)
 						<div  style="height:30px; float:right;">
 							<button type="button" class="btn btn-danger btn_rej"><i class="glyphicon glyphicon-remove fa fa-times"></i> Reject</button>	
-							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
+							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0 && $jml_input_analis_tolak == 0)
 								@if($inbox)
 								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>									
 								@endif
@@ -760,7 +767,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
 						</div>
 					@elseif ($next_urutan == $role_urutan->urutan && $inbox->status < 3 && $urutan_tolak == 11)
 						<div  style="height:30px; float:right;">
-							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0)
+							@if($jml_st == 0 && $jml_st2 == 0 && $jml_input_analis == 0 && $jml_input_analis_tolak == 0)
 								@if($inbox)
 								<button type="button" class="btn btn-success btn_appr"><i class="fa fa-check"></i> Approve</button>									
 								@endif

@@ -207,7 +207,7 @@
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <div class="row align-items-center" style="margin-top: 20px;display:none">
                             <div class="col-4">
                                 <label>Baku Mutu</label><span
                                     class="label label-danger pull-right kl_titik_error"></span>

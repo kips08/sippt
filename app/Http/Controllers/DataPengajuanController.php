@@ -17,8 +17,11 @@ use Maatwebsite\Excel\Facades\Excel;
 use Milon\Barcode\DNS2D;
 use Illuminate\Support\Facades\URL;
 use App\Exports\LaporanOrderKonsultasi;
+use App\Http\Service\NatsService;
 use App\Jobs\SendWaNotification;
 use Carbon\Carbon;
+
+use function PHPUnit\Framework\isEmpty;
 
 class DataPengajuanController extends Controller
 {
@@ -2145,6 +2148,8 @@ class DataPengajuanController extends Controller
 		
 		$pengajuan = DB::table('tbl_uji_kalibrasi')->select($select)->selectRaw("tbl_uji_kalibrasi.created_at as created_at_kalibrasi")->where('id_pengajuan', $id_pengajuan)->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')->first();
 		$id_pelanggan 	= $pengajuan->id_kontak_pengusul;
+		$jnsPengajuan = DB::table('tbl_jns_uji')->select('jns_pengujian', 'id_pengujian')->where('id_pengujian', $id_jenis_pengujian)->first();
+		$jenisPengajuanName = $jnsPengajuan->jns_pengujian;
 		$email = DB::table('tbl_pelanggan')->select(DB::raw('emails'))->where('id_pelanggan', $id_pelanggan )->get()->first();
 		$email_to = $email->emails;
 		
@@ -2381,6 +2386,7 @@ class DataPengajuanController extends Controller
 		}
 
 
+		$nextApprovalActivity = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan, aktivitas'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','=', $urutan + 1]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
 		if ($status > 1) {
 			//workflow inbox untuk next approver
 			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator') {
@@ -2415,17 +2421,23 @@ class DataPengajuanController extends Controller
 
 									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
-									$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+									$toNotif = " no " . $pengajuan->no_berita_acara;
+									if($pengajuan->no_berita_acara == null){
+										$toNotif = " " . $pengajuan->nama_kontak_pengusul;
+									}
+									$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 									NotificationMessage::create([
 										'user_id' => $val[0],
 										'no_order' => $id_pengajuan,
 										'pesan' => $notifMessage,
 										'note' => $notes,
 										'status' => strtolower($subjek),
-										'category' => 'app'
+										'category' => 'app',
+										'module' => $jenisPengajuanName
 									]);
 
-									event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+									// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+									(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 								}
 							}
 						}
@@ -2461,17 +2473,23 @@ class DataPengajuanController extends Controller
 
 							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 							
-							$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+							$toNotif = " no " . $pengajuan->no_berita_acara;
+							if($pengajuan->no_berita_acara == null){
+								$toNotif = " " . $pengajuan->nama_kontak_pengusul;
+							}
+							$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 							NotificationMessage::create([
 								'user_id' => $val[0],
 								'no_order' => $id_pengajuan,
 								'pesan' => $notifMessage,
 								'note' => $notes,
 								'status' => strtolower($subjek),
-								'category' => 'app'
+								'category' => 'app',
+								'module' => $jenisPengajuanName
 							]);
 
-							event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+							// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+							(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 						}
 					}
 				}
@@ -2506,17 +2524,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if($pengajuan->no_berita_acara == null){
+									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
+								}
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
-									'user_id' => $val[0],
-									'no_order' => $id_pengajuan,
-									'pesan' => $notifMessage,
-									'note' => $notes,
-									'status' => strtolower($subjek),
-									'category' => 'app'
-								]);
+										'user_id' => $val[0],
+										'no_order' => $id_pengajuan,
+										'pesan' => $notifMessage,
+										'note' => $notes,
+										'status' => strtolower($subjek),
+										'category' => 'app',
+										'module' => $jenisPengajuanName
+									]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 
 							}
 
@@ -2550,17 +2574,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if($pengajuan->no_berita_acara == null){
+									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
+								}
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
 									'no_order' => $id_pengajuan,
 									'pesan' => $notifMessage,
 									'note' => $notes,
 									'status' => strtolower($subjek),
-									'category' => 'app'
+									'category' => 'app',
+									'module' => $jenisPengajuanName
 								]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 							}
 						}else{
 							foreach ($req['approver'] as $key => $value) {
@@ -2586,17 +2616,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$notifMessage = 'Informasi dengan no ' . $pengajuan->no_berita_acara . ' akan ' . $next[0]->aktivitas;
+								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if($pengajuan->no_berita_acara == null){
+									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
+								}
+								$notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
 								NotificationMessage::create([
 									'user_id' => $val[0],
 									'no_order' => $id_pengajuan,
 									'pesan' => $notifMessage,
 									'note' => $notes,
 									'status' => strtolower($subjek),
-									'category' => 'app'
+									'category' => 'app',
+									'module' => $jenisPengajuanName
 								]);
 
-								event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+								(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 							}
 						}						
 
@@ -2713,7 +2749,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum-1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2739,7 +2776,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				}
 			}else{
 				if($vendor->adendum == 0){
@@ -2776,7 +2814,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				} else{
 					$dt_updt = array('adendum' => (int)$vendor->adendum+1, 'adendum_approve' => $appr, 'file_ba_adendum' => 0);
 					$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
@@ -2802,7 +2841,8 @@ class DataPengajuanController extends Controller
 						'category' => 'app'
 					]);
 
-					event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					// event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+					(new NatsService())->publish('notifications.'. $val[0], $notifMessage);
 				}
 			}
 			

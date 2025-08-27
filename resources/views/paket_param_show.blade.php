@@ -31,28 +31,30 @@
 </style>
 
 <div class="modal fade" role="dialog" id="confirm_del">
-          <div class="modal-dialog" style="width:400px">
-            <div class="modal-content">
-              <div class="modal-header">
-			  <h4 class="modal-title"><strong>Konfirmasi</strong></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>
+	<div class="modal-dialog" style="width:400px">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span>
+				</button>
 
-              </div>
+			</div>
 
-              <div class="modal-body">
+			<div class="modal-body">
 				<h4 class="text-center">Apakah anda yakin untuk menghapusnya ? </h4>
 				{{ csrf_field() }}
 				<input type="hidden" id="del_id" value="">
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-success yes_del">Delete</button>
-              </div>
-            </div>
-            <!-- /.modal-content -->
-          </div>
-          <!-- /.modal-dialog -->
+			</div>
+			
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-success yes_del">Delete</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
 </div>
 
 
@@ -66,12 +68,12 @@
 					<label>Kategori Peraturan</label><span class="label label-danger pull-right sample_uji_error"></span>
 					<!-- <select name="kategori_peraturan" id="kategori_peraturan" class="form-control" data-dependent="kategori_lvl1"> -->
 					<select name="kode_peraturan" id="kategori_peraturan" class="form-control select2" data-dependent="kategori">
-							@if(!empty($kategori_peraturan))
-								<option selected value="">--Pilih Peraturan --</option>
-								@foreach($kategori_peraturan as $l3)
-									<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
-								@endforeach
-							@endif
+						@if(!empty($kategori_peraturan))
+							<option selected value="">--Pilih Peraturan --</option>
+							@foreach($kategori_peraturan as $l3)
+								<option id="{{$l3->kode_peraturan}}" value="{{$l3->kode_peraturan}}">{{$l3->kode_peraturan}} | {{$l3->no_peraturan}}</option>
+							@endforeach
+						@endif
 					</select>
 				</div>
 	
@@ -91,50 +93,53 @@
 		</form>
 	</div>
 </div>
+
 <div class="card-body">
-<div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
+	<div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
 
-    <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
-    <div id="id_text"><b>Welcome</b></div>
-</div>
+		<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
+		<div id="id_text"><b>Welcome</b></div>
+	</div>
 	<div class="table-responsive">
-	<table id="example88" class="table table-bordered table-striped" style="width: 100%;">
-		<thead>
-			<tr>			
-			<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
-			<th style="text-align:center; width:5%">No.</th>
-			<th style="text-align:center; width:15%">Kode Peraturan</th>
-			<th style="text-align:center; width:15%">Parameter</th>
-			<th style="text-align:center; width:15%">Action</th>
-		</tr>
-		</thead>
-		<tbody class="pos-rel">
-			<?php
-				$x =1;
-
-				if(!empty($detail)){
-					foreach($detail as $n){	
-
-						echo '<tr>';
-						echo '<td class="td-toggle-details pos-rel">
-                       			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-                      		</td>';
-						echo '<td align="center" style="vertical-align: middle;">'.$x++.'.</td>';
-						echo '<td style="vertical-align: middle;">'.$n->kode_peraturan.'</td>'; 
-						echo '<td style="vertical-align: middle;">'.$n->ALIAS.'</td>'; 
-						echo '<td align="center" style="vertical-align: middle;">
-							<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
-						echo '</tr>';
+		<table id="example88" class="table table-responsive table-bordered table-striped" style="width: 100%;">
+			<thead>
+				<tr>			
+				<!-- <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                  -->
+				<th style="text-align:center; width:5%">No.</th>
+				<th style="text-align:center; width:15%">Kode Peraturan</th>
+				<th style="text-align:center; width:15%">Parameter</th>
+				<th style="text-align:center; width:15%">Harga</th>
+				<th style="text-align:center; width:15%">Action</th>
+			</tr>
+			</thead>
+			<tbody class="pos-rel">
+				<?php
+					$x =1;
+					$total = 0;
+					if(!empty($detail)){
+						foreach($detail as $n){	
+							$total += $n->harga;
+							echo '<tr>';
+							echo '<td align="center" style="vertical-align: middle;">'.$x++.'.</td>';
+							echo '<td style="vertical-align: middle;">'.$n->kode_peraturan.'</td>'; 
+							echo '<td style="vertical-align: middle;">'.$n->ALIAS.'</td>'; 
+							echo '<td  align="right">Rp'.number_format($n->harga,0,',','.').'</td>'; 
+							echo '<td align="center" style="vertical-align: middle;">
+								<a href="#" title="Delete" id="'.$n->id.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+							echo '</tr>';
+						}
 					}
-				}
-			?>
-		</tbody>
+					echo '<tr>';
+					echo '<td colspan="3" align="right"><b>Total</b></td>';
+					echo '<td align="right"><b>Rp'.number_format($total,0,',','.').'</b></td>';
+					echo '<td></td>';
+					echo '</tr>';
+				?>
+			</tbody>
 
-	</table>
+		</table>
 	</div>
 	
-</div>
-
 </div>
 
 

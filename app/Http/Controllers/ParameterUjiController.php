@@ -1659,7 +1659,7 @@ class ParameterUjiController extends Controller
 
 		$tampung = [];
 
-		if ($id != 0) {
+		if ($id != 0 && $id_analis != 0) {
 			for ($i = 0; $i < count($id); $i++) {
 				$cek =  DB::table('tbl_jadwalkomite')->where('user_id', $id)
 					->where('catatan_analis', isset($tambahan[$i]) ? $tambahan[$i] : '')
@@ -1679,6 +1679,8 @@ class ParameterUjiController extends Controller
 					array_push($tampung, $save);
 				}
 			}
+		}else{
+			return redirect('DataPengajuan/view/' . $id_pengajuan)->with('error', 'Data Analis Tidak Boleh Kosong');
 		}
 		return redirect('DataPengajuan/view/' . $id_pengajuan);
 	}

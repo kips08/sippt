@@ -1497,11 +1497,23 @@ echo '</tr>';
 									// {
 										// foreach($statuse as $ph1){
 											if($status_adendum){
+												if($pengajuan->adendum == 1){
+													$role = "Kepala Balai";
+												}elseif($pengajuan->adendum == 2){
+													$role = "Penyelia";
+												}elseif($pengajuan->adendum == 3){
+													$role = "Kepala Balai";
+												}elseif($pengajuan->adendum == 4){
+													$role = "PJT";
+												}elseif($pengajuan->adendum == 5){
+													$role = "Customer Service";
+												}else{
+													$role = "";
+												}
 												$status_name = "Menunggu Dari";
-											echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
-											echo	'<span class="text">'.$status_name.' : '.$status_adendum->name.'</span>
-					
-										</li>';
+												echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
+												echo	'<span class="text">'.$status_name.' : '.$status_adendum->name. ' - '. $role. '</span>
+													</li>';
 											}
 										// }
 									// }
@@ -1577,7 +1589,7 @@ echo '</tr>';
 		</tr>				
 		<tr>
 			<td style='text-align:left;vertical-align:middle'>
-				@if($pengajuan->adendum > 0)
+				@if($pengajuan->adendum == 5)
 				<button type="button" class="btn btn-success" id="printlhu" style="margin-left:10px;">PRINT LHU ADENDUM</button>
 				@endif
 			</td>

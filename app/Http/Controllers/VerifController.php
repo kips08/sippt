@@ -24,9 +24,9 @@ class VerifController extends Controller
 		if($sample->lhu_tte == null){
 			return view('verif',['status' => '404']);
 		}
-		$sample_adendum = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample',$id)->where('kode_sample',$kode_sample)->first();
+		$sample_adendum = DB::table('tbl_uji_sample_adendum')->select('lhu_tte')->where('id_sample_adendum',$id)->where('kode_sample',$kode_sample)->first();
 		
-		if(isset($sample_adendum) && $sample_adendum->lhu_tte == null){
+		if(isset($sample_adendum) && $sample_adendum->lhu_tte != null){
 			return view('verif',['status' => '422']);
 		}
 		$file = base_path().'/public/LHU/sign/'.$sample->lhu_tte;

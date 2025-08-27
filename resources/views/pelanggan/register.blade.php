@@ -44,7 +44,8 @@
 
             <div class="wrap-input100 validate-input" data-validate="No. Handphone is required">
                 <span class="label-input100">No. Handphone *</span>
-                <input type="number" id="hp" name="hp" class="input100 {{ $errors->has('hp') ? 'is-invalid' : ''}}" value="{{ old('hp') }}" placeholder="Masukkan No Handphone" data-maxlength="13" oninput="this.value=this.value.slice(0,this.dataset.maxlength)" required>
+                <span class="label-input100" style="font-size: 14px;"><br>*Tidak Pakai 0 di awal atau +62</span>
+                <input type="number" id="hp" name="hp" class="input100 {{ $errors->has('hp') ? 'is-invalid' : ''}}" value="{{ old('hp') }}" placeholder="Contoh : 8123456789" data-maxlength="13" oninput="this.value=this.value.slice(0,this.dataset.maxlength);this.value = this.value.replace(/^0+/, '')" required>
                 <span class="focus-input100"></span>
             </div>
             <div class="wrap-input100 validate-input" data-validate="No. Handphone is required">

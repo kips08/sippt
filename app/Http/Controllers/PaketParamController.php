@@ -164,7 +164,7 @@ class PaketParamController extends Controller
 		
 		if($satker->keuangan == 'PNBP'){
 			$detail = DB::table('tbl_paket_param_detail')
-				->select('tbl_paket_param_detail.id','t_simponi.ALIAS','t_simponi.kode_peraturan','t_simponi.kdtarif')
+				->select('tbl_paket_param_detail.id','t_simponi.ALIAS','t_simponi.kode_peraturan','t_simponi.kdtarif', 't_simponi.tarif as harga')
 				->join('t_simponi', function ($join) {
 					$join->on('t_simponi.kdtarif', '=', 'tbl_paket_param_detail.kode_param')
 						->whereColumn('t_simponi.kode_peraturan', 'tbl_paket_param_detail.kode_peraturan');
@@ -176,7 +176,7 @@ class PaketParamController extends Controller
 								->get();
 		}else{
 			$detail = DB::table('tbl_paket_param_detail')
-				->select('tbl_paket_param_detail.id','t_tarif.ALIAS','t_tarif.KODE_PP as kode_peraturan','t_tarif.KDTARIF as kdtarif')
+				->select('tbl_paket_param_detail.id','t_tarif.ALIAS','t_tarif.KODE_PP as kode_peraturan','t_tarif.KDTARIF as kdtarif', 't_tarif.JMLTARIF as harga')
 				->join('t_tarif', function ($join) {
 					$join->on('t_tarif.KDTARIF', '=', 'tbl_paket_param_detail.kode_param')
 						->whereColumn('t_tarif.KODE_PP', 'tbl_paket_param_detail.kode_peraturan');

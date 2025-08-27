@@ -1082,11 +1082,23 @@ $jmlkode_samplek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample)
 						// {
 							// foreach($statuse as $ph1){
 								if($status_adendum){
+									if($pengajuan->adendum == 1){
+										$role = "Kepala Balai";
+									}elseif($pengajuan->adendum == 2){
+										$role = "Penyelia";
+									}elseif($pengajuan->adendum == 3){
+										$role = "Kepala Balai";
+									}elseif($pengajuan->adendum == 4){
+										$role = "PJT";
+									}elseif($pengajuan->adendum == 5){
+										$role = "Customer Service";
+									}else{
+										$role = "";
+									}
 									$status_name = "Menunggu Dari";
-								echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
-								echo	'<span class="text">'.$status_name.' : '.$status_adendum->name.'</span>
-		
-							</li>';
+									echo '<li style="background:#d2d6de; font-size:12px; color:#0A2D93;">';
+									echo	'<span class="text">'.$status_name.' : '.$status_adendum->name. ' - '. $role. '</span>				
+										</li>';
 								}
 							// }
 						// }

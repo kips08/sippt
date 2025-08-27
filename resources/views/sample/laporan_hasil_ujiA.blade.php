@@ -4016,10 +4016,10 @@
 					@endif
 						<center>
 							<h1>LAMPIRAN</h1>
-						</center>
 							@foreach($lampiran as $l)
 								<img alt="" src="<?php echo public_path('UJI/'.$l->file_name); ?>" style="width: 300px;margin-left: 25px;"> <br>
 							@endforeach
+						</center>
 					</div>
 				@endif
 			<!-- end -->

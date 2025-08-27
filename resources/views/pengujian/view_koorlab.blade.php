@@ -523,7 +523,7 @@
                                 foreach ($next_approver as $key => $n) {
                                     if (substr($n->nama_level, 0, 6) == 'Analis') {
                                         $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" ><label >' . $n->name . '</label><br>';
+                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" checked disabled><label >' . $n->name . '</label><br>';
                                     } else {
                                         $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                         echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label >' . $n->name . '</label><br>';
@@ -1129,7 +1129,7 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Satuan<br>
                                                                         </th>
-                                                                        <th style="text-align:center; width:10%">BakuMutu
+                                                                        <th style="text-align:center; width:10%;display:none">BakuMutu
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Metode Uji
                                                                         </th>
@@ -1856,7 +1856,7 @@
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <div class="row align-items-center" style="margin-top: 20px;display:none">
                             <div class="col-4">
                                 <label>Baku Mutu</label><span
                                     class="label label-danger pull-right kl_titik_error"></span>
@@ -2365,7 +2365,7 @@
                 var analis = `
                     <div class="form-group">
                         <label for="">Analis</label>
-                        <select name="analis" id="analis" class="form-control search_analis">
+                        <select name="analis" id="analis" class="form-control search_analis" required>
                             <option value="0">Pilih Analis</option>
                             <?php foreach ($analis as $data_analis){ ?>
                                 <option value="{{ $data_analis->id }}">{{ $data_analis->name }} -
@@ -2508,6 +2508,10 @@
                 var tampungs = "";
                 for (var i = 0; i < id_analis2.length; i++) {
                     var a = id_analis2[i];
+                    if (a.value == 0) {
+                        alert('Pilih Analis terlebih dahulu');
+                        return false;
+                    }
                     tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
                 }
 
@@ -3595,4 +3599,15 @@
             });
         });
     </script>
+
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: '{{ session('error') }}',
+            });
+        </script>
+    @endif
+
 @endsection

@@ -180,6 +180,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
       </div>
     </div>
   </div> 
+  <br>
     <div class="row">               
 
           <div class="col-lg-4 col-xs-6">
@@ -232,13 +233,13 @@ $tll =  DB::table('rpt_uji_kalibrasi')
             <div class="small-box bg-green">
               <div class="inner">
 			  <?php 
-			  $pnbp = $pnbp/1000;
+			  // $pnbp = $pnbp/1000;
 			  $pnbp = 'Rp '.number_format($pnbp,0,',','.'); ?>
 			  
                 <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
           <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
                   
-                <p>Nilai PNBP dalam Ribuan(Rp.)</p>
+                <p>Nilai PNBP (Rp.)</p>
               </div>
               <div class="icon">
                 <i class="ion ion-bag"></i>
@@ -598,10 +599,10 @@ function reloadGauge(){
                     dataLabels: {
                         format: '<div style="text-align:center"><span style="font-size:25px;color:' +
                             ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
-                               '<span style="font-size:12px;color:silver">Juta (Rp.)</span></div>'
+                               '<span style="font-size:12px;color:silver">(Rp.)</span></div>'
                     },
                     tooltip: {
-                        valueSuffix: ' Juta (Rp.)'
+                        valueSuffix: ' (Rp.)'
                     }
                 }]
             }));

@@ -42,7 +42,7 @@ services:
         restart: unless-stopped
         tty: true
         volumes:
-            #- ./mysql/data:/var/lib/mysql
+            - ./mysql/data:/var/lib/mysql
             - mysql-data:/var/lib/mysql:rw
             - ./mysql/dmp:/dump
             - ./mysql/conf/mysql.cnf:/etc/mysql/conf.d/mysql.cnf
@@ -52,7 +52,7 @@ services:
             MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
         ports:
             - "3307:3306"
-        #command: bash -c "chmod 644 /etc/mysql/conf.d/mysql.cnf"
+        command: bash -c "chmod 644 /etc/mysql/conf.d/mysql.cnf"
         networks:
             - internal
 
@@ -70,6 +70,37 @@ services:
         depends_on:
             - app
             - database
+        networks:
+            - internal
+
+            
+    nats-server:
+        image: nats:latest
+        container_name: sippt_nats
+        restart: always
+        ports:
+            - "4222:4222"  # client
+            - "8222:8222"  # monitoring
+        volumes:
+            - ./nats.conf:/etc/nats/nats.conf
+            - ./nats-data:/data/jetstream
+        command: ["--config", "/etc/nats/nats.conf"]
+        networks:
+            - internal
+
+    ws-gateway:
+        image: node:20
+        container_name: sippt_ws_gateway
+        restart: always
+        working_dir: /app
+        volumes:
+            - ./ws-server.js:/app/ws-server.js
+            - ./.env:/app/.env
+        command: sh -c "npm init -y && npm install ws nats dotenv && node --env-file ./.env ws-server.js && node ws-server.js"
+        depends_on:
+            - nats-server
+        ports:
+            - "5006:5006"
         networks:
             - internal
 volumes:

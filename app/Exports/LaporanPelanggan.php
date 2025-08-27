@@ -50,7 +50,35 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["","","","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","ID Pelanggan","Nama Satker","Nama Lengkap","Kategori","No NIK/NPWP/KTM","No Handphone","Negara","Provinsi","Kabupaten/Kota","Alamat","Berkas KTP/NPWP/KTM (Link dokumen download)","Nama Narahubung","No Handphone Narahubung","Email","Latitude","Longtitude","Password Akun","Status"];
+        $valueSheet[6] =  [
+            "No", // 1
+            "Nama Satker", // 3
+            "Tanggal Daftar", // 4
+            "Kode Pelanggan", // 2
+            "Nama Lengkap", // 5
+            "Kategori", // 6
+            "No NIK/NPWP/KTM", // 7
+            "No Handphone", // 8
+            "Negara", // 9
+            "Provinsi", // 10
+            "Kabupaten/Kota", // 11
+            "Alamat", // 12
+            // "Berkas KTP/NPWP/KTM (Link dokumen download)", // 13
+            "Nama Narahubung", // 14
+            "No Handphone Narahubung", // 15
+            "Email", // 16
+            "Latitude", // 17
+            "Longtitude", // 18
+            // "Password Akun", // 19
+            "Status Akun", // 20
+            "Total Pengajuan", // 21
+            "Draft", // 22
+            "Order", // 23
+            "Reject", // 24
+            "Proses", // 25
+            "Selesai", // 26
+            "Cancel" // 27
+        ];
         
         $x=7;
         $nomer =1;
@@ -78,25 +106,33 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             }
 
             $valueSheet[$x] =  
-                [   $nomer,
-                    $trasaksi->kode_pelanggan,
-                    $trasaksi->nama_satker,
-                    $trasaksi->nama_pelanggan,
-                    $type,
-                    $trasaksi->NIK.' ',
-                    $trasaksi->hp.' ', 
-                    $negara->nama_negara,
-                    $provinsi->nama_provinsi,
-                    $kabupaten->nama_kabupaten,
-                    $trasaksi->alamat,
-                    $trasaksi->file_ktp,
-                    $trasaksi->kontak_person,
-                    $trasaksi->hp_kontak_person,
-                    $trasaksi->emails,
-                    $trasaksi->lat,
-                    $trasaksi->lot,
-                    '',
-                    $status
+                [   $nomer, // 1
+                    $trasaksi->nama_satker ?? '', // 3
+                    $trasaksi->tgl_daftar, // 4
+                    $trasaksi->kode_pelanggan, // 2
+                    $trasaksi->nama_pelanggan, // 5
+                    $type, // 6
+                    $trasaksi->NIK.' ', // 7
+                    $trasaksi->hp.' ',  // 8
+                    $negara->nama_negara, // 9
+                    $provinsi->nama_provinsi, // 10
+                    $kabupaten->nama_kabupaten, // 11
+                    $trasaksi->alamat, // 12
+                    // $trasaksi->file_ktp, // 13
+                    $trasaksi->kontak_person, // 14
+                    $trasaksi->hp_kontak_person.' ', // 15
+                    $trasaksi->emails, // 16
+                    $trasaksi->lat.' ', // 17
+                    $trasaksi->lot.' ', // 18
+                    // '', // 19
+                    $status, // 20
+                    $trasaksi->total_pengajuan.' ' ??  0, // 21
+                    $trasaksi->draft.' ' ??  0, // 22
+                    $trasaksi->order.' ' ??  0, // 23
+                    $trasaksi->reject.' ' ??  0, // 24
+                    $trasaksi->proses.' ' ??  0, // 25
+                    $trasaksi->selesai.' ' ??  0, // 26
+                    $trasaksi->cancel.' ' ??  0, // 27
                 ];
              
 
@@ -136,7 +172,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             AfterSheet::class    => function(AfterSheet $event) {
 
            
-                        $stylest="B1:T1";
+                        $stylest="B1:Z1";
 
                 
                 $event->sheet->getDelegate()->getStyle($stylest)
@@ -150,7 +186,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public function styles(Worksheet $sheet)
     {
         
-                $mergeCells="B1:T1";
+                $mergeCells="B1:Z1";
         
 
         $sheet->mergeCells($mergeCells);
@@ -164,7 +200,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ],
         ];
 
-                $sheet->getStyle('B7:T'.$this->rowAkhir)->applyFromArray($styleArray);
+                $sheet->getStyle('B7:Z'.$this->rowAkhir)->applyFromArray($styleArray);
 
         return [
             // Style the first row as bold text.

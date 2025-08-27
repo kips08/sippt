@@ -2236,18 +2236,18 @@ class DepanController extends Controller
 				//dd($target);	
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 					// ->where('kode_uji', '01');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')");
 					// ->where('kode_uji', '01');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')");
 					// ->where('kode_uji', '01');
@@ -2284,16 +2284,16 @@ class DepanController extends Controller
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker');
 
 					$pelanggan = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker');
 
 					$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
 						->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')");
 
 					$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
 						->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')");
 
@@ -2326,18 +2326,18 @@ class DepanController extends Controller
 						->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 					$pelanggan = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
 						->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 					$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
 						->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 						->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 					$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+						->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 						->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker')
 						->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 						->where('rpt_uji_kalibrasi.id_satker', $idsatker);
@@ -3045,7 +3045,13 @@ class DepanController extends Controller
 							(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) 
 						else '' end as tgl_terima,
 					(select jns_pengujian from tbl_jns_uji where tbl_jns_uji.kode_uji = tbl_uji_kalibrasi.kode_uji limit 1) as jns_pengujian,
-					'' as lama_penyelesaian
+					'' as lama_penyelesaian,
+					(select kode_pelanggan 
+						from users 
+						join tbl_pelanggan on tbl_pelanggan.emails = users.email 
+						where users.id = tbl_uji_kalibrasi.created_by 
+						limit 1
+					) as kode_pelanggan
 				")
 			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
 			->where('tbl_uji_kalibrasi.id_satker', $idsatker)
@@ -3212,18 +3218,18 @@ class DepanController extends Controller
 			//dd($target);	
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '01');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '01');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '01');
@@ -3261,14 +3267,14 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '01');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '01');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '01');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -3312,18 +3318,18 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '01');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '01')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '01')
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '01')
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
@@ -3596,7 +3602,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '03');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '03');
 
@@ -3623,12 +3629,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '03');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '03');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '03');
@@ -3653,17 +3659,17 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '03');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '03');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '03');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '03');
@@ -3705,19 +3711,19 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '03');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '03')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '03')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '03')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
@@ -4013,7 +4019,7 @@ class DepanController extends Controller
 			}
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', $kode_uji)
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4069,7 +4075,7 @@ class DepanController extends Controller
 				}
 			}
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4081,7 +4087,7 @@ class DepanController extends Controller
 				}
 			}
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4125,7 +4131,7 @@ class DepanController extends Controller
 				}
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
@@ -4138,7 +4144,7 @@ class DepanController extends Controller
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4151,7 +4157,7 @@ class DepanController extends Controller
 				}
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4238,7 +4244,7 @@ class DepanController extends Controller
 				}
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
@@ -4250,7 +4256,7 @@ class DepanController extends Controller
 				}
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4262,7 +4268,7 @@ class DepanController extends Controller
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
@@ -4553,7 +4559,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '06');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '06');
 
@@ -4581,12 +4587,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '06');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '06');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '06');
@@ -4608,7 +4614,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '06');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '06');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -4624,12 +4630,12 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '06');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '06');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '06');
 
@@ -4660,17 +4666,17 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '06');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '06')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '06');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '06');
@@ -4937,7 +4943,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '07');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '07');
 
@@ -4965,12 +4971,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '07');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '07');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '07');
@@ -4993,16 +4999,16 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '07');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '07');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '07');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '07');
 
@@ -5044,17 +5050,17 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '07');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '07')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '07');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '07');
@@ -5318,7 +5324,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '08');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '08');
 
@@ -5346,12 +5352,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '08');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '08');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '08');
@@ -5375,7 +5381,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '08');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '08');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -5402,12 +5408,12 @@ class DepanController extends Controller
 					// ->where('rpt_uji_kalibrasi.id_satker', $idsatker)							
 					->where('rpt_uji_kalibrasi.kode_uji', '08');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//	->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '08');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//	->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '08');
@@ -5428,7 +5434,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '08');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '08')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -5459,13 +5465,13 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '08');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '08');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '08');
@@ -5704,7 +5710,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '09');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '09');
 
@@ -5732,12 +5738,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '09');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '09');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '09');
@@ -5759,7 +5765,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '09');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '01');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -5786,12 +5792,12 @@ class DepanController extends Controller
 					//  ->where('rpt_uji_kalibrasi.id_satker', $idsatker)							
 					->where('rpt_uji_kalibrasi.kode_uji', '09');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '09');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '09');
@@ -5812,7 +5818,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '09');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '09')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -5844,13 +5850,13 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '09');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '09');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '09');
@@ -6079,7 +6085,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '10');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '10');
 
@@ -6106,12 +6112,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '10');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '10');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '10');
@@ -6134,7 +6140,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '10');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '10');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -6163,13 +6169,13 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '10');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '10');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '10');
@@ -6191,7 +6197,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '10');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '10')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -6224,12 +6230,12 @@ class DepanController extends Controller
 
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '10');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '10');
@@ -6459,7 +6465,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '11');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '11');
 
@@ -6487,13 +6493,13 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '11');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '11');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '11');
@@ -6516,7 +6522,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '11');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '11');
 
@@ -6544,12 +6550,12 @@ class DepanController extends Controller
 
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '11');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '11');
@@ -6570,7 +6576,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '11');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '11')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -6602,12 +6608,12 @@ class DepanController extends Controller
 
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '11');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '11');
@@ -6837,7 +6843,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '12');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '12');
 
@@ -6865,12 +6871,12 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '12');
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '12');
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '12');
@@ -6893,16 +6899,16 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '12');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '12');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '12');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '12');
 
@@ -6946,17 +6952,17 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '12');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '12')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '12');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '12');
@@ -7213,7 +7219,7 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '15');
 
@@ -7230,13 +7236,13 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '15');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '15');
@@ -7271,7 +7277,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					// ->distinct()
 					->where('kode_uji', '15');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -7299,13 +7305,13 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//	->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '15');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					//	->where('rpt_uji_kalibrasi.id_satker', $idsatker)	
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '15');
@@ -7326,7 +7332,7 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '15')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -7358,13 +7364,13 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '15');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '15');
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '15');
@@ -7619,7 +7625,7 @@ class DepanController extends Controller
 			}
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
@@ -7674,7 +7680,7 @@ class DepanController extends Controller
 				}
 			}
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -7686,7 +7692,7 @@ class DepanController extends Controller
 				}
 			}
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -7729,7 +7735,7 @@ class DepanController extends Controller
 				}
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
@@ -7742,7 +7748,7 @@ class DepanController extends Controller
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -7754,7 +7760,7 @@ class DepanController extends Controller
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -7841,7 +7847,7 @@ class DepanController extends Controller
 				}
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
@@ -7853,7 +7859,7 @@ class DepanController extends Controller
 				}
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -7865,7 +7871,7 @@ class DepanController extends Controller
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
@@ -8174,18 +8180,18 @@ class DepanController extends Controller
 			//dd($target);	
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '19');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '19');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '19');
@@ -8223,14 +8229,14 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '19');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '19');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '19');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '19');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -8274,18 +8280,18 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '19');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '19')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '19')
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '19')
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
@@ -8575,18 +8581,18 @@ class DepanController extends Controller
 			//dd($target);	
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '16');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '16');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '16');
@@ -8624,14 +8630,14 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '16');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '16');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '16');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '16');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -8675,18 +8681,18 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '16');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '16')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '16')
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '16')
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
@@ -8976,18 +8982,18 @@ class DepanController extends Controller
 			//dd($target);	
 
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->where('kode_uji', '17');
 
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 				->where('kode_uji', '17');
 
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
 				->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 				->where('kode_uji', '17');
@@ -9025,14 +9031,14 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '17');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '17');
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('kode_uji', '17');
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('kode_uji', '17');
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -9076,18 +9082,18 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '17');
 
 				$pelanggan = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '17')
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan1 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '17')
 					->whereRaw("LOWER(jenis_pelanggan) in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan) as count'))
+					->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 					->where('kode_uji', '17')
 					->whereRaw("LOWER(jenis_pelanggan) not in ('industri','perusahaan')")
 					->where('rpt_uji_kalibrasi.id_satker', $idsatker);

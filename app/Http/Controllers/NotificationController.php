@@ -2,12 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Service\NatsService;
 use App\Models\NotificationMessage;
 use Auth;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
+    protected $natService;
+
+    public function __construct()
+    {
+
+        $this->natService = new NatsService();
+        
+    }
     public function index(Request $request)
     {
         $user = Auth::user();
@@ -75,12 +84,17 @@ class NotificationController extends Controller
         $client = new \GuzzleHttp\Client();
         $response = $client->post('https://wa-palembang.dev.torche.id/msg', [
             'form_params' => [
-            'no_ponsel' => '62' . '85156870447',
-            'pesan' => 'test notif'
+                'no_ponsel' => '62' . '85156870447',
+                'pesan' => 'test notif'
             ],
             'headers' => [
-            'Content-Type' => 'application/x-www-form-urlencoded'
+                'Content-Type' => 'application/x-www-form-urlencoded'
             ]
         ]);
     }
+
+    // public function sendNotifNats()
+    // {
+    //     $this->natService->publish('notifications', 'hellow');
+    // }
 }

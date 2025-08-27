@@ -122,6 +122,9 @@
             $tgl_samp	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',9)->latest()->first();	
             $tgl_akh	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',12)->latest()->first();	
             
+            $tgl_penerbitan = date('d-m-Y');
+			$tgl_penerbitan = App\Http\Controllers\DataPengajuanController::tglindo($tgl_penerbitan);
+
             $tgl_analisis = date_format(date_create($tgl_ana->created_at),'d-m-Y');
             $tgl_analisis = App\Http\Controllers\DataPengajuanController::tglindo($tgl_analisis);
             $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd-m-Y');	
@@ -258,7 +261,7 @@
 						<tr>		    
 							<td width="30%" class="info-text info-text-left ">Tanggal Penerbitan /<span class="text-en">Date of issued</span></td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'><?php echo date('d F Y'); ?></div><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'><?php echo $tgl_penerbitan; ?></div><br></td>
 						</tr> 
 						<tr>
 							<td colspan="3" style="padding-right:20px">Yang bertanda tangan di bawah ini menerangkan, bahwa hasil pengujian dari :<br>

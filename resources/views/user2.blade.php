@@ -282,6 +282,7 @@
 				<th style="width: 10%;">Tanggal Daftar</th>
 				<th style="width: 10%;">Kode Pelanggan</th>
 				<th style="width: 20%;">Fullname</th>
+				<th style="width: 15%;">No HP</th>
 				<th style="width: 15%;">Email/Alamat</th>
 				<th style="width: 10%;">No Informasi</th>
 				<th style="width: 5%;">File Informasi</th>
@@ -333,6 +334,7 @@
 					echo '<td style="vertical-align: middle;">' . $u->tgl_daftar . '</td>';
 					echo '<td style="vertical-align: middle;">' . $u->kode_pelanggan . '</td>';
 					echo '<td style="vertical-align: middle;">' . $u->name . '</td>';
+					echo '<td style="vertical-align: middle;">' . $u->hp . '</td>';
 					echo '<td style="vertical-align: middle;">' . $u->email . '<br>'.$u->alamat.'</td>';
 
 					if (substr($u->nama_level,0,9) == 'Pelanggan') {

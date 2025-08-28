@@ -286,17 +286,18 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$tgl = date('Y-m-d H:i:s');
+		$input = $request->all();
 		$user_id = Auth::user()->id;
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', 4)->first();
-		if (!$cek_satker) {
+		if ($cek_satker == null) {
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => null,
-				'pesan' => 'Satker Tidak Ditemukan',
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
 
 			return response()->json([
 				'status' => 404,
@@ -305,38 +306,21 @@ class Api2Controller extends Controller
 		}
 
 		$user = DB::table('users')->where('id', $user_id)->first();
-		if (!$user) {
+		if ($user == null) {
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => null,
-				'pesan' => 'User Tidak Ditemukan',
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('User Tidak Ditemukan', $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'status' => 'failed'
+				]);
+			event(new \App\Events\NotificationMessage($message, $user_id));
 
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-
-		$dataArray = [];
-		if ($request->has('bulk')) {
-			$bulk = $request->input('bulk');
-
-			if (is_array($bulk)) {
-				$dataArray = $bulk;
-			} elseif (is_string($bulk)) {
-				$decoded = json_decode($bulk, true);
-				if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
-					$dataArray = $decoded;
-				}
-			}
-		}
-
-		if (empty($dataArray)) {
-			$dataArray = [$request->all()];
-		}
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
@@ -346,152 +330,126 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required'
 		];
 
-		$result = [
-			'success_count' => 0,
-			'error_count' => 0,
-			'details' => []
-		];
+		$validator = Validator::make($request->all(), $rules);
+		if ($validator->fails()) {
 
-		foreach ($dataArray as $item) {
-			$validator = Validator::make($item, $rules);
+			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+			// });
 
-			if ($validator->fails()) {
-				$message = 'Error No Order: ' . ($item['no_order'] ?? '-') . ' - ' . $validator->errors()->first();
-				$result['error_count']++;
-				$result['details'][] = [
-					'no_order' => $item['no_order'] ?? null,
-					'status' => 'failed',
-					'message' => $validator->errors()->first()
-				];
+			NotificationMessage::create([
+				'user_id' => $user_id,
+				'no_order' => $request->no_order,
+				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+				'status' => 'failed'
+			]);
+			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(), $user_id));
 
+			return response()->json([
+				'status' => 400,
+				'message' => $validator->errors()->first()
+			], 422);
+		}
+
+		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '01')->first();
+		if ($cek->jml == 0) {
+			$insert = new ApiModel;
+			$insert->no_berita_acara = $request->no_order;
+			$insert->nama_pelanggan = $request->nama_pelanggan;
+			$insert->jenis_pelanggan = $request->jenis_pelanggan;
+			$insert->id_satker = $id;
+			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+			$insert->merek_sample = $request->keterangan_uji;
+			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->uraian_pengujian = $request->uraian_pengujian;
+			$insert->total_bayar = $request->total_bayar;
+			$insert->jml_sample = $request->jml_sample;
+			$insert->kode_uji = "01";
+			$insert->st = "1";
+			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->save();
+
+			if ($insert->exists) {
+				$message = 'Pengujian dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
-					'no_order' => $item['no_order'] ?? null,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'status' => 'success'
+				]);
+				event(new \App\Events\NotificationMessage('Data Berhasil di tambah', $user_id));
+
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di tambah',
+				], 200);
+			} else {
+				$message = 'Pengujian No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
 					'pesan' => $message,
 					'status' => 'failed'
 				]);
 				event(new \App\Events\NotificationMessage($message, $user_id));
 
-				continue;
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di tambah',
+				], 400);
 			}
 
-			$cek = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(id_pengajuan) as jml'))
-				->where('no_berita_acara', $item['no_order'])
+		} else {
+			$tes = DB::table('rpt_uji_kalibrasi')
+				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '01')
-				->first();
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 
-			if ($cek->jml == 0) {
-				// Insert baru
-				$insert = new ApiModel;
-				$insert->no_berita_acara = $item['no_order'];
-				$insert->nama_pelanggan = $item['nama_pelanggan'];
-				$insert->jenis_pelanggan = $item['jenis_pelanggan'] ?? null;
-				$insert->id_satker = $id;
-				$insert->tanggal = date('Y-m-d', strtotime($item['tanggal_order']));
-				$insert->tanggal_selesai = !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null;
-				$insert->merek_sample = $item['keterangan_uji'];
-				$insert->ket_pengujian = $item['keterangan_lainya'] ?? null;
-				$insert->uraian_pengujian = $item['uraian_pengujian'] ?? null;
-				$insert->total_bayar = $item['total_bayar'] ?? 0;
-				$insert->jml_sample = $item['jml_sample'];
-				$insert->kode_uji = "01";
-				$insert->st = "1";
-				$insert->created_by = $user_id;
+			if ($tes == 1) {
+				$message = 'Pengujian dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'status' => 'success'
+				]);
+				event(new \App\Events\NotificationMessage('Data Berhasil di ubah', $user_id));
 
-				if ($insert->save()) {
-					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Tambahkan';
-					$result['success_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'success',
-						'message' => 'Berhasil ditambahkan'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'success'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-
-				} else {
-					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Tambahkan';
-					$result['error_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'failed',
-						'message' => 'Gagal menambahkan'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'failed'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-				}
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
 			} else {
-				// Update data
-				$update = DB::table('rpt_uji_kalibrasi')
-					->where('no_berita_acara', $item['no_order'])
-					->where('id_satker', $id)
-					->where('kode_uji', '01')
-					->update([
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $item['nama_pelanggan'],
-						'jenis_pelanggan' => $item['jenis_pelanggan'] ?? null,
-						'tanggal' => date('Y-m-d', strtotime($item['tanggal_order'])),
-						'tanggal_selesai' => !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null,
-						'merek_sample' => $item['keterangan_uji'],
-						'ket_pengujian' => $item['keterangan_lainya'] ?? null,
-						'uraian_pengujian' => $item['uraian_pengujian'] ?? null,
-						'total_bayar' => $item['total_bayar'] ?? 0,
-						'jml_sample' => $item['jml_sample'],
-						'updated_at2' => $tgl
-					]);
+				$message = 'Pengujian No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 
-				if ($update) {
-					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Ubah';
-					$result['success_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'success',
-						'message' => 'Berhasil diubah'
-					];
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'status' => 'failed'
+				]);
+				event(new \App\Events\NotificationMessage($message, $user_id));
 
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'success'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-
-				} else {
-					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Ubah';
-					$result['error_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'failed',
-						'message' => 'Gagal diubah'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'failed'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-				}
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di ubah',
+				], 400);
 			}
+
 		}
 
-		return response()->json($result);
 	}
 
 	public function post_nonaktif_pengujian2($id = 0, Request $request)
@@ -668,6 +626,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "03";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -953,6 +912,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "05";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1202,6 +1162,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "06";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1444,6 +1405,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "07";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1687,6 +1649,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "08";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1930,6 +1893,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "09";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2174,6 +2138,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "10";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2416,6 +2381,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "11";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2658,6 +2624,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "12";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2899,6 +2866,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "15";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3148,6 +3116,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "16";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3422,6 +3391,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "17";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3698,6 +3668,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3976,6 +3947,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "19";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -4254,6 +4226,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "20";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -4532,6 +4505,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "21";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -4810,6 +4784,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "22";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -5089,6 +5064,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "23";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -5366,6 +5342,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "24";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -5645,6 +5622,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "25";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -5923,6 +5901,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "26";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -6216,6 +6195,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -6494,6 +6474,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "28";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -6772,6 +6753,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "29";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -7047,6 +7029,7 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "19";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {

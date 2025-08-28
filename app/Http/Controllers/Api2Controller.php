@@ -326,8 +326,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -583,8 +586,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_kalibrasi' => 'required',
-			'jml_alat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_alat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -834,8 +840,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1120,8 +1129,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_pelatihan' => 'required',
-			'jml_peserta' => 'required',
-			'tanggal_order' => 'required'
+			'jml_peserta' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1363,8 +1375,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inspeksi' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1609,8 +1624,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_tekpro' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1852,7 +1870,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_konsultasi' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2096,8 +2117,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inkubasi' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2339,8 +2363,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_ti' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2582,8 +2609,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_jasalainya' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2825,7 +2855,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_rbpi' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3068,8 +3101,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3344,8 +3380,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3619,8 +3658,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3898,8 +3940,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -4177,8 +4222,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -4456,8 +4504,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -4735,8 +4786,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -5015,8 +5069,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -5293,8 +5350,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -5573,8 +5633,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -5852,8 +5915,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -6131,8 +6197,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -6425,8 +6494,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -6704,8 +6776,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -6983,7 +7058,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'date_format:d-m-Y',
+			'tanggal_bayar' => 'date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);

@@ -247,7 +247,7 @@ class CetakController extends Controller
 			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
 			->where('tbl_uji_parameter.id_sample', $id)
 			->whereIn('tbl_uji_parameter.jenis', ['0','3'])
-			->orderBy('tbl_uji_parameter.id', 'ASC')
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
 			->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC')
 			->get();				
 			
@@ -507,7 +507,7 @@ class CetakController extends Controller
 			->where('tbl_uji_parameter.id_sample', $id)
 			->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 			// ->orderBy('tbl_jadwalkomite.metode_uji', 'ASC')
-			->orderBy('tbl_uji_parameter.id', 'ASC')
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
 			->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC')
 			->get();	
        
@@ -648,7 +648,7 @@ class CetakController extends Controller
 			//->where('tbl_jadwaladendum.id_pengajuan', $pengajuan->id_pengajuan)
 			->where('tbl_uji_parameter.id_sample', $id)
 			->whereIn('tbl_uji_parameter.jenis', ['0','3'])
-			->orderBy('tbl_uji_parameter.id', 'ASC')
+			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
 			->orderBy('tbl_jadwaladendum.catatan_analis', 'ASC')
 			->get();	
        

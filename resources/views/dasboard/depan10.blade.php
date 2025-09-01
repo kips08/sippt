@@ -339,7 +339,7 @@
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
-                echo '<td style="vertical-align: middle;">'. $n->tanggal_bayar ?? date("d-m-Y", strtotime($n->tanggal_bayar)).'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
                 echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian . '</td>'; 

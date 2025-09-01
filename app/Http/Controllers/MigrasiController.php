@@ -790,10 +790,10 @@ class MigrasiController extends Controller
 										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
 										'total_bayar'=> $row["TOTAL BAYAR"],
 										'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'jenis_sertifikasi'=> $row["JENIS SERTIFIKASI"],
-										'merek_sample'=> isset($row["KETERANGAN SERTIFIKASI"])?$row["KETERANGAN SERTIFIKASI"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN  SERTIFIKASI"])?$row["URAIAN  SERTIFIKASI"]:'-',
-										'jml_sample'=> $row["JUMLAH  SERTIFIKAT"],
+										'jenis_sertifikasi'=> $row["JENIS VERIFIKASI"],
+										'merek_sample'=> isset($row["KETERANGAN VERIFIKASI"])?$row["KETERANGAN VERIFIKASI"]:'-',
+										'ket_pengujian'=> isset($row["URAIAN  VERIFIKASI"])?$row["URAIAN  VERIFIKASI"]:'-',
+										'jml_sample'=> $row["JUMLAH  VERIFIKASI"],
 										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
@@ -881,7 +881,7 @@ class MigrasiController extends Controller
 										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 										'created_by' => $user_id,
 										'created_at' => date('Y-m-d H:i:s')
-									]);       
+									]);     
 									if($cek){										
 										$datas = array_merge(
 											$row,
@@ -908,7 +908,6 @@ class MigrasiController extends Controller
 										];
 									}
 								} else  { 
-									// dd($row[0]);
 									$cek = DB::table('rpt_uji_kalibrasi')
 									->where('no_berita_acara', '=', $row["No order"])
 									->where('id_satker', '=', $satker)
@@ -922,7 +921,7 @@ class MigrasiController extends Controller
 										'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
 										'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
 										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
-										'jml_sample'=> $row["JUMLAH SAMPLE"],
+										'jml_sample'=> 1,
 										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),

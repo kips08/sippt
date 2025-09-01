@@ -359,7 +359,7 @@
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';         
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
-                echo '<td style="vertical-align: middle;">'. $n->tanggal_bayar ?? date("d-m-Y", strtotime($n->tanggal_bayar)).'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->jenis_sertifikasi. '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
@@ -455,7 +455,7 @@
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Upload Data Sertifkasi</h5>
+        <h5 class="modal-title" id="exampleModalLongTitle">Upload Data Verifikasi</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -733,7 +733,7 @@
             html += "<td>"+data.pesan[i]["URAIAN  VERIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["JENIS VERIFIKASI"] ?? '' +"</td>";
-            html += "<td>"+data.pesan[i]["JUMLAH  SERTIFIKAT"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["JUMLAH  VERIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["TOTAL BAYAR"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["data"] ?? '' +"</td>";
             html += "</tr>";

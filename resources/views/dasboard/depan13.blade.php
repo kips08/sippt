@@ -352,7 +352,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
-                echo '<td style="vertical-align: middle;">'. $n->tanggal_bayar ?? date("d-m-Y", strtotime($n->tanggal_bayar)).'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
@@ -705,6 +705,7 @@ function DeleteRpt(id){
             html += "<td>"+data.pesan[i]["KETERANGAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN LAINYA"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["JUMLAH SAMPLE"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["TOTAL BAYAR"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["data"] ?? ''+"</td>";
             html += "</tr>";

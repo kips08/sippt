@@ -25,6 +25,7 @@
                 <th>Jenis Pelanggan</th>
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
+                <th>Tanggal Bayar</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -319,6 +320,7 @@
               <th style="text-align:center; width:10%">Nomor Order</th>
 			        <th style="text-align:center; width:12%">Tanggal Order</th>
               <th style="text-align:center; width:12%">Tanggal Selesai</th>
+              <th style="text-align:center; width:10%">Tanggal Bayar</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th><th style="text-align:center; width:10%">Jenis Verifikasi</th>            
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Verifikasi</th>
@@ -357,6 +359,7 @@
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';         
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
+                echo '<td style="vertical-align: middle;">'. $n->tanggal_bayar ?? date("d-m-Y", strtotime($n->tanggal_bayar)).'</td>';
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->jenis_sertifikasi. '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
@@ -725,6 +728,7 @@
             html += "<td>"+data.pesan[i]["JENIS PELANGGAN"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN VERIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["URAIAN  VERIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"] ?? '' +"</td>";

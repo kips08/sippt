@@ -25,6 +25,7 @@
                 <th>Jenis Pelanggan</th>
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
+                <th>Tanggal Bayar</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -299,6 +300,7 @@
               <th style="text-align:center; width:5%">Nomor Order</th>              
               <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
+              <th style="text-align:center; width:17%">Tanggal Bayar</th>
 			        <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Inkubator Bussines</th>
@@ -333,8 +335,10 @@
                             </td>';
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'"></td>';
-                echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
+                echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';
+                echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
+                echo '<td style="vertical-align: middle;">'. $n->tanggal_bayar ?? date("d-m-Y", strtotime($n->tanggal_bayar)).'</td>';
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
@@ -698,8 +702,9 @@ function reloadGauge(){
             html += "<td>"+data.pesan[i]["No order"]??''+"</td>";
             html += "<td>"+data.pesan[i]["NAMA PELANGGAN"]??''+"</td>";
             html += "<td>"+data.pesan[i]["JENIS PELANGGAN"]??''+"</td>";
-            html += "<td>"+data.pesan[i]["tgl_order"]??''+"</td>";
-            html += "<td>"+data.pesan[i]["tgl_selesai"]??''+"</td>";
+            html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN "]??''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN "]??''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"]??''+"</td>";

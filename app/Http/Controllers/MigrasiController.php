@@ -109,7 +109,15 @@ class MigrasiController extends Controller
 											'created_at' => date('Y-m-d H:i:s')
 									]);     
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);       
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										);       
 									}else{
 										$datas = [
 											"No order" => '',
@@ -147,7 +155,15 @@ class MigrasiController extends Controller
 									));	
 										
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);  
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -220,7 +236,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);     
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -259,7 +283,15 @@ class MigrasiController extends Controller
 									));
 									
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -334,7 +366,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);          
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -374,7 +414,15 @@ class MigrasiController extends Controller
 									));
 									
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -448,7 +496,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);   
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -487,7 +543,15 @@ class MigrasiController extends Controller
 									));
 
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -560,7 +624,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);      
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -598,7 +670,15 @@ class MigrasiController extends Controller
 									));
 
 									if($cek){											
-											$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+											$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -673,7 +753,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);          
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -713,7 +801,15 @@ class MigrasiController extends Controller
 									));
 									
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -787,7 +883,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);       
 									if($cek){										
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);  
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										);   
 									}else{
 										$datas = [
 											"No order" => '',
@@ -825,7 +929,15 @@ class MigrasiController extends Controller
 										'updated_at' => date('Y-m-d H:i:s')
 									));
 									if($cek){										
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);  
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										);   
 									}else{
 										$datas = [
 											"No order" => '',
@@ -900,7 +1012,15 @@ class MigrasiController extends Controller
 									]);     
 
 									if($cek){										
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -937,7 +1057,15 @@ class MigrasiController extends Controller
 										'updated_at' => date('Y-m-d H:i:s')
 									));
 									if($cek){
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										); 
 									}else{
 										$datas = [
 											"No order" => '',
@@ -1011,7 +1139,15 @@ class MigrasiController extends Controller
 										'created_at' => date('Y-m-d H:i:s')
 									]);       
 									if($cek){										
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Tambah"]);  
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Tambah"
+											]
+										);   
 									}else{
 										$datas = [
 											"No order" => '',
@@ -1049,7 +1185,15 @@ class MigrasiController extends Controller
 										'updated_at' => date('Y-m-d H:i:s')
 									));
 									if($cek){										
-										$datas = array_merge($row,["tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),"data" => "Ubah"]);  
+										$datas = array_merge(
+											$row,
+											[
+												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+												"data" => "Ubah"
+											]
+										);   
 									}else{
 										$datas = [
 											"No order" => '',

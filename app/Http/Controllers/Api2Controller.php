@@ -6168,7 +6168,8 @@ class Api2Controller extends Controller
 					'pesan' => 'Satker Tidak Ditemukan',
 					'status' => 'failed'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			// event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6184,7 +6185,8 @@ class Api2Controller extends Controller
 					'pesan' => 'User Tidak Ditemukan',
 					'status' => 'failed'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			// event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6218,7 +6220,8 @@ class Api2Controller extends Controller
 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
 				'status' => 'failed'
 			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -6275,7 +6278,8 @@ class Api2Controller extends Controller
 					'pesan' => $message,
 					'status' => 'success'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -6288,7 +6292,8 @@ class Api2Controller extends Controller
 					'pesan' => $message,
 					'status' => 'failed'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6307,11 +6312,11 @@ class Api2Controller extends Controller
 				->update(
 					array(
 						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
+						'nama_pelanggan' => $request->nama_pelanggan,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
 						'uraian_pengujian' => $request->keterangan_lainya,
@@ -6330,7 +6335,8 @@ class Api2Controller extends Controller
 					'pesan' => $message,
 					'status' => 'success'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -6344,7 +6350,8 @@ class Api2Controller extends Controller
 					'pesan' => $message,
 					'status' => 'failed'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');

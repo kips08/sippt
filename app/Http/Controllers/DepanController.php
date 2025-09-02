@@ -1980,228 +1980,94 @@ class DepanController extends Controller
 			->get();
 
 		if ($jenis_insert == 'transaksi') {
-			//dd($jns_uji);
 
-			$select = array('tbl_uji_kalibrasi.*', 'tbl_satuankerja.id_satker', 'tbl_satuankerja.nama_satker', 'tbl_jns_uji.jns_pengujian', 'tbl_uji_kalibrasi.created_at as created_at_uji');
-			//	$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
+			$pengajuanf = DB::table('tbl_uji_kalibrasi')
+						->select([
+							'tbl_uji_kalibrasi.no_berita_acara',
+							'tbl_uji_kalibrasi.id_pengajuan',
+							'tbl_uji_kalibrasi.nama_kontak_pengusul',
+							'tbl_uji_kalibrasi.merek_sample',
+							'tbl_uji_kalibrasi.uraian_pengujian',
+							'tbl_uji_kalibrasi.ket_pengujian',
+							'tbl_uji_kalibrasi.total_bayar',
+							'tbl_satuankerja.id_satker',
+							'tbl_satuankerja.nama_satker',
+							'tbl_jns_uji.jns_pengujian',
+							'tbl_uji_kalibrasi.created_at as created_at_uji',
+							'tbl_jenis_pelanggan.nama_jp',
+							'tbl_approval.aktivitas',
+							'tbl_approval.waktu',
+							'tbl_inbox.created_at as start',
+							'tbl_inbox.updated_at as end',
+							'tbl_inbox.status as stat',
+						])
+						->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+						->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
+						->leftJoin('tbl_jenis_pelanggan', 'tbl_jenis_pelanggan.kode_jp', '=', 'tbl_uji_kalibrasi.type')
+						->leftJoin('tbl_approval', function ($join) {
+							$join->on('tbl_approval.id_jns_uji', '=', 'tbl_uji_kalibrasi.id_jenis_pengujian')
+								->on('tbl_approval.urutan', '=', 'tbl_uji_kalibrasi.next_urutan');
+						})
+						->leftJoin('tbl_inbox', function ($join) {
+							$join->on('tbl_inbox.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+								->on('tbl_inbox.urutan', '=', 'tbl_uji_kalibrasi.next_urutan');
+						});
 
-			if ($idsatker == 'All') {
-				//dd('01');				 
-				$pengajuanf = DB::table('tbl_uji_kalibrasi')
-					->select($select)
-					->selectRaw("(SELECT nama_jp FROM tbl_jenis_pelanggan where tbl_jenis_pelanggan.kode_jp = tbl_uji_kalibrasi.type limit 1) as nama_jp")
-					->selectRaw("(SELECT aktivitas FROM tbl_approval where tbl_uji_kalibrasi.id_jenis_pengujian = tbl_approval.id_jns_uji and tbl_approval.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as aktivitas")
-					->selectRaw("(SELECT waktu FROM tbl_approval where tbl_uji_kalibrasi.id_jenis_pengujian = tbl_approval.id_jns_uji and tbl_approval.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as waktu")
-					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
-					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
-					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
-				//->where('tbl_uji_kalibrasi.kode_uji', '01');
+			// builder lain
+			$pnbp      = DB::table('tbl_uji_kalibrasi')->select(DB::raw('SUM(total_bayar) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
+			$pelanggan = DB::table('tbl_uji_kalibrasi')->select(DB::raw('COUNT(DISTINCT id_kontak_pengusul) as count'));
+			$pelanggan1= DB::table('tbl_uji_kalibrasi')->select(DB::raw('COUNT(DISTINCT id_kontak_pengusul) as count'));
+			$order     = DB::table('tbl_uji_kalibrasi')->select(DB::raw('COUNT(id_pengajuan) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
+			$sample    = DB::table('tbl_uji_kalibrasi')->select(DB::raw('COUNT(id_sample) as count'))->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_sample.sample_satker');
+			$target    = DB::table('tbl_jns_uji')->select(DB::raw('SUM(tbl_jns_uji_target.target) as count'))->join('tbl_jns_uji_target', 'tbl_jns_uji_target.id_pengujian', '=', 'tbl_jns_uji.id_pengujian')->where('tbl_jns_uji_target.tahun', $tahun);
+			$hasil     = DB::table('tbl_uji_kalibrasi')->select(DB::raw('SUM(total_bayar) as count'))->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
 
-				$pnbp = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(total_bayar) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
-				//->where('tbl_uji_kalibrasi.kode_uji', '01');
-
-				$pelanggan = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT tbl_uji_kalibrasi.id_kontak_pengusul) as count'));
-				$pelanggan1 = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT tbl_uji_kalibrasi.id_kontak_pengusul) as count'));
-
-				$order = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(id_pengajuan) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
-				//->where('tbl_uji_kalibrasi.kode_uji', '01');
-
-				$sample = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(id_sample) as count'))
-					->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_sample.sample_satker');
-				//->where('tbl_uji_kalibrasi.kode_uji', '01');
-
-				$target = DB::table('tbl_jns_uji')
-					->select(DB::raw('sum(tbl_jns_uji_target.target) as count'))
-					->join('tbl_jns_uji_target', 'tbl_jns_uji_target.id_pengujian', 'tbl_jns_uji.id_pengujian')
-					->where('tbl_jns_uji_target.tahun', $tahun);
-				// $target = DB::table('tbl_jns_uji')
-				// ->select(DB::raw('sum(target) as count'));	              			
-				//->where('tbl_jns_uji.id_satker', $idsatker);							
-				//->where('tbl_jns_uji.kode_uji', '01');	
-
-				$hasil = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(total_bayar) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker');
-					// ->where(DB::raw('YEAR(tbl_uji_kalibrasi.tgl_pengujian)'), '=', $tahun)
-					// ->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-			} else {
-				$pengajuanf = DB::table('tbl_uji_kalibrasi')
-					->select($select)
-					->selectRaw("(SELECT nama_jp FROM tbl_jenis_pelanggan where tbl_jenis_pelanggan.kode_jp = tbl_uji_kalibrasi.type limit 1) as nama_jp")
-					->selectRaw("(SELECT aktivitas FROM tbl_approval where tbl_uji_kalibrasi.id_jenis_pengujian = tbl_approval.id_jns_uji and tbl_approval.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as aktivitas")
-					->selectRaw("(SELECT waktu FROM tbl_approval where tbl_uji_kalibrasi.id_jenis_pengujian = tbl_approval.id_jns_uji and tbl_approval.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as waktu")
-					->selectRaw("(SELECT created_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as start")
-					->selectRaw("(SELECT updated_at FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as end")
-					->selectRaw("(SELECT status FROM tbl_inbox where tbl_uji_kalibrasi.id_pengajuan = tbl_inbox.id_pengajuan and tbl_inbox.urutan = tbl_uji_kalibrasi.next_urutan limit 1 ) as stat")
-					->leftjoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
-					->leftjoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-
-				$pnbp = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(total_bayar) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-
-				$pelanggan = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT tbl_uji_kalibrasi.id_kontak_pengusul) as count'))
-					//	->where('kode_uji', '01')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-
-				$pelanggan1 = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(DISTINCT tbl_uji_kalibrasi.id_kontak_pengusul) as count'))
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-
-
-				$order = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('count(id_pengajuan) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					->join('tbl_jenis_pelanggan', 'tbl_jenis_pelanggan.kode_jp', '=', 'tbl_uji_kalibrasi.type')
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-				//->where('tbl_uji_kalibrasi.kode_uji', '01');
-
-				$sample = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(id_sample) as count'))
-					->join('tbl_uji_sample', 'tbl_uji_sample.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_sample.sample_satker')
-					->where('tbl_uji_sample.sample_satker', $idsatker);
-
-				$target = DB::table('tbl_jns_uji')
-					->select(DB::raw('sum(tbl_jns_uji_target.target) as count'))
-					->join('tbl_jns_uji_target', 'tbl_jns_uji_target.id_pengujian', 'tbl_jns_uji.id_pengujian')
-					->where('tbl_jns_uji_target.tahun', $tahun)
-					->where('tbl_jns_uji.id_satker', $idsatker);
-				// $target = DB::table('tbl_jns_uji')
-				// ->select(DB::raw('sum(target) as count'))			              			
-				// ->where('tbl_jns_uji.id_satker', $idsatker)	;					
-				//->where('tbl_jns_uji.kode_uji', '01');	
-
-				$hasil = DB::table('tbl_uji_kalibrasi')
-					->select(DB::raw('sum(total_bayar) as count'))
-					->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')
-					// ->where(DB::raw('YEAR(tbl_uji_kalibrasi.created_at)'), '=', $tahun)
-					->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-				//->where('rpt_uji_kalibrasi.kode_uji', '01');	
-
+			// filter satker
+			if ($idsatker != 'All') {
+				$pengajuanf->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+				$pnbp->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+				$pelanggan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+				$pelanggan1->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+				$order->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+				$sample->where('tbl_uji_sample.sample_satker', $idsatker);
+				$target->where('tbl_jns_uji.id_satker', $idsatker);
+				$hasil->where('tbl_uji_kalibrasi.id_satker', $idsatker);
 			}
 
+			// filter jenis pengujian
 			if ($jenisPengujian != 'All') {
 				$pengajuanf->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$pnbp->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$pelanggan->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$pelanggan1->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$order->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
-				$hasil->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$sample->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
-
 				$target->where('tbl_jns_uji.kode_uji', $jenisPengujian);
+				$hasil->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 			}
 
+			// filter based (order / selesai)
 			if ($based != "") {
-				//dd('01');
-				if ($based == "order") {
+				$col = $based == "order" ? "tbl_uji_kalibrasi.created_at" : "tgl_pengujian";
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
-					$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pnbp->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pelanggan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pelanggan1->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$order->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$hasil->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$sample->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-				}
-				if ($based == "selesai") {
-					$pengajuanf->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pnbp->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pelanggan->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$pelanggan1->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$order->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-					
-					$hasil->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-
-					$sample->whereBetween('tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				foreach ([$pengajuanf, $pnbp, $pelanggan, $pelanggan1, $order, $sample, $hasil] as $qb) {
+					$qb->whereBetween($col, $range);
 				}
 			}
 
-			$pengajuanf->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan');
-			$pengajuan = $pengajuanf->get();
-
-			$pnbp = $pnbp->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$pnbp = $pnbp[0]->count;
-
-			$order = $order->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$order = $order[0]->count;
-
-			$sample = $sample->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$sample = $sample[0]->count;
-
-			$pelanggan = $pelanggan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$pelanggan = $pelanggan[0]->count;
-
-			$pelanggan1 = $pelanggan1->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$pelanggan1 = $pelanggan1[0]->count;
-
-			$pelanggan2 = $pelanggan - $pelanggan1;
-
-			$target = $target->get();
-			$target = $target[0]->count;
-
-			$hasil = $hasil->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get();
-			$hasil = $hasil[0]->count;
+			// final eksekusi
+			$pengajuan = $pengajuanf->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get();
+			$pnbp      = ($pnbp->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
+			$pelanggan = ($pelanggan->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
+			$pelanggan1= ($pelanggan1->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
+			$pelanggan2= $pelanggan - $pelanggan1;
+			$order     = ($order->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
+			$sample    = ($sample->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
+			$target    = ($target->value('count')) ?? 0;
+			$hasil     = ($hasil->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
 			$dash = $this->dash_admin($based, $tgl1, $tgl2, $jenisPengujian, $idsatker);
-
-			if ($sample == null) {
-				$sample = 0;
-			}
-
-			if ($pelanggan == null) {
-				$pelanggan = 0;
-			}
-
-			if ($pelanggan1 == null) {
-				$pelanggan1 = 0;
-			}
-
-			if ($pelanggan2 == null) {
-				$pelanggan2 = 0;
-			}
-
-			if ($order == null) {
-				$order = 0;
-			}
-
-			if ($pnbp == null) {
-				$pnbp = 0;
-			}
-
-			if ($hasil == null) {
-				$hasil = 0;
-			}
+			
 		} elseif ($jenis_insert == 'api' || $jenis_insert == 'upload' || $jenis_insert == 'semuanon') {
 
 			if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
@@ -10514,3776 +10380,487 @@ class DepanController extends Controller
 	}
 	public function getDataRequestDashboardTotal($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
+		// helper untuk filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
-		$data['order'] = [];
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
 
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
+			return $query;
+		};
 
-			->where('tbl_uji_kalibrasi.status', '>', 0);
+		// query builder dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->leftJoin("tbl_approval", function ($join) {
+					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+				})
+				->where('tbl_uji_kalibrasi.status', '>', 0)
+				->whereNotIn('tbl_uji_kalibrasi.status', [0, 2]);
+		};
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// semua data (tanpa filter kode_uji)
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
+
+		// daftar kode_uji & label
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+		];
+
+		// query sekali untuk semua kode_uji
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'tbl_uji_kalibrasi.kode_uji')
+			->toArray();
+
+		// rakit hasil akhir
+		$data['order'] = ['all' => $all];
+
+		foreach ($jenis as $kode => $label) {
+			$data['order'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['order'] = array_merge($data['order'], ["all" => $all->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '01')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['order'] = array_merge($data['order'], ["pengujian" => $pengujian->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '02')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["sampling" => $sampling->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '03')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["kalibrasi" => $kalibrasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '05')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["sertifikasi" => $sertifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '06')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["pelatihan" => $pelatihan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '07')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["inspeksi" => $inspeksi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '08')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["teknologi" => $teknologi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '09')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["konsultasi" => $konsultasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '10')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["inkubator" => $inkubator->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '11')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["ti" => $ti->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '12')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["lainnya" => $lainnya->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '13')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["litbangyasa" => $litbangyasa->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '14')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["rbpi" => $rbpi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '15')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-	
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '16')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '17')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '18')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-			->where('tbl_uji_kalibrasi.kode_uji', '19')
-
-			->where('tbl_uji_kalibrasi.status', '>', 0);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['order'] = array_merge($data['order'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardTotalSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
+		// helper filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
-		$data['selesai'] = [];
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
 
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
+			return $query;
+		};
 
+		// query dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->leftJoin("tbl_approval", function ($join) {
+					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+				})
+				->where(function ($query) {
+					$query->whereNotNull("file_lhu")
+						->orWhere('tbl_uji_kalibrasi.status', 4);
+				});
+		};
 
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
+		// semua data selesai (all)
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// mapping kode_uji → label
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+		];
+
+		// query group by kode_uji, langsung count unik id_pengajuan
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'kode_uji')
+			->toArray();
+
+		// rakit hasil akhir
+		$data['selesai'] = ['all' => $all];
+
+		foreach ($jenis as $kode => $label) {
+			$data['selesai'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["all" => $all->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '01')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["pengujian" => $pengujian->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '02')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["sampling" => $sampling->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '03')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["kalibrasi" => $kalibrasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '05')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["sertifikasi" => $sertifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '06')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["pelatihan" => $pelatihan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '07')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["inspeksi" => $inspeksi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '08')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["teknologi" => $teknologi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '09')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["konsultasi" => $konsultasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '10')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["inkubator" => $inkubator->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '11')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["ti" => $ti->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '12')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["lainnya" => $lainnya->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '13')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["litbangyasa" => $litbangyasa->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '14')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["rbpi" => $rbpi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '15')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '16')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '17')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '18')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '19')
-
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			});
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['selesai'] = array_merge($data['selesai'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardTotalSertifikatSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
-
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
 		$data['sert_selesai'] = [];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+		// helper filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
 
-			->whereNotNull('tbl_uji_sample.kode_lhu');
+			return $query;
+		};
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// query dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+				->where(function ($query) {
+					$query->whereNotNull("file_lhu")
+						->orWhere('tbl_uji_kalibrasi.status', 4);
+				})
+				->whereNotNull('tbl_uji_sample.kode_lhu')
+				->whereNotIn('tbl_uji_kalibrasi.status', [0, 2]);
+		};
+
+		// total semua (tanpa filter kode_uji)
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
+		$data['sert_selesai']['all'] = $all;
+
+		// daftar kode_uji & label
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+		];
+
+		// ambil count per kode_uji sekali query
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'tbl_uji_kalibrasi.kode_uji')
+			->toArray();
+
+		// rakit hasil akhir
+		foreach ($jenis as $kode => $label) {
+			$data['sert_selesai'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["all" => $all->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '01')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["pengujian" => $pengujian->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '02')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["sampling" => $sampling->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '03')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["kalibrasi" => $kalibrasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '05')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["sertifikasi" => $sertifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '06')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["pelatihan" => $pelatihan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '07')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["inspeksi" => $inspeksi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '08')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["teknologi" => $teknologi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '09')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["konsultasi" => $konsultasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '10')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["inkubator" => $inkubator->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '11')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["ti" => $ti->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '12')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["lainnya" => $lainnya->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '13')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["litbangyasa" => $litbangyasa->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '14')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["rbpi" => $rbpi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '15')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '16')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '17')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '18')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '19')
-			->where(function ($query) {
-				$query->whereNotNull("file_lhu")
-					->orwhere('tbl_uji_kalibrasi.status', 4);
-			})
-
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_selesai'] = array_merge($data['sert_selesai'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardTotalBelumSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
-
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
 		$data['belum'] = [];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+		// helper filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
 
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+			return $query;
+		};
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// query dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->leftJoin("tbl_approval", function ($join) {
+					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
+						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
+				})
+				->whereNull("file_lhu")
+				->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
+		};
+
+		// total semua
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
+		$data['belum']['all'] = $all;
+
+		// daftar jenis uji
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+		];
+
+		// ambil count per kode_uji sekali query
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'tbl_uji_kalibrasi.kode_uji')
+			->toArray();
+
+		// rakit hasil akhir
+		foreach ($jenis as $kode => $label) {
+			$data['belum'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["all" => $all->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '01')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["pengujian" => $pengujian->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '02')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["sampling" => $sampling->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '03')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["kalibrasi" => $kalibrasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '05')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["sertifikasi" => $sertifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '06')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["pelatihan" => $pelatihan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '07')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["inspeksi" => $inspeksi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '08')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["teknologi" => $teknologi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '09')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["konsultasi" => $konsultasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '10')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["inkubator" => $inkubator->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '11')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["ti" => $ti->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '12')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["lainnya" => $lainnya->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '13')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["litbangyasa" => $litbangyasa->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '14')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["rbpi" => $rbpi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-			})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '15')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-		})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '16')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-		})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '17')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-		})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '18')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->leftjoin("tbl_approval", function ($join) {
-				$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
-					->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
-		})
-
-			->where('tbl_uji_kalibrasi.kode_uji', '19')
-
-			->whereNull("file_lhu")
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3]);
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['belum'] = array_merge($data['belum'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardTotalSertifikatBelumSelesai($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
-
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
 		$data['sert_belum'] = [];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+		// helper filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
 
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
 
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
+			return $query;
+		};
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// query dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+				->whereIn('tbl_uji_kalibrasi.status', [1, 3])
+				->whereNull("file_lhu")
+				->whereNotNull('tbl_uji_sample.kode_lhu');
+		};
+
+		// total semua
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
+		$data['sert_belum']['all'] = $all;
+
+		// daftar jenis uji
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+			'15' => 'rancang',
+		];
+
+		// ambil count per kode_uji
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'tbl_uji_kalibrasi.kode_uji')
+			->toArray();
+
+		// isi data akhir
+		foreach ($jenis as $kode => $label) {
+			$data['sert_belum'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["all" => $all->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '01')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["pengujian" => $pengujian->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '02')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["sampling" => $sampling->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '03')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["kalibrasi" => $kalibrasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '05')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["sertifikasi" => $sertifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '06')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["pelatihan" => $pelatihan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '07')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["inspeksi" => $inspeksi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '08')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["teknologi" => $teknologi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '09')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["konsultasi" => $konsultasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '10')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["inkubator" => $inkubator->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '11')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["ti" => $ti->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '12')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["lainnya" => $lainnya->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '13')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["litbangyasa" => $litbangyasa->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '14')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["rbpi" => $rbpi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '15')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["rancang" => $rancang->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '16')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["uji_profisiensi" => $uji_profisiensi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '17')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '18')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["verifikasi" => $verifikasi->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-			->where('tbl_uji_kalibrasi.kode_uji', '19')
-			->whereIn('tbl_uji_kalibrasi.status', [1, 3])
-
-			->whereNull("file_lhu")
-			->whereNotNull('tbl_uji_sample.kode_lhu');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sert_belum'] = array_merge($data['sert_belum'], ["halal" => $halal->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardTotalSample($based, $tgl1, $tgl2, $jenisPengujian, $idsatker)
 	{
-
-		$user_id = Auth::user()->id;
-		$akses = Session::get('_AKSES');
-		$role_id = Session::get('_ROLEID');
 		$data['sample'] = [];
 
-		$all = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
+		// helper filter
+		$applyFilters = function ($query) use ($idsatker, $based, $tgl1, $tgl2) {
+			if ($idsatker > 0 && $idsatker != 'All') {
+				$query->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+			}
 
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+			if ($based != "") {
+				$range = [Carbon::parse($tgl1)->startOfDay(), Carbon::parse($tgl2)->endOfDay()];
+				switch ($based) {
+					case "pengajuan":
+					case "order":
+						$query->whereBetween('tbl_uji_kalibrasi.created_at', $range);
+						break;
+					case "mulai":
+						$query->whereBetween('tbl_inbox.created_at', $range);
+						break;
+					case "selesai":
+						$query->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', $range);
+						break;
+				}
+			}
+			return $query;
+		};
 
-		;
+		// query dasar
+		$baseQuery = function () {
+			return DB::table('tbl_uji_kalibrasi')
+				->select('tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_kalibrasi.kode_uji')
+				->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+				->whereNotIn('tbl_uji_kalibrasi.status', [0, 2]);
+		};
 
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$all->where('tbl_uji_kalibrasi.id_satker', $idsatker);
+		// total all
+		$all = $applyFilters($baseQuery())
+			->groupBy('tbl_uji_kalibrasi.id_pengajuan')
+			->get()
+			->count();
+		$data['sample']['all'] = $all;
+
+		// daftar kode_uji
+		$jenis = [
+			'01' => 'pengujian',
+			'02' => 'sampling',
+			'03' => 'kalibrasi',
+			'05' => 'sertifikasi',
+			'06' => 'pelatihan',
+			'07' => 'inspeksi',
+			'08' => 'teknologi',
+			'09' => 'konsultasi',
+			'10' => 'inkubator',
+			'11' => 'ti',
+			'12' => 'lainnya',
+			'13' => 'litbangyasa',
+			'14' => 'rbpi',
+			'15' => 'rancang',
+			'16' => 'uji_profisiensi',
+			'17' => 'produsen_bahan_acuan',
+		];
+
+		// ambil count per kode_uji
+		$counts = $applyFilters($baseQuery())
+			->select('tbl_uji_kalibrasi.kode_uji', DB::raw('COUNT(DISTINCT tbl_uji_kalibrasi.id_pengajuan) as total'))
+			->groupBy('tbl_uji_kalibrasi.kode_uji')
+			->pluck('total', 'tbl_uji_kalibrasi.kode_uji')
+			->toArray();
+
+		// isi hasil akhir
+		foreach ($jenis as $kode => $label) {
+			$data['sample'][$label] = $counts[$kode] ?? 0;
 		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$all->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$all->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$all->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["all" => $all->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$pengujian = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '01');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pengujian->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pengujian->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pengujian->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["pengujian" => $pengujian->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$sampling = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '02');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sampling->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sampling->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sampling->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["sampling" => $sampling->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$kalibrasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '03');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$kalibrasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$kalibrasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$kalibrasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["kalibrasi" => $kalibrasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$sertifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '05');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$sertifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$sertifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$sertifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["sertifikasi" => $sertifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$pelatihan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '06');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$pelatihan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$pelatihan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$pelatihan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["pelatihan" => $pelatihan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$inspeksi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '07');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inspeksi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inspeksi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inspeksi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["inspeksi" => $inspeksi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$teknologi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '08');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$teknologi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$teknologi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$teknologi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["teknologi" => $teknologi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$konsultasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '09');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$konsultasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$konsultasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$konsultasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["konsultasi" => $konsultasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$inkubator = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '10');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$inkubator->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$inkubator->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$inkubator->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["inkubator" => $inkubator->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$ti = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '11');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$ti->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$ti->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$ti->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$ti->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["ti" => $ti->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$lainnya = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '12');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$lainnya->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$lainnya->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$lainnya->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["lainnya" => $lainnya->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$litbangyasa = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '13');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$litbangyasa->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$litbangyasa->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$litbangyasa->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["litbangyasa" => $litbangyasa->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$rbpi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '14');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rbpi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rbpi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rbpi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["rbpi" => $rbpi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$rancang = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '15');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$rancang->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$rancang->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$rancang->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-
-		$data['sample'] = array_merge($data['sample'], ["rancang" => $rancang->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$uji_profisiensi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '16');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$uji_profisiensi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$uji_profisiensi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$uji_profisiensi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['sample'] = array_merge($data['sample'], ["uji_profisiensi" => $uji_profisiensi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$produsen_bahan_acuan = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '17');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$produsen_bahan_acuan->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$produsen_bahan_acuan->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$produsen_bahan_acuan->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['sample'] = array_merge($data['sample'], ["produsen_bahan_acuan" => $produsen_bahan_acuan->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$verifikasi = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '18');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$verifikasi->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$verifikasi->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$verifikasi->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['sample'] = array_merge($data['sample'], ["verifikasi" => $verifikasi->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
-
-		$halal = DB::table('tbl_uji_kalibrasi')->select('tbl_uji_kalibrasi.id_pengajuan')
-
-			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
-
-
-			->where('tbl_uji_kalibrasi.kode_uji', '19');
-
-		if ($idsatker > 0 && $idsatker != 'All') {
-			$halal->where('tbl_uji_kalibrasi.id_satker', $idsatker);
-		}
-		if ($based != "") {
-			if ($based == "pengajuan") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "mulai") {
-				$halal->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "selesai") {
-				$halal->whereBetween('tbl_uji_kalibrasi.tgl_pengujian', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-			if ($based == "order") {
-				$halal->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
-			}
-		}
-
-		$data['sample'] = array_merge($data['sample'], ["halal" => $halal->whereNotIn('tbl_uji_kalibrasi.status', [0, 2])->get()->count()]);
 
 		return $data;
 	}
+
 	public function getDataRequestDashboardAPITotal($based, $tgl1, $tgl2, $jenisPengujian, $idsatker, $jenis_insert)
 	{
 		$user_id = Auth::user()->id;

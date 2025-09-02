@@ -1009,7 +1009,7 @@
 					<div class="inner">
 						<?php 
 							$pnbp2 = $pnbp/1000;
-							$pnbp2 	= 'Rp '.number_format($pnbp2,0,',','.'); 
+							$pnbp2 	= 'Rp '.number_format($pnbp,0,',','.'); 
 						?>
 						<h3><label id="totalbox41">{{$pnbp2}}</label><sup style="font-size: 20px"></sup></h3> 
 						<!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
@@ -1104,7 +1104,7 @@
 					<div class="inner">
 						<?php 
 							$pnbp2 = $pnbp/1000;
-							$pnbp2 	= 'Rp '.number_format($pnbp2,0,',','.'); 
+							$pnbp2 	= 'Rp '.number_format($pnbp,0,',','.'); 
 						?>
 						<h3><label id="totalbox41">{{$pnbp2}}</label><sup style="font-size: 20px"></sup></h3> 
 						<!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->

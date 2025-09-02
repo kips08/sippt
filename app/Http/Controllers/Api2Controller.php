@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Validator;
 use Auth;
 use Mail;
 use Illuminate\Support\Str;
+use App\Http\Service\NatsService;
 
 class Api2Controller extends Controller
 {

@@ -1999,6 +1999,10 @@ class ParameterUjiController extends Controller
 		// Ambil semua item
 		$items = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan')->orderBy('id_tr')->get();
 
+		if($newOrder > $items->count()){
+			return redirect()->back()->with('error', 'Urutan baru melebihi jumlah item.');
+		}
+
 		// Cek apakah semua urutan kosong (null atau 0)
 		$allOrdersEmpty = $items->every(function ($item) {
 			return is_null($item->urutan) || $item->urutan == 0;

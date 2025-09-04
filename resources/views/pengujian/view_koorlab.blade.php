@@ -1065,7 +1065,7 @@
                                                                                 $info2 = $h->id_tr . 'Þ' . $keterangan;
                                                                                 echo '<tr>';
                                                                                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="idx[]" id="idx[]" value="' . $h->id_tr . '"></td>';
-                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i . '.</td>';
                                                                                 echo '<td style="vertical-align: middle;">';
                                                                         
                                                                                 echo '' . $param . '<br>' . $h->kode_sample . '';
@@ -1096,7 +1096,7 @@
                                                                                                     ' . csrf_field() . '
                                                                                                     <input type="hidden" name="id" value="' . $h->id_tr . '">
                                                                                                     <input type="hidden" name="id_pengajuan" value="' . $h->id_pengajuan . '">
-                                                                                                    <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value < 1) this.value = 1;" value="' . ($h->urutan ?? '') . '" required>
+                                                                                                    <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value < 1) this.value = 1;" value="' . ($h->urutan ?? $i) . '" required>
                                                                                                     <button class="btn btn-sm btn-primary" type="submit">Ubah Urutan</button>
                                                                                                 </form>
                                                                                             </td>';
@@ -1107,7 +1107,7 @@
                                                                                     echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
                                                                                 }
                                                                                 echo '</tr>';
-                                                                                
+                                                                                $i++;
                                                                             }
                                                                         }
                                                                         ?>

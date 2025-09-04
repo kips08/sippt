@@ -6167,7 +6167,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'failed',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 			// event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
 			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
@@ -6184,7 +6187,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'failed',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 			// event(new \App\Events\NotificationMessage($message, $user_id));
 			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
@@ -6216,11 +6222,14 @@ class Api2Controller extends Controller
 			// });
 
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'failed',
+					'category' => 'api',
+					'module' => 'Verifikasi'
+				]);
 			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
 			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
@@ -6277,7 +6286,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'success',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
 				(new NatsService())->publish('notifications.'. $user_id, $message);
@@ -6291,7 +6303,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'failed',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
 				(new NatsService())->publish('notifications.'. $user_id, $message);
@@ -6334,7 +6349,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'success',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
 				(new NatsService())->publish('notifications.'. $user_id, $message);
@@ -6349,7 +6367,10 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'failed',
+					'category' => 'api',
+					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
 				(new NatsService())->publish('notifications.'. $user_id, $message);

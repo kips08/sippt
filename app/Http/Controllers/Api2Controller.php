@@ -6168,8 +6168,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
 					'note' => 'Satker Tidak Ditemukan',
-					'status' => 'failed',
-					'category' => 'api',
+					'status' => 'Failed',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 			// event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
@@ -6188,8 +6188,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
 					'note' => 'User Tidak Ditemukan',
-					'status' => 'failed',
-					'category' => 'api',
+					'status' => 'Failed',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 			// event(new \App\Events\NotificationMessage($message, $user_id));
@@ -6226,8 +6226,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
 					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-					'status' => 'failed',
-					'category' => 'api',
+					'status' => 'Failed',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
@@ -6287,8 +6287,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => $message,
 					'note' => $message,
-					'status' => 'success',
-					'category' => 'api',
+					'status' => 'Success',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
@@ -6304,8 +6304,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => $message,
 					'note' => $message,
-					'status' => 'failed',
-					'category' => 'api',
+					'status' => 'Failed',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
@@ -6350,8 +6350,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => $message,
 					'note' => $message,
-					'status' => 'success',
-					'category' => 'api',
+					'status' => 'Success',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
@@ -6368,8 +6368,8 @@ class Api2Controller extends Controller
 					'no_order' => $request->no_order,
 					'pesan' => $message,
 					'note' => $message,
-					'status' => 'failed',
-					'category' => 'api',
+					'status' => 'Failed',
+					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));

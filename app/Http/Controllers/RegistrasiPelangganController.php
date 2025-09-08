@@ -218,8 +218,8 @@ class RegistrasiPelangganController extends Controller
 
             $user->save();
 
-            $user = User::find($user->id);
-            event(new Registered($user));
+            // $user = User::find($user->id);
+            // event(new Registered($user));
 
             return redirect('/login')->with('success', 'Registrasi berhasil, silahkan login');
         } else {

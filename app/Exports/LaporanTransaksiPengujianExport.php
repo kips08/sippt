@@ -376,9 +376,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 default: //based on CS
                     $valueSheet[$x] =  [$nomer,
                     $trasaksi->no_berita_acara,
-                    $trasaksi->nama_pelanggan,
-                    $trasaksi->tanggal,
-                    $trasaksi->tanggal_selesai,
+                    $trasaksi->nama_kontak_pengusul,
+                    date_format(date_create($trasaksi->created_at),'d-m-Y'), //tanggal order
+                    date_format(date_create($trasaksi->tgl_ttd),'d-m-Y'), //tanggal selesai
                     $trasaksi->nama_satker,
                     $trasaksi->merek_sample,
                     $trasaksi->uraian_pengujian,

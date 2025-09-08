@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Validator;
 use Auth;
 use Mail;
 use Illuminate\Support\Str;
+use App\Http\Service\NatsService;
 
 class Api2Controller extends Controller
 {
@@ -416,7 +417,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '01')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Pengujian dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -506,7 +507,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '01')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
@@ -675,7 +676,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '03')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_kalibrasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_kalibrasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_alat, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
@@ -760,7 +761,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '03')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
@@ -964,7 +965,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_sertifikasi, 'ket_pengujian' => $request->uraian_sertifikasi, 'uraian_pengujian' => $request->keterangan_lainya, 'jenis_sertifikasi' => $jenis_sertifikasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sertifikat, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1049,7 +1050,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Non Aktif Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1214,7 +1215,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_pelatihan, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pelatihan, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_peserta, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1297,7 +1298,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Non Aktif Pelatihan dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1461,7 +1462,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inspeksi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inspeksi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Inspeksi Teknis dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1545,7 +1546,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Non Aktif dengan Inspeksi Teknis dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1707,7 +1708,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_tekpro, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_tekpro, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1791,7 +1792,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif teknologi proses dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -1954,7 +1955,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_konsultasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_konsultasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2039,7 +2040,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif konsultasi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2202,7 +2203,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inkubasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inkubasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2285,7 +2286,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif inkubator dengan No order ' . $request->no_order . ' Berhasil di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2448,7 +2449,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2531,7 +2532,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2694,7 +2695,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_jasalainya, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_jasalainya, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2777,7 +2778,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Jasa Lainnya dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -2939,7 +2940,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_rbpi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_rbpi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3022,7 +3023,7 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif RBPI dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3208,7 +3209,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Uji Profisensi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3300,7 +3301,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '16')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Uji Profisiensi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3486,7 +3487,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3578,7 +3579,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '17')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3768,7 +3769,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Seritifikasi Mutu dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -3860,7 +3861,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '18')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonakitf Sertifikasi Mutu dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4050,7 +4051,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Seritifikasi Hijau dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4142,7 +4143,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '19')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi Hijau dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4332,7 +4333,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi Profesi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4424,7 +4425,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '20')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi Profesi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4614,7 +4615,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4706,7 +4707,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '21')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4896,7 +4897,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -4989,7 +4990,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '22')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5179,7 +5180,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi HACCP dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5271,7 +5272,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '23')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi HACCP dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5460,7 +5461,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi K3 dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5553,7 +5554,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '24')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi K3 dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5743,7 +5744,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -5835,7 +5836,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '25')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6025,7 +6026,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6117,7 +6118,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '26')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6166,9 +6167,13 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			// event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6182,9 +6187,13 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			// event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6213,12 +6222,16 @@ class Api2Controller extends Controller
 			// });
 
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
+				]);
+			// event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -6273,9 +6286,13 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -6286,9 +6303,13 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6307,11 +6328,11 @@ class Api2Controller extends Controller
 				->update(
 					array(
 						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
+						'nama_pelanggan' => $request->nama_pelanggan,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
 						'uraian_pengujian' => $request->keterangan_lainya,
@@ -6322,15 +6343,19 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Verifikasi TKDN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -6342,9 +6367,13 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6414,7 +6443,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '18')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Verifikasi TKDN dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6604,7 +6633,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6696,7 +6725,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '28')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6886,7 +6915,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -6978,7 +7007,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '29')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -7162,7 +7191,7 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
@@ -7254,7 +7283,7 @@ class Api2Controller extends Controller
 				->where('kode_uji', '19')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
+			if ($tes >= 1) {
 				$message = 'Nonaktif Halal dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,

@@ -25,6 +25,7 @@
                 <th>Jenis Pelanggan</th>
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
+                <th>Tanggal Bayar</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -199,58 +200,8 @@
       </div>
     </div>
   </div> 
+  <br>
   <div class="row">
-        <div class="col-lg-4 col-xs-6">
-            <!-- small box -->
-            <div class="small-box bg-green">
-              <div class="inner">
-			  <?php 
-			  $pnbp = $pnbp/1000;
-			  $pnbp 	= 'Rp '.number_format($pnbp,0,',','.'); ?>
-                <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
-          <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
-                  
-                <p>Nilai PNBP dalam Ribuan(Rp.)</p>
-              </div>
-              <div class="icon">
-                <i class="ion ion-bag"></i>
-              </div>
-              <!-- <a href="#" class="small-box-footer">
-                <i class="fa fa-arrow-circle-right"></i>
-              </a> -->
-            </div>
-          </div>        
-          
-          <div class="col-lg-4 col-xs-6">
-            <!-- small box -->
-            <div class="small-box bg-blue">
-              <div class="inner">
-			    <h3><label id="totalbox11">{{$pelanggan}}</label></h3>
-                 <!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3>-->
-                <p>INDUSTRI : {{$pelanggan1}}  || NON INDUSTRI : {{$pelanggan2}} 
-				</p>
-              </div>
-              <div class="icon">
-			  
-                <i class="ion ion-android-people"></i>
-              </div>
-              <!-- <a href="#" class="small-box-footer">
-                <i class="fa fa-arrow-circle-right"></i>
-              </a> -->
-            </div>
-          </div>
-		  
-		  <div class="col-lg-4 col-xs-6">          
-          <a href="#">
-            <div id="container-speed" style="width: 350px; height: 170px; float: left"></div>
-          </a>           
-		   <input type="hidden" value="" name="plan" id="plan">
-		    <input type="hidden" value="" name="pnbp" id="pnbp">        
-         </div>
-		 
-		 
-   </div>  
-   <div class="row">
           <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-red">
@@ -267,15 +218,17 @@
                 <i class="fa fa-arrow-circle-right"></i>
               </a> -->
             </div>
-          </div>
-		   <div class="col-lg-4 col-xs-6">
+          </div>   
+          
+        
+		      <div class="col-lg-4 col-xs-6">
             <!-- small box -->
             <div class="small-box bg-blue">
               <div class="inner">
                 <h3><label id="totalbox11">{{$sample}}</label></h3>
                 <!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3>-->
 
-                <p>Produk Dalam Negeri : {{@$produk1}}  || Produk Luar Negeri: {{@$produk2}} 
+                <p>JUMLAH SERTIFIKAT</p>
               </div>
               <div class="icon">
                 <i class="ion ion-erlenmeyer-flask-bubbles"></i>
@@ -285,6 +238,59 @@
               </a> -->
             </div>
           </div>
+
+		  
+		  <div class="col-lg-4 col-xs-6">          
+          <a href="#">
+            <div id="container-speed" style="width: 350px; height: 170px; float: left"></div>
+          </a>           
+		   <input type="hidden" value="" name="plan" id="plan">
+		    <input type="hidden" value="" name="pnbp" id="pnbp">        
+         </div>
+		 
+		 
+   </div>  
+   <div class="row">
+          <div class="col-lg-4 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-green">
+              <div class="inner">
+			          <?php 
+              // $pnbp = $pnbp/1000;
+              $pnbp 	= 'Rp '.number_format($pnbp,0,',','.'); ?>
+                <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
+            <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
+                  
+                <p>Nilai PNBP (Rp.)</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-bag"></i>
+              </div>
+              <!-- <a href="#" class="small-box-footer">
+                <i class="fa fa-arrow-circle-right"></i>
+              </a> -->
+            </div>
+          </div>     
+          
+      
+          <div class="col-lg-4 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-blue">
+              <div class="inner">
+			      <h3><label id="totalbox11">{{$pelanggan}}</label></h3>
+                 <!-- <h3><a href="{{ route('DataPengajuan') }}" id="totalbox1"></a></h3>-->
+                <p>INDUSTRI : {{$pelanggan1}}  || NON INDUSTRI : {{$pelanggan2}} </p>
+              </div>
+              <div class="icon">
+			  
+                <i class="ion ion-android-people"></i>
+              </div>
+              <!-- <a href="#" class="small-box-footer">
+                <i class="fa fa-arrow-circle-right"></i>
+              </a> -->
+            </div>
+          </div>
+
 		  <div class="col-lg-4 col-xs-6">
 		   <table class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
           <thead>
@@ -321,6 +327,7 @@
               <th style="text-align:center; width:10%">Nomor Order</th>
 			        <th style="text-align:center; width:12%">Tanggal Order</th>
               <th style="text-align:center; width:12%">Tanggal Selesai</th>
+              <th style="text-align:center; width:12%">Tanggal Bayar</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th><th style="text-align:center; width:10%">Jenis Sertifikasi</th>            
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Sertifikasi</th>
@@ -359,6 +366,7 @@
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';         
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->jenis_sertifikasi. '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
@@ -614,10 +622,10 @@
                     dataLabels: {
                         format: '<div style="text-align:center"><span style="font-size:25px;color:' +
                             ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
-                               '<span style="font-size:12px;color:silver">Juta (Rp.)</span></div>'
+                               '<span style="font-size:12px;color:silver">(Rp.)</span></div>'
                     },
                     tooltip: {
-                        valueSuffix: ' Juta (Rp.)'
+                        valueSuffix: ' (Rp.)'
                     }
                 }]
             }));
@@ -727,6 +735,7 @@
             html += "<td>"+data.pesan[i]["JENIS PELANGGAN"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN SERTIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["URAIAN  SERTIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"] ?? '' +"</td>";

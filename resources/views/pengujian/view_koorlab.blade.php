@@ -523,7 +523,7 @@
                                 foreach ($next_approver as $key => $n) {
                                     if (substr($n->nama_level, 0, 6) == 'Analis') {
                                         $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
-                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" ><label >' . $n->name . '</label><br>';
+                                        echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr" checked disabled><label >' . $n->name . '</label><br>';
                                     } else {
                                         $val = '' . ($val = $n->id . 'Þ' . $n->id_jns_uji . 'Þ' . $n->urutan . 'Þ' . $n->role_id . 'Þ' . $n->id_satker);
                                         echo '<input type="checkbox" name="approver[]" value="' . $val . '"' . 'id="appr' . $n->id_approval . '" class="appr"><label >' . $n->name . '</label><br>';
@@ -928,7 +928,7 @@
                                                                                 $param = $param2[8] . '->' . $param2[9];
                                                                             }
                                                                     
-                                                                            if ($h->jenis == 0) {
+                                                                            if ($h->jenis == 0 || $h->jenis == 3) {
                                                                                 echo '<tr>';
                                                                                 echo '<td align="center" style="vertical-align: middle;">' . $h->id . '.</td>';
                                                                                 echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word;">' . $h->kode_sample . '<br>' . $h->ket_sample . '</div></td>';
@@ -964,7 +964,7 @@
                                                                                 echo '<input type="hidden" id="ya_id" value="">';
                                                                                 if ($h->st == 0) {
                                                                                     if ($oto->analis_app == 1) {
-                                                                                        if ($h->jenis == 0) {
+                                                                                        if ($h->jenis == 0 || $h->jenis == 3) {
                                                                                             echo '<button type="button" id="' . $info1 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Analis</button>';
                                                                                         } else {
                                                                                             echo '<button type="button" id="' . $info1 . '" class="btn btn-success btn_analis disabled " style="display:none;"><i class="fa fa-check"></i> Pilih Analis</button>';
@@ -1009,6 +1009,8 @@
                                                                                 Team</th>
                                                                             <th style="text-align:center; width:15%">
                                                                                 Keterangan Tambahan</th>
+                                                                            <th style="text-align:center; width:10%">Urutan
+                                                                            </th>
                                                                             <th style="text-align:center; width:10%">Action
                                                                             </th>
                                                                         </tr>
@@ -1063,7 +1065,7 @@
                                                                                 $info2 = $h->id_tr . 'Þ' . $keterangan;
                                                                                 echo '<tr>';
                                                                                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="idx[]" id="idx[]" value="' . $h->id_tr . '"></td>';
-                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i . '.</td>';
                                                                                 echo '<td style="vertical-align: middle;">';
                                                                         
                                                                                 echo '' . $param . '<br>' . $h->kode_sample . '';
@@ -1089,11 +1091,23 @@
                                                                                                                                                                                                                         																				
                                                                                                                                                                                                                         																				</td>';
                                                                                 if ($oto->analis_app == 1) {
+                                                                                    echo '<td>
+                                                                                                <form action="' . url('pengajuan/reorder') . '" method="POST">
+                                                                                                    ' . csrf_field() . '
+                                                                                                    <input type="hidden" name="id" value="' . $h->id_tr . '">
+                                                                                                    <input type="hidden" name="id_pengajuan" value="' . $h->id_pengajuan . '">
+                                                                                                    <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value !== \'\' && this.value < 1) this.value = \'\';" onkeydown="if(event.key === \'-\' || event.key === \'e\') event.preventDefault();"   value="' . ($h->urutan ?? $i) . '" required>
+                                                                                                    <button class="btn btn-sm btn-primary" type="submit">Ubah Urutan</button>
+                                                                                                </form>
+                                                                                            </td>';
+
                                                                                     echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
                                                                                 } else {
+                                                                                    echo '<td></td>';
                                                                                     echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
                                                                                 }
                                                                                 echo '</tr>';
+                                                                                $i++;
                                                                             }
                                                                         }
                                                                         ?>
@@ -1129,7 +1143,7 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Satuan<br>
                                                                         </th>
-                                                                        <th style="text-align:center; width:10%">BakuMutu
+                                                                        <th style="text-align:center; width:10%;display:none">BakuMutu
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Metode Uji
                                                                         </th>
@@ -1405,7 +1419,8 @@
 											
 											$analis_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
-															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)->get();
+															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])->get();
 											$parameter_cek = DB::table('tbl_uji_parameter')->selectRaw('distinct tbl_uji_parameter.id')
 																->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
@@ -1416,10 +1431,12 @@
                                             $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
                                                             ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
                                                             ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])
                                                             ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 															->where('tbl_jadwalkomite.st','2')->get();
 											if($oto->huji == 1 && $oto->hasiluji == 0){
 												if(count($analis_cek) == count($jadwal_cek)){
@@ -1856,7 +1873,7 @@
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <div class="row align-items-center" style="margin-top: 20px;display:none">
                             <div class="col-4">
                                 <label>Baku Mutu</label><span
                                     class="label label-danger pull-right kl_titik_error"></span>
@@ -2365,7 +2382,7 @@
                 var analis = `
                     <div class="form-group">
                         <label for="">Analis</label>
-                        <select name="analis" id="analis" class="form-control search_analis">
+                        <select name="analis" id="analis" class="form-control search_analis" required>
                             <option value="0">Pilih Analis</option>
                             <?php foreach ($analis as $data_analis){ ?>
                                 <option value="{{ $data_analis->id }}">{{ $data_analis->name }} -
@@ -2508,6 +2525,10 @@
                 var tampungs = "";
                 for (var i = 0; i < id_analis2.length; i++) {
                     var a = id_analis2[i];
+                    if (a.value == 0) {
+                        alert('Pilih Analis terlebih dahulu');
+                        return false;
+                    }
                     tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
                 }
 
@@ -3595,4 +3616,15 @@
             });
         });
     </script>
+
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: '{{ session('error') }}',
+            });
+        </script>
+    @endif
+
 @endsection

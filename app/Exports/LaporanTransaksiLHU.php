@@ -64,22 +64,23 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             default: //based on CS
                 $valueSheet[6] =  ["No" //1
                     ,"No. LHU" //2
-                    ,"Kode Contoh" //3
-                    ,"Tanggal Selesai LHU" //4
-                    ,"Tanggal Pengajuan" //5
-                    ,"Tanggal Pengujian" //6
-                    ,"Nama Perusahaan" //7
-                    ,"Jenis Contoh" //8
-                    ,"No Order" //9
-                    ,"SPM" //10
-                    ,"Lama Penyelesaian" //11
-                    ,"Total Parameter" //12
-                    // ,"Tanggal LHU Selesai TTD" //13
-                    ,"Tanggal LHU Diterima Pelanggan" //14
-                    ,"Tanggal Pembayaran" //15
-                    ,"Tanggal Request TTE" //16
-                    ,"Tanggal Selesai TTE" //17
-                    ,"Tanggal Survey" //18
+                    ,"Kode Pelanggan" //3
+                    ,"Nama Perusahaan" //8
+                    ,"Kode Contoh" //4
+                    ,"Tanggal Selesai LHU" //5
+                    ,"Tanggal Pengajuan" //6
+                    ,"Tanggal Pengujian" //7
+                    ,"Jenis Contoh" //9
+                    ,"No Order" //10
+                    ,"SPM" //11
+                    ,"Lama Penyelesaian" //12
+                    ,"Total Parameter" //13
+                    // ,"Tanggal LHU Selesai TTD" //14
+                    ,"Tanggal LHU Diterima Pelanggan" //15
+                    ,"Tanggal Pembayaran" //16
+                    ,"Tanggal Request TTE" //17
+                    ,"Tanggal Selesai TTE" //18
+                    ,"Tanggal Survey" //19
                 ];
                 break;
         } 
@@ -252,22 +253,23 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $valueSheet[$x] =  
                         [   $nomer, //1
                             $trasaksi->kode_lhu, //2
-							$trasaksi->kode_sample, //3
-							$tgl_lhu, //4
-							$trasaksi->start, //5
-							$trasaksi->tanggal_pengajuan, //6
-							$trasaksi->nama_kontak_pengusul, //7
-							$trasaksi->ket_sample, //8
-							$trasaksi->no_berita_acara, //9
-							$trasaksi->spm, //10
-							$st, //11
-							$trasaksi->jumlah_param, //12
-							// $trasaksi->tgl_generate_lhu, //13
-							$trasaksi->tgl_terima, //14
-							$trasaksi->tbl_bayar, //15
-							$trasaksi->tgl_cetak_lhu, //16
-							$tgl_tte, //17
-							$survey->created_at, //18
+                            $trasaksi->kode_pelanggan, //3
+							$trasaksi->nama_kontak_pengusul, //8
+							$trasaksi->kode_sample, //4
+							$tgl_lhu, //5
+							$trasaksi->start, //6
+							$trasaksi->tanggal_pengajuan, //7
+							$trasaksi->ket_sample, //9
+							$trasaksi->no_berita_acara, //10
+							$trasaksi->spm, //11
+							$st, //12
+							$trasaksi->jumlah_param, //13
+							// $trasaksi->tgl_generate_lhu, //14
+							$trasaksi->tgl_terima, //15
+							$trasaksi->tbl_bayar, //16
+							$trasaksi->tgl_cetak_lhu, //17
+							$tgl_tte, //18
+							$survey->created_at, //19
                         ];
                     break;
             }

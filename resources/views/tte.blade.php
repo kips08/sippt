@@ -699,6 +699,18 @@ $('#frm_user').on('hidden.bs.modal', function () {
 	$('.yes_save').text('Kirim');
 })
 
+function showAlert(type, title, message, reload = true) {
+    Swal.fire({
+        icon: type, // 'success' | 'error' | 'warning' | 'info'
+        title: title,
+        text: message,
+        showConfirmButton: (type === 'error'),
+        timer: (type === 'success') ? 2000 : undefined
+    }).then(() => {
+        if (reload) location.reload();
+    });
+}
+
 $('.yes_save').click(function(){
 	var id	= $('#id').val();
 	var passphrase = $('#passphrase').val();
@@ -739,60 +751,35 @@ $('.yes_save').click(function(){
 		url : url,
 		success:function(response){
 			// console.log(response);
-			if(response == 'taken'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Jaringan Atau Server Bermasalah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'pass'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Passphrase Salah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'nik'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Akun Tidak Terdaftar');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'file'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> File Bermasalah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'error'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Error');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'server'){
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Server BSRE Bermasalah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else{
-				$('#frm_user').modal('hide');
-				$("#id_text").html('<b>Success,</b> Data telah disimpan');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
+			$('#frm_user').modal('hide');
+
+			if (response == 'taken') {
+				showAlert('error', 'Gagal', 'Jaringan Atau Server Bermasalah');
+			} else if (response == 'pass') {
+				showAlert('error', 'Gagal', 'Passphrase Salah');
+			} else if (response == 'nik') {
+				showAlert('error', 'Gagal', 'Akun Tidak Terdaftar');
+			} else if (response == 'file') {
+				showAlert('error', 'Gagal', 'File Bermasalah');
+			} else if (response == 'error') {
+				showAlert('error', 'Gagal', 'Error');
+			} else if (response == 'server') {
+				showAlert('error', 'Gagal', 'Server BSRE Bermasalah');
+			} else if (response == 'akun') {
+				showAlert('error', 'Gagal', 'Akun Tidak Memiliki Sertifikat Aktif');
+			} else if (response == 'sertifikat') {
+				showAlert('error', 'Gagal', 'Status Sertifikat Anda Expired');
+			} else {
+				showAlert('success', 'Berhasil', 'Data telah disimpan');
 			}
 			// if(response > 0){
 
 				
 			// }
+		},
+		error: function(xhr, status, error) {
+			$('#frm_user').modal('hide');
+			showAlert('error', 'Gagal', 'Terjadi kesalahan: ' + error);
 		}
 	})
 });
@@ -852,39 +839,35 @@ $('.yes_save_adendum').click(function(){
 		url : url,
 		success:function(response){
 			// console.log(response);
-			if(response == 'taken'){
-				$('#frm_user_adendum').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Jaringan Atau Server Bermasalah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'pass'){
-				$('#frm_user_adendum').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> Passphrase Salah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else if(response == 'file'){
-				$('#frm_user_adendum').modal('hide');
-				$("#id_text").html('<b>Gagal,</b> File Bermasalah');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
-			}else{
-				$('#frm_user_adendum').modal('hide');
-				$("#id_text").html('<b>Success,</b> Data telah disimpan');
-				$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
-					$("#success-alert").alert('close');
-					location.reload();
-				});
+			$('#frm_user').modal('hide');
+
+			if (response == 'taken') {
+				showAlert('error', 'Gagal', 'Jaringan Atau Server Bermasalah');
+			} else if (response == 'pass') {
+				showAlert('error', 'Gagal', 'Passphrase Salah');
+			} else if (response == 'nik') {
+				showAlert('error', 'Gagal', 'Akun Tidak Terdaftar');
+			} else if (response == 'file') {
+				showAlert('error', 'Gagal', 'File Bermasalah');
+			} else if (response == 'error') {
+				showAlert('error', 'Gagal', 'Error');
+			} else if (response == 'server') {
+				showAlert('error', 'Gagal', 'Server BSRE Bermasalah');
+			} else if (response == 'akun') {
+				showAlert('error', 'Gagal', 'Akun Tidak Memiliki Sertifikat Aktif');
+			} else if (response == 'sertifikat') {
+				showAlert('error', 'Gagal', 'Status Sertifikat Anda Expired');
+			} else {
+				showAlert('success', 'Berhasil', 'Data telah disimpan');
 			}
 			// if(response > 0){
 
 				
 			// }
+		},
+		error: function(xhr, status, error) {
+			$('#frm_user').modal('hide');
+			showAlert('error', 'Gagal', 'Terjadi kesalahan: ' + error);
 		}
 	})
 });

@@ -207,7 +207,7 @@
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <div class="row align-items-center" style="margin-top: 20px;display:none">
                             <div class="col-4">
                                 <label>Baku Mutu</label><span
                                     class="label label-danger pull-right kl_titik_error"></span>
@@ -889,27 +889,27 @@
         $bln = date("m",strtotime($pengajuan->created_at));  
         $tgl = date("d",strtotime($pengajuan->created_at));  
 
-        $kode_ba = DB::table('tbl_uji_kalibrasi')
+        $inc_no_order = DB::table('tbl_uji_kalibrasi')
                 ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
                 ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
                 ->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
                 ->orderBy("id_pengajuan", "asc")
                 ->get();
                 
-        $ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
+        $ids = array_column(json_decode(json_encode($inc_no_order)), 'id_pengajuan');
         $index = array_search($pengajuan->id_pengajuan, $ids);
 
-        $kode_ba_parse = $index + 1;
-        $pjg = strlen($kode_ba_parse);
+        $inc_no_order_parse = $index + 1;
+        $pjg = strlen($inc_no_order_parse);
 
         if ($pjg == 1) {
-            $inc = "000" . $kode_ba_parse;
+            $inc = "000" . $inc_no_order_parse;
         } else if ($pjg == 2) {
-            $inc = "00" . $kode_ba_parse;
+            $inc = "00" . $inc_no_order_parse;
         } else if ($pjg == 3) {
-            $inc = "0" . $kode_ba_parse;
+            $inc = "0" . $inc_no_order_parse;
         } else {
-            $inc = $kode_ba_parse;
+            $inc = $inc_no_order_parse;
         }
 
         $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
@@ -2069,7 +2069,7 @@
                                     if ($data_sample_asli) {
                                         foreach ($data_sample_asli as $rows_asli) {
                                             if ($rows_asli->cetak_asli_by != null) {
-                                                echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                                echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . ' pada tanggal ' . date('d-m-Y H:i:s', strtotime($rows_asli->tgl_cetak_asli)) . '</i><br>';
                                             } else {
                                             }
                                         }

@@ -1659,7 +1659,7 @@ class ParameterUjiController extends Controller
 
 		$tampung = [];
 
-		if ($id != 0) {
+		if ($id != 0 && $id_analis != 0) {
 			for ($i = 0; $i < count($id); $i++) {
 				$cek =  DB::table('tbl_jadwalkomite')->where('user_id', $id)
 					->where('catatan_analis', isset($tambahan[$i]) ? $tambahan[$i] : '')
@@ -1679,6 +1679,8 @@ class ParameterUjiController extends Controller
 					array_push($tampung, $save);
 				}
 			}
+		}else{
+			return redirect('DataPengajuan/view/' . $id_pengajuan)->with('error', 'Data Analis Tidak Boleh Kosong');
 		}
 		return redirect('DataPengajuan/view/' . $id_pengajuan);
 	}
@@ -1977,4 +1979,77 @@ class ParameterUjiController extends Controller
 
 		return response()->json(["paket" => $paket]);
 	}
+
+	public function reorder(Request $request)
+	{
+		$request->validate([
+			'id' => 'required',
+			'id_pengajuan' => 'required',
+			'new_order' => 'required|integer|min:1',
+		]);
+
+		$id = $request->id;
+		$id_pengajuan = $request->id_pengajuan;
+		$newOrder = $request->new_order;
+
+		// Ambil item yang akan diubah urutannya
+		$item = DB::table('tbl_jadwalkomite')->where('id_tr', $id)->first();
+		$oldOrder = $item->urutan;
+
+		// Ambil semua item
+		$items = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan')->orderBy('id_tr')->get();
+
+		if($newOrder > $items->count()){
+			return redirect()->back()->with('error', 'Urutan baru melebihi jumlah item.');
+		}
+
+		// Cek apakah semua urutan kosong (null atau 0)
+		$allOrdersEmpty = $items->every(function ($item) {
+			return is_null($item->urutan) || $item->urutan == 0;
+		});
+
+		if ($allOrdersEmpty) {
+			// Jika semua urutan kosong, atur urutan baru untuk item yang dipilih
+			DB::table('tbl_jadwalkomite')->where('id_tr', $id)->update(['urutan' => $newOrder]);
+
+			// Atur urutan berurutan untuk item lain
+			$currentOrder = $newOrder + 1;
+			foreach ($items as $otherItem) {
+				if ($otherItem->id_tr != $id) {
+					DB::table('tbl_jadwalkomite')->where('id_tr', $otherItem->id_tr)->update([
+						'urutan' => $currentOrder++
+					]);
+				}
+			}
+		} else {
+			// Logika untuk kasus ketika urutan tidak kosong
+			if ($oldOrder == $newOrder) {
+				return redirect()->back()->with('success', 'Urutan tidak berubah.');
+			}
+
+			foreach ($items as $otherItem) {
+				if ($otherItem->id_tr == $id) {
+					DB::table('tbl_jadwalkomite')->where('id_tr', $id)->update([
+						'urutan' => $newOrder
+					]);
+				} else {
+					if ($newOrder < $oldOrder) {
+						if ($otherItem->urutan >= $newOrder && $otherItem->urutan < $oldOrder) {
+							DB::table('tbl_jadwalkomite')->where('id_tr', $otherItem->id_tr)->update([
+								'urutan' => $otherItem->urutan + 1
+							]);
+						}
+					} else {
+						if ($otherItem->urutan <= $newOrder && $otherItem->urutan > $oldOrder) {
+							DB::table('tbl_jadwalkomite')->where('id_tr', $otherItem->id_tr)->update([
+								'urutan' => $otherItem->urutan - 1
+							]);
+						}
+					}
+				}
+			}
+		}
+
+		return redirect()->back()->with('success', 'Urutan berhasil diperbarui.');
+}
 }

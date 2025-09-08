@@ -38,6 +38,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 <th>Jenis Pelanggan</th>
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
+                <th>Tanggal Bayar</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -240,12 +241,12 @@ $tll =  DB::table('rpt_uji_kalibrasi')
             <div class="small-box bg-green">
               <div class="inner">
 			  <?php 
-			  $pnbp = $pnbp/1000;
+			  // $pnbp = $pnbp/1000;
 			  $pnbp 	= 'Rp '.number_format($pnbp,0,',','.'); ?>
                 <h3><label id="totalbox41">{{$pnbp}}</label><sup style="font-size: 20px"></sup></h3> 
           <!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
                   
-                <p>Nilai PNBP dalam Ribuan (Rp.)</p>
+                <p>Nilai PNBP (Rp.)</p>
               </div>
               <div class="icon">
                 <i class="ion ion-bag"></i>
@@ -313,6 +314,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <th style="text-align:center; width:10%">Nomor Order</th>
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
+              <th style="text-align:center; width:10%">Tanggal Bayar</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>             
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Ket Pengujian</th>             
@@ -350,6 +352,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
@@ -588,10 +591,10 @@ function reloadGauge(){
                     dataLabels: {
                         format: '<div style="text-align:center"><span style="font-size:25px;color:' +
                             ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
-                               '<span style="font-size:12px;color:silver">Juta (Rp.)</span></div>'
+                               '<span style="font-size:12px;color:silver">(Rp.)</span></div>'
                     },
                     tooltip: {
-                        valueSuffix: ' Juta (Rp.)'
+                        valueSuffix: ' (Rp.)'
                     }
                 }]
             }));
@@ -696,8 +699,9 @@ function DeleteRpt(id){
             html += "<td>"+data.pesan[i]["No order"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["NAMA PELANGGAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["JENIS PELANGGAN"] ?? ''+"</td>";
-            html += "<td>"+data.pesan[i]["tgl_order"] ?? ''+"</td>";
-            html += "<td>"+data.pesan[i]["tgl_selesai"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN LAINYA"] ?? ''+"</td>";

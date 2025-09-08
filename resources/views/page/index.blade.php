@@ -49,8 +49,8 @@
                             <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span> -->
                         </div>
                         <div class="col-md-4">
-                            <!-- <button type="submit" class="btn btn-block btn-primary btn-lg btn-flat" style="min-height: 75px"><i class="fa fa-search"></i> CEK</button> -->
-                            <button type="submit" class="btn btn-block btn-primary btn-lg btn-flat" style="min-height: 75px" disabled><i class="fa fa-search"></i> CEK</button>
+                            <button type="submit" class="btn btn-block btn-primary btn-lg btn-flat" style="min-height: 75px"><i class="fa fa-search"></i> CEK</button>
+                            <!-- <button type="submit" class="btn btn-block btn-primary btn-lg btn-flat" style="min-height: 75px" disabled><i class="fa fa-search"></i> CEK</button> -->
                         </div>
                     </div>
                 </form>

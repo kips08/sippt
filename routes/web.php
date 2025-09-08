@@ -830,6 +830,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/pengajuan/updateanalis', 'ParameterUjiController@updateanalis');
 
 	Route::post('/pengajuan/add/analis_param', 'ParameterUjiController@add_analis_param');
+	Route::post('/pengajuan/reorder', 'ParameterUjiController@reorder');
 	Route::post('/pengajuan4/updateanalis', 'ParameterUjiController@updateaudit');
 	Route::post('/pengajuan5/updateanalis', 'ParameterUjiController@updateauditPelatihan');
 	Route::post('/pengajuan5/HASIL2', 'DataPengajuan5Controller@HASIL3');

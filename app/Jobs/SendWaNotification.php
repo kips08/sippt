@@ -6,6 +6,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class SendWaNotification implements ShouldQueue
 {
@@ -78,16 +79,40 @@ class SendWaNotification implements ShouldQueue
 
             // ini n query need to be optimized
             $data_user = DB::table('users')
-                ->select('users.email', 'users.no_hp', 'tbl_level.nama_level')
-                ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
-                ->where('users.id', (int)$val[0])->first();
+                ->select('users.email', 'users.no_hp', 'users.id')
+                ->where('users.id', (int)$val[0])
+                ->first();
+
+            $level = DB::table('tbl_level')
+                ->select('tbl_level.id', 'tbl_level.nama_level')
+                ->join('tbl_role_permissions', 'tbl_role_permissions.role_id', '=', 'tbl_level.id')
+                ->where('tbl_role_permissions.user_id', (int)$val[0])
+                ->where('tbl_role_permissions.role_id', (int)$val[3])
+                ->first();
+
+            $data_user->nama_level = $level ? $level->nama_level : '';
+
             if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                 $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
                 $no_hp = "62" . $data_pelanggan->hp;
                 $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';
-            } else {
+            } else if (
+                substr($data_user->nama_level, 0, 8) == 'Penyelia' ||
+                substr($data_user->nama_level, 0, 6) == 'Anilis' ||
+                substr($data_user->nama_level, 0, 42) == 'Manajer/Pengelola Laboratorium (Palembang)'
+            ) {
                 $no_hp = "62" . $data_user->no_hp;
                 $pesan .= $nomor_final_internal . ' akan dilakukan ';
+            } else if (
+                substr($data_user->nama_level, 0, 16) == 'Customer Service' ||
+                substr($data_user->nama_level, 0, 9) == 'Bendahara' ||
+                substr($data_user->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis'
+            ) {
+                $no_hp = "62" . $data_user->no_hp;
+                $pesan .= $nomor_final_internal . ' & ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
+            } else {
+                $no_hp = "62" . $data_user->no_hp;
+                $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';
             }
 
             $pesan .= $this->next[0]->aktivitas . '';
@@ -102,6 +127,7 @@ class SendWaNotification implements ShouldQueue
                     ]
                 ]);
             } catch (\Exception $e) {
+                Log::debug("message " . $e->getMessage());
             }
         }
     }

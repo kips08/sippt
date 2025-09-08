@@ -241,15 +241,34 @@ class CetakController extends Controller
 		$tampung_temp = explode("&",$temp);
           
         if (!empty($pengajuan)) {
-           	$select2 = array('tbl_jadwalkomite.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2','tbl_jadwalkomite.akreditasi','tbl_jadwalkomite.subkon','tbl_uji_parameter.jenis');
-		    $parameter = DB::table('tbl_jadwalkomite')
-			->select($select2)
-			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
-			->where('tbl_uji_parameter.id_sample', $id)
-			->whereIn('tbl_uji_parameter.jenis', ['0','3'])
-			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
-			->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC')
-			->get();				
+			$cek_urutan_lhu = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $pengajuan->id_pengajuan)->orderBy('urutan')->orderBy('id_tr')->get();
+
+			// Cek apakah semua urutan kosong (null atau 0)
+			$allOrdersEmpty = $cek_urutan_lhu->every(function ($item) {
+				return is_null($item->urutan) || $item->urutan == 0;
+			});
+
+		    $select2 = [
+				'tbl_jadwalkomite.*',
+				'tbl_uji_parameter.kriteria_uji',
+				'tbl_uji_parameter.id_sample as id_sample2',
+				'tbl_jadwalkomite.akreditasi',
+				'tbl_jadwalkomite.subkon',
+				'tbl_uji_parameter.jenis'
+			];
+
+			$parameter = DB::table('tbl_jadwalkomite')
+				->select($select2)
+				->leftJoin('tbl_uji_parameter', 'tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+				->where('tbl_uji_parameter.id_sample', $id)
+				->whereIn('tbl_uji_parameter.jenis', ['0', '3'])
+				->when($allOrdersEmpty, function ($query) {
+					return $query->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+								->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC');
+				}, function ($query) {
+					return $query->orderBy('tbl_jadwalkomite.urutan', 'ASC');
+				})
+				->get();				
 			
 			$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
 			$lampiran = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample', $sample->kode_sample)->get();
@@ -499,17 +518,34 @@ class CetakController extends Controller
 		$tampung_temp = explode("&",$temp);
 
         if (!empty($pengajuan)) {
-		    $select2 = array('tbl_jadwalkomite.*','tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample as id_sample2','tbl_jadwalkomite.akreditasi','tbl_jadwalkomite.subkon','tbl_uji_parameter.jenis');
-		    $parameter = DB::table('tbl_jadwalkomite')
-			->select($select2)
-			->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
-			//->where('tbl_jadwalkomite.id_pengajuan', $pengajuan->id_pengajuan)
-			->where('tbl_uji_parameter.id_sample', $id)
-			->whereIn('tbl_uji_parameter.jenis', ['0','3'])
-			// ->orderBy('tbl_jadwalkomite.metode_uji', 'ASC')
-			->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
-			->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC')
-			->get();	
+			$cek_urutan_lhu = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $pengajuan->id_pengajuan)->orderBy('urutan')->orderBy('id_tr')->get();
+
+			// Cek apakah semua urutan kosong (null atau 0)
+			$allOrdersEmpty = $cek_urutan_lhu->every(function ($item) {
+				return is_null($item->urutan) || $item->urutan == 0;
+			});
+
+		    $select2 = [
+				'tbl_jadwalkomite.*',
+				'tbl_uji_parameter.kriteria_uji',
+				'tbl_uji_parameter.id_sample as id_sample2',
+				'tbl_jadwalkomite.akreditasi',
+				'tbl_jadwalkomite.subkon',
+				'tbl_uji_parameter.jenis'
+			];
+
+			$parameter = DB::table('tbl_jadwalkomite')
+				->select($select2)
+				->leftJoin('tbl_uji_parameter', 'tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+				->where('tbl_uji_parameter.id_sample', $id)
+				->whereIn('tbl_uji_parameter.jenis', ['0', '3'])
+				->when($allOrdersEmpty, function ($query) {
+					return $query->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+								->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC');
+				}, function ($query) {
+					return $query->orderBy('tbl_jadwalkomite.urutan', 'ASC');
+				})
+				->get();
        
 			$sample = DB::table('tbl_uji_sample')->where('id_sample',$id)->first();
 			$lampiran = DB::table('tbl_file_hasilkalibrasi')->where('kode_sample', $sample->kode_sample)->get();

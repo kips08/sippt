@@ -44,7 +44,8 @@
 
             <div class="wrap-input100 validate-input" data-validate="No. Handphone is required">
                 <span class="label-input100">No. Handphone *</span>
-                <input type="number" id="hp" name="hp" class="input100 {{ $errors->has('hp') ? 'is-invalid' : ''}}" value="{{ old('hp') }}" placeholder="Masukkan No Handphone" data-maxlength="13" oninput="this.value=this.value.slice(0,this.dataset.maxlength)" required>
+                <span class="label-input100" style="font-size: 14px;"><br>*Tidak Pakai 0 di awal atau +62</span>
+                <input type="number" id="hp" name="hp" class="input100 {{ $errors->has('hp') ? 'is-invalid' : ''}}" value="{{ old('hp') }}" placeholder="Contoh : 8123456789" data-maxlength="13" oninput="this.value=this.value.slice(0,this.dataset.maxlength);this.value = this.value.replace(/^0+/, '')" required>
                 <span class="focus-input100"></span>
             </div>
             <div class="wrap-input100 validate-input" data-validate="No. Handphone is required">
@@ -161,8 +162,8 @@
         <div class="flex-m w-full m-b-10">
             <div class="wrap-login100-form-btn2 mx-auto d-block m-t-2 ">
                 <div class="login100-form-bgbtn"></div>
-                <button type="submit" class="login100-form-btn2" style="color: white;" disabled>REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button>
-                <!-- <button type="submit" class="login100-form-btn2" style="color: white;" >REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button> -->
+                <!-- <button type="submit" class="login100-form-btn2" style="color: white;" disabled>REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button> -->
+                <button type="submit" class="login100-form-btn2" style="color: white;" >REGISTRASI <i class="fa fa-long-arrow-right m-l-5"></i></button>
             </div>
         </div>
         <div class="flex-m w-full m-b-20">

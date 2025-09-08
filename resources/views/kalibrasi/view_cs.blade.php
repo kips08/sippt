@@ -667,6 +667,42 @@
         ->where('id_pengajuan', $id_pengajuan)
         ->first();
     
+        $tgl_order = date("Y-m-d",strtotime($pengajuan->created_at));	 
+        $bln = date("m",strtotime($pengajuan->created_at));  
+        $tgl = date("d",strtotime($pengajuan->created_at));  
+
+        $inc_no_order = DB::table('tbl_uji_kalibrasi')
+                ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+                ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
+                ->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+                ->orderBy("id_pengajuan", "asc")
+                ->get();
+                
+        $ids = array_column(json_decode(json_encode($inc_no_order)), 'id_pengajuan');
+        $index = array_search($pengajuan->id_pengajuan, $ids);
+
+        $inc_no_order_parse = $index + 1;
+        $pjg = strlen($inc_no_order_parse);
+
+        if ($pjg == 1) {
+            $inc = "000" . $inc_no_order_parse;
+        } else if ($pjg == 2) {
+            $inc = "00" . $inc_no_order_parse;
+        } else if ($pjg == 3) {
+            $inc = "0" . $inc_no_order_parse;
+        } else {
+            $inc = $inc_no_order_parse;
+        }
+
+        $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
+        $tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
+
+        if($pengajuan->no_berita_acara != null || $pengajuan->no_berita_acara != "") {
+            $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
+        }else{
+            $nomor_final_internal = '';
+        }	
+
     ?>
     <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
         <button type='button' class='close' data-dismiss='alert' aria-hidden='true'>×</button>
@@ -702,6 +738,14 @@
                                     <td width="2%" class="form-control-label"><label> :</label></td>
                                     <td class="form-control-label">
                                         <label style="color:#3A3838; font-weight:500;"><?php echo $no_berita_acara; ?></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="25%" align="right" class="form-control-label"><label>Nomor
+                                            Internal</label> </td>
+                                    <td width="2%" class="form-control-label"><label> :</label></td>
+                                    <td class="form-control-label">
+                                        <label style="color:#3A3838; font-weight:500;"><?php echo $nomor_final_internal; ?></label>
                                     </td>
                                 </tr>
                                 <tr>
@@ -1911,7 +1955,7 @@
                                         if ($data_sample_asli) {
                                             foreach ($data_sample_asli as $rows_asli) {
                                                 if ($rows_asli->cetak_asli_by != null) {
-                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . '</i><br>';
+                                                    echo '<i>File LHU dengan nomer sample ' . $rows_asli->kode_sample . ' sudah di <b> Print cap basah </b> oleh ' . $rows_asli->nama_user . ' pada tanggal ' . date('d-m-Y H:i:s', strtotime($rows_asli->tgl_cetak_asli)) . '</i><br>';
                                                 } else {
                                                 }
                                             }

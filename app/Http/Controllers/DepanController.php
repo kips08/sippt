@@ -2000,6 +2000,16 @@ class DepanController extends Controller
 							'tbl_inbox.created_at as start',
 							'tbl_inbox.updated_at as end',
 							'tbl_inbox.status as stat',
+							DB::raw('(SELECT ti.created_at 
+									FROM tbl_inbox ti 
+									WHERE ti.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+										AND ti.urutan = 1 
+									LIMIT 1) as start_order'),
+							DB::raw('(SELECT ti.updated_at 
+									FROM tbl_inbox ti 
+									WHERE ti.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+									ORDER BY ti.urutan DESC
+									LIMIT 1) as last_order'),
 						])
 						->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
 						->leftJoin('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_uji_kalibrasi.id_satker')

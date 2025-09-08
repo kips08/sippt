@@ -928,7 +928,7 @@
                                                                                 $param = $param2[8] . '->' . $param2[9];
                                                                             }
                                                                     
-                                                                            if ($h->jenis == 0) {
+                                                                            if ($h->jenis == 0 || $h->jenis == 3) {
                                                                                 echo '<tr>';
                                                                                 echo '<td align="center" style="vertical-align: middle;">' . $h->id . '.</td>';
                                                                                 echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word;">' . $h->kode_sample . '<br>' . $h->ket_sample . '</div></td>';
@@ -964,7 +964,7 @@
                                                                                 echo '<input type="hidden" id="ya_id" value="">';
                                                                                 if ($h->st == 0) {
                                                                                     if ($oto->analis_app == 1) {
-                                                                                        if ($h->jenis == 0) {
+                                                                                        if ($h->jenis == 0 || $h->jenis == 3) {
                                                                                             echo '<button type="button" id="' . $info1 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Analis</button>';
                                                                                         } else {
                                                                                             echo '<button type="button" id="' . $info1 . '" class="btn btn-success btn_analis disabled " style="display:none;"><i class="fa fa-check"></i> Pilih Analis</button>';
@@ -1419,7 +1419,8 @@
 											
 											$analis_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
-															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)->get();
+															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])->get();
 											$parameter_cek = DB::table('tbl_uji_parameter')->selectRaw('distinct tbl_uji_parameter.id')
 																->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=','tbl_uji_parameter.id_sample')
 																->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
@@ -1430,10 +1431,12 @@
                                             $jadwal_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
                                                             ->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
                                                             ->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])
                                                             ->get();
 											$terima_cek = DB::table('tbl_jadwalkomite')->selectRaw('distinct id_param')
 															->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param','=','tbl_uji_parameter.id')
 															->where('tbl_jadwalkomite.id_pengajuan',$id_pengajuan)
+															->whereIn('tbl_uji_parameter.jenis', ['0','3'])
 															->where('tbl_jadwalkomite.st','2')->get();
 											if($oto->huji == 1 && $oto->hasiluji == 0){
 												if(count($analis_cek) == count($jadwal_cek)){

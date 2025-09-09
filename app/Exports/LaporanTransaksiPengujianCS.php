@@ -54,7 +54,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
 
     private function generateNomorInternal($pengajuan)
     {
-        $tglKalibrasi = date("Y-m-d", strtotime($pengajuan->created_at));
+        $tglKalibrasi = date("d-m-Y", strtotime($pengajuan->created_at));
         $bln = date("m", strtotime($tglKalibrasi));
         $tgl = date("d", strtotime($tglKalibrasi));
 
@@ -91,7 +91,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
             "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
             "Keterangan Sample", "Nama Labolatorium", "No Sertifikat", "Tanggal Masuk", "Tanggal Bayar",
-            "Tanggal Pengujian", "Tanggal Keluar", "Tanggal Cetak Tanda Terima", "Parameter",
+            "Tanggal Sample", "Tanggal Pengujian", "Tanggal Keluar", "Tanggal Cetak Tanda Terima", "Parameter",
             "Keterangan Parameter", "Jumlah Parameter", "Tarif", "Diskon", "SPM", "Status Terakhir", "Keterangan Uji"
         ];
 
@@ -119,15 +119,16 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $ket_sample = $samples->pluck('ket_sample')->implode(",\n");
             $jenis_sample = $samples->pluck('nama_bahan')->implode(",\n");
 
-            $createdAt = Carbon::parse($trx->created_at)->format('Y-m-d');
+            $createdAt = Carbon::parse($trx->created_at)->format('d-m-Y');
             $tglBayar = $trx->tgl_bayar ? Carbon::parse($trx->tgl_bayar)->format('d-m-Y H:i:s') : '-';
             $tglTtd = $trx->tgl_ttd ? Carbon::parse($trx->tgl_ttd)->format('d-m-Y') : '';
 
             $inbox = $this->inboxMap[$trx->id_pengajuan] ?? collect();
+            $tglSample = optional($inbox->firstWhere('urutan', 8))->created_at;
             $tglMasuk = optional($inbox->firstWhere('urutan', 9))->created_at;
             $tglSelesai = optional($inbox->firstWhere('urutan', 13))->created_at;
-            $tglMasuk = $tglMasuk ? Carbon::parse($tglMasuk)->format('Y-m-d H:i:s') : '';
-            $tglSelesai = $tglSelesai ? Carbon::parse($tglSelesai)->format('Y-m-d H:i:s') : '';
+            $tglMasuk = $tglMasuk ? Carbon::parse($tglMasuk)->format('d-m-Y H:i:s') : '';
+            $tglSelesai = $tglSelesai ? Carbon::parse($tglSelesai)->format('d-m-Y H:i:s') : '';
 
             $status = match ($trx->status) {
                 0 => 'Draft',
@@ -144,7 +145,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
                 $trx->nama_bayar, $trx->tipe, $trx->jns_pengujian, $trx->acuan, $trx->merek_sample,
                 $trx->penerima_contoh, $trx->lokasi, $trx->lat, $trx->lot, $trx->keterangan,
                 $trx->jenis_sample, $kode_sample, $ket_sample, $trx->nama_lab, $sertifikat,
-                $createdAt, $tglBayar, $tglMasuk, $tglSelesai, $tglTtd,
+                $createdAt, $tglBayar, $tglSample, $tglMasuk, $tglSelesai, $tglTtd,
                 $param, $catatanParam, count($parameters),
                 $total_tarif, $total_diskon . ' %',
                 $trx->spm, $status, $trx->uraian_pengujian

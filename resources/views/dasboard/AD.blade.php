@@ -1009,7 +1009,7 @@
 					<div class="inner">
 						<?php 
 							$pnbp2 = $pnbp/1000;
-							$pnbp2 	= 'Rp '.number_format($pnbp2,0,',','.'); 
+							$pnbp2 	= 'Rp '.number_format($pnbp,0,',','.'); 
 						?>
 						<h3><label id="totalbox41">{{$pnbp2}}</label><sup style="font-size: 20px"></sup></h3> 
 						<!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
@@ -1104,7 +1104,7 @@
 					<div class="inner">
 						<?php 
 							$pnbp2 = $pnbp/1000;
-							$pnbp2 	= 'Rp '.number_format($pnbp2,0,',','.'); 
+							$pnbp2 	= 'Rp '.number_format($pnbp,0,',','.'); 
 						?>
 						<h3><label id="totalbox41">{{$pnbp2}}</label><sup style="font-size: 20px"></sup></h3> 
 						<!--<font color="white"><h3><a href="{{ route('DataPengajuan') }}" id="totalbox4"></a></h3></font>-->
@@ -1167,138 +1167,224 @@
 			<div class="col-md-12">
 				<div class="table-responsive">
 					<table id="example89" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
-					<thead>
-						<tr>
-						<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>						
-						<th style="text-align:center; width:4%">No.</th>
-						<th style="text-align:center; width:10%">Nomor Order</th>
-						<th style="text-align:center; width:17%">Tanggal Order</th>          
-						<th style="text-align:center; width:17%">Jenis Pengajuan</th>          
-						<th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>             
-						<th style="text-align:center; width:17%">Satker</th>
-						<th style="text-align:center; width:17%">Ket Pengujian</th>             
-						<th style="text-align:center; width:17%">Uraian</th>
-						<th style="text-align:center; width:17%">Ket Lainya</th>
-						<th style="text-align:center; width:10%">Total Bayar</th>          	  
-						<th style="text-align:center; width:10%">Status Terakhir</th>          	  
-						<th style="text-align:center; width:10%">SLA</th>          	  
-						<th style="text-align:center; width:10%">SPM</th>          	  
-						
-						</tr>
-					</thead>
-					<tbody class="pos-rel">
-						<?php
-						$i = 1;
-						if (!empty($pengajuan)) {
-						foreach ($pengajuan as $n) {
-							//status terakhir
-								if ($n->status == 4) {
-									$status = "<div style='background-color:green;color:white;'>Sudah Selesai</div>";
-								} else if ($n->status == 0) {
-									$status = "<div style='background-color:red;color:white;'>Draft</div>";
-								} else {								
-									$status = $n->aktivitas;
-								}
-							
-							//no internal
-								$tgl_order = date("Y-m-d",strtotime($n->created_at_kalibrasi));	 
-								$bln = date("m",strtotime($n->created_at_kalibrasi));  
-								$tgl = date("d",strtotime($n->created_at_kalibrasi));  
+						<thead>
+							<tr>
+								<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
+								<th style="text-align:center; width:3%">No.</th>
+								<th style="text-align:center; width:8%">Nomor Order</th>
+								<th style="text-align:center; width:10%">Tanggal Order</th>
+								<th style="text-align:center; width:10%">Jenis Pengajuan</th>
+								<th style="text-align:center; width:12%">Nama Pelanggan / Jenis</th>
+								<th style="text-align:center; width:10%">Satker</th>
+								<th style="text-align:center; width:10%">Ket Pengujian</th>
+								<th style="text-align:center; width:10%">Uraian</th>
+								<th style="text-align:center; width:7%">Ket Lainnya</th>
+								<th style="text-align:center; width:7%">Total Bayar</th>
+								<th style="text-align:center; width:7%">Status Terakhir</th>
+								<th style="text-align:center; width:6%">SLA</th>
+								<th style="text-align:center; width:6%">SPM</th>
+							</tr>
+						</thead>
+						<tbody class="pos-rel">
+							<?php
+							// closure untuk hitung SLA (tidak memakai deklarasi function global)
+							$hitungSLA = function($n) {
+								// SLA thresholds (konversi jam -> menit)
+								$w_full = $n->waktu * 60;
+								$w1 = $w_full * 0.5; // 50%
+								$w2 = $w_full * 0.3; // 30%
+								$w3 = $w_full * 0.2; // 20%
 
-								$kode_ba = DB::table('tbl_uji_kalibrasi')
-									->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-									->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
-									->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
-									->orderBy("id_pengajuan", "asc")
-									->get();
-									
-								$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
-								$index = array_search($n->id_pengajuan, $ids);
-					
-								$kode_ba_parse = $index + 1;
-								$pjg = strlen($kode_ba_parse);
-					
-								if ($pjg == 1) {
-									$inc = "000" . $kode_ba_parse;
-								} else if ($pjg == 2) {
-									$inc = "00" . $kode_ba_parse;
-								} else if ($pjg == 3) {
-									$inc = "0" . $kode_ba_parse;
+								$start = \Carbon\Carbon::parse($n->start);
+								$end   = $n->stat == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->end);
+
+								// safeguard
+								if ($end->lt($start)) {
+									$end = $start->copy();
+								}
+
+								// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
+								$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
+								$holiday = new \Grei\TanggalMerah();
+								$totalMinutes = 0;
+
+								foreach ($period as $day) {
+									// skip weekend
+									if ($day->isWeekend()) continue;
+
+									// skip tanggal merah
+									$holiday->set_date($day->format('Ymd'));
+									if ($holiday->is_holiday()) continue;
+
+									// tentukan batas per-hari
+									$dayStart = $day->copy()->startOfDay();
+									$dayEnd   = $day->copy()->endOfDay();
+
+									if ($day->isSameDay($start)) $dayStart = $start->copy();
+									if ($day->isSameDay($end))   $dayEnd   = $end->copy();
+
+									if ($dayEnd->greaterThan($dayStart)) {
+										// pastikan hitung dari start ke end (positif)
+										$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
+										$totalMinutes += $minutes;
+									}
+								}
+
+								// format durasi
+								$totalMinutes = max(0, (int) $totalMinutes);
+								$days    = intdiv($totalMinutes, 1440);
+								$sisa    = $totalMinutes % 1440;
+								$hours   = intdiv($sisa, 60);
+								$minutes = $sisa % 60;
+
+								if ($days > 0) {
+									$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
+								} elseif ($hours > 0) {
+									$durasiText = "{$hours} Jam {$minutes} Menit";
 								} else {
-									$inc = $kode_ba_parse;
-								}
-					
-								$tanpa_increment_ba = substr($n->no_berita_acara,0,14);		   
-								$tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
-					
-								if($n->no_berita_acara != null || $n->no_berita_acara != "") {
-									$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
-								}else{
-									$nomor_final_internal = '';
+									$durasiText = "{$minutes} Menit";
 								}
 
-							//jenis pengajuan
-								if($n->jns_pengujian=="Pengujian"){
-									$jenisUji = "<div style='background-color:grey;color:white;padding: 2px;'> " . $n->jns_pengujian . "</div>";
-								} else { 
-									$jenisUji = "<div style='background-color:yellow;color:black;padding: 2px;'> " . $n->jns_pengujian . "</div>";
+								// warna SLA (saya pakai pembanding terhadap total SLA penuh)
+								if ($totalMinutes > $w_full) {
+									$style = "background-color:red;color:white;";
+								} elseif ($totalMinutes > $w1) {
+									$style = "background-color:yellow;color:red;";
+								} elseif ($totalMinutes > $w2) {
+									$style = "background-color:green;color:white;";
+								} else {
+									$style = "";
 								}
-							
-							//SLA
-							$w1 = ($n->waktu * 0.5) * 60;
-							$w2 = ($n->waktu * 0.3) * 60;
-							$w3 = ($n->waktu * 0.2) * 60;
-							$date1 = strtotime($n->start);
-							if ($n->stat == 1) {
-								$sekarang = date('Y-m-d H:i:s');
-							} else {
-								$sekarang = $n->end;
+
+								return "<div style='{$style}'>" . $n->waktu . " / " . $durasiText . "</div>";
+							};
+
+							$hitungSPM = function($n) {
+								// SLA thresholds (konversi jam -> menit)
+								$w_full = $n->waktu * 60;
+								$w1 = $w_full * 0.5; // 50%
+								$w2 = $w_full * 0.3; // 30%
+								$w3 = $w_full * 0.2; // 20%
+
+								$start = \Carbon\Carbon::parse($n->start_order);
+								$end   = $n->last_order == null ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->last_order);
+
+								// safeguard
+								if ($end->lt($start)) {
+									$end = $start->copy();
+								}
+
+								// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
+								$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
+								$holiday = new \Grei\TanggalMerah();
+								$totalMinutes = 0;
+
+								foreach ($period as $day) {
+									// skip weekend
+									if ($day->isWeekend()) continue;
+
+									// skip tanggal merah
+									$holiday->set_date($day->format('Ymd'));
+									if ($holiday->is_holiday()) continue;
+
+									// tentukan batas per-hari
+									$dayStart = $day->copy()->startOfDay();
+									$dayEnd   = $day->copy()->endOfDay();
+
+									if ($day->isSameDay($start)) $dayStart = $start->copy();
+									if ($day->isSameDay($end))   $dayEnd   = $end->copy();
+
+									if ($dayEnd->greaterThan($dayStart)) {
+										// pastikan hitung dari start ke end (positif)
+										$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
+										$totalMinutes += $minutes;
+									}
+								}
+
+								// format durasi
+								$totalMinutes = max(0, (int) $totalMinutes);
+								$days    = intdiv($totalMinutes, 1440);
+								$sisa    = $totalMinutes % 1440;
+								$hours   = intdiv($sisa, 60);
+								$minutes = $sisa % 60;
+
+								if ($days > 0) {
+									$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
+								} elseif ($hours > 0) {
+									$durasiText = "{$hours} Jam {$minutes} Menit";
+								} else {
+									$durasiText = "{$minutes} Menit";
+								}
+
+								return "<div>" . $durasiText . "</div>";
+							};
+
+							$i = 1;
+							if (!empty($pengajuan)) {
+								foreach ($pengajuan as $n) {
+									// STATUS mapping
+									$statusMap = [
+										4 => "<div style='background-color:green;color:white;'>Sudah Selesai</div>",
+										0 => "<div style='background-color:red;color:white;'>Draft</div>",
+									];
+									$status = $statusMap[$n->status] ?? $n->aktivitas;
+
+									// NOMOR INTERNAL (ringkas)
+									$tgl_order = date("Y-m-d", strtotime($n->created_at_kalibrasi));
+									$bln = date("m", strtotime($n->created_at_kalibrasi));
+									$tgl = date("d", strtotime($n->created_at_kalibrasi));
+
+									$kode_ba = DB::table('tbl_uji_kalibrasi')
+										->whereDate('created_at', $tgl_order)
+										->orderBy("id_pengajuan", "asc")
+										->pluck('id_pengajuan')
+										->toArray();
+
+									$index = array_search($n->id_pengajuan, $kode_ba);
+									$inc   = str_pad(($index === false ? 0 : $index + 1), 4, "0", STR_PAD_LEFT);
+
+									$nomor_final_internal = $n->no_berita_acara
+										? "IN".substr($n->no_berita_acara, 2, 12).$bln.$tgl.$inc
+										: '';
+
+									// JENIS PENGAJUAN
+									$jenisStyle = $n->jns_pengujian == "Pengujian"
+										? "background-color:grey;color:white;"
+										: "background-color:yellow;color:black;";
+
+									$jenisUji = "<div style='{$jenisStyle}padding:2px;'>{$n->jns_pengujian}</div>";
+
+									// SLA (pakai closure)
+									$sla = $hitungSLA($n);
+									$spm = $hitungSPM($n);
+
+									// OUTPUT ROW (heredoc-like echo)
+									echo "
+									<tr>
+										<td class='td-toggle-details pos-rel'>
+											<div class='position-lc h-95 ml-1px border-l-3 brc-purple-m1'></div>
+										</td>
+										<td align='center' style='vertical-align:middle;'>{$i}.</td>
+										<td style='vertical-align:middle;'>{$n->no_berita_acara}<br>{$nomor_final_internal}</td>
+										<td style='vertical-align:middle;'>".date('d-m-Y', strtotime($n->created_at_kalibrasi))."</td>
+										<td style='vertical-align:middle;'>{$jenisUji}</td>
+										<td style='vertical-align:middle;'>Nama: {$n->nama_kontak_pengusul}<br>Jenis: {$n->nama_jp}</td>
+										<td style='vertical-align:middle;'>{$n->nama_satker}</td>
+										<td style='vertical-align:middle;'>{$n->merek_sample}</td>
+										<td style='vertical-align:middle;'>{$n->uraian_pengujian}</td>
+										<td style='vertical-align:middle;'>{$n->ket_pengujian}</td>
+										<td style='vertical-align:middle;'>".number_format($n->total_bayar, 0, ',', '.')."</td>
+										<td style='vertical-align:middle;'>{$status}</td>
+										<td style='vertical-align:middle;'>{$sla}</td>
+										<td style='vertical-align:middle;'>{$spm}</td>
+									</tr>";
+									$i++;
+								}
 							}
-
-							$date2 = strtotime($sekarang);
-							$diff = abs($date2 - $date1);
-							$years = floor($diff / (365 * 60 * 60 * 24));
-							$months = floor(($diff - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
-							$days = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24));
-							$hours = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24) / (60 * 60));
-							$minutes = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24 - $hours * 60 * 60) / 60);
-							$totalwaktu = $days * 60 * 24 + $hours * 60 + $minutes;
-							$lamakerja = round($totalwaktu / 60, 2);
-							
-							if ($totalwaktu > $w1 && $totalwaktu > $w2 && $totalwaktu > $w3) {
-								$sla = "<div style='background-color:red;color:white;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else if ($totalwaktu > $w2 && $totalwaktu < $w1 && $totalwaktu > $w3) {
-								$sla = "<div style='background-color:yellow;color:red;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else if ($totalwaktu < $w2 && $totalwaktu < $w1 && $totalwaktu > $w3) {
-								$sla = "<div style='background-color:green;color:white;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else {
-								$sla = "<div> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							}
-
-							echo '<tr>';
-							echo '<td class="td-toggle-details pos-rel">
-										<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-										</td>';
-							echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-							echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '<br>'.$nomor_final_internal.'</td>'; 
-							echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->created_at)).'</td>';                
-							echo '<td style="vertical-align: middle;">'.$jenisUji.'</td>';                
-							echo '<td style="vertical-align: middle;">Nama : '. $n->nama_kontak_pengusul . '<br> Jenis : '. $n->nama_jp . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
-							echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
-							echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian . '</td>';
-							echo '<td style="vertical-align: middle;">'.$n->ket_pengujian . '</td>';	
-							echo '<td style="vertical-align: middle;">'. number_format($n->total_bayar, 0,",","."). '</td>';                 
-							echo '<td style="vertical-align: middle;">'.$status . '</td>';	
-							echo '<td style="vertical-align: middle;">'.$sla . '</td>';	
-							echo '<td style="vertical-align: middle;"></td>';	
-							echo '</tr>';
-						}
-						}
-						?>
-					</tbody>
+							?>
+						</tbody>
 					</table>
-				</div>			
+				</div>
 			</div>
 		</div>
 	@elseif($jenis_insert == 'api' || $jenis_insert == 'upload' || $jenis_insert == 'semuanon' || $jenis_insert == 'nan')

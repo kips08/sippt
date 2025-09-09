@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Validator;
 use Auth;
 use Mail;
 use Illuminate\Support\Str;
+use App\Http\Service\NatsService;
 
 class Api2Controller extends Controller
 {
@@ -286,17 +287,21 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$tgl = date('Y-m-d H:i:s');
+		$input = $request->all();
 		$user_id = Auth::user()->id;
 
 		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', 4)->first();
-		if (!$cek_satker) {
+		if ($cek_satker == null) {
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => null,
-				'pesan' => 'Satker Tidak Ditemukan',
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Satker Tidak Ditemukan', $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Satker Tidak Ditemukan',
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -305,193 +310,170 @@ class Api2Controller extends Controller
 		}
 
 		$user = DB::table('users')->where('id', $user_id)->first();
-		if (!$user) {
+		if ($user == null) {
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => null,
-				'pesan' => 'User Tidak Ditemukan',
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('User Tidak Ditemukan', $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'User Tidak Ditemukan',
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
 				'message' => 'User Tidak Ditemukan'
 			], 404);
 		}
-
-		$dataArray = [];
-		if ($request->has('bulk')) {
-			$bulk = $request->input('bulk');
-
-			if (is_array($bulk)) {
-				$dataArray = $bulk;
-			} elseif (is_string($bulk)) {
-				$decoded = json_decode($bulk, true);
-				if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
-					$dataArray = $decoded;
-				}
-			}
-		}
-
-		if (empty($dataArray)) {
-			$dataArray = [$request->all()];
-		}
+		$token = Str::random(64);
 
 		$rules = [
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
-		$result = [
-			'success_count' => 0,
-			'error_count' => 0,
-			'details' => []
-		];
+		$validator = Validator::make($request->all(), $rules);
+		if ($validator->fails()) {
 
-		foreach ($dataArray as $item) {
-			$validator = Validator::make($item, $rules);
+			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+			// });
 
-			if ($validator->fails()) {
-				$message = 'Error No Order: ' . ($item['no_order'] ?? '-') . ' - ' . $validator->errors()->first();
-				$result['error_count']++;
-				$result['details'][] = [
-					'no_order' => $item['no_order'] ?? null,
-					'status' => 'failed',
-					'message' => $validator->errors()->first()
-				];
-
-				NotificationMessage::create([
+			NotificationMessage::create([
 					'user_id' => $user_id,
-					'no_order' => $item['no_order'] ?? null,
-					'pesan' => $message,
-					'status' => 'failed'
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
-				continue;
-			}
-
-			$cek = DB::table('rpt_uji_kalibrasi')
-				->select(DB::raw('count(id_pengajuan) as jml'))
-				->where('no_berita_acara', $item['no_order'])
-				->where('id_satker', $id)
-				->where('kode_uji', '01')
-				->first();
-
-			if ($cek->jml == 0) {
-				// Insert baru
-				$insert = new ApiModel;
-				$insert->no_berita_acara = $item['no_order'];
-				$insert->nama_pelanggan = $item['nama_pelanggan'];
-				$insert->jenis_pelanggan = $item['jenis_pelanggan'] ?? null;
-				$insert->id_satker = $id;
-				$insert->tanggal = date('Y-m-d', strtotime($item['tanggal_order']));
-				$insert->tanggal_selesai = !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null;
-				$insert->merek_sample = $item['keterangan_uji'];
-				$insert->ket_pengujian = $item['keterangan_lainya'] ?? null;
-				$insert->uraian_pengujian = $item['uraian_pengujian'] ?? null;
-				$insert->total_bayar = $item['total_bayar'] ?? 0;
-				$insert->jml_sample = $item['jml_sample'];
-				$insert->kode_uji = "01";
-				$insert->st = "1";
-				$insert->created_by = $user_id;
-
-				if ($insert->save()) {
-					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Tambahkan';
-					$result['success_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'success',
-						'message' => 'Berhasil ditambahkan'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'success'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-
-				} else {
-					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Tambahkan';
-					$result['error_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'failed',
-						'message' => 'Gagal menambahkan'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'failed'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-				}
-			} else {
-				// Update data
-				$update = DB::table('rpt_uji_kalibrasi')
-					->where('no_berita_acara', $item['no_order'])
-					->where('id_satker', $id)
-					->where('kode_uji', '01')
-					->update([
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $item['nama_pelanggan'],
-						'jenis_pelanggan' => $item['jenis_pelanggan'] ?? null,
-						'tanggal' => date('Y-m-d', strtotime($item['tanggal_order'])),
-						'tanggal_selesai' => !empty($item['tanggal_selesai']) ? date('Y-m-d', strtotime($item['tanggal_selesai'])) : null,
-						'merek_sample' => $item['keterangan_uji'],
-						'ket_pengujian' => $item['keterangan_lainya'] ?? null,
-						'uraian_pengujian' => $item['uraian_pengujian'] ?? null,
-						'total_bayar' => $item['total_bayar'] ?? 0,
-						'jml_sample' => $item['jml_sample'],
-						'updated_at2' => $tgl
-					]);
-
-				if ($update) {
-					$message = 'Pengujian dengan No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Berhasil Di Ubah';
-					$result['success_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'success',
-						'message' => 'Berhasil diubah'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'success'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-
-				} else {
-					$message = 'Pengujian No order ' . $item['no_order'] . ' Nama ' . $item['nama_pelanggan'] . ' Gagal Di Ubah';
-					$result['error_count']++;
-					$result['details'][] = [
-						'no_order' => $item['no_order'],
-						'status' => 'failed',
-						'message' => 'Gagal diubah'
-					];
-
-					NotificationMessage::create([
-						'user_id' => $user_id,
-						'no_order' => $item['no_order'],
-						'pesan' => $message,
-						'status' => 'failed'
-					]);
-					event(new \App\Events\NotificationMessage($message, $user_id));
-				}
-			}
+			return response()->json([
+				'status' => 400,
+				'message' => $validator->errors()->first()
+			], 422);
 		}
 
-		return response()->json($result);
+		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '01')->first();
+		if ($cek->jml == 0) {
+			$insert = new ApiModel;
+			$insert->no_berita_acara = $request->no_order;
+			$insert->nama_pelanggan = $request->nama_pelanggan;
+			$insert->jenis_pelanggan = $request->jenis_pelanggan;
+			$insert->id_satker = $id;
+			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+			$insert->merek_sample = $request->keterangan_uji;
+			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->uraian_pengujian = $request->uraian_pengujian;
+			$insert->total_bayar = $request->total_bayar;
+			$insert->jml_sample = $request->jml_sample;
+			$insert->kode_uji = "01";
+			$insert->st = "1";
+			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->save();
+
+			if ($insert->exists) {
+				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di tambah',
+				], 200);
+			} else {
+				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di tambah',
+				], 400);
+			}
+
+		} else {
+			$tes = DB::table('rpt_uji_kalibrasi')
+				->where('no_berita_acara', $request->no_order)
+				->where('id_satker', $id)
+				->where('kode_uji', '01')
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+
+			if ($tes >= 1) {
+				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
+
+			} else {
+				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di ubah',
+				], 400);
+			}
+
+		}
+
 	}
 
 	public function post_nonaktif_pengujian2($id = 0, Request $request)
@@ -507,9 +489,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -523,9 +508,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -545,36 +533,44 @@ class Api2Controller extends Controller
 				->where('kode_uji', '01')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => "Non Aktif Pengujian Berhasil dengan No order " . $request->no_order,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage("Non Aktif Pengujian Berhasil dengan No order " . $request->no_order, $user_id));
-
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+			if ($tes >= 1) {
+				$message = 'Non Aktif PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
 
+			} else {
+				$message = 'Non Aktif PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENGUJIAN'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'gagal',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -594,9 +590,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -610,9 +609,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -625,8 +627,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_kalibrasi' => 'required',
-			'jml_alat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_alat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -638,12 +643,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 			return response()->json([
 				'status' => 400,
@@ -668,36 +676,42 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "03";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
+				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
-					'pesan' => "Kalibrasi Berhasil di tambah dengan No order " . $request->no_order,
-					'status' => 'success'
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-				event(new \App\Events\NotificationMessage("Kalibrasi Berhasil di tambah dengan No order " . $request->no_order, $user_id));
-
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-
+				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -710,35 +724,44 @@ class Api2Controller extends Controller
 				->where('kode_uji', '03')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_kalibrasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_kalibrasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_alat, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => "Data Kalibrasi Berhasil di ubah denagn no order " . $request->no_order,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage("Data Kalibrasi Berhasil di ubah denagn no order " . $request->no_order, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-			} else {
-				$message = 'No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-
+			if ($tes >= 1) {
+				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
+
+			} else {
+				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -758,9 +781,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -774,9 +800,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -795,36 +824,44 @@ class Api2Controller extends Controller
 				->where('kode_uji', '03')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => "Data Non Aktif Kalibrasi berhasi di ubah dengan No order " . $request->no_order,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage("Data Non Aktif Kalibrasi berhasi di ubah dengan No order " . $request->no_order, $user_id));
-
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-			} else {
-				$message = 'Non Aktif dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-
+			if ($tes >= 1) {
+				$message = 'Non Aktif KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
+
+			} else {
+				$message = 'Non Aktif KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KALIBRASI'
+				]);
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -844,9 +881,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -860,9 +900,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -875,8 +918,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -889,12 +935,15 @@ class Api2Controller extends Controller
 			// });
 
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -953,37 +1002,42 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "05";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-
+				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -995,36 +1049,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_sertifikasi, 'ket_pengujian' => $request->uraian_sertifikasi, 'uraian_pengujian' => $request->keterangan_lainya, 'jenis_sertifikasi' => $jenis_sertifikasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sertifikat, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Sertifikasi No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -1044,9 +1106,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1060,9 +1125,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1080,36 +1148,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Non Aktif Sertifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Non Aktif Sertifikasi dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'SERTIFIKASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -1129,9 +1205,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1145,9 +1224,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1160,8 +1242,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_pelatihan' => 'required',
-			'jml_peserta' => 'required',
-			'tanggal_order' => 'required'
+			'jml_peserta' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1173,12 +1258,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1202,34 +1290,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "06";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -1241,35 +1336,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_pelatihan, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pelatihan, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_peserta, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Pelatihan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1288,9 +1392,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1304,9 +1411,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1324,35 +1434,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Non Aktif Pelatihan dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Non Aktif Pelatihan dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PELATIHAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1371,9 +1490,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1387,9 +1509,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1402,8 +1527,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inspeksi' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1415,12 +1543,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1444,35 +1575,42 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "07";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Inspeksi Teknis dengan No order ' . $request->no_order . ' Berhasil Di tambah';
+				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Inspeksi Teknis dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -1484,36 +1622,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inspeksi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inspeksi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Inspeksi Teknis dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Inspeksi Teknis dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1532,9 +1678,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1548,9 +1697,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1568,35 +1720,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Non Aktif dengan Inspeksi Teknis dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INSPEKSI TEKNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1616,9 +1777,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1632,9 +1796,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1647,8 +1814,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_tekpro' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1658,12 +1828,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1687,34 +1860,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "08";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -1726,35 +1906,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_tekpro, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_tekpro, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Teknologi Proses dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1774,9 +1963,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1790,9 +1982,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1810,35 +2005,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif teknologi proses dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif teknologi proses dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -1858,9 +2062,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1874,9 +2081,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1889,7 +2099,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_konsultasi' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1901,12 +2114,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1930,34 +2146,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "09";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -1969,36 +2192,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_konsultasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_konsultasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Konsultasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2018,9 +2249,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2034,9 +2268,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2054,35 +2291,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif konsultasi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif konsultasi dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'KONSULTANSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2101,9 +2347,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2117,9 +2366,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2132,8 +2384,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inkubasi' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2145,12 +2400,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2174,34 +2432,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "10";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -2213,35 +2478,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inkubasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inkubasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Inkubator dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2260,9 +2534,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2276,9 +2553,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2296,35 +2576,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif inkubator dengan No order ' . $request->no_order . ' Berhasil di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif inkubator dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'INKUBATOR BISNIS'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2343,9 +2632,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2359,9 +2651,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2374,8 +2669,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_ti' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2387,12 +2685,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2416,34 +2717,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "11";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -2455,35 +2763,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2502,9 +2819,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2518,9 +2838,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2538,35 +2861,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif TI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2585,9 +2917,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2601,9 +2936,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2616,8 +2954,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_jasalainya' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2629,12 +2970,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2658,34 +3002,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "12";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -2697,35 +3048,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_jasalainya, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_jasalainya, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Jasa Lainnya dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2744,9 +3104,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2760,9 +3123,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2780,35 +3146,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif Jasa Lainnya dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif Jasa Lainnya dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'JASA LAINNYA'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2827,9 +3202,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2843,9 +3221,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2858,7 +3239,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_rbpi' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2870,12 +3254,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2899,34 +3286,41 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "15";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 			if ($insert->exists) {
-				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-
-				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -2938,35 +3332,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
 				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_rbpi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_rbpi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'RBPI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -2985,9 +3388,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3001,9 +3407,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3021,35 +3430,44 @@ class Api2Controller extends Controller
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-			if ($tes == 1) {
-				$message = 'Nonaktif RBPI dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif RBPI dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'RANCANG BANGUN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
-					'message' => 'Data gagal di tambah',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 		}
@@ -3069,9 +3487,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3085,9 +3506,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3100,8 +3524,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3113,12 +3540,15 @@ class Api2Controller extends Controller
 			// });
 
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3148,34 +3578,42 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "16";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Uji Profisensi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-				$message = 'Uji Profisensi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di tambah',
@@ -3203,33 +3641,41 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
-				$message = 'Uji Profisensi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
 
 			} else {
-				$message = 'Uji Profisiensi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+				// });
 				return response([
 					'status' => false,
 					'message' => 'Data gagal di ubah',
@@ -3252,9 +3698,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3268,9 +3717,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3295,35 +3747,44 @@ class Api2Controller extends Controller
 				->where('kode_uji', '16')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Uji Profisiensi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
-					'message' => 'berhasil',
+					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif Uji Profisiensi dengan No order ' . $request->no_order . ' Gagal Di Ubah';
+				$message = 'Non Aktif PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 				// });
 				return response([
 					'status' => false,
-					'message' => 'gagal',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 
@@ -3344,9 +3805,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3360,9 +3824,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3375,8 +3842,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sample' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3387,12 +3857,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3422,30 +3895,38 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "17";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-				$message = 'Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+				$message = 'PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3477,29 +3958,37 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
-				$message = 'Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
 
 			} else {
-				$message = 'Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				$message = 'PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3526,9 +4015,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3542,9 +4034,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3569,493 +4064,37 @@ class Api2Controller extends Controller
 				->where('kode_uji', '17')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Produsen Bahan Acuan dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_smutu2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '18')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "18";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Seritifikasi Mutu dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Mutu dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '18')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Seritifikasi Mutu dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
 
 			} else {
-				$message = 'Sertifikasi Mutu dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
+				$message = 'Non Aktif PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_smutu2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '18')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '18')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonakitf Sertifikasi Mutu dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonakitf Sertifikasi Mutu dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_shijau2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '19')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "19";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Seritifikasi Hijau dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Seritifikasi Hijau dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '19')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Seritifikasi Hijau dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Seritifikasi Hijau dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4069,2043 +4108,2876 @@ class Api2Controller extends Controller
 		}
 	}
 
-	public function post_nonaktif_shijau2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '19')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '19')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi Hijau dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi Hijau dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_sprofesi2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '20')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "20";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi Profesi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Profesi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '20')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi Profesi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi Profesi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_sprofesi2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '20')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '20')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi Profesi dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi Profesi dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_sekolabel2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '21')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "21";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '21')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_sekolabel2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '21')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '21')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi Ekolabel dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_skem2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '22')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "22";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '22')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_skem2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '22')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '22')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sistem Kinerja Energi Minimum dengan No order ' . $request->no_order . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_shaccp2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '23')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "23";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi HACCP dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi HACCP dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '23')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi HACCP dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi HACCP dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_shaccp2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '23')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '23')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi HACCP dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi HACCP dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_sk32($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '24')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "24";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi K3 dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi K3 dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '24')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi K3 dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi K3 dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				$message = 'No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_sk32($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '24')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '24')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi K3 dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi K3 dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_slingkungan2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '25')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "25";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '25')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_slingkungan2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '25')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '25')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi Manajemen Lingkungan dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_skp2($id = 0, Request $request)
-	{
-
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
-
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
-
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
-
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '26')
-			->first();
-
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_sertifikasi;
-			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "26";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
-
-			if ($insert->exists) {
-				$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '26')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_sertifikasi,
-						'ket_pengujian' => $request->uraian_sertifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_sertifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
-
-			if ($tes == 1) {
-				$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
-
-			} else {
-				$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
-
-		}
-	}
-
-	public function post_nonaktif_skp2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
-
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
-
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
-
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
-
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '26')
-			->first();
-
-		if ($cek->jml == 0) {
-
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '26')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
-
-			if ($tes == 1) {
-				$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
-
-		}
-	}
+	// public function post_smutu2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '18')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "18";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '18')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_smutu2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '18')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '18')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_shijau2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '19')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "19";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '19')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_shijau2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '19')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '19')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_sprofesi2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '20')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "20";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '20')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_sprofesi2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '20')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '20')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_sekolabel2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '21')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "21";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '21')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_sekolabel2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '21')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '21')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_skem2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '22')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "22";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '22')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_skem2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '22')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '22')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_shaccp2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '23')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "23";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '23')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_shaccp2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '23')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '23')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_sk32($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '24')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "24";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '24')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_sk32($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '24')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '24')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_slingkungan2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '25')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "25";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '25')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_slingkungan2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '25')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '25')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_skp2($id = 0, Request $request)
+	// {
+
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_sertifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
+
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
+
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
+
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '26')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_sertifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "26";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
+
+	// 		if ($insert->exists) {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Success',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'note' => $message,
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'PELATIHAN'
+	// 			]);
+	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '26')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_sertifikasi,
+	// 					'ket_pengujian' => $request->uraian_sertifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
+
+	// 		} else {
+	// 			$message = 'Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
+
+	// public function post_nonaktif_skp2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
+
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
+
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '26')
+	// 		->first();
+
+	// 	if ($cek->jml == 0) {
+
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '26')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+
+	// 		if ($tes >= 1) {
+	// 			$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'berhasil',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Gagal Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'gagal',
+	// 			], 400);
+	// 		}
+
+	// 	}
+	// }
 
 	public function post_vtkdn2($id = 0, Request $request)
 	{
@@ -6121,9 +6993,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6137,9 +7012,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6152,8 +7030,11 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
+			'jml_sertifikat' => 'required|integer|min:0',
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -6165,12 +7046,15 @@ class Api2Controller extends Controller
 			// });
 
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -6216,30 +7100,38 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Verifikasi TKDN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-				$message = 'Verifikasi TKDN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+				$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6258,11 +7150,11 @@ class Api2Controller extends Controller
 				->update(
 					array(
 						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
+						'nama_pelanggan' => $request->nama_pelanggan,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
 						'uraian_pengujian' => $request->keterangan_lainya,
@@ -6273,29 +7165,37 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
-				$message = 'Verifikasi TKDN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
 
 			} else {
-				$message = 'Verifikasi TKDN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6322,9 +7222,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6338,9 +7241,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'Verifikasi'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6365,8 +7271,8 @@ class Api2Controller extends Controller
 				->where('kode_uji', '18')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Verifikasi TKDN dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'Nonaktif Verifikasi dengan No order ' . $request->no_order . ' Berhasil Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
@@ -6379,7 +7285,7 @@ class Api2Controller extends Controller
 					'message' => 'berhasil',
 				], 200);
 			} else {
-				$message = 'Nonaktif Verifikasi TKDN dengan No order ' . $request->no_order . ' Gagal Di ubah';
+				$message = 'Nonaktif Verifikasi dengan No order ' . $request->no_order . ' Gagal Di ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
@@ -6400,561 +7306,599 @@ class Api2Controller extends Controller
 		}
 	}
 
-	public function post_vgrk2($id = 0, Request $request)
-	{
+	// public function post_vgrk2($id = 0, Request $request)
+	// {
 
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
 
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
 
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
 
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_verifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
 
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
 
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
 
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
 
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '28')
-			->first();
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '28')
+	// 		->first();
 
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_verifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_verifikasi;
-			$insert->ket_pengujian = $request->uraian_verifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "28";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_verifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_verifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_verifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "28";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
 
-			if ($insert->exists) {
-				$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
+	// 		if ($insert->exists) {
+	// 			$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
 
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '28')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_verifikasi,
-						'ket_pengujian' => $request->uraian_verifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_verifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '28')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_verifikasi,
+	// 					'ket_pengujian' => $request->uraian_verifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_verifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
 
-			if ($tes == 1) {
-				$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
+	// 		if ($tes >= 1) {
+	// 			$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
 
-			} else {
-				$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
+	// 		} else {
+	// 			$message = 'Verifikasi GRK dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
 
-		}
-	}
+	// 	}
+	// }
 
-	public function post_nonaktif_vgrk2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
+	// public function post_nonaktif_vgrk2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
 
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
 
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
 
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '28')
-			->first();
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '28')
+	// 		->first();
 
-		if ($cek->jml == 0) {
+	// 	if ($cek->jml == 0) {
 
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '28')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '28')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
+	// 		if ($tes >= 1) {
+	// 			$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'berhasil',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Gagal Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'gagal',
+	// 			], 400);
+	// 		}
 
-		}
-	}
+	// 	}
+	// }
 
-	public function post_vekolabel2($id = 0, Request $request)
-	{
+	// public function post_vekolabel2($id = 0, Request $request)
+	// {
 
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
 
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
 
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
 
-		$rules = [
-			'no_order' => 'required',
-			'nama_pelanggan' => 'required',
-			'keterangan_verifikasi' => 'required',
-			'jml_sertifikat' => 'required',
-			'tanggal_order' => 'required'
-		];
+	// 	$rules = [
+	// 		'no_order' => 'required',
+	// 		'nama_pelanggan' => 'required',
+	// 		'keterangan_verifikasi' => 'required',
+	// 		'jml_sertifikat' => 'required|integer|min:0',
+	// 		'total_bayar' => 'integer|min:0',
+	// 		'tanggal_order' => 'required|date_format:d-m-Y',
+	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 	];
 
-		$validator = Validator::make($request->all(), $rules);
-		if ($validator->fails()) {
+	// 	$validator = Validator::make($request->all(), $rules);
+	// 	if ($validator->fails()) {
 
-			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
-			// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
-			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-			// });
+	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
+	// 		// 		$pesan->to($user->email,$user->email)->subject('VALIDATOR API');
+	// 		// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 		// });
 
-			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
-			return response()->json([
-				'status' => 400,
-				'message' => $validator->errors()->first()
-			], 422);
-		}
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+	// 		return response()->json([
+	// 			'status' => 400,
+	// 			'message' => $validator->errors()->first()
+	// 		], 422);
+	// 	}
 
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '29')
-			->first();
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '29')
+	// 		->first();
 
-		if ($cek->jml == 0) {
-			$insert = new ApiModel;
-			$insert->no_berita_acara = $request->no_order;
-			$insert->nama_pelanggan = $request->nama_pelanggan;
-			$insert->jenis_pelanggan = $request->jenis_pelanggan;
-			$insert->jenis_sertifikasi = $request->jenis_verifikasi;
-			$insert->id_satker = $id;
-			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
-			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_verifikasi;
-			$insert->ket_pengujian = $request->uraian_verifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
-			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sertifikat;
-			$insert->kode_uji = "29";
-			$insert->st = "1";
-			$insert->created_by = $user_id;
-			$insert->save();
+	// 	if ($cek->jml == 0) {
+	// 		$insert = new ApiModel;
+	// 		$insert->no_berita_acara = $request->no_order;
+	// 		$insert->nama_pelanggan = $request->nama_pelanggan;
+	// 		$insert->jenis_pelanggan = $request->jenis_pelanggan;
+	// 		$insert->jenis_sertifikasi = $request->jenis_verifikasi;
+	// 		$insert->id_satker = $id;
+	// 		$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
+	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
+	// 		$insert->merek_sample = $request->keterangan_verifikasi;
+	// 		$insert->ket_pengujian = $request->uraian_verifikasi;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->total_bayar = $request->total_bayar;
+	// 		$insert->jml_sample = $request->jml_sertifikat;
+	// 		$insert->kode_uji = "29";
+	// 		$insert->st = "1";
+	// 		$insert->created_by = $user_id;
+	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->save();
 
-			if ($insert->exists) {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di tambah',
-				], 200);
-			} else {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di tambah',
-				], 400);
-			}
+	// 		if ($insert->exists) {
+	// 			$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di tambah',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di tambah',
+	// 			], 400);
+	// 		}
 
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '29')
-				->update(
-					array(
-						'updated_by' => $user_id,
-						'nama_pelanggan' => $request->nama_pelanggan
-						,
-						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
-						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'merek_sample' => $request->keterangan_verifikasi,
-						'ket_pengujian' => $request->uraian_verifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
-						'jenis_sertifikasi' => $request->jenis_verifikasi,
-						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sertifikat,
-						'updated_at2' => $tgl
-					)
-				);
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '29')
+	// 			->update(
+	// 				array(
+	// 					'updated_by' => $user_id,
+	// 					'nama_pelanggan' => $request->nama_pelanggan
+	// 					,
+	// 					'jenis_pelanggan' => $request->jenis_pelanggan,
+	// 					'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
+	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+	// 					'merek_sample' => $request->keterangan_verifikasi,
+	// 					'ket_pengujian' => $request->uraian_verifikasi,
+	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'jenis_sertifikasi' => $request->jenis_verifikasi,
+	// 					'total_bayar' => $request->total_bayar,
+	// 					'jml_sample' => $request->jml_sertifikat,
+	// 					'updated_at2' => $tgl
+	// 				)
+	// 			);
 
-			if ($tes == 1) {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'Data berhasil di ubah',
-				], 200);
+	// 		if ($tes >= 1) {
+	// 			$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'Data berhasil di ubah',
+	// 			], 200);
 
-			} else {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'Data gagal di ubah',
-				], 400);
-			}
+	// 		} else {
+	// 			$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'Data gagal di ubah',
+	// 			], 400);
+	// 		}
 
-		}
-	}
+	// 	}
+	// }
 
-	public function post_nonaktif_vekolabel2($id = 0, Request $request)
-	{
-		$id = base64_decode($id);
-		$tgl = date('Y-m-d H:i:s');
-		$input = $request->all();
-		$user_id = Auth::user()->id;
+	// public function post_nonaktif_vekolabel2($id = 0, Request $request)
+	// {
+	// 	$id = base64_decode($id);
+	// 	$tgl = date('Y-m-d H:i:s');
+	// 	$input = $request->all();
+	// 	$user_id = Auth::user()->id;
 
-		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
-		if ($cek_satker == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+	// 	if ($cek_satker == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'Satker Tidak Ditemukan',
+	// 				'note' => 'Satker Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'Satker Tidak Ditemukan'
-			], 404);
-		}
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'Satker Tidak Ditemukan'
+	// 		], 404);
+	// 	}
 
-		$user = DB::table('users')->where('id', $user_id)->first();
-		if ($user == null) {
-			NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
-				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 	$user = DB::table('users')->where('id', $user_id)->first();
+	// 	if ($user == null) {
+	// 		NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => 'User Tidak Ditemukan',
+	// 				'note' => 'User Tidak Ditemukan',
+	// 				'status' => 'Failed',
+	// 				'category' => 'API',
+	// 				'module' => 'Verifikasi'
+	// 			]);
+	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
-			return response()->json([
-				'status' => 404,
-				'message' => 'User Tidak Ditemukan'
-			], 404);
-		}
-		$token = Str::random(64);
+	// 		return response()->json([
+	// 			'status' => 404,
+	// 			'message' => 'User Tidak Ditemukan'
+	// 		], 404);
+	// 	}
+	// 	$token = Str::random(64);
 
-		$cek = DB::table('rpt_uji_kalibrasi')
-			->select(DB::raw('count(id_pengajuan) as jml'))
-			->where('no_berita_acara', $request->no_order)
-			->where('id_satker', $id)
-			->where('kode_uji', '29')
-			->first();
+	// 	$cek = DB::table('rpt_uji_kalibrasi')
+	// 		->select(DB::raw('count(id_pengajuan) as jml'))
+	// 		->where('no_berita_acara', $request->no_order)
+	// 		->where('id_satker', $id)
+	// 		->where('kode_uji', '29')
+	// 		->first();
 
-		if ($cek->jml == 0) {
+	// 	if ($cek->jml == 0) {
 
-		} else {
-			$tes = DB::table('rpt_uji_kalibrasi')
-				->where('no_berita_acara', $request->no_order)
-				->where('id_satker', $id)
-				->where('kode_uji', '29')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 	} else {
+	// 		$tes = DB::table('rpt_uji_kalibrasi')
+	// 			->where('no_berita_acara', $request->no_order)
+	// 			->where('id_satker', $id)
+	// 			->where('kode_uji', '29')
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'success'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				return response([
-					'status' => true,
-					'message' => 'berhasil',
-				], 200);
-			} else {
-				$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Gagal Di ubah';
-				NotificationMessage::create([
-					'user_id' => $user_id,
-					'no_order' => $request->no_order,
-					'pesan' => $message,
-					'status' => 'failed'
-				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
-				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
-				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
-				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
-				// });
-				return response([
-					'status' => false,
-					'message' => 'gagal',
-				], 400);
-			}
+	// 		if ($tes >= 1) {
+	// 			$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'success'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			return response([
+	// 				'status' => true,
+	// 				'message' => 'berhasil',
+	// 			], 200);
+	// 		} else {
+	// 			$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Gagal Di ubah';
+	// 			NotificationMessage::create([
+	// 				'user_id' => $user_id,
+	// 				'no_order' => $request->no_order,
+	// 				'pesan' => $message,
+	// 				'status' => 'failed'
+	// 			]);
+	// 			event(new \App\Events\NotificationMessage($message, $user_id));
+	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
+	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
+	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
+	// 			// });
+	// 			return response([
+	// 				'status' => false,
+	// 				'message' => 'gagal',
+	// 			], 400);
+	// 		}
 
-		}
-	}
+	// 	}
+	// }
 
 	public function post_halal2($id = 0, Request $request)
 	{
@@ -6970,9 +7914,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -6986,9 +7933,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7001,7 +7951,10 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'tanggal_order' => 'required'
+			'total_bayar' => 'integer|min:0',
+			'tanggal_order' => 'required|date_format:d-m-Y',
+			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
+			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -7012,12 +7965,15 @@ class Api2Controller extends Controller
 			// 		$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 			// });
 			NotificationMessage::create([
-				'user_id' => $user_id,
-				'no_order' => $request->no_order,
-				'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
-				'status' => 'failed'
-			]);
-			event(new \App\Events\NotificationMessage('Error No Order: ' . $request->no_order . ' '. $validator->errors()->first(), $user_id));
+					'user_id' => $user_id,
+					'no_order' => $request->no_order,
+					'pesan' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'note' => 'Error No Order: ' . $request->no_order . ' - '. $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
+				]);
+			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -7047,30 +8003,38 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "19";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
+			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
 			$insert->save();
 
 			if ($insert->exists) {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
+				$message = 'HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
+				$message = 'HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -7101,29 +8065,37 @@ class Api2Controller extends Controller
 					)
 				);
 
-			if ($tes == 1) {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
+			if ($tes >= 1) {
+				$message = 'HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
 				], 200);
 
 			} else {
-				$message = 'Halal dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
+				$message = 'HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -7150,9 +8122,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'Satker Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7166,9 +8141,12 @@ class Api2Controller extends Controller
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => 'User Tidak Ditemukan',
-					'status' => 'failed'
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-			event(new \App\Events\NotificationMessage($message, $user_id));
+			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7193,35 +8171,44 @@ class Api2Controller extends Controller
 				->where('kode_uji', '19')
 				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
 
-			if ($tes == 1) {
-				$message = 'Nonaktif Halal dengan No order ' . $request->no_order . ' Berhasil Di ubah';
+			if ($tes >= 1) {
+				$message = 'Non Aktif HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'success'
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
-					'message' => 'berhasil',
+					'message' => 'Data berhasil di ubah',
 				], 200);
+
 			} else {
-				$message = 'Nonaktif Halal dengan No order ' . $request->no_order . ' Gagal Di ubah';
+				$message = 'Non Aktif HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Gagal Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => $request->no_order,
 					'pesan' => $message,
-					'status' => 'failed'
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'HALAL'
 				]);
-				event(new \App\Events\NotificationMessage($message, $user_id));
+				// event(new \App\Events\NotificationMessage($message, $user_id));
+				(new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
 				// });
 				return response([
 					'status' => false,
-					'message' => 'gagal',
+					'message' => 'Data gagal di ubah',
 				], 400);
 			}
 

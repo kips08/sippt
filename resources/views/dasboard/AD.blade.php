@@ -1366,7 +1366,7 @@
 										</td>
 										<td align='center' style='vertical-align:middle;'>{$i}.</td>
 										<td style='vertical-align:middle;'>{$n->no_berita_acara}<br>{$nomor_final_internal}</td>
-										<td style='vertical-align:middle;'>".date('d-m-Y', strtotime($n->created_at))."</td>
+										<td style='vertical-align:middle;'>".date('d-m-Y', strtotime($n->created_at_kalibrasi))."</td>
 										<td style='vertical-align:middle;'>{$jenisUji}</td>
 										<td style='vertical-align:middle;'>Nama: {$n->nama_kontak_pengusul}<br>Jenis: {$n->nama_jp}</td>
 										<td style='vertical-align:middle;'>{$n->nama_satker}</td>

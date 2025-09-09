@@ -1993,7 +1993,7 @@ class DepanController extends Controller
 							'tbl_satuankerja.id_satker',
 							'tbl_satuankerja.nama_satker',
 							'tbl_jns_uji.jns_pengujian',
-							'tbl_uji_kalibrasi.created_at as created_at_uji',
+							'tbl_uji_kalibrasi.created_at as created_at_kalibrasi',
 							'tbl_jenis_pelanggan.nama_jp',
 							'tbl_approval.aktivitas',
 							'tbl_approval.waktu',

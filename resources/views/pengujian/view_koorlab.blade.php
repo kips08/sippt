@@ -725,8 +725,8 @@
         <div class="col-lg-9">
             <div class="card">
                 <div class="card-body">
-                    <form name="frm_cat" id="frm_cat" method="post" class="form-horizontal"
-                        enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off">
+                    <!-- <form name="frm_cat" id="frm_cat" method="post" class="form-horizontal"
+                        enctype="multipart/form-data" accept-charset="utf-8" autocomplete="off"> -->
                         <div class="table-responsive">
                             <table class="table table-bordered table-reponsive table-putih-parent">
 
@@ -993,7 +993,7 @@
                                                         </div>
                                                         </p>
 
-                                                        <form method="POST" id="form_save_param">
+                                                        <!-- <form method="POST" id="form_save_param"> -->
                                                             <p class="card-text">
                                                             <div class="table-responsive">
                                                                 <table id="example88"
@@ -1124,7 +1124,7 @@
                                                                     class="btn btn-danger btn_delete_all_param"
                                                                     style="float: right;">Hapus</button>
                                                             @endif
-                                                        </form>
+                                                        <!-- </form> -->
                                                     @elseif($oto->huji == 1)
                                                         <p class="card-text">
                                                         <div class="table-responsive">
@@ -1561,7 +1561,7 @@
                                 </tr>
                             </table><!--table-->
                         </div>
-                    </form> <!--form-->
+                    <!-- </form> form -->
                 </div>
             </div>
         </div> <!-- ./col-lg-9-->

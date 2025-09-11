@@ -945,7 +945,8 @@ class DataPengajuanController extends Controller
 					return $query->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
 								->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC');
 				}, function ($query) {
-					return $query->orderBy('tbl_jadwalkomite.urutan', 'ASC');
+					return $query->orderByRaw('tbl_jadwalkomite.urutan IS NULL ASC')
+								->orderBy('tbl_jadwalkomite.urutan', 'ASC');
 				});
 
 				$pic_ppc = $pic_ppc->get();

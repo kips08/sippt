@@ -521,7 +521,7 @@
                                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->bakumutu . '</td>';
+                                                                            // echo '<td style="vertical-align: middle;">' . $n->bakumutu . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->lokasi . '</td>';
                                                                     

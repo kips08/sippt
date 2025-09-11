@@ -74,7 +74,7 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
             ["Tanggal:", date('d-m-Y')],
             ["Periode:", "{$this->tanggalAwal} hingga {$this->tanggalAkhir}"],
             ["", "", "", "", "", ""],
-            ["No", "Nomor Order", "Urutan", "Aktivitas", "Catatan", "Nama User", "Role", "Target", "SLA"]
+            ["No", "Nomor Order", "Urutan", "Aktivitas", "Catatan", "Nama User", "Role", "Mulai", "Selesai", "Target", "SLA"]
         ];
 
         $nomer = 1;
@@ -83,7 +83,7 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
             $totalMinutes = 0;
 
             foreach ($rows as $n) {
-                $sla = $this->hitungSLAMenit($n); // fungsi tambahan, hasil dalam menit
+                $sla = $this->hitungSLADetik($n); // fungsi tambahan, hasil dalam detik
                 if( $n->status_approval == 0 || $n->status_approval == 2 ) {
                     $sla = 0; // jika belum approve, SLA dianggap 0
                 }
@@ -97,18 +97,20 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
                     $n->notes,
                     $n->name,
                     $n->nama_level,
-                    $n->waktu,
-                    $this->formatSLA($sla) // tetap tampil format Hari/Jam/Menit
+                    $n->start,
+                    $n->end,
+                    $n->waktu . " Jam",
+                    $this->formatSLA($sla) // tetap tampil format Hari/Jam/Menit/detik
                 ];
             }
 
             // Tambahkan baris total SLA setelah grup selesai
             $sheet[] = [
-                "", "", "", "", "", "TOTAL SLA", "", $this->formatSLA($totalMinutes)
+                "", "", "", "", "", "", "", "", "TOTAL SLA", "", $this->formatSLA($totalMinutes)
             ];
 
             // Tambahkan 1 baris kosong sebagai jarak
-            $sheet[] = ["", "", "", "", "", "", "", ""];
+            $sheet[] = ["", "", "", "", "", "", "", "", "", "", ""];
 
             $nomer++;
         }
@@ -235,8 +237,8 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
         return "{$minutes} Menit";
     }
 
-    // Hitung SLA dalam menit
-    private function hitungSLAMenit($n)
+    // Hitung SLA dalam menit + detik
+    private function hitungSLADetik($n)
     {
         $start = \Carbon\Carbon::parse($n->start);
         $end   = $n->stat == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->end);
@@ -247,7 +249,7 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
 
         $period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
         $holiday = new \Grei\TanggalMerah();
-        $totalMinutes = 0;
+        $totalSeconds = 0;
 
         foreach ($period as $day) {
             if ($day->isWeekend()) continue;
@@ -259,28 +261,35 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
             $dayEnd   = $day->isSameDay($end) ? $end->copy() : $day->copy()->endOfDay();
 
             if ($dayEnd->greaterThan($dayStart)) {
-                $totalMinutes += max(0, $dayStart->diffInMinutes($dayEnd));
+                $totalSeconds += max(0, $dayStart->diffInSeconds($dayEnd));
             }
         }
 
-        return $totalMinutes;
+        return $totalSeconds;
     }
 
-    // Format menit ke "X Hari Y Jam Z Menit"
-    private function formatSLA($totalMinutes)
+    // Format detik ke "X Hari Y Jam Z Menit W Detik"
+    private function formatSLA($totalSeconds)
     {
-        $days    = intdiv($totalMinutes, 1440);
-        $sisa    = $totalMinutes % 1440;
-        $hours   = intdiv($sisa, 60);
-        $minutes = $sisa % 60;
+        $days    = intdiv($totalSeconds, 86400); // 1 hari = 86400 detik
+        $sisa    = $totalSeconds % 86400;
+
+        $hours   = intdiv($sisa, 3600);
+        $sisa    = $sisa % 3600;
+
+        $minutes = intdiv($sisa, 60);
+        $seconds = $sisa % 60;
 
         if ($days > 0) {
-            return "{$days} Hari {$hours} Jam {$minutes} Menit";
+            return "{$days} Hari {$hours} Jam {$minutes} Menit {$seconds} Detik";
         } elseif ($hours > 0) {
-            return "{$hours} Jam {$minutes} Menit";
+            return "{$hours} Jam {$minutes} Menit {$seconds} Detik";
+        } elseif ($minutes > 0) {
+            return "{$minutes} Menit {$seconds} Detik";
         }
-        return "{$minutes} Menit";
+        return "{$seconds} Detik";
     }
+
 
 
 }

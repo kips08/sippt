@@ -2430,7 +2430,7 @@ class DataPengajuanController extends Controller
 									'role' 			=> (int)$val[3],
 									'status' 		=> 1,
 									'urutan' 		=> (int)$val[2],
-									'created_at'	=> date('Y-m-d H:i:s') );
+									'created_at'	=> $tgl );
 
 									$cek_inbox = DB::table('tbl_inbox')
 										->select('id')
@@ -2482,7 +2482,7 @@ class DataPengajuanController extends Controller
 							'role' 			=> (int)$val[3],
 							'status' 		=> 1,
 							'urutan' 		=> (int)$val[2],
-							'created_at'	=> date('Y-m-d H:i:s') );
+							'created_at'	=> $tgl );
 							
 							$cek_inbox = DB::table('tbl_inbox')
 										->select('id')
@@ -2535,7 +2535,7 @@ class DataPengajuanController extends Controller
 								'role' 			=> (int)$val[3],
 								'status' 		=> 1,
 								'urutan' 		=> (int)$val[2],
-								'created_at'	=> date('Y-m-d H:i:s') );
+								'created_at'	=> $tgl );
 
 								$cek_inbox = DB::table('tbl_inbox')
 										->select('id')
@@ -2585,7 +2585,7 @@ class DataPengajuanController extends Controller
 								'role' 			=> (int)$val[3],
 								'status' 		=> 1,
 								'urutan' 		=> (int)$val[2],
-								'created_at'	=> date('Y-m-d H:i:s') );
+								'created_at'	=> $tgl );
 	
 								$cek_inbox = DB::table('tbl_inbox')
 										->select('id')
@@ -2627,7 +2627,7 @@ class DataPengajuanController extends Controller
 								'role' 			=> (int)$val[3],
 								'status' 		=> 1,
 								'urutan' 		=> (int)$val[2],
-								'created_at'	=> date('Y-m-d H:i:s') );
+								'created_at'	=> $tgl );
 	
 								$cek_inbox = DB::table('tbl_inbox')
 										->select('id')

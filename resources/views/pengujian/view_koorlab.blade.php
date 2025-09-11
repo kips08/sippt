@@ -995,125 +995,131 @@
 
                                                         <!-- <form method="POST" id="form_save_param"> -->
                                                             <p class="card-text">
-                                                            <div class="table-responsive">
-                                                                <table id="example88"
-                                                                    class="table table-bordered table-striped">
-                                                                    <thead>
-                                                                        <tr>
-                                                                            <th style="text-align:center; width:4%"></th>
-                                                                            <th style="text-align:center; width:4%">No.
-                                                                            </th>
-                                                                            <th style="text-align:center; width:10%">
-                                                                                Parameter</th>
-                                                                            <th style="text-align:center; width:15%">Nama
-                                                                                Team</th>
-                                                                            <th style="text-align:center; width:15%">
-                                                                                Keterangan Tambahan</th>
-                                                                            <th style="text-align:center; width:10%">Urutan
-                                                                            </th>
-                                                                            <th style="text-align:center; width:10%">Action
-                                                                            </th>
-                                                                        </tr>
-                                                                    </thead>
-                                                                    <tbody>
-                                                                        <?php
-                                                                        $i = 1;
-                                                                        if (!empty($pic_ppc)) {
-                                                                            foreach ($pic_ppc as $h) {
-                                                                                $info1 = $h->id_tr;
-                                                                                // $param2 = explode('->', $h->kriteria_uji);
-                                                                                if ($pengajuan->tarif_baru == 'tidak') {
-                                                                                    $param2 = explode('->', $h->kriteria_uji);
-                                                                                } else {
-                                                                                    $param2 = explode('|', $h->kriteria_uji);
-                                                                                }
-                                                                                $jml = count($param2);
-                                                                                if ($jml == 2) {
-                                                                                    $param = $param2[0] . '->' . $param2[1];
-                                                                                } elseif ($jml == 3) {
-                                                                                    $param = $param2[1] . '->' . $param2[2];
-                                                                                } elseif ($jml == 4) {
-                                                                                    $param = $param2[2] . '->' . $param2[3];
-                                                                                } elseif ($jml == 5) {
-                                                                                    $param = $param2[3] . '->' . $param2[4];
-                                                                                } elseif ($jml == 6) {
-                                                                                    $param = $param2[4] . '->' . $param2[5];
-                                                                                } elseif ($jml == 7) {
-                                                                                    $param = $param2[5] . '->' . $param2[6];
-                                                                                } elseif ($jml == 8) {
-                                                                                    $param = $param2[6] . '->' . $param2[7];
-                                                                                } elseif ($jml == 9) {
-                                                                                    $param = $param2[7] . '->' . $param2[8];
-                                                                                } else {
-                                                                                    $param = $param2[8] . '->' . $param2[9];
-                                                                                }
-                                                                        
-                                                                                if ($h->akreditasi == 1) {
-                                                                                    $sts = 'akreditasi';
-                                                                                } else {
-                                                                                    $sts = 'Tidak Terakreditasi';
-                                                                                }
-                                                                        
-                                                                                if ($h->subkon == 1) {
-                                                                                    $sts2 = 'subkon';
-                                                                                } else {
-                                                                                    $sts2 = 'Tidak Tersubkon';
-                                                                                }
-                                                                                $search2 = ['<sub>', '</sub>', '<sup>', '</sup>'];
-                                                                                $replace2 = ['#;', '#;', '#;', '#;'];
-                                                                                $keterangan = str_replace($search2, $replace2, $h->catatan_analis);
-                                                                                $info2 = $h->id_tr . 'Þ' . $keterangan;
-                                                                                echo '<tr>';
-                                                                                echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="idx[]" id="idx[]" value="' . $h->id_tr . '"></td>';
-                                                                                echo '<td align="center" style="vertical-align: middle;">' . $i . '.</td>';
-                                                                                echo '<td style="vertical-align: middle;">';
-                                                                        
-                                                                                echo '' . $param . '<br>' . $h->kode_sample . '';
-                                                                                if ($h->akreditasi == 0) {
-                                                                                    echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_akreditasi_analis">' . $sts . '</button>';
-                                                                                } else {
-                                                                                    echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_akreditasi2_analis">' . $sts . '</button>';
-                                                                                }
-                                                                        
-                                                                                if ($h->subkon == 0) {
-                                                                                    echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_subkon_analis">' . $sts2 . '</button>';
-                                                                                } else {
-                                                                                    echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_subkon2_analis">' . $sts2 . '</button>';
-                                                                                }
-                                                                                echo '</td>';
-                                                                                echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
-                                                                                echo '<td style="vertical-align: middle;">' .
-                                                                                    $h->catatan_analis .
-                                                                                    '									
-                                                                                                                                                                                                                        																				<button type="button" id=' .
-                                                                                    $h->id_tr .
-                                                                                    ' class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>
-                                                                                                                                                                                                                        																				
-                                                                                                                                                                                                                        																				</td>';
-                                                                                if ($oto->analis_app == 1) {
-                                                                                    echo '<td>
-                                                                                                <form action="' . url('pengajuan/reorder') . '" method="POST">
-                                                                                                    ' . csrf_field() . '
-                                                                                                    <input type="hidden" name="id" value="' . $h->id_tr . '">
-                                                                                                    <input type="hidden" name="id_pengajuan" value="' . $h->id_pengajuan . '">
-                                                                                                    <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value !== \'\' && this.value < 1) this.value = \'\';" onkeydown="if(event.key === \'-\' || event.key === \'e\') event.preventDefault();"   value="' . ($h->urutan ?? $i) . '" required>
-                                                                                                    <button class="btn btn-sm btn-primary" type="submit">Ubah Urutan</button>
-                                                                                                </form>
-                                                                                            </td>';
+                                                                @if ($oto->analis_app == 1)
+                                                                    <button type="button"
+                                                                        class="btn btn-primary btn_reset_urutan"
+                                                                        style="float: left;">Reset Urutan</button>
+                                                                    <br><br>
+                                                                @endif
+                                                                <div class="table-responsive">
+                                                                    <table id="example88"
+                                                                        class="table table-bordered table-striped">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th style="text-align:center; width:4%"></th>
+                                                                                <th style="text-align:center; width:4%">No.
+                                                                                </th>
+                                                                                <th style="text-align:center; width:10%">
+                                                                                    Parameter</th>
+                                                                                <th style="text-align:center; width:15%">Nama
+                                                                                    Team</th>
+                                                                                <th style="text-align:center; width:15%">
+                                                                                    Keterangan Tambahan</th>
+                                                                                <th style="text-align:center; width:10%">Urutan
+                                                                                </th>
+                                                                                <th style="text-align:center; width:10%">Action
+                                                                                </th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <?php
+                                                                            $i = 1;
+                                                                            if (!empty($pic_ppc)) {
+                                                                                foreach ($pic_ppc as $h) {
+                                                                                    $info1 = $h->id_tr;
+                                                                                    // $param2 = explode('->', $h->kriteria_uji);
+                                                                                    if ($pengajuan->tarif_baru == 'tidak') {
+                                                                                        $param2 = explode('->', $h->kriteria_uji);
+                                                                                    } else {
+                                                                                        $param2 = explode('|', $h->kriteria_uji);
+                                                                                    }
+                                                                                    $jml = count($param2);
+                                                                                    if ($jml == 2) {
+                                                                                        $param = $param2[0] . '->' . $param2[1];
+                                                                                    } elseif ($jml == 3) {
+                                                                                        $param = $param2[1] . '->' . $param2[2];
+                                                                                    } elseif ($jml == 4) {
+                                                                                        $param = $param2[2] . '->' . $param2[3];
+                                                                                    } elseif ($jml == 5) {
+                                                                                        $param = $param2[3] . '->' . $param2[4];
+                                                                                    } elseif ($jml == 6) {
+                                                                                        $param = $param2[4] . '->' . $param2[5];
+                                                                                    } elseif ($jml == 7) {
+                                                                                        $param = $param2[5] . '->' . $param2[6];
+                                                                                    } elseif ($jml == 8) {
+                                                                                        $param = $param2[6] . '->' . $param2[7];
+                                                                                    } elseif ($jml == 9) {
+                                                                                        $param = $param2[7] . '->' . $param2[8];
+                                                                                    } else {
+                                                                                        $param = $param2[8] . '->' . $param2[9];
+                                                                                    }
+                                                                            
+                                                                                    if ($h->akreditasi == 1) {
+                                                                                        $sts = 'akreditasi';
+                                                                                    } else {
+                                                                                        $sts = 'Tidak Terakreditasi';
+                                                                                    }
+                                                                            
+                                                                                    if ($h->subkon == 1) {
+                                                                                        $sts2 = 'subkon';
+                                                                                    } else {
+                                                                                        $sts2 = 'Tidak Tersubkon';
+                                                                                    }
+                                                                                    $search2 = ['<sub>', '</sub>', '<sup>', '</sup>'];
+                                                                                    $replace2 = ['#;', '#;', '#;', '#;'];
+                                                                                    $keterangan = str_replace($search2, $replace2, $h->catatan_analis);
+                                                                                    $info2 = $h->id_tr . 'Þ' . $keterangan;
+                                                                                    echo '<tr>';
+                                                                                    echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="idx[]" id="idx[]" value="' . $h->id_tr . '"></td>';
+                                                                                    echo '<td align="center" style="vertical-align: middle;">' . $i . '.</td>';
+                                                                                    echo '<td style="vertical-align: middle;">';
+                                                                            
+                                                                                    echo '' . $param . '<br>' . $h->kode_sample . '';
+                                                                                    if ($h->akreditasi == 0) {
+                                                                                        echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_akreditasi_analis">' . $sts . '</button>';
+                                                                                    } else {
+                                                                                        echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_akreditasi2_analis">' . $sts . '</button>';
+                                                                                    }
+                                                                            
+                                                                                    if ($h->subkon == 0) {
+                                                                                        echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_subkon_analis">' . $sts2 . '</button>';
+                                                                                    } else {
+                                                                                        echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_subkon2_analis">' . $sts2 . '</button>';
+                                                                                    }
+                                                                                    echo '</td>';
+                                                                                    echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
+                                                                                    echo '<td style="vertical-align: middle;">' .
+                                                                                        $h->catatan_analis .
+                                                                                        '									
+                                                                                                                                                                                                                                                                                                            <button type="button" id=' .
+                                                                                        $h->id_tr .
+                                                                                        ' class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>
+                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                            </td>';
+                                                                                    if ($oto->analis_app == 1) {
+                                                                                        echo '<td>
+                                                                                                    <form action="' . url('pengajuan/reorder') . '" method="POST">
+                                                                                                        ' . csrf_field() . '
+                                                                                                        <input type="hidden" name="id" value="' . $h->id_tr . '">
+                                                                                                        <input type="hidden" name="id_pengajuan" value="' . $h->id_pengajuan . '">
+                                                                                                        <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value !== \'\' && this.value < 1) this.value = \'\';" onkeydown="if(event.key === \'-\' || event.key === \'e\') event.preventDefault();"   value="' . ($h->urutan ?? $i) . '" required>
+                                                                                                        <button class="btn btn-sm btn-primary" type="submit">Ubah Urutan</button>
+                                                                                                    </form>
+                                                                                                </td>';
 
-                                                                                    echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
-                                                                                } else {
-                                                                                    echo '<td></td>';
-                                                                                    echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                                        echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                                    } else {
+                                                                                        echo '<td></td>';
+                                                                                        echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_delete_param disabled" style="display:none;"><i class="fa fa-trash"></i> Delete</button></td>';
+                                                                                    }
+                                                                                    echo '</tr>';
+                                                                                    $i++;
                                                                                 }
-                                                                                echo '</tr>';
-                                                                                $i++;
                                                                             }
-                                                                        }
-                                                                        ?>
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
+                                                                            ?>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
                                                             </p>
 
                                                             @if ($oto->analis_app == 1)
@@ -2943,7 +2949,7 @@
             });
 
             $(".btn_delete_param").click(function() {
-                if (!confirm('Are you sure?')) {
+                if (!confirm('Yakin delete data ini?')) {
                     return false;
                 }
                 var id = $(this).attr('id');
@@ -2990,7 +2996,7 @@
                     return $(this).val();
                 }).get();
 
-                if (!confirm('Are you sure?')) {
+                if (!confirm('Yakin delete data ini?')) {
                     return false;
                 }
 
@@ -3034,6 +3040,39 @@
                     }
                 });
             });
+
+            $(".btn_reset_urutan").click(function() {
+                if (!confirm('Yakin Reset urutan LHU?')) {
+                    return false;
+                }
+                var id = <?php echo $id_pengajuan; ?>;
+
+                var formData = new FormData();
+                formData.append('id', id); 
+                formData.append('_token', "{{ csrf_token() }}");
+
+
+                var url = "{{ url('pengajuan/resetreorder') }}";
+                $.ajax({
+                    url: url,
+                    type: "POST",
+                    data: formData,
+                    processData: false, // hindari pemrosesan data menjadi string
+                    contentType: false, // biarkan browser secara otomatis mengatur contentType
+                    success: function(response) {
+                        console.log(response);
+                        if (response.status == 200) {
+                            $("#id_text").html('<b>Success,</b> Data telah direset');
+                            $("#success-alert").show();
+                            location.reload();
+                        } else {
+                            $("#id_text").html('<b>Error,</b>' + response.pesan);
+                            $("#success-alert").show();
+                            location.reload();
+                        }
+                    }
+                });
+            })
 
             $('.edit_param3').click(function() {
                 var val = $(this).get(0).id;

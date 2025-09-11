@@ -2953,11 +2953,13 @@
                     return false;
                 }
                 var id = $(this).attr('id');
+                var id_pengajuan = <?php echo $id_pengajuan; ?>;
                 // alert(id);
                 var url = "{{ url('analis/deleteParamByIdParam') }}";
                 $.ajax({
                     data: {
                         id: id,
+                        id_pengajuan: id_pengajuan,
                         _token: "{{ csrf_token() }}"
                     },
                     url: url,
@@ -2995,6 +2997,7 @@
                 var idx = $('input[name="idx[]"]:checked').map(function() {
                     return $(this).val();
                 }).get();
+                var id_pengajuan = <?php echo $id_pengajuan; ?>;
 
                 if (!confirm('Yakin delete data ini?')) {
                     return false;
@@ -3008,6 +3011,7 @@
 
                 var formData = new FormData();
                 formData.append('id', JSON.stringify(idx)); // pastikan array dikirim dalam bentuk string
+                formData.append('id_pengajuan', id_pengajuan); // pastikan array dikirim dalam bentuk string
                 formData.append('_token', "{{ csrf_token() }}");
 
 

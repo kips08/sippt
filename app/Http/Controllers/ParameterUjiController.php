@@ -1253,19 +1253,39 @@ class ParameterUjiController extends Controller
 
 	public function delanalis(Request $request)
 	{
+		DB::beginTransaction();
 		try {
+			$ids = json_decode($request->id, true); // decode json jadi array
+			$id_pengajuan = $request->id_pengajuan; 
 
-			$id = json_decode($request->id);
-			if (is_array($id)) {
-				for ($i = 0; $i < count($id); $i++) {
-					DB::table("tbl_jadwalkomite")->where("id_tr", $id[$i])->delete();
-				}
-				return response()->json(["status" => "200", "pesan" => "Berhasil"]);
+			if (is_array($ids)) {
+				// Hapus banyak
+				DB::table("tbl_jadwalkomite")->whereIn("id_tr", $ids)->delete();
 			} else {
+				// Hapus satuan
 				DB::table("tbl_jadwalkomite")->where("id_tr", $request->id)->delete();
-				return response()->json(["status" => "200", "pesan" => "Berhasil"]);
 			}
+
+			if($id_pengajuan != null) {
+				// Ambil semua data yang tersisa, urut ASC
+				$items = DB::table("tbl_jadwalkomite")
+					->where("id_pengajuan", $id_pengajuan)
+					->orderBy("urutan", "asc")
+					->orderBy("id_tr", "asc")
+					->get();
+	
+				// Update ulang urutan jadi 1..n
+				foreach ($items as $index => $item) {
+					DB::table("tbl_jadwalkomite")
+						->where("id_tr", $item->id_tr)
+						->update(["urutan" => $index + 1]);
+				}				
+			}
+
+			DB::commit();
+			return response()->json(["status" => "200", "pesan" => "Berhasil"]);
 		} catch (\Exception $e) {
+			DB::rollBack();
 			return response()->json(["status" => "500", "pesan" => $e->getMessage()]);
 		}
 	}

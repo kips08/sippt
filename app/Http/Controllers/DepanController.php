@@ -23,6 +23,7 @@ use App\Exports\LaporanCSSample;
 use App\Exports\LaporanCSRekap;
 use App\Exports\LaporanPenyeliaRekap;
 use App\Exports\LaporanPenyeliaDetail;
+use App\Exports\LaporanSPMExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
 use PDF;
@@ -2068,6 +2069,7 @@ class DepanController extends Controller
 
 			// final eksekusi
 			$pengajuan = $pengajuanf->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->groupBy('tbl_uji_kalibrasi.id_pengajuan')->get();
+			$pengajuanspm = $pengajuanf->pluck('id_pengajuan')->toArray();
 			$pnbp      = ($pnbp->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
 			$pelanggan = ($pelanggan->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
 			$pelanggan1= ($pelanggan1->whereNotIn('tbl_uji_kalibrasi.status', [0,2])->value('count')) ?? 0;
@@ -2413,6 +2415,13 @@ class DepanController extends Controller
 					$namaFile = "Laporan Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanTransaksiPengujianExport($user->name, $request->tgl1, $request->tgl2, $pengajuan, $jenisPengujian), $namaFile);
+
+					return $file;
+					break;
+				case 'xls_spm':
+					$namaFile = "Laporan SPM Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$user = User::find(Auth::user()->id);
+					$file = Excel::download(new LaporanSPMExport($user->name, $request->tgl1, $request->tgl2, $pengajuanspm, $jenisPengujian), $namaFile);
 
 					return $file;
 					break;

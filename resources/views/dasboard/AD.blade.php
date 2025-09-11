@@ -957,6 +957,10 @@
 							<i class="fa fa-file-excel mr-1"></i>
 							Excel
 							</button>
+							<button class="btn btn-outline-secondary" type="button"  id="btnExcelSPM">
+							<i class="fa fa-file-excel mr-1"></i>
+							Excel SPM
+							</button>
 							<button class="btn btn-outline-secondary" type="button"  id="btnPdf">
 							<i class="fa fa-file-pdf mr-1"></i>
 							PDF
@@ -1704,6 +1708,13 @@ function reloadGauge(){
     document.form1.target = "_self";
     if ($('#export').length) { $('#export').remove(); }
     document.form1.submit();
+  });
+
+  $('#btnExcelSPM').click(function(){
+    if ($('#export').length) { $('#export').remove(); }
+    $('#form1').append('<input type="hidden" id="export" name="export" value="xls_spm" />');
+      document.form1.target = "_blank";
+      document.form1.submit();
   });
 
   $('#btnExcel').click(function(){

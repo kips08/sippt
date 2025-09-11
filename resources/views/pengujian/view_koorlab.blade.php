@@ -2164,7 +2164,7 @@
         <div class="modal-dialog" style="margin-right: 50%;">
             <div class="modal-content" style="width:1000px;">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="allParamLabel">Pilih Analis</h5>
+                    <h5 class="modal-title" id="allParamLabel">Pilih Parameter</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

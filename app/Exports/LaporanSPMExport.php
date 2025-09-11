@@ -106,7 +106,7 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
 
             // Tambahkan baris total SLA setelah grup selesai
             $sheet[] = [
-                "", "", "", "", "", "", "", "", "TOTAL SLA", "", $this->formatSLA($totalMinutes)
+                "", "", "", "", "", "", "", "", "", "TOTAL SLA", $this->formatSLA($totalMinutes)
             ];
 
             // Tambahkan 1 baris kosong sebagai jarak

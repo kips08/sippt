@@ -942,10 +942,12 @@ class DataPengajuanController extends Controller
 					->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan);
 
 				$pic_ppc->when($allOrdersEmpty, function ($query) {
-					return $query->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+					return $query->orderBy('tbl_uji_sample.kode_sample', 'ASC')
+								->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
 								->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC');
 				}, function ($query) {
-					return $query->orderByRaw('tbl_jadwalkomite.urutan IS NULL ASC')
+					return $query->orderBy('tbl_uji_sample.kode_sample', 'ASC')
+								->orderByRaw('tbl_jadwalkomite.urutan IS NULL ASC')
 								->orderBy('tbl_jadwalkomite.urutan', 'ASC');
 				});
 

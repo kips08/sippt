@@ -1269,7 +1269,10 @@ class ParameterUjiController extends Controller
 			if($id_pengajuan != null) {
 				// Ambil semua data yang tersisa, urut ASC
 				$items = DB::table("tbl_jadwalkomite")
-					->where("id_pengajuan", $id_pengajuan)
+					->select("id_tr")
+					->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+					->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+					->where("tbl_jadwalkomite.id_pengajuan", $id_pengajuan)
 					->orderBy("urutan", "asc")
 					->orderBy("id_tr", "asc")
 					->get();
@@ -1511,7 +1514,12 @@ class ParameterUjiController extends Controller
 				// array_push($tampung, $save);
 			} else {
 
-				$cek_urutan = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan', 'DESC')->first();
+				$cek_urutan = DB::table('tbl_jadwalkomite')
+								->select("urutan")
+								->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+								->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+								->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
+								->orderBy('urutan', 'DESC')->first();
 				$urutan = $cek_urutan ? $cek_urutan->urutan + 1 : 1;
 
 				if ($request->hasFile('file_surat_tugas')) {
@@ -1695,7 +1703,12 @@ class ParameterUjiController extends Controller
 					$save = [];
 					array_push($tampung, $save);
 				} else {
-					$cek_urutan = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan', 'DESC')->first();
+					$cek_urutan = DB::table('tbl_jadwalkomite')
+									->select("urutan")
+									->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+									->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+									->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
+									->orderBy('urutan', 'DESC')->first();
 					$urutan = $cek_urutan ? $cek_urutan->urutan + 1 : 1;
 
 					$data = array(
@@ -2026,7 +2039,10 @@ class ParameterUjiController extends Controller
 		try {
 			// Ambil semua item dengan urutan ASC
 			$items = DB::table('tbl_jadwalkomite')
-				->where('id_pengajuan', $id_pengajuan)
+				->select("id_tr", "urutan")
+				->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+				->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+				->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
 				->orderBy('urutan')
 				->get();
 
@@ -2076,7 +2092,11 @@ class ParameterUjiController extends Controller
 	{
 		$id_pengajuan = $request->id;
 
-		$items = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('id_tr')->get();
+		$items = DB::table('tbl_jadwalkomite')
+				->select("id_tr", "urutan")
+				->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+				->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+				->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)->orderBy('id_tr')->get();
 
 		$currentOrder = 1;
 		foreach ($items as $item) {

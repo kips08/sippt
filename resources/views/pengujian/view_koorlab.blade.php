@@ -2960,7 +2960,7 @@
                 $.ajax({
                     data: {
                         id: id,
-                        // id_pengajuan: id_pengajuan,
+                        id_pengajuan: id_pengajuan,
                         _token: "{{ csrf_token() }}"
                     },
                     url: url,
@@ -3012,7 +3012,7 @@
 
                 var formData = new FormData();
                 formData.append('id', JSON.stringify(idx)); // pastikan array dikirim dalam bentuk string
-                // formData.append('id_pengajuan', id_pengajuan); // pastikan array dikirim dalam bentuk string
+                formData.append('id_pengajuan', id_pengajuan); // pastikan array dikirim dalam bentuk string
                 formData.append('_token', "{{ csrf_token() }}");
 
 

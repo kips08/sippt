@@ -2096,35 +2096,43 @@ class ParameterUjiController extends Controller
 	{
 		$id_pengajuan = $request->id;
 
-		// Ambil semua kode_sample unik berdasarkan id_pengajuan
-		$kodeSamples = DB::table('tbl_jadwalkomite as jk')
-			->join('tbl_uji_parameter as p', 'p.id', '=', 'jk.id_param')
-			->join('tbl_uji_sample as s', 's.id_sample', '=', 'p.id_sample')
-			->where('jk.id_pengajuan', $id_pengajuan)
-			->distinct()
-			->pluck('s.kode_sample');
-
-		foreach ($kodeSamples as $kode) {
-			// Ambil semua item dalam kode_sample ini
-			$items = DB::table('tbl_jadwalkomite as jk')
-				->select('jk.id_tr')
+		DB::beginTransaction();
+		try {
+			// Ambil semua kode_sample unik berdasarkan id_pengajuan
+			$kodeSamples = DB::table('tbl_jadwalkomite as jk')
 				->join('tbl_uji_parameter as p', 'p.id', '=', 'jk.id_param')
 				->join('tbl_uji_sample as s', 's.id_sample', '=', 'p.id_sample')
 				->where('jk.id_pengajuan', $id_pengajuan)
-				->where('s.kode_sample', $kode)
-				->orderBy('jk.id_tr')
-				->get();
+				->distinct()
+				->pluck('s.kode_sample');
 
-			// Reset urutan per kode_sample mulai dari 1
-			$currentOrder = 1;
-			foreach ($items as $item) {
-				DB::table('tbl_jadwalkomite')
-					->where('id_tr', $item->id_tr)
-					->update(['urutan' => $currentOrder++]);
+			foreach ($kodeSamples as $kode) {
+				// Ambil semua item dalam kode_sample ini
+				$items = DB::table('tbl_jadwalkomite as jk')
+					->select('jk.id_tr')
+					->join('tbl_uji_parameter as p', 'p.id', '=', 'jk.id_param')
+					->join('tbl_uji_sample as s', 's.id_sample', '=', 'p.id_sample')
+					->where('jk.id_pengajuan', $id_pengajuan)
+					->where('s.kode_sample', $kode)
+					->orderBy('jk.id_tr')
+					->get();
+
+				// Reset urutan per kode_sample mulai dari 1
+				$currentOrder = 1;
+				foreach ($items as $item) {
+					DB::table('tbl_jadwalkomite')
+						->where('id_tr', $item->id_tr)
+						->update(['urutan' => $currentOrder++]);
+				}
 			}
-		}
 
-		return redirect()->back()->with('success', 'Urutan berhasil direset per kode sample.');
+			DB::commit();
+			return redirect()->back()->with('success', 'Urutan berhasil direset per kode sample.');
+		} catch (\Exception $e) {
+			DB::rollBack();
+			return redirect()->back()->with('error', 'Gagal reset urutan: ' . $e->getMessage());
+		}
 	}
+
 
 }

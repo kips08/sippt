@@ -1102,6 +1102,7 @@
                                                                                                         ' . csrf_field() . '
                                                                                                         <input type="hidden" name="id" value="' . $h->id_tr . '">
                                                                                                         <input type="hidden" name="id_pengajuan" value="' . $h->id_pengajuan . '">
+                                                                                                        <input type="hidden" name="kode_sample" value="' . $h->kode_sample . '">
                                                                                                         <input type="number" class="form-control" name="new_order" min="1" oninput="if(this.value !== \'\' && this.value < 1) this.value = \'\';" onkeydown="if(event.key === \'-\' || event.key === \'e\') event.preventDefault();"   value="' . ($h->urutan ?? $i) . '" required>
                                                                                                         <button class="btn btn-sm btn-primary" type="submit">Ubah Urutan</button>
                                                                                                     </form>

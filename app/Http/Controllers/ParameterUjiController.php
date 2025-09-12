@@ -1256,7 +1256,7 @@ class ParameterUjiController extends Controller
 		DB::beginTransaction();
 		try {
 			$ids = json_decode($request->id, true); // decode json jadi array
-			$id_pengajuan = $request->id_pengajuan; 
+			$id_pengajuan = $request->id_pengajuan;
 
 			if (is_array($ids)) {
 				// Hapus banyak
@@ -1266,19 +1266,32 @@ class ParameterUjiController extends Controller
 				DB::table("tbl_jadwalkomite")->where("id_tr", $request->id)->delete();
 			}
 
-			if($id_pengajuan != null) {
-				// Ambil semua data yang tersisa, urut ASC
-				$items = DB::table("tbl_jadwalkomite")
-					->where("id_pengajuan", $id_pengajuan)
-					->orderBy("urutan", "asc")
-					->orderBy("id_tr", "asc")
-					->get();
+			if($id_pengajuan != null){
+				// Ambil semua kode_sample yang masih ada, distinct
+				$kodeSamples = DB::table("tbl_jadwalkomite as jk")
+					->join("tbl_uji_parameter as p", "p.id", "=", "jk.id_param")
+					->join("tbl_uji_sample as s", "s.id_sample", "=", "p.id_sample")
+					->where("jk.id_pengajuan", $id_pengajuan)
+					->select("s.kode_sample")
+					->distinct()
+					->pluck("kode_sample");
 	
-				// Update ulang urutan jadi 1..n
-				foreach ($items as $index => $item) {
-					DB::table("tbl_jadwalkomite")
-						->where("id_tr", $item->id_tr)
-						->update(["urutan" => $index + 1]);
+				// Reset urutan untuk tiap kode_sample
+				foreach ($kodeSamples as $kode) {
+					$items = DB::table("tbl_jadwalkomite as jk")
+						->join("tbl_uji_parameter as p", "p.id", "=", "jk.id_param")
+						->join("tbl_uji_sample as s", "s.id_sample", "=", "p.id_sample")
+						->select("jk.id_tr")
+						->where("s.kode_sample", $kode)
+						->orderBy("jk.urutan", "asc")
+						->orderBy("jk.id_tr", "asc")
+						->get();
+	
+					foreach ($items as $index => $item) {
+						DB::table("tbl_jadwalkomite")
+							->where("id_tr", $item->id_tr)
+							->update(["urutan" => $index + 1]);
+					}
 				}				
 			}
 
@@ -1504,14 +1517,24 @@ class ParameterUjiController extends Controller
 
 		$tampung = [];
 		for ($i = 0; $i < count($tampung_id_analis); $i++) {
-			$cek =  DB::table('tbl_jadwalkomite')->where('user_id', $tampung_id_analis[$i])->where('catatan_analis', isset($tampung_tambahan[$i]) ? $tampung_tambahan[$i] : '')->where('id_param', $id)->first();
+			$cek =  DB::table('tbl_jadwalkomite')
+								->where('user_id', $tampung_id_analis[$i])
+								->where('catatan_analis', isset($tampung_tambahan[$i]) ? $tampung_tambahan[$i] : '')
+								->where('id_param', $id)->first();
 			
 			if ($cek) {
 				$save = '';
 				// array_push($tampung, $save);
 			} else {
-
-				$cek_urutan = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan', 'DESC')->first();
+				$cek_kode_sample = DB::table('tbl_uji_parameter')->select('tbl_uji_sample.kode_sample')
+									->join('tbl_uji_sample', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
+									->where('tbl_uji_parameter.id', $id)->first();
+				$cek_urutan = DB::table('tbl_jadwalkomite')
+								->select("urutan")
+								->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+								->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+								->where('tbl_uji_sample.kode_sample', $cek_kode_sample->kode_sample)
+								->orderBy('urutan', 'DESC')->first();
 				$urutan = $cek_urutan ? $cek_urutan->urutan + 1 : 1;
 
 				if ($request->hasFile('file_surat_tugas')) {
@@ -1695,7 +1718,15 @@ class ParameterUjiController extends Controller
 					$save = [];
 					array_push($tampung, $save);
 				} else {
-					$cek_urutan = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('urutan', 'DESC')->first();
+					$cek_kode_sample = DB::table('tbl_uji_parameter')->select('tbl_uji_sample.kode_sample')
+										->join('tbl_uji_sample', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
+										->where('tbl_uji_parameter.id', $id[$i])->first();
+					$cek_urutan = DB::table('tbl_jadwalkomite')
+									->select("urutan")
+									->join("tbl_uji_parameter", "tbl_uji_parameter.id", "=", "tbl_jadwalkomite.id_param")
+									->join("tbl_uji_sample", "tbl_uji_sample.id_sample", "=", "tbl_uji_parameter.id_sample")
+									->where('tbl_uji_sample.kode_sample', $cek_kode_sample->kode_sample)
+									->orderBy('urutan', 'DESC')->first();
 					$urutan = $cek_urutan ? $cek_urutan->urutan + 1 : 1;
 
 					$data = array(
@@ -2012,22 +2043,23 @@ class ParameterUjiController extends Controller
 
 	public function reorder(Request $request)
 	{
-		$request->validate([
-			'id' => 'required',
-			'id_pengajuan' => 'required',
-			'new_order' => 'required|integer|min:1',
-		]);
 
 		$id = $request->id;
 		$id_pengajuan = $request->id_pengajuan;
+		$kodeSample = $request->kode_sample;
 		$newOrder = $request->new_order;
 
 		DB::beginTransaction();
 		try {
-			// Ambil semua item dengan urutan ASC
-			$items = DB::table('tbl_jadwalkomite')
-				->where('id_pengajuan', $id_pengajuan)
-				->orderBy('urutan')
+			// Ambil semua item dalam satu pengajuan & satu kode_sample
+			$items = DB::table('tbl_jadwalkomite as jk')
+				->select("jk.id_tr", "jk.urutan")
+				->join("tbl_uji_parameter as p", "p.id", "=", "jk.id_param")
+				->join("tbl_uji_sample as s", "s.id_sample", "=", "p.id_sample")
+				->where('jk.id_pengajuan', $id_pengajuan)
+				->where('s.kode_sample', $kodeSample)
+				->orderBy('jk.urutan')
+				->orderBy('jk.id_tr')
 				->get();
 
 			if ($items->isEmpty()) {
@@ -2057,7 +2089,7 @@ class ParameterUjiController extends Controller
 			// Sisipkan item di posisi baru (ingat: array offset mulai dari 0 → posisi = newOrder-1)
 			array_splice($itemsArray, $newOrder - 1, 0, [$movingItem]);
 
-			// Update ulang semua urutan
+			// Update ulang semua urutan untuk kode_sample ini saja
 			foreach ($itemsArray as $index => $item) {
 				DB::table('tbl_jadwalkomite')
 					->where('id_tr', $item->id_tr)
@@ -2076,15 +2108,43 @@ class ParameterUjiController extends Controller
 	{
 		$id_pengajuan = $request->id;
 
-		$items = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pengajuan)->orderBy('id_tr')->get();
+		DB::beginTransaction();
+		try {
+			// Ambil semua kode_sample unik berdasarkan id_pengajuan
+			$kodeSamples = DB::table('tbl_jadwalkomite as jk')
+				->join('tbl_uji_parameter as p', 'p.id', '=', 'jk.id_param')
+				->join('tbl_uji_sample as s', 's.id_sample', '=', 'p.id_sample')
+				->where('jk.id_pengajuan', $id_pengajuan)
+				->distinct()
+				->pluck('s.kode_sample');
 
-		$currentOrder = 1;
-		foreach ($items as $item) {
-			DB::table('tbl_jadwalkomite')->where('id_tr', $item->id_tr)->update([
-				'urutan' => $currentOrder++
-			]);
+			foreach ($kodeSamples as $kode) {
+				// Ambil semua item dalam kode_sample ini
+				$items = DB::table('tbl_jadwalkomite as jk')
+					->select('jk.id_tr')
+					->join('tbl_uji_parameter as p', 'p.id', '=', 'jk.id_param')
+					->join('tbl_uji_sample as s', 's.id_sample', '=', 'p.id_sample')
+					->where('jk.id_pengajuan', $id_pengajuan)
+					->where('s.kode_sample', $kode)
+					->orderBy('jk.id_tr')
+					->get();
+
+				// Reset urutan per kode_sample mulai dari 1
+				$currentOrder = 1;
+				foreach ($items as $item) {
+					DB::table('tbl_jadwalkomite')
+						->where('id_tr', $item->id_tr)
+						->update(['urutan' => $currentOrder++]);
+				}
+			}
+
+			DB::commit();
+			return redirect()->back()->with('success', 'Urutan berhasil direset per kode sample.');
+		} catch (\Exception $e) {
+			DB::rollBack();
+			return redirect()->back()->with('error', 'Gagal reset urutan: ' . $e->getMessage());
 		}
-
-		return redirect()->back()->with('success', 'Urutan berhasil direset.');
 	}
+
+
 }

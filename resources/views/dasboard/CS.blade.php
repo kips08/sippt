@@ -387,7 +387,7 @@
 							echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->uraian_pengujian . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->jns_tarif . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
+							echo '<td style="vertical-align: middle;">' . $n->tanggal_masuk . '</td>';
 							if($n->no_billing){ //cara_bayar
 								if($n->cara_bayar == 1){
 							  echo '<td style="vertical-align: middle;">'.$n->no_billing.'<br>'.$link2.' </td>';

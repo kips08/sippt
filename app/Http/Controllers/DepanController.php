@@ -678,6 +678,11 @@ class DepanController extends Controller
 				'tbl_grk.end_date_deskreview',
 				'tbl_grk.start_date_revision',
 				'tbl_grk.end_date_revision',
+				DB::raw("
+					(SELECT created_at FROM tbl_inbox
+					WHERE tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+					AND tbl_inbox.urutan = 9 ORDER BY tbl_inbox.id DESC LIMIT 1) AS tanggal_masuk
+				")
 			);
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')

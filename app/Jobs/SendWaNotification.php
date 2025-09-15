@@ -70,8 +70,8 @@ class SendWaNotification implements ShouldQueue
             $nomor_final_internal = '';
         }
 
-        $wa_satker = $this->satkerNotify->wa_instance;
-        $wa_url = env('WA_SERVER_URL');
+        $wa_satker_port = $this->satkerNotify->wa_instance;
+        $wa_url = env('WA_SERVER_URL') . ":" . $wa_satker_port;
         foreach ($this->req['approver'] as $key => $value) {
             $pesan = '';
             $pesan .= 'Order dengan nomor ';
@@ -118,12 +118,16 @@ class SendWaNotification implements ShouldQueue
             $pesan .= $this->next[0]->aktivitas . '';
 
             try {
-                $client = new \GuzzleHttp\Client();
+                $client = new \GuzzleHttp\Client([
+                    'headers' => [
+                        'X-Api-Key' => env('WA_API_KEY')
+                    ]
+                ]);
                 $response = $client->post($wa_url . '/api/sendText', [
                     'json' => [
                         'chatId' => $no_hp . '@c.us',
                         'text' => $pesan,
-                        'session' => $wa_satker
+                        'session' => 'default'
                     ]
                 ]);
             } catch (\Exception $e) {

@@ -1236,7 +1236,7 @@
                                                                                                                                                                                                             																					</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $st . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
+                                                                            echo '<td style="vertical-align: middle;display:none">' . $h->standart . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
                                                                             echo '<td style="vertical-align: middle;">';

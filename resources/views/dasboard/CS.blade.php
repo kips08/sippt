@@ -177,7 +177,7 @@
 						<th style="text-align:center; width:17%">Jenis Pengujian</th>
 						<th style="text-align:center; width:17%">Keterangan Uji</th>
 						<th style="text-align:center; width:17%">Jenis Tarif</th>
-						<th style="text-align:center; width:17%">Tgl Mulai</th>
+						<!-- <th style="text-align:center; width:17%">Tgl Mulai</th> -->
 						<th style="text-align:center; width:10%">Billing</th>
 						<th style="text-align:center; width:17%">TTE</th>
 						<th style="text-align:center; width:20%">Status Terakhir</th>
@@ -387,7 +387,7 @@
 							echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->uraian_pengujian . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->jns_tarif . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->tanggal_masuk . '</td>';
+							// echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
 							if($n->no_billing){ //cara_bayar
 								if($n->cara_bayar == 1){
 							  echo '<td style="vertical-align: middle;">'.$n->no_billing.'<br>'.$link2.' </td>';

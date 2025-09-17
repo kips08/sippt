@@ -92,7 +92,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $valueSheet[0] =  ["Laporan Transaksi rancang bangun"];
                 break;
             default: //based on CS
-                $valueSheet[0] =  ["Laporan Transaksi ed on CS"];
+                $valueSheet[0] =  ["Laporan Transaksi based on CS"];
             break;
         }
         

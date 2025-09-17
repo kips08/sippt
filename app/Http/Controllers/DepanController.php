@@ -3751,7 +3751,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '03'), $namaFile);
 
@@ -4318,7 +4318,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '05'), $namaFile);
 
@@ -4703,7 +4703,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '06'), $namaFile);
 
@@ -5085,7 +5085,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '07'), $namaFile);
 
@@ -5471,7 +5471,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '08'), $namaFile);
 
@@ -5846,7 +5846,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '09'), $namaFile);
 
@@ -6226,7 +6226,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '10'), $namaFile);
 
@@ -6604,7 +6604,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Non-Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '11'), $namaFile);
 
@@ -7361,7 +7361,7 @@ class DepanController extends Controller
 		if ($request->has('export')) {
 			switch ($request->input('export')) {
 				case 'xls':
-					$namaFile = "Laporan Transaksi Pengujian Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
+					$namaFile = "Laporan Non-Transaksi Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanNonTransaksi($user->name, $request->tgl1, $request->tgl2, $pengajuan, '15'), $namaFile);
 

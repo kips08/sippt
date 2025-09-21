@@ -75,7 +75,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row align-items-center" style="margin-top: 20px;display: none">
+                                <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
                                         <label>Baku Mutu</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
@@ -386,7 +386,7 @@
                                                                     </div>
 
                                                                     <div class="row align-items-center"
-                                                                        style="margin-top: 20px;display:none">
+                                                                        style="margin-top: 20px;">
                                                                         <div class="col-4">
                                                                             <label>Baku Mutu</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
@@ -494,7 +494,7 @@
                                                                         <th style="text-align:center; width:10%">Acuan</th>
                                                                         <th style="text-align:center; width:10%">Metode
                                                                             Pengujian</th>
-                                                                        <th style="text-align:center; width:10%;display:none">Baku
+                                                                        <th style="text-align:center; width:10%;">Baku
                                                                             Mutu</th>
                                                                         <th style="text-align:center; width:10%">Keterangan
                                                                             Lainnya</th>
@@ -521,7 +521,7 @@
                                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
-                                                                            // echo '<td style="vertical-align: middle;">' . $n->bakumutu . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $n->bakumutu . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->lokasi . '</td>';
                                                                     

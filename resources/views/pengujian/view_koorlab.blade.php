@@ -1156,6 +1156,8 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Hasil Uji
                                                                         </th>
+                                                                        <th style="text-align:center; width:10%">Urutan
+                                                                        </th>
                                                                         <th style="text-align:center; width:20%">Action
                                                                         </th>
                                                                     </tr>
@@ -1239,6 +1241,7 @@
                                                                             echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->urutan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">';
                                                                             echo '<input type="hidden" id="ya_id" value="">';
                                                                     
@@ -1367,6 +1370,8 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Metode Uji
                                                                         </th>
+                                                                        <th style="text-align:center; width:10%">Urutan
+                                                                        </th>
                                                                         <th style="text-align:center; width:10%">Hasil Uji
                                                                         </th>
                                                                     </tr>
@@ -1457,6 +1462,7 @@
                                                                             echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->urutan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $stat . '</td>';
                                                                             echo '</tr>';
                                                                         }

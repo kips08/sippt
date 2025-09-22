@@ -1370,9 +1370,11 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Metode Uji
                                                                         </th>
+                                                                        <th style="text-align:center; width:10%">Hasil Uji
+                                                                        </th>
                                                                         <th style="text-align:center; width:10%">Urutan
                                                                         </th>
-                                                                        <th style="text-align:center; width:10%">Hasil Uji
+                                                                        <th style="text-align:center; width:20%">Status
                                                                         </th>
                                                                     </tr>
                                                                 </thead>

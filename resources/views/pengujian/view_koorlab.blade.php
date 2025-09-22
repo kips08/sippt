@@ -1150,11 +1150,13 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Satuan<br>
                                                                         </th>
-                                                                        <th style="text-align:center; width:10%;display:none">BakuMutu
+                                                                        <th style="text-align:center; width:10%;">Baku Mutu
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Metode Uji
                                                                         </th>
                                                                         <th style="text-align:center; width:10%">Hasil Uji
+                                                                        </th>
+                                                                        <th style="text-align:center; width:10%">Urutan
                                                                         </th>
                                                                         <th style="text-align:center; width:20%">Action
                                                                         </th>
@@ -1236,9 +1238,10 @@
                                                                                                                                                                                                             																					</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $st . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
-                                                                            echo '<td style="vertical-align: middle;display:none">' . $h->standart . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->urutan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">';
                                                                             echo '<input type="hidden" id="ya_id" value="">';
                                                                     
@@ -1353,15 +1356,23 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th style="text-align:center; width:4%">No.</th>
-                                                                        <th style="text-align:center; width:10%">Kode
+                                                                        <th style="text-align:center; width:20%">Kode
                                                                             Sample</th>
-                                                                        <th style="text-align:center; width:15%">Parameter
-                                                                            Uji/Akreditasi</th>
+                                                                        <th style="text-align:center; width:30%">Parameter
+                                                                            Uji/<br>Akreditasi<br>Keterangan</th>
                                                                         <th style="text-align:center; width:10%">Analis
                                                                         </th>
-                                                                        <th style="text-align:center; width:15%">Hasil Uji
+                                                                        <th style="text-align:center; width:10%">Tipe Uji
                                                                         </th>
-                                                                        <th style="text-align:center; width:15%">Status
+                                                                        <th style="text-align:center; width:10%">Satuan<br>
+                                                                        </th>
+                                                                        <th style="text-align:center; width:10%;">Baku Mutu
+                                                                        </th>
+                                                                        <th style="text-align:center; width:10%">Metode Uji
+                                                                        </th>
+                                                                        <th style="text-align:center; width:10%">Urutan
+                                                                        </th>
+                                                                        <th style="text-align:center; width:10%">Hasil Uji
                                                                         </th>
                                                                     </tr>
                                                                 </thead>
@@ -1370,13 +1381,19 @@
                                                                     $i = 1;
                                                                     if (!empty($pic_ppc)) {
                                                                         foreach ($pic_ppc as $h) {
-                                                                            $info2 = $h->id;
+                                                                            //$info2 = $h->id_param;
+                                                                            $info2 = $h->id_tr . 'Þ' . $h->user_id . 'Þ' . $h->id_pengajuan;   
                                                                             if ($h->st == 2 || $h->st == 4) {
                                                                                 $stat = 'Approve';
                                                                             } elseif ($h->st == 3 || $h->st == 5) {
                                                                                 $stat = 'Reject';
                                                                             } else {
                                                                                 $stat = 'Sedang Proses';
+                                                                            }
+                                                                            if ($h->tipe == 1) {
+                                                                                $st = 'Insitu';
+                                                                            } else {
+                                                                                $st = 'Laboratorium';
                                                                             }
                                                                             if ($h->akreditasi == 1) {
                                                                                 $sts = 'akreditasi';
@@ -1389,12 +1406,63 @@
                                                                             } else {
                                                                                 $sts2 = 'Tidak Tersubkon';
                                                                             }
+                                                                            //$param2 = explode('->', $h->kriteria_uji);
+                                                                            // $param2 = explode('->', $h->kriteria_uji);
+                                                                            if ($pengajuan->tarif_baru == 'tidak') {
+                                                                                $param2 = explode('->', $h->kriteria_uji);
+                                                                            } else {
+                                                                                $param2 = explode('|', $h->kriteria_uji);
+                                                                            }
+                                                                            $jml = count($param2);
+                                                                            if ($jml == 2) {
+                                                                                $param = $param2[0] . '->' . $param2[1];
+                                                                            } elseif ($jml == 3) {
+                                                                                $param = $param2[1] . '->' . $param2[2];
+                                                                            } elseif ($jml == 4) {
+                                                                                $param = $param2[2] . '->' . $param2[3];
+                                                                            } elseif ($jml == 5) {
+                                                                                $param = $param2[3] . '->' . $param2[4];
+                                                                            } elseif ($jml == 6) {
+                                                                                $param = $param2[4] . '->' . $param2[5];
+                                                                            } elseif ($jml == 7) {
+                                                                                $param = $param2[5] . '->' . $param2[6];
+                                                                            } elseif ($jml == 8) {
+                                                                                $param = $param2[6] . '->' . $param2[7];
+                                                                            } elseif ($jml == 9) {
+                                                                                $param = $param2[7] . '->' . $param2[8];
+                                                                            } else {
+                                                                                $param = $param2[8] . '->' . $param2[9];
+                                                                            }
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->kode_sample . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
+                                                                            echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '</div></td>';
+                                                                            echo '<td style="vertical-align: middle;">';
+                                                                    
+                                                                            echo '' . $param . '';
+                                                                            if ($h->akreditasi == 0) {
+                                                                                echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_akreditasi_analis">' . $sts . '</button>';
+                                                                            } else {
+                                                                                echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_akreditasi2_analis">' . $sts . '</button>';
+                                                                            }
+                                                                    
+                                                                            if ($h->subkon == 0) {
+                                                                                echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_subkon_analis">' . $sts2 . '</button>';
+                                                                            } else {
+                                                                                echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-success btn_subkon2_analis">' . $sts2 . '</button>';
+                                                                            }
+                                                                    
+                                                                            echo '<br>' . $h->catatan_analis . '<button type="button" id="' . $h->id_tr . '" class="btn btn-success pull-left edit_param3"><i class="fa fa-edit"> Update</i></button>';
+                                                                            echo '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' .
+                                                                                $h->name .
+                                                                                '<br>
+                                                                                                                                                                                                            																					</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $st . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->stn . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->standart . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->metode_uji . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->hasil_analisa . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->urutan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $stat . '</td>';
                                                                             echo '</tr>';
                                                                         }
@@ -1880,7 +1948,7 @@
                                 <input type="text" id="kl_name_metode" name="kl_name_metode" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;display:none">
+                        <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
                                 <label>Baku Mutu</label><span
                                     class="label label-danger pull-right kl_titik_error"></span>

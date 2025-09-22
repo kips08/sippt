@@ -1370,9 +1370,22 @@ echo '</tr>';
 					</tr>
 					<tr>
 					<td colspan= "3">
-					<button type="button" class="btn btn-success" id="printP" style="margin-left:10px; width: 200px;"> <i class="fa fa-download"></i> Lihat Penawaran</button>
-					<button type="button" class="btn btn-success" id="printk" style="margin-left:10px; width: 200px;"> <i class="fa fa-download"> </i>Unduh SPK</button>
-					<button class="btn btn-success" id="unduh_order_excel" style="margin-left: 10px;"><i class="fa fa-download"></i> Unduh Order</button>
+						<button type="button" class="btn btn-success" id="modal-lihat-penawaran"
+							style="margin-left:10px; width: 200px;" data-toggle="modal"
+							data-target="#unduh-penawaran-modal">
+							<i class="fa fa-download"></i>
+							Lihat Penawaran
+						</button>
+
+						<button type="button" class="btn btn-success" id="modal-lihat-spk"
+							style="margin-left:10px; width: 200px;" data-toggle="modal"
+							data-target="#unduh-spk-modal">
+							<i class="fa fa-download"></i>
+							Unduh SPK
+						</button>
+
+						<button class="btn btn-success" id="unduh_order_excel" style="margin-left: 10px;">
+							<i class="fa fa-download"></i> Unduh Order</button>
 					</td>	
 					
 					</tr>
@@ -1380,6 +1393,78 @@ echo '</tr>';
 			</div>
 			
 			
+		</div>
+	</div>
+</div>
+
+{{-- modal penawaran --}}
+<div class="modal fade" id="unduh-penawaran-modal" data-backdrop="static"
+	data-keyboard="false" tabindex="-1" aria-labelledby="unduh-penawaran-label"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					Lihat Penawaran
+				</h5>
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="form-group">
+					<div class="form-line">
+						<select name="footnote_id"
+							class="form-control select2 footnote" id="footnote-p">
+							<option value="0" selected>
+								-Pilih Footnote-
+							</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary"
+					data-dismiss="modal">Kembali</button>
+				<button type="button" class="btn btn-primary" id="printP">Lihat
+					Penawaran</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+{{-- modal spk --}}
+<div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
+	data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					Unduh SPK
+				</h5>
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="form-group">
+					<div class="form-line">
+						<select name="footnote_id"
+							class="form-control select2 footnote" id="footnote-spk">
+							<option value="0" selected>
+								-Pilih Footnote-
+							</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary"
+					data-dismiss="modal">Kembali</button>
+				<button type="button" class="btn btn-primary" id="printk">Unduh
+					SPK</button>
+			</div>
 		</div>
 	</div>
 </div>
@@ -2704,10 +2789,11 @@ echo '</tr>';
 		});
 		
       	$('#printk').click(function() {
-			var akses = "{{$akses}}";
-			var id_pengajuan = "{{@$id_pengajuan}}";
+			var akses = "{{ $akses }}";
+			var id_pengajuan = "{{ @$id_pengajuan }}";
 			var form = '';
-			var url = "{{ URL('form/ik') }}/" + id_pengajuan;
+			var footnote_id = $('#footnote-spk').val();
+			var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
 			window.open(url, '_blank');
 		});
 		$('#printk2').click(function() {
@@ -2721,10 +2807,11 @@ echo '</tr>';
 			},1000);
 		});
 		$('#printP').click(function() {
-			var akses = "{{$akses}}";
-			var id_pengajuan = "{{@$id_pengajuan}}";
+			var akses = "{{ $akses }}";
+			var id_pengajuan = "{{ @$id_pengajuan }}";
+			var footnote_id = $('#footnote-p').val();
 			var form = '';
-			var url = "{{ URL('form/penerimaan') }}/" + id_pengajuan;
+			var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
 			window.open(url, '_blank');
 		});
 		$('#printlhu2').click(function() {
@@ -3191,6 +3278,24 @@ echo '</tr>';
 
 		return false;
 	});
+
+	$(document).ready(function() {
+            $.ajax({
+                url: '/footnote/list',
+                method: 'GET',
+                success: function(response) {
+                    $('.footnote').empty();
+                    $('.footnote').append('<option value="0" selected>-Pilih Footnote-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('.footnote').append('<option value="' + value.id + '">' + value
+                            .footnote + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+        });
 </script>
 <script src="https://cdn.tiny.cloud/1/rynubcohir9v36kz4d2yz844mgeupgrulipqmvvre9zviopw/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 <script type="text/javascript">

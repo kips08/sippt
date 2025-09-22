@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8"><!-- Your HTML file can still use UTF-8-->
   <style>
-    @page { margin: 150px 10px; }
+/*    @page { margin: 15px 10px; }*/
     #header { position: fixed; left: 0px; top: -155px; right: 0px; height: 80px; background-color: none; text-align: center; }
     #footer { position: fixed; left: 0px; bottom: -160px; right: 0px; height: 100px; background-color: lightblue; }
     #footer .page:after { content: counter(page, upper-roman); }
@@ -122,99 +122,78 @@
 	<div id="header" style="height:100px;">
   
 	
-   </div>  
-  <div>
-  <div>
-  <br>
-  <table>
-  
-  <tr>
-   <td colspan="5">
-	   <div class="text-title">
-		<span class="text-id" >TANDA TERIMA LAPORAN HASIL UJI</span>		
-		</div>
-     </td>
-	</tr>
-  </table>
-  </div>
- <p></p>
- <p></p>
- <br>
- <br>
- 	<table width="100%" border="0" cellpadding="5" cellspacing="5" style="margin-left: 35 px;margin-right: 20px;">
-     <tr>
-    <td colspan="3">Nama Perusahaan : {{$nama}}	  
-     </td>
-	 <td colspan="1">	  
-     </td>
-	</tr>
-	   <tr>
-    <td colspan="3">Tanggal	       : <?php echo date('d-m-Y'); ?>
-     </td>
-	 <td colspan="1"> 
-     </td>
-	</tr>
-	  
-  </table>
-  <div id="content">
-   	<table width="100%" cellpadding="0" cellspacing="0" style="margin-top: -1px;">
-	</table>
-	</td>
-	</tr>
-	</table>
-	<table width="110%" border="1" cellpadding="5" cellspacing="5" style="margin-left: 25px;margin-right: 20px;">
-		<tr>
-		<th width="2px" style="text-align: center;"> No.</th>			
-        <th width="30%" style="text-align:center;">Nomor LHU</th>
-        <th width="70%" style="text-align:center;">Catatan</th>		
-		</tr>
-		<?PHP
-		$no = 1;
-		foreach($sample as $p)
-		{
-		echo '
-	    <tr style="border-bottom-style: double;">
-	    <td width="10%" style="text-align: center;">'.$no++.' </td>
-        <td width="20%" style="text-align: center;">'.$p->kode_lhu.' -R</div>
-         <td width="60%" style="text-align: left;"></div>		
-     	</td></tr>';
-		}
-		?>
-    </table>
-	<br><br>
-	<table width="100%" border="0" cellpadding="5" cellspacing="5" style="margin-left: 25px;margin-right: 20px;">
-     <tr>
-    <td width="50%" colspan="3">Diterima Oleh,	  
-     </td>
-	 <td colspan="2">Petugas yang Menyerahkan,	  
-     </td>
-	</tr>
-	<tr>
-    <td colspan="3">Nama   :	  
-     </td>
-	 <td colspan="2">Nama   :  
-     </td>
-	</tr>
-	<tr>
-    <td colspan="3">Jabatan :	  
-     </td>
-	 <td rowspan="3" colspan="3" valign="top">Tanda Tangan   
-   </td>
-	</tr>
-	 <tr>
-    <td colspan="3">Hp
-  
-     </td>
-	 
-	</tr>
-   <tr>
-    <td colspan="3">Tanda Tangan
-    <br>
-    <br>	
-     </td>
-	 
-	</tr>
-  </table>
+    </div>  
+    <div>
+        <div>
+            <br>
+            <table width="100%" border="0" >
+                <tr>
+                   <td colspan="5">
+                	    <div class="text-title">
+                            <span class="text-id" >TANDA TERIMA LAPORAN HASIL UJI</span>		
+                		</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p></p>
+        <p></p>
+        <br>
+        <br>
+        <table width="100%" border="0" cellpadding="5" cellspacing="5">
+            <tr>
+                <td colspan="3">Nama Perusahaan : {{$nama}}</td>
+                <td colspan="2"></td>
+	        </tr>
+	        <tr>
+                <td colspan="3">Tanggal	       : <?php echo date('d-m-Y'); ?></td>
+	            <td colspan="2"></td>
+	        </tr>
+        </table>
 
+        <div id="content">
+        	<table width="100%" border="1" cellpadding="5" cellspacing="5">
+        		<tr>
+            		<th width="10%" style="text-align: center;"> No.</th>			
+                    <th width="20%" style="text-align:center;">Nomor LHU</th>
+                    <th width="60%" style="text-align:center;">Catatan</th>		
+        		</tr>
+        		<?PHP
+        		$no = 1;
+        		foreach($sample as $p)
+        		{
+            		echo '
+            	    <tr style="border-bottom-style: double;">
+                	    <td width="10%" style="text-align: center;">'.$no++.' </td>
+                        <td width="20%" style="text-align: center;">'.$p->kode_lhu.'</td>
+                        <td width="60%" style="text-align: left;"></td>		
+                 	</tr>';
+        		}
+        		?>
+            </table>
+	        <br><br>
+	       
+            <table width="100%" border="0" cellpadding="5" cellspacing="5">
+                <tr>
+                    <td width="50%" colspan="3">Diterima Oleh,</td>
+	                <td colspan="2">Petugas yang Menyerahkan,</td>
+	            </tr>
+	            <tr>
+                    <td colspan="3">Nama   :</td>
+	                <td colspan="2">Nama   :</td>
+	            </tr>
+	            <tr>
+                    <td colspan="3">Jabatan :</td>
+	                <td rowspan="3" colspan="2" valign="top">Tanda Tangan</td>
+	            </tr>
+	            <tr>
+                    <td colspan="3">Hp</td>	 
+	            </tr>
+                <tr>
+                    <td colspan="3">Tanda Tangan<br><br></td>
+	            </tr>
+            </table>
+        </div>
+    </div>
 </body>
 </html>

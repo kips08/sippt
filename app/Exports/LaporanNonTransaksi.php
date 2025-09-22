@@ -148,6 +148,18 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 		    case '15': //rancang bangun
                 $valueSheet[6] =  ["No","Nomor Order","Tanggal Order","Tanggal Selesai","Satker","Nama Pelanggan","Jenis Pelanggan","Keterangan RBPI","Uraian","Total Bayar","Jumlah Produk"];
                 break;
+            case '16': //uji profisiensi
+                $valueSheet[6] =  ["No","Nomor Order","Tanggal Order","Tanggal Selesai","Satker","Nama Pelanggan","Jenis Pelanggan","Keterangan Pengujian","Uraian","Keterangan Lainnya","Total Bayar","Jumlah Sample"];
+                break;
+            case '17': //produsen bahan acuan
+                $valueSheet[6] =  ["No","Nomor Order","Tanggal Order","Tanggal Selesai","Satker","Nama Pelanggan","Jenis Pelanggan","Keterangan Pengujian","Uraian","Keterangan Lainnya","Total Bayar","Jumlah Sample"];
+                break;
+            case '18': //verifikasi
+                $valueSheet[6] =  ["No","Nomor Order","Tanggal Order","Tanggal Selesai","Satker","Nama Pelanggan","Jenis Pelanggan","Jenis Sertifikasi","Keterangan Sertifikasi","Uraian","Keterangan Lainnya","Total Bayar","Jumlah Verifikasi Yang Diterbitkan"];
+                break;
+            case '19': //halal
+                $valueSheet[6] =  ["No","Nomor Order","Tanggal Order","Tanggal Selesai","Satker","Nama Pelanggan","Jenis Pelanggan","Jenis Sertifikasi","Keterangan Sertifikasi","Uraian","Keterangan Lainnya","Total Bayar"];
+                break;
             default: //based on CS
                 $valueSheet[6] =  ["No","Nomor Order","Nama Pelanggan","Tanggal Order","Tanggal Selesai","Satker","Keterangan Pengujian","Uraian","Keterangan Lainya",'Nilai'];
             break;
@@ -371,6 +383,66 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $trasaksi->uraian_pengujian, //uraian
                         $trasaksi->total_bayar, // nilai
                         $trasaksi->jml_sample // sample
+                    ];
+                    break;    
+                case '16': //uji profisiensi
+                    $valueSheet[$x] =  [$nomer, //no
+                        $trasaksi->no_berita_acara, //nomor order
+                        date_format(date_create($trasaksi->tanggal),'d-m-Y'), //tanggal order
+                        date_format(date_create($trasaksi->tanggal_selesai),'d-m-Y'), //tanggal selesai
+                        $trasaksi->nama_satker, //satker
+                        $trasaksi->nama_pelanggan, //nama
+                        $trasaksi->jenis_pelanggan, //jenis pelanggan
+                        $trasaksi->merek_sample, // keterangan 
+                        $trasaksi->uraian_pengujian, //Lainnya
+                        $trasaksi->ket_pengujian, //uraian
+                        $trasaksi->total_bayar, // nilai
+                        $trasaksi->jml_sample // sample
+                    ];
+                    break;
+                case '17': //produsen bahan acuan
+                    $valueSheet[$x] =  [$nomer, //no
+                        $trasaksi->no_berita_acara, //nomor order
+                        date_format(date_create($trasaksi->tanggal),'d-m-Y'), //tanggal order
+                        date_format(date_create($trasaksi->tanggal_selesai),'d-m-Y'), //tanggal selesai
+                        $trasaksi->nama_satker, //satker
+                        $trasaksi->nama_pelanggan, //nama
+                        $trasaksi->jenis_pelanggan, //jenis pelanggan
+                        $trasaksi->merek_sample, // keterangan 
+                        $trasaksi->uraian_pengujian, //Lainnya
+                        $trasaksi->ket_pengujian, //uraian
+                        $trasaksi->total_bayar, // nilai
+                        $trasaksi->jml_sample // sample
+                    ];
+                    break;
+                case '18': //verifikasi
+                    $valueSheet[$x] =  [$nomer, //no
+                        $trasaksi->no_berita_acara, //nomor order
+                        date_format(date_create($trasaksi->tanggal),'d-m-Y'), //tanggal order
+                        date_format(date_create($trasaksi->tanggal_selesai),'d-m-Y'), //tanggal selesai
+                        $trasaksi->nama_satker, //satker
+                        $trasaksi->nama_pelanggan, //nama
+                        $trasaksi->jenis_pelanggan, //jenis pelanggan
+                        $trasaksi->jenis_sertifikat, //jenis sertifikat
+                        $trasaksi->merek_sample, // keterangan 
+                        $trasaksi->uraian_pengujian, //uraian
+                        $trasaksi->ket_pengujian, //Lainnya
+                        $trasaksi->total_bayar, // nilai
+                        $trasaksi->jml_sample // sample
+                    ];
+                    break;
+                case '19': //halal
+                    $valueSheet[$x] =  [$nomer, //no
+                        $trasaksi->no_berita_acara, //nomor order
+                        date_format(date_create($trasaksi->tanggal),'d-m-Y'), //tanggal order
+                        date_format(date_create($trasaksi->tanggal_selesai),'d-m-Y'), //tanggal selesai
+                        $trasaksi->nama_satker, //satker
+                        $trasaksi->nama_pelanggan, //nama
+                        $trasaksi->jenis_pelanggan, //jenis pelanggan
+                        $trasaksi->merek_sample, // keterangan 
+                        $trasaksi->uraian_pengujian, //uraian
+                        $trasaksi->ket_pengujian, //Lainnya
+                        $trasaksi->total_bayar, // nilai
                     ];
                     break;
                 default: //based on CS

@@ -3806,7 +3806,7 @@ class DataPengajuanController extends Controller
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-			$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));
+			$del =  DB::table("tbl_uji_sample_adendum")->where("id_sample_adendum",$request->id_sample)->update(array('jml_print_elektro'=>0,'lhu_tte_user_kanan' => null,'status_tte_kanan' => 0, 'lhu_tte' => null));
 			$data_tte = [
 				'tgl_order' => $sample->tgl_order,
 				'no_order' => $sample->no_berita_acara,

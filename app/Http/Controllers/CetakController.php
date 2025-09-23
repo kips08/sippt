@@ -1023,13 +1023,7 @@ class CetakController extends Controller
 	}
    	public function cetakall($id, $jml){
 		$sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $id)
-		->skip(0)
-        ->take(7)
 		->get();
-		$sample1 = DB::table('tbl_uji_sample')->where('id_pengajuan', $id)
-		->skip(7)
-        ->take(7)
-		->get();		
 		//$kodesample = $sample->kode_sample;
 		//dd($sample);
 		return view('sample/cetakkodeall', ['jml'=>$jml,'sample'=>$sample,'sample1'=>$sample1,'sample2'=>$sample2]);

@@ -29,6 +29,16 @@ t1 {
 
 //echo '<img src="data:image/png;base64,' . DNS1D::getBarcodePNG('4sssdsd4242', 'C39+',1,80) . '" alt="barcode"   />';
 
+$sample_array  = $sample->toArray();
+
+$jumlah_sample = count($sample);
+$array_bagi = $jumlah_sample / 2;
+
+$array_baru = array_chunk($sample_array, (int)$array_bagi);
+
+$array_pertama = $array_baru[0];
+
+$array_kedua = $array_baru[1];
 
 ?>
 
@@ -37,7 +47,7 @@ t1 {
 	<td style="white-space:nowrap" width="5%" align="left"></td>
 	<td width="40%" align="left">
 	<?php
-	foreach($sample as $p)	
+	foreach($array_pertama as $p)	
 	{
 		for ($i=1; $i <= $jml; $i++) {
 			echo "<br>";
@@ -51,7 +61,7 @@ t1 {
 	<td style="white-space:nowrap" width="5%" align="left"></td>
 	<td style="white-space:nowrap" width="40%" align="left">
 	<?php
-	foreach($sample1 as $p)	
+	foreach($array_kedua as $p)	
 	{
 		for ($i=1; $i <= $jml; $i++) {
 			echo "<br>";

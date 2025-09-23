@@ -109,8 +109,8 @@
 								echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '</td>';
 								echo '<td style="vertical-align: center;">' . $n->kode_sample . '</td>';
 								echo '<td style="text-align: center;">' . $n->ket_jns_pengujian . '</td>';	
-								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_sample . '" class="btn btn-danger btn_delete_param_adendum">'.$n->jml_print.'</button></td>';							
-								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_sample . '" class="btn btn-danger btn_delete_param_adendum_elektronik">'.$n->jml_print_elektro.'</button></td>';							
+								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_sample_adendum . '" class="btn btn-danger btn_delete_param_adendum">'.$n->jml_print.'</button></td>';							
+								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_sample_adendum . '" class="btn btn-danger btn_delete_param_adendum_elektronik">'.$n->jml_print_elektro.'</button></td>';							
 								echo '</tr>';
 							}
 						}

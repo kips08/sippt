@@ -1075,4 +1075,128 @@ class CetakController extends Controller
 		
 	}
 
+	public function surat_penawaran(Request $request)
+	{
+		$id = $request->id_pengajuan;
+		$id_kop = $request->kop_penawaran;
+		$nomor_surat = $request->nomor_surat_penawaran;
+		$hal_surat = $request->hal_penawaran;
+		$id_isi = $request->isi_penawaran;
+		$id_tembusan = $request->tembusan_penawaran;
+		$id_keterangan = $request->keterangan_penawaran;
+		$id_tte = $request->tte_penawaran;
+
+		$pengajuan  = DB::table('tbl_uji_kalibrasi')
+			->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+			->groupBy('tbl_uji_sample.id_pengajuan')
+			->where('tbl_uji_kalibrasi.id_pengajuan', $id)
+			->first();
+		$satker     = $pengajuan->id_satker;
+		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $satker)->first();
+		$biaya      = DB::table('tbl_biaya_lain')->where('id_satker', $satker)->whereNull('deleted_at')->get();
+
+		//dd($id);
+
+		$select = array('a.*', 'b.*', 'c.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+			->where('a.id_pengajuan', $id)
+			->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+			->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+			->get();
+
+		$dinas      = DB::table('tbl_satuankerja')->where('id_satker', $satker)->whereNull('deleted_at')->first();
+		$pelanggan  = DB::table('tbl_pelanggan')->where('id_pelanggan', $pengajuan->id_kontak_pengusul)->first();
+
+		//penambahan pengambilan nama alat di table jenis alat
+		$select = array('a.*', 'b.*', 'c.*', 'tbl_jenis_alat_dan_mesin.*');
+		$listalat = DB::table('tbl_head_transaksi_alat_dan_mesin as a')->select($select)
+			->where('a.id_pengajuan', $id)
+			->where('a.jenis_transaksi', 'pemakaian')
+			->LeftJoin('tbl_detail_transaksi_alat_dan_mesin as b', 'b.id_head_transaksi_alat_dan_mesin', '=', 'a.id')
+			->LeftJoin('tbl_persediaan_alat_dan_mesin as c', 'b.id_persediaan_alat_dan_mesin', '=', 'c.id')
+			->join('tbl_jenis_alat_dan_mesin', 'c.id_jenis_alat_dan_mesin', '=', 'tbl_jenis_alat_dan_mesin.id')
+			->get();
+		$total_bayar = DB::table('tbl_uji_parameter')->select(DB::raw('sum(tarif_kriteria_uji) as jml'))->where('id_pengajuan', $id)->first();
+		$total_bayar = $total_bayar->jml;
+
+		$select = array('tbl_jadwalppc.*', 'users.*');
+		$ppc = DB::table('tbl_jadwalppc')->select($select)
+			->where('tbl_jadwalppc.id_pengajuan', $pengajuan->id_pengajuan)
+			->LeftJoin('users', 'tbl_jadwalppc.id_ppc', '=', 'users.id')
+			->get();
+
+		$select = array('tbl_jadwal.*', 'users.*');
+		$jdw = DB::table('tbl_jadwal')->select($select)
+			->where('tbl_jadwal.id_pengajuan', $pengajuan->id_pengajuan)
+			->LeftJoin('users', 'tbl_jadwal.id_koor', '=', 'users.id')
+			->Orderby('tbl_jadwal.id_jdw', 'desc')->limit(1)
+			->first();
+
+
+		if (!empty($pengajuan)) {
+			$select2 = array('tbl_jadwalkomite.*', 'tbl_uji_parameter.kriteria_uji', 'tbl_uji_parameter.id_sample as id_sample2');
+			$parameter = DB::table('tbl_jadwalkomite')
+				->select($select2)
+				->LeftJoin('tbl_uji_parameter', 'tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
+				->where('tbl_jadwalkomite.id_pengajuan', $pengajuan->id_pengajuan)
+				->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+				->get();
+			$sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $pengajuan->id_pengajuan)->get();
+			
+			$form = 'pengujian/surat_penawaran';
+			
+			$kop_surat = DB::table('tbl_kop_surat')->where('id', $id_kop)->first();	
+			if ($kop_surat) {
+				$kop = 'kop/' . $kop_surat->kop;
+			} else {
+				$kop = null;
+			}
+			$isi_surat = DB::table('tbl_isi_surat')->where('id', $id_isi)->first();
+			if ($isi_surat) {
+				$isi = $isi_surat->isi;
+			} else {
+				$isi = null;
+			}
+			$tembusan_surat = DB::table('tbl_tembusan')->where('id', $id_tembusan)->first();
+			if ($tembusan_surat) {
+				$tembusan_1 = $tembusan_surat->tembusan_1;
+				$tembusan_2 = $tembusan_surat->tembusan_2;
+			} else {
+				$tembusan_1 = null;
+				$tembusan_2 = null;
+			}
+			$keterangan_surat = DB::table('tbl_keterangan_surat')->where('id', $id_keterangan)->first();
+			if ($keterangan_surat) {
+				$keterangan = $keterangan_surat->keterangan;
+			} else {
+				$keterangan = null;
+			}
+			$tte = DB::table('tbl_ttd')->where('id', $id_tte)->first();
+
+			
+			return view($form, [
+				'pengajuan' => $pengajuan,
+				'listalat' => $listalat,
+				'param' => $parameter,
+				'biaya' => $biaya,
+				'datasatker' => $datasatker,
+				'jdw' => $jdw,
+				'ppc' => $ppc,
+				'pelanggan' => $pelanggan, 
+				'dinas' => $dinas, 
+				'total_bayar' => $total_bayar, 
+				'sample' => $sample, 
+				'kop' => $kop,
+				'isi' => $isi,
+				'tembusan_1' => $tembusan_1,
+				'tembusan_2' => $tembusan_2,
+				'keterangan' => $keterangan,
+				'tte' => $tte,
+				'nomor_surat' => $nomor_surat,
+				'hal_surat' => $hal_surat
+			]);
+			
+		}
+	}
+
 }

@@ -1786,6 +1786,13 @@
                                         <i class="fa fa-download"></i>
                                         Lihat Penawaran
                                     </button>
+                                    
+                                    <button type="button" class="btn btn-success" id="modal-lihat-surat-penawaran"
+                                        style="margin-left:10px; width: 200px;" data-toggle="modal"
+                                        data-target="#unduh-surat-penawaran-modal">
+                                        <i class="fa fa-download"></i>
+                                        Surat Penawaran
+                                    </button>
 
                                     <button type="button" class="btn btn-success" id="modal-lihat-spk"
                                         style="margin-left:10px; width: 200px;" data-toggle="modal"
@@ -1830,6 +1837,106 @@
                                                 <button type="button" class="btn btn-primary" id="printP">Lihat
                                                     Penawaran</button>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- modal surat penawaran --}}
+                                <div class="modal fade" id="unduh-surat-penawaran-modal" data-backdrop="static"
+                                    data-keyboard="false" tabindex="-1" aria-labelledby="unduh-penawaran-label"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">
+                                                    Lihat Surat Penawaran
+                                                </h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                </button>
+                                            </div>
+                                            <form action="{{ url('cetak/surat_penawaran') }}" method="POST" target="_blank">
+                                                @csrf
+                                                <input type="hidden" name="id_pengajuan" value="{{ $id_pengajuan }}">
+                                                <div class="modal-body">
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="kop_penawaran">Pilih Kop Surat</label>
+                                                            <select name="kop_penawaran"
+                                                                class="form-control select2" id="kop_penawaran">
+                                                                <option value="0" selected>
+                                                                    -Pilih Kop-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="nomor_surat_penawaran">Nomor Surat</label>
+                                                            <input type="text" name="nomor_surat_penawaran" class="form-control"
+                                                                id="nomor_surat_penawaran" placeholder="Nomor Surat" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="hal_penawaran">Hal</label>
+                                                            <input type="text" name="hal_penawaran" class="form-control"
+                                                                id="hal_penawaran" placeholder="Hal" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="isi_penawaran">Pilih Isi</label>
+                                                            <select name="isi_penawaran"
+                                                                class="form-control select2" id="isi_penawaran">
+                                                                <option value="0" selected>
+                                                                    -Pilih Isi-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="tembusan_penawaran">Pilih Tembusan</label>
+                                                            <select name="tembusan_penawaran"
+                                                                class="form-control select2" id="tembusan_penawaran">
+                                                                <option value="0" selected>
+                                                                    -Pilih Tembusan-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="keterangan_penawaran">Pilih Keterangan</label>
+                                                            <select name="keterangan_penawaran"
+                                                                class="form-control select2" id="keterangan_penawaran">
+                                                                <option value="0" selected>
+                                                                    -Pilih Keterangan-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="tte_penawaran">Pilih TTE</label>
+                                                            <select name="tte_penawaran"
+                                                                class="form-control select2" id="tte_penawaran">
+                                                                <option value="0" selected>
+                                                                    -Pilih TTE-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Kembali</button>
+                                                    <button type="submit" class="btn btn-primary">Lihat
+                                                        Penawaran</button>
+                                                </div>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
@@ -3820,6 +3927,7 @@
         })
 
         $(document).ready(function() {
+
             $.ajax({
                 url: '/footnote/list',
                 method: 'GET',
@@ -3835,6 +3943,82 @@
                     console.log(XMLHttpRequest);
                 }
             });
+            $.ajax({
+                url: '/kop_surat/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#kop_penawaran').empty();
+                    $('#kop_penawaran').append('<option value="0" selected>-Pilih KOP-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#kop_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/isi_surat/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#isi_penawaran').empty();
+                    $('#isi_penawaran').append('<option value="0" selected>-Pilih Isi-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#isi_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/tembusan/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#tembusan_penawaran').empty();
+                    $('#tembusan_penawaran').append('<option value="0" selected>-Pilih Tembusan-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#tembusan_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/keterangan_surat/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#keterangan_penawaran').empty();
+                    $('#keterangan_penawaran').append('<option value="0" selected>-Pilih Keterangan-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#keterangan_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/ttd/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#tte_penawaran').empty();
+                    $('#tte_penawaran').append('<option value="0" selected>-Pilih TTE-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#tte_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+
         });
     </script>
     <script src="https://cdn.tiny.cloud/1/rynubcohir9v36kz4d2yz844mgeupgrulipqmvvre9zviopw/tinymce/6/tinymce.min.js"

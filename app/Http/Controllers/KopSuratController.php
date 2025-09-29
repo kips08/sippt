@@ -156,6 +156,17 @@ class KopSuratController extends Controller
         echo $delete;
 	}
 
+	public function getList(Request $request)
+	{
+		$idsatker = Session::get('_ID_SATKER');
+		$data = DB::table('tbl_kop_surat');
+
+		$data->where('id_satker', $idsatker);
+
+		$data = $data->get();
+
+		return response()->json(['data' => $data]);
+	}
 
 
 }

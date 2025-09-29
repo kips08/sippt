@@ -426,13 +426,14 @@
                             $acuan .
                             '</td><td width="20%"></td>
                     	</tr>';
-                        echo '<tr>
-                    	<td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. ' .
-                            number_format($sub_bayar, 0, ',', '.') .
-                            '</div></td>
-                    	</tr>';
+                        // echo '<tr>
+                    	// <td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. ' .
+                        //     number_format($sub_bayar, 0, ',', '.') .
+                        //     '</div></td>
+                    	// </tr>';
                     
-                        $total_bayar = $total_bayar + $sub_bayar;
+                        // $total_bayar = $total_bayar + $sub_bayar;
+                        $total_bayar = $total_bayar;
                     }
                     if ($type == 03) {
                         $diskon = 25;

@@ -432,8 +432,8 @@
                         //     '</div></td>
                     	// </tr>';
                     
-                        // $total_bayar = $total_bayar + $sub_bayar;
-                        $total_bayar = $total_bayar;
+                        $total_bayar = $total_bayar + $sub_bayar;
+                        // $total_bayar = $total_bayar;
                     }
                     if ($type == 03) {
                         $diskon = 25;

@@ -949,7 +949,7 @@ class DepanController extends Controller
 					return $file;
 				} else {
 					$pengajuanExcel = DB::table('tbl_uji_kalibrasi')
-						->selectRaw(" tbl_uji_kalibrasi.nama_kontak_pengusul ,
+						->selectRaw(" tbl_uji_kalibrasi.nama_kontak_pengusul , tbl_uji_kalibrasi.no_berita_acara, tbl_uji_kalibrasi.id_pengajuan,
 							(select jns_pengujian  from tbl_jns_uji WHERE tbl_jns_uji.id_pengujian = tbl_uji_kalibrasi.id_jenis_pengujian limit 1) as pengajuan,
 							(select nama_bayar  from tbl_type_bayar WHERE tbl_type_bayar.kode_bayar = tbl_uji_kalibrasi.type_bayar limit 1) as nama_bayar,
 							tbl_uji_kalibrasi.created_at as tgl_order,

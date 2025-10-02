@@ -25,6 +25,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
     public $listTransaksi;
     public $jnsRpt;
     public $rowAkhir = 0;
+    public $grandTotalTarif = 0; // **BARU: Menyimpan Grand Total**
 
     protected $paramMap = [];
     protected $sertifikatMap = [];
@@ -32,6 +33,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
     protected $kodePelangganMap = [];
     protected $ketTarMap = [];
     protected $inboxMap = [];
+    protected $internalNumberMap = []; // **BARU: Menyimpan Nomor Internal yang sudah dihitung**
 
     public function __construct($namaPembuat, $tanggalAwal, $tanggalAkhir, $listTransaksi, $jnsRpt, $listDraft)
     {
@@ -43,38 +45,75 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
 
         $idPengajuanList = collect($listTransaksi)->pluck('id_pengajuan')->unique();
         $userIds = collect($listTransaksi)->pluck('created_by')->unique();
-
+        
+        // Dapatkan semua tanggal pengajuan unik untuk optimasi query nomor internal
+        $datesToQuery = collect($listTransaksi)->pluck('created_at')->map(fn($date) => Carbon::parse($date)->toDateString())->unique()->toArray();
+        
+        // --- PRE-FETCHING DATA ---
         $this->paramMap = DB::table('tbl_uji_parameter')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
         $this->sertifikatMap = DB::table('tbl_uji_sample')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
         $this->emailMap = DB::table('users')->whereIn('id', $userIds)->pluck('email', 'id');
         $this->kodePelangganMap = DB::table('tbl_pelanggan')->whereIn('emails', $this->emailMap->values())->pluck('kode_pelanggan', 'emails');
         $this->ketTarMap = DB::table('tbl_jadwalkomite')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan')->map(fn($rows) => implode(', ', $rows->pluck('catatan_analis')->toArray()));
         $this->inboxMap = DB::table('tbl_inbox')->whereIn('id_pengajuan', $idPengajuanList)->get()->groupBy('id_pengajuan');
+        
+        // **OPTIMASI KRUSIAL: Pre-fetch semua urutan Nomor Internal**
+        $this->internalNumberMap = $this->preFetchInternalNumbers($datesToQuery, $listTransaksi);
     }
-
-    private function generateNomorInternal($pengajuan)
+    
+    // **FUNGSI BARU UNTUK PRE-FETCHING NOMOR INTERNAL**
+    private function preFetchInternalNumbers(array $datesToQuery, $listTransaksi)
     {
-        $tglKalibrasi = date("d-m-Y", strtotime($pengajuan->created_at));
-        $bln = date("m", strtotime($tglKalibrasi));
-        $tgl = date("d", strtotime($tglKalibrasi));
-
-        $idsPengajuan = DB::table('tbl_uji_kalibrasi')
-            ->whereDate('created_at', $tglKalibrasi)
+        $internalNumberMap = [];
+        
+        // Ambil semua ID pengajuan yang dibuat pada tanggal-tanggal tersebut
+        $allIds = DB::table('tbl_uji_kalibrasi')
+            ->select('id_pengajuan', DB::raw("DATE(created_at) as created_date"))
+            ->whereIn(DB::raw("DATE(created_at)"), $datesToQuery)
+            ->orderBy('created_date')
             ->orderBy('id_pengajuan')
-            ->pluck('id_pengajuan')
-            ->toArray();
+            ->get();
 
-        $urutan = array_search($pengajuan->id_pengajuan, $idsPengajuan) + 1;
-        $increment = str_pad($urutan, 4, '0', STR_PAD_LEFT); // hasil: 0001 dst
+        // Kelompokkan dan hitung urutan harian di PHP
+        $groupedIds = $allIds->groupBy('created_date');
 
-        $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		  
-        $tanpaHurufDepan = substr($tanpa_increment_ba, 2); // BA2407120004 -> 2407120004
+        foreach ($listTransaksi as $trx) {
+            $tglKalibrasi = Carbon::parse($trx->created_at)->toDateString();
+            $idsPengajuanHariIni = $groupedIds[$tglKalibrasi] ?? collect();
+            
+            if ($idsPengajuanHariIni->isEmpty()) continue;
+            
+            // Konversi ke array ID dan cari index urutan
+            $idsArray = $idsPengajuanHariIni->pluck('id_pengajuan')->toArray();
+            $urutan = array_search($trx->id_pengajuan, $idsArray);
 
-        return $pengajuan->no_berita_acara
-            ? "IN{$tanpaHurufDepan}{$bln}{$tgl}{$increment}"
-            : '';
+            if ($urutan !== false) {
+                $urutan += 1; // Index array dimulai dari 0, urutan dari 1
+                $increment = str_pad($urutan, 4, '0', STR_PAD_LEFT);
+                
+                $bln = date("m", strtotime($tglKalibrasi));
+                $tgl = date("d", strtotime($tglKalibrasi));
+                
+                $tanpa_increment_ba = substr($trx->no_berita_acara,0,14); 
+                $tanpaHurufDepan = substr($tanpa_increment_ba, 2); 
+
+                $internalNumber = $trx->no_berita_acara
+                    ? "IN{$tanpaHurufDepan}{$bln}{$tgl}{$increment}"
+                    : '';
+                
+                $internalNumberMap[$trx->id_pengajuan] = $internalNumber;
+            }
+        }
+        
+        return $internalNumberMap;
     }
 
+
+    // **REFACTOR: Menggunakan data yang sudah dihitung**
+    private function getNomorInternal($pengajuan)
+    {
+        return $this->internalNumberMap[$pengajuan->id_pengajuan] ?? '';
+    }
 
     public function array(): array
     {
@@ -92,13 +131,16 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
             "Keterangan Sample", "Nama Labolatorium", "No Sertifikat", "Tanggal Masuk", "Tanggal Bayar",
             "Tanggal Sample", "Tanggal Pengujian", "Tanggal Keluar", "Tanggal Cetak Tanda Terima", "Parameter",
-            "Keterangan Parameter", "Jumlah Parameter", "Tarif", "Diskon", "SPM", "Status Terakhir", "Keterangan Uji"
+            "Keterangan Parameter", "Jumlah Parameter", "Tarif", 
+            // "Diskon", 
+            "SPM", "Status Terakhir", "Keterangan Uji"
         ];
 
         $sheet[] = $headers;
 
         $x = 7;
         $nomer = 1;
+        $this->grandTotalTarif = 0; // Reset Grand Total
 
         foreach ($this->listTransaksi as $trx) {
             $email = $this->emailMap[$trx->created_by] ?? '-';
@@ -109,9 +151,13 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $param = $parameters->pluck('kriteria_uji')
                 ->map(fn($k) => implode('->', array_slice(explode('->', $k), -2)))
                 ->implode(",\n");
-            $total_tarif = $parameters->sum('tarif_kriteria_uji');
-            $total_tarif = number_format($total_tarif, 0, ',', '.');
+                
+            $raw_total_tarif = $parameters->sum('tarif_kriteria_uji');
+            $this->grandTotalTarif += $raw_total_tarif; // **TAMBAHAN: Hitung Grand Total**
+            
+            $total_tarif = number_format($raw_total_tarif, 0, ',', '.');
             $total_tarif = Str::replace('.', ',', $total_tarif);
+            
             $total_diskon = $parameters->sum('diskon');
                 
             $sertifikat = $samples->pluck('kode_lhu')->implode(",\n");
@@ -124,9 +170,13 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $tglTtd = $trx->tgl_ttd ? Carbon::parse($trx->tgl_ttd)->format('d-m-Y') : '';
 
             $inbox = $this->inboxMap[$trx->id_pengajuan] ?? collect();
+            
+            // Menggunakan helper function optional() untuk kode yang lebih ringkas
             $tglSample = optional($inbox->firstWhere('urutan', 8))->created_at;
             $tglMasuk = optional($inbox->firstWhere('urutan', 9))->created_at;
             $tglSelesai = optional($inbox->firstWhere('urutan', 13))->created_at;
+            
+            $tglSample = $tglSample ? Carbon::parse($tglSample)->format('d-m-Y H:i:s') : '';
             $tglMasuk = $tglMasuk ? Carbon::parse($tglMasuk)->format('d-m-Y H:i:s') : '';
             $tglSelesai = $tglSelesai ? Carbon::parse($tglSelesai)->format('d-m-Y H:i:s') : '';
 
@@ -137,7 +187,9 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             };
 
             $catatanParam = $this->ketTarMap[$trx->id_pengajuan] ?? '-';
-            $nomor_internal = $this->generateNomorInternal($trx);
+            
+            // **PENGGUNAAN FUNGSI BARU**: Ambil nomor internal dari map
+            $nomor_internal = $this->getNomorInternal($trx); 
 
             $sheet[] = [
                 $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->nama_kontak_pengusul,
@@ -147,13 +199,21 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
                 $trx->jenis_sample, $kode_sample, $ket_sample, $trx->nama_lab, $sertifikat,
                 $createdAt, $tglBayar, $tglSample, $tglMasuk, $tglSelesai, $tglTtd,
                 $param, $catatanParam, count($parameters),
-                $total_tarif, $total_diskon . ' %',
+                $total_tarif, 
+                // $total_diskon . ' %',
                 $trx->spm, $status, $trx->uraian_pengujian
             ];
 
             $x++;
         }
-
+        
+        // **BARIS BARU: Menambahkan Total Tarif**
+        $totalRow = array_fill(0, count($headers), '');
+        $totalRow[count($headers) - 6] = 'TOTAL KESELURUHAN'; // Kolom 32 (Tarif)
+        $totalRow[count($headers) - 5] = number_format($this->grandTotalTarif, 0, ',', '.');
+        $sheet[] = $totalRow;
+        $x++;
+        
         $this->rowAkhir = $x;
         return $sheet;
     }
@@ -170,6 +230,11 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
 
     public function columnFormats(): array
     {
+        // Format kolom 'Tarif' (Kolom 32 atau AF) sebagai mata uang jika diperlukan.
+        // Asumsi kolom Tarif adalah AF (Kolom ke-32, B adalah 1)
+        // return [
+        //     'AF' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
+        // ];
         return [];
     }
 
@@ -177,16 +242,27 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
     {
         return [
             AfterSheet::class => function (AfterSheet $event) {
-                $event->sheet->getDelegate()->getStyle("B1:AJ1")
+                $sheet = $event->sheet->getDelegate();
+                $sheet->getStyle("B1:AK1")
                     ->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+                
+                // **TAMBAHAN: Style untuk baris Total**
+                $totalRowRange = "AF" . ($this->rowAkhir) . ":AG" . ($this->rowAkhir);
+                $sheet->getStyle($totalRowRange)->applyFromArray([
+                    'font' => ['bold' => true],
+                    'fill' => [
+                        'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                        'color' => ['argb' => 'FFFFD700'], // Kuning Emas
+                    ],
+                ]);
             },
         ];
     }
 
     public function styles(Worksheet $sheet)
     {
-        $sheet->mergeCells("B1:AJ1");
-        $sheet->getStyle('B7:AJ' . $this->rowAkhir)->applyFromArray([
+        $sheet->mergeCells("B1:AK1");
+        $sheet->getStyle('B7:AK' . $this->rowAkhir)->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,

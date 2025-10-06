@@ -183,6 +183,17 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Detail Jenis Sample</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="detail_nama_bahan" name="detail_nama_bahan"
+                                    class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Sample</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
@@ -226,20 +237,20 @@
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
-                                <label>Lat</label><span class="label label-danger pull-right kl_titik_error"></span>
+                                <label>Titik Koordinat</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="latlot" name="latlot" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <!-- <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
                                 <label>Lot</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="latlot2" name="latlot2" class="form-control">
                             </div>
-                        </div>
+                        </div> -->
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
                                 <label>Keterangan LHU</label><span
@@ -1248,10 +1259,11 @@
                                                 <tr>
                                                     <th style="text-align:center; width:4%">No.</th>
                                                     <th style="text-align:center; width:10%">Jenis Sample</th>
+                                                    <th style="text-align:center; width:10%">Detail Jenis Sample</th>
                                                     <th style="text-align:center; width:10%">Nama Sample</th>
                                                     <th style="text-align:center; width:10%">Lokasi</th>
-                                                    <th style="text-align:center; width:10%">Lat</th>
-                                                    <th style="text-align:center; width:10%">Lot</th>
+                                                    <th style="text-align:center; width:10%">Titik Koordinat</th>
+                                                    <!-- <th style="text-align:center; width:10%">Lot</th> -->
                                                     <th style="text-align:center; width:15%">Keterangan Sample</th>
                                                     <th style="text-align:center; width:15%">Keterangan LHU</th>
                                                     <th style="text-align:center; width:10%">Action</th>
@@ -1264,14 +1276,15 @@
                                                 if (!empty($sample)) {
                                                     foreach ($sample as $n) {
                                                         $info = '';
-                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->lokasi . 'Þ' . $n->acuan . 'Þ' . $n->keterangan . 'Þ' . $h->ket_standart . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu;
+                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->lokasi . 'Þ' . $n->acuan . 'Þ' . $n->keterangan . 'Þ' . $h->ket_standart . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu . 'Þ' . $n->detail_nama_bahan;
                                                         echo '<tr>';
                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';
+                                                        echo '<td style="vertical-align: middle;">' . $n->detail_nama_bahan . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->lokasi . '</td>';
                                                         echo '<td style="vertical-align: middle;"><p id="lat-' . $n->id_sample . '">' . $n->latlot . '</p></td>';
-                                                        echo '<td style="vertical-align: middle;"><p id="lot-' . $n->id_sample . '">' . $n->latlot2 . '</p></td>';
+                                                        // echo '<td style="vertical-align: middle;"><p id="lot-' . $n->id_sample . '">' . $n->latlot2 . '</p></td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->ket_standart . '</td>';
                                                         if ($next_urutan < 14 && $next_urutan > 0) {
@@ -2909,6 +2922,7 @@
 
                 $('#id_sample2').val(dt[0]);
                 $('#nama_bahan').val(dt[1]).change();
+                $('#detail_nama_bahan').val(dt[9]).change();
                 $('#ket_sample').val(dt[2]);
                 $('#lokasi').val(dt[3]);
                 $('#latlot').val(lat);

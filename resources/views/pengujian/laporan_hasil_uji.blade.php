@@ -108,6 +108,8 @@
             $merk_sample  			    = !empty($pengajuan->merek_sample)? $pengajuan->merek_sample: '';
             
             $lhuno 		  			    = !empty($sample->kode_lhu)? $sample->kode_lhu: ''; 
+            $nama_bahan 		  			    = !empty($sample->nama_bahan)? $sample->nama_bahan: ''; 
+            $detail_nama_bahan 		  			    = !empty($sample->detail_nama_bahan)? $sample->detail_nama_bahan: ''; 
             $lokasi              = !empty($sample->lokasi)? $sample->lokasi: ''; 
             $titik              = !empty($sample->latlot)? $sample->latlot: '-'; 
             $titik2              = !empty($sample->latlot2)? $sample->latlot2: '-';
@@ -287,6 +289,13 @@
 							</td>
 							<td width="2%" class="info-text">:</td>
 							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$penerima_contoh}}</div><br></td>
+						</tr>
+						<tr>		    
+							<td width="30%" class="info-text info-text-left">Jenis Sample / 
+								<span class="text-en">Sample Type</span><br>
+							</td>
+							<td width="2%" class="info-text">:</td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$nama_bahan}} {{ '('.$detail_kode_bahan.')' }}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Keterangan Contoh / 
@@ -524,8 +533,8 @@
 												Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 												
 												@if($titik != '-')
-												<br>Lat : {{$titik}},&nbsp;
-												Lot : {{$titik2}}<br><br> 
+												<br>{{$titik}},&nbsp;
+												
 												@endif
 												
 		
@@ -783,8 +792,8 @@
 													Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 													
 													@if($titik != '-')
-													<br>Lat : {{$titik}},&nbsp;
-													Lot : {{$titik2}}<br><br> 
+													<br>{{$titik}},&nbsp;
+													
 													@endif
 													
 			
@@ -1045,8 +1054,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -1307,8 +1316,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -1570,8 +1579,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -1832,8 +1841,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -2095,8 +2104,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -2357,8 +2366,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -2620,8 +2629,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -2882,8 +2891,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -3145,8 +3154,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -3407,8 +3416,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -3670,8 +3679,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				
@@ -3932,8 +3941,8 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>Lat : {{$titik}},&nbsp;
-														Lot : {{$titik2}}<br><br> 
+														<br>{{$titik}},&nbsp;
+														
 														@endif
 														
 				

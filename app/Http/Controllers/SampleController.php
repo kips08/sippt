@@ -118,6 +118,7 @@ class SampleController extends Controller
 		$data 			= array();
 		$id_pengajuan 	= $request->input('id_pengajuan');
 		$nama_bahan 	= $request->input('nama_bahan');
+		$detail_nama_bahan 	= $request->input('detail_nama_bahan');
 		$ket_sample 	= $request->input('ket_sample');
 		$sample_satker 	= $request->input('sample_satker');
 		$satuan 		= $request->input('satuan');
@@ -141,6 +142,7 @@ class SampleController extends Controller
 		$data = array(			
 							'id_pengajuan'			=> $id_pengajuan,
 							'nama_bahan'	    	=> $nama_bahan,
+							'detail_nama_bahan'	    	=> $detail_nama_bahan,
 							'ket_sample'	    	=> $ket_sample,
 							'sample_satker'	    	=> $sample_satker,
 							'keterangan'			=> $keterangan,
@@ -233,7 +235,11 @@ class SampleController extends Controller
 		$latlot2 	= $request->input('latlot2');
 		$kl_name_metode 	= $request->input('kl_name_metode');
 		$bakumutu 	= $request->input('bakumutu');
+		$nama_bahan 	= $request->input('nama_bahan');
+		$detail_nama_bahan 	= $request->input('detail_nama_bahan');
 		$data 	= array(
+				'nama_bahan' => $nama_bahan,
+				'detail_nama_bahan' => $detail_nama_bahan,
 				'ket_sample' => $ket_sample,
 				'acuan'	   => $acuan,
 				'keterangan'	   => $keterangan,
@@ -258,8 +264,12 @@ class SampleController extends Controller
 		$ket_standart 			= !empty($request->input('ket_standart'))? $request->input('ket_standart'): '';
 		$kl_name_metode 			= !empty($request->input('kl_name_metode'))? $request->input('kl_name_metode'): '';
 		$bakumutu 	= $request->input('bakumutu');
+		$nama_bahan 	= $request->input('nama_bahan');
+		$detail_nama_bahan 	= $request->input('detail_nama_bahan');
 		//dd($id_sample);
 		$data 	= array(
+				'nama_bahan' => $nama_bahan,
+				'detail_nama_bahan' => $detail_nama_bahan,
 				'ket_sample' => $ket_sample,
 				'acuan'	   => $acuan,
 				'keterangan' => $keterangan,

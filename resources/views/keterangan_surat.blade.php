@@ -151,7 +151,7 @@
 						echo '<td style="vertical-align: middle;">'.$n->nama.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->nama_satker.'</td>';
 						// if (@getimagesize(asset('keterangan/'.$n->keterangan))) {  
-							echo '<td style="vertical-align: middle;"><pre>'.$n->keterangan.'</pre></td>';
+							echo '<td style="vertical-align: middle;whitespace:pre-wrap;line-height:1.6">'.nl2br(htmlspecialchars($n->keterangan)).'</td>';
 						// }else{ 							
 						// 	echo '<td style="vertical-align: middle;"></td>';
 						// } 

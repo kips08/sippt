@@ -155,8 +155,9 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $raw_total_tarif = $parameters->sum('tarif_kriteria_uji');
             $this->grandTotalTarif += $raw_total_tarif; // **TAMBAHAN: Hitung Grand Total**
             
-            $total_tarif = number_format($raw_total_tarif, 0, ',', '.');
-            $total_tarif = Str::replace('.', ',', $total_tarif);
+            $total_tarif = (float) $raw_total_tarif;
+            // $total_tarif = number_format($raw_total_tarif, 0, ',', '.');
+            // $total_tarif = Str::replace('.', ',', $total_tarif);
             
             $total_diskon = $parameters->sum('diskon');
                 
@@ -209,8 +210,8 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         
         // **BARIS BARU: Menambahkan Total Tarif**
         $totalRow = array_fill(0, count($headers), '');
-        $totalRow[count($headers) - 6] = 'TOTAL KESELURUHAN'; // Kolom 32 (Tarif)
-        $totalRow[count($headers) - 5] = number_format($this->grandTotalTarif, 0, ',', '.');
+        $totalRow[count($headers) - 5] = 'TOTAL KESELURUHAN'; // Kolom 32 (Tarif)
+        $totalRow[count($headers) - 4] = $this->grandTotalTarif;
         $sheet[] = $totalRow;
         $x++;
         
@@ -230,12 +231,19 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
 
     public function columnFormats(): array
     {
-        // Format kolom 'Tarif' (Kolom 32 atau AF) sebagai mata uang jika diperlukan.
-        // Asumsi kolom Tarif adalah AF (Kolom ke-32, B adalah 1)
-        // return [
-        //     'AF' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
-        // ];
-        return [];
+        // Kolom M adalah Nominal Order (Kolom ke-13)
+        // Format #.##0 atau #,##0_ digunakan untuk menampilkan nominal tanpa desimal 
+        // dengan pemisah ribuan yang benar sesuai locale Excel (umumnya titik di ID).
+        $formatRibuanTanpaDesimal = '#,##0'; 
+        
+        return [
+            // Kolom M (Nominal Order) diformat sebagai angka ribuan tanpa desimal
+            'AG' => $formatRibuanTanpaDesimal, 
+            
+            // Kolom Q dan R dipertahankan jika digunakan di bagian lain
+            // 'Q' => NumberFormat::FORMAT_TEXT, 
+            // 'R' => NumberFormat::FORMAT_TEXT,
+        ];
     }
 
     public function registerEvents(): array

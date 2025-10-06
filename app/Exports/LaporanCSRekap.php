@@ -28,7 +28,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public $listDraft = array();
     public $jnsRpt = "";
     public $rowAkhir = 0;
-    public $grandTotalBayar = 0; // **BARU: Untuk menyimpan total bayar**
+    public $grandTotalBayar = 0;
+
+    protected $internalNumberMap = [];
 
     public function __construct($namaPembuat,$tanggalAwal,$tanggalAkhir,$listTransaksi,$jnsRpt,$listDraft){
         $this->namaPembuat = $namaPembuat;
@@ -40,7 +42,6 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         
         $datesToQuery = collect($listTransaksi)->pluck('tgl_order')->map(fn($date) => Carbon::parse($date)->toDateString())->unique()->toArray();
 
-        // **Efisien: Hitung Grand Total di constructor**
         $this->grandTotalBayar = collect($listTransaksi)->sum('total_bayar');
         
         $this->internalNumberMap = $this->preFetchInternalNumbers($datesToQuery, $listTransaksi);
@@ -50,7 +51,6 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     {
         $internalNumberMap = [];
         
-        // Ambil semua ID pengajuan yang dibuat pada tanggal-tanggal tersebut
         $allIds = DB::table('tbl_uji_kalibrasi')
             ->select('id_pengajuan', DB::raw("DATE(created_at) as created_date"))
             ->whereIn(DB::raw("DATE(created_at)"), $datesToQuery)
@@ -58,7 +58,6 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ->orderBy('id_pengajuan')
             ->get();
 
-        // Kelompokkan dan hitung urutan harian di PHP
         $groupedIds = $allIds->groupBy('created_date');
 
         foreach ($listTransaksi as $trx) {
@@ -67,12 +66,11 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             
             if ($idsPengajuanHariIni->isEmpty()) continue;
             
-            // Konversi ke array ID dan cari index urutan
             $idsArray = $idsPengajuanHariIni->pluck('id_pengajuan')->toArray();
             $urutan = array_search($trx->id_pengajuan, $idsArray);
 
             if ($urutan !== false) {
-                $urutan += 1; // Index array dimulai dari 0, urutan dari 1
+                $urutan += 1; 
                 $increment = str_pad($urutan, 4, '0', STR_PAD_LEFT);
                 
                 $bln = date("m", strtotime($tglKalibrasi));
@@ -92,8 +90,6 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         return $internalNumberMap;
     }
 
-
-    // **REFACTOR: Menggunakan data yang sudah dihitung**
     private function getNomorInternal($pengajuan)
     {
         return $this->internalNumberMap[$pengajuan->id_pengajuan] ?? '';
@@ -111,25 +107,23 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
         $x=7;
         $nomer =1;
-        $role_id = Session::get('_ROLEID');
-        $user_id = Auth::user()->id;
         
         foreach($this->listTransaksi as $trasaksi){
             if ($trasaksi->status == 4) {
                 $status = "Selesai";
             } else if ($trasaksi->status == 0) {
                 $status = "Draft";
-            } else {      
+            } else {   
                 $status = $trasaksi->aktivitas;
             }
+            
             $nomor_internal = $this->getNomorInternal($trasaksi); 
-
-            $raw_total_tarif = $trasaksi->total_bayar; 
-            $total_tarif = number_format($raw_total_tarif, 0, ',', '.');
-            $total_tarif = Str::replace('.', ',', $total_tarif);
+            
+            // **PENTING:** Mengirim nilai numerik mentah
+            $nominal_order_raw = (float) $trasaksi->total_bayar; 
             
             $valueSheet[$x] = 
-                [  $nomer,
+                [ $nomer,
                     $trasaksi->no_berita_acara,
                     $nomor_internal,
                     $trasaksi->nama_kontak_pengusul,
@@ -141,23 +135,26 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $trasaksi->tgl_bayar,
                     $trasaksi->tgl_ttd,
                     $status,
-                    $total_tarif // Simpan nilai numerik agar bisa diformat nanti
+                    $nominal_order_raw // Kirim nilai numerik mentah
                 ];
 
             $x++;
             $nomer++;
         }
         
-        // **BARU: Baris Total Keseluruhan**
-        $totalRow = [
-            '','','','','','','','','','','','', // 12 Kolom kosong
-            number_format($this->grandTotalBayar, 0, ',', '.') // Kolom ke-13 (Nominal Order/Kolom L)
-        ];
-        $totalRow[count($totalRow) - 2] = 'TOTAL KESELURUHAN:'; // Label di kolom M (sebelum nominal)
+        // **Baris Total Keseluruhan**
+        // Isi array 13 kolom (B-N)
+        $totalRow = array_fill(0, 13, '');
+        
+        // Label di Kolom K (Index 10)
+        $totalRow[11] = 'TOTAL KESELURUHAN:'; 
+        
+        // Nominal di Kolom M (Index 12)
+        $totalRow[12] = $this->grandTotalBayar; // Kirim nilai numerik mentah
+        
         $valueSheet[$x] = $totalRow;
         $x++;
-        // **AKHIR BARIS BARU**
-    
+        
         $this->rowAkhir = $x;
 
         return $valueSheet;
@@ -176,11 +173,16 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
     public function columnFormats(): array
     {
+        // Kolom M adalah Nominal Order (Kolom ke-13)
+        // Format #.##0 atau #,##0_ digunakan untuk menampilkan nominal tanpa desimal 
+        // dengan pemisah ribuan yang benar sesuai locale Excel (umumnya titik di ID).
+        $formatRibuanTanpaDesimal = '#,##0'; 
+        
         return [
-            // Kolom L (Kolom ke-11) adalah Nominal Order, diformat sebagai mata uang
-            'L' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1, 
+            // Kolom M (Nominal Order) diformat sebagai angka ribuan tanpa desimal
+            'N' => $formatRibuanTanpaDesimal, 
             
-            // Kolom R dan Q Anda di sini tidak terdefinisi, mungkin sisa dari kode sebelumnya.
+            // Kolom Q dan R dipertahankan jika digunakan di bagian lain
             'Q' => NumberFormat::FORMAT_TEXT, 
             'R' => NumberFormat::FORMAT_TEXT,
         ];
@@ -189,7 +191,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public function registerEvents(): array
     {
         return [
-            AfterSheet::class  => function(AfterSheet $event) {
+            AfterSheet::class => function(AfterSheet $event) {
                 $sheet = $event->sheet->getDelegate();
                 $stylest="B1:N1";
                 
@@ -197,17 +199,21 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     ->getAlignment()
                     ->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 
-                // **BARU: Merge cells untuk label "TOTAL KESELURUHAN" dan beri style**
+                // **Style untuk Baris Total Keseluruhan**
                 $totalRowIndex = $this->rowAkhir;
+                
+                // Merge cells dari B hingga L (Total 11 kolom) untuk label
+                // $sheet->mergeCells("B{$totalRowIndex}:L{$totalRowIndex}"); 
                 
                 $sheet->getStyle("M{$totalRowIndex}:N{$totalRowIndex}")->applyFromArray([
                     'font' => ['bold' => true],
                     'fill' => [
                         'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                        'color' => ['argb' => 'FFFFFF00'], // Warna Kuning Muda
+                        'color' => ['argb' => 'FFFFFF00'], 
                     ],
                     'alignment' => [
-                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT,
+                         // Rata kanan untuk label TOTAL KESELURUHAN
+                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT, 
                     ],
                     'borders' => [
                          'allBorders' => [
@@ -234,16 +240,15 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ],
         ];
         
-        // Terapkan style border hingga baris total
+        // Terapkan style border hingga baris total (Kolom N)
         $sheet->getStyle('B7:N'.$this->rowAkhir)->applyFromArray($styleArray);
             
         return [
-            // Style the first row as bold text.
-            1  => ['font' => ['bold' => true,'size' => 16]],
-            3  => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            4  => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            5  => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
-            7  => ['font' => ['bold' => true,'size' => 12]],
+            1 => ['font' => ['bold' => true,'size' => 16]],
+            3 => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
+            4 => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
+            5 => ['font' => ['bold' => true,'size' => 12,'italic' => true]],
+            7 => ['font' => ['bold' => true,'size' => 12]],
         ];
     }
 

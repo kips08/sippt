@@ -45,12 +45,12 @@
                             <div class="form-group">
                                 <div class="row align-items-center">
                                     <div class="col-4">
-                                        <label>Jenis Sample</label><span
+                                        <label>Jenis Contoh</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
                                         <select id="nama_bahan2" name="nama_bahan2" class="form-control">
-                                            <option value="" disabled>Jenis Sample</option>
+                                            <option value="" disabled>Jenis Contoh</option>
                                             <option value="cair">cair</option>
                                             <option value="padat">padat</option>
                                             <option value="gas">gas</option>
@@ -60,7 +60,7 @@
 
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
-                                        <label>Detail Jenis Sample</label><span
+                                        <label>Detail Jenis Contoh</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
@@ -70,7 +70,7 @@
 
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
-                                        <label>Keterangan Sample</label><span
+                                        <label>Keterangan Contoh</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
@@ -207,7 +207,7 @@
                                         </a>
 
                                         <span class="step-description">
-                                            Pemilihan Sample
+                                            Pemilihan Contoh
                                         </span>
                                     </li>
 
@@ -304,14 +304,14 @@
 
                                                                     <div class="row align-items-center">
                                                                         <div class="col-4">
-                                                                            <label>Jenis Sample</label><span
+                                                                            <label>Jenis Contoh</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
                                                                             <select id="nama_bahan" name="nama_bahan"
                                                                                 class="form-control">
                                                                                 <option value="" disabled>Jenis
-                                                                                    Sample</option>
+                                                                                    Contoh</option>
                                                                                 <option value="cair">cair</option>
                                                                                 <option value="padat">padat</option>
                                                                                 <option value="gas">gas</option>
@@ -322,7 +322,7 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
-                                                                            <label>Detail Jenis Sample</label><span
+                                                                            <label>Detail Jenis Contoh</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
@@ -334,7 +334,7 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
-                                                                            <label>Keterangan Sample</label><span
+                                                                            <label>Keterangan Contoh</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
@@ -518,7 +518,7 @@
                                                                 <button type="button"
                                                                     class="btn btn-primary text-95 radius-round border-2 brc-black-tp10 yes_save"
                                                                     id="yes_save"><i class="fa fa-plus"></i>Tambah
-                                                                    Sample</button>
+                                                                    Contoh</button>
 
 
                                                             </div>
@@ -539,11 +539,11 @@
                                                                     <tr>
                                                                         <th style="text-align:center; width:4%">No.</th>
                                                                         <th style="text-align:center; width:20%">Jenis
-                                                                            Sample.</th>
+                                                                            Contoh.</th>
                                                                         <th style="text-align:center; width:20%">Detail Jenis
-                                                                            Sample.</th>
+                                                                            Contoh.</th>
                                                                         <th style="text-align:center; width:20%">Keterangan
-                                                                            Sample</th>
+                                                                            Contoh</th>
                                                                         <th style="text-align:center; width:10%">Acuan</th>
                                                                         <th style="text-align:center; width:10%">Metode
                                                                             Pengujian</th>
@@ -700,7 +700,7 @@
                                 //console.log(id_pengajuan);
                                 var ceksample = <?php echo $jml_sample; ?>;
                                 if (ceksample == 0 || ceksample == '') {
-                                    alert('Sample tidak boleh kosong');
+                                    alert('Contoh tidak boleh kosong');
                                     return false
                                 }
                                 $("#submit").attr("disabled", true);
@@ -876,12 +876,12 @@
                 var bakumutu = $('#bakumutu').val();
                 ///alert(dt);
                 if (nama_bahan == '') {
-                    alert('Pilih Sample');
+                    alert('Pilih Contoh');
                     return false
                 }
 
                 if (id_jenis == 02 && qty == 0) {
-                    alert('Isi Sample');
+                    alert('Isi Contoh');
                     return false
                 }
                 if (id_jenis == 02 && lokasi == 0) {

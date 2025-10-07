@@ -287,11 +287,11 @@
 							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$penerima_contoh}}</div><br></td>
 						</tr>
 						<tr>		    
-							<td width="30%" class="info-text info-text-left">Jenis Sample / 
+							<td width="30%" class="info-text info-text-left">Jenis Contoh / 
 								<span class="text-en">Sample Type</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$nama_bahan}} {{ '('.$detail_kode_bahan.')' }}</div><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$nama_bahan}} {{ '('.$detail_nama_bahan.')' }}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Keterangan Contoh / 
@@ -529,7 +529,12 @@
 												Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 												
 												@if($titik != '-')
-												<br>{{$titik}},&nbsp;
+												@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 												
 												@endif
 												
@@ -789,6 +794,11 @@
 													Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 													
 													@if($titik != '-')
+													@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
 													<br>{{$titik}},&nbsp;
 													
 													@endif
@@ -1051,7 +1061,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -1313,7 +1328,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -1576,7 +1596,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -1838,7 +1863,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -2101,7 +2131,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -2363,7 +2398,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -2626,7 +2666,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -2888,7 +2933,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -3151,7 +3201,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -3413,7 +3468,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -3676,7 +3736,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														
@@ -3938,7 +4003,12 @@
 														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
-														<br>{{$titik}},&nbsp;
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
 														
 														@endif
 														

@@ -1622,7 +1622,8 @@ class DepanController extends Controller
 											LEFT JOIN tbl_uji_sample ON tbl_uji_sample.kode_sample = tbl_tte.kode_sample
 											WHERE tbl_tte.no_order = tbl_uji_kalibrasi.no_berita_acara
 											AND tbl_tte.status = 'Berhasil') 
-									END as tgl_tte
+									END as tgl_tte,
+									(SELECT users.name FROM users WHERE users.id = tbl_uji_kalibrasi.created_by LIMIT 1) as name
 												
 								")
 								->leftJoin('tbl_type_bayar', 'tbl_type_bayar.kode_bayar', '=', 'tbl_uji_kalibrasi.type_bayar')

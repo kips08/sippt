@@ -953,7 +953,7 @@ class DepanController extends Controller
 					// if ($jenisPengujian != "All"){
 					// 	$pengajuanExcel->whereRaw('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 					// }
-					$pengajuanExcels = $pengajuanExcel->get();
+					$pengajuanExcels = $pengajuanExcel->get()->toArray();
 
 					$namaFile = "Laporan CS Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
@@ -983,7 +983,6 @@ class DepanController extends Controller
 					// 	$pengajuanExcel->whereRaw('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 					// }
 					$pengajuanExcels = $pengajuanExcel->get();
-
 					$namaFile = "Laporan CS Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
 					$file = Excel::download(new LaporanCSRekap($user->name, $request->tgl1, $request->tgl2, $pengajuanExcels, "", array()), $namaFile);

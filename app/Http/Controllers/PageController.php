@@ -19,7 +19,8 @@ class PageController extends Controller
         //dd('01');
 
         $pages = Pages::select('title', 'content')->where('code', 'BERANDA')->first();
-        return view('page.index', compact('pages'));
+        $app = env('APP_NAME');
+        return view('page.index', compact('pages', 'app'));
     }
 
     public function sop()

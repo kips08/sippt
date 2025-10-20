@@ -126,7 +126,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         $sheet[] = ["", "", "", "", "", ""];
 
         $headers = [
-            "No", "Nomor Order", "Nomor Internal", "Nama Perusahaan", "No Hp", "Email", "Alamat",
+            "No", "Nomor Order", "Nomor Internal", "Nama Akun", "Nama Perusahaan", "No Hp", "Email", "Alamat",
             "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
             "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
             "Keterangan Sample", "Nama Labolatorium", "No Sertifikat", "Tanggal Masuk", "Tanggal Bayar",
@@ -193,7 +193,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $nomor_internal = $this->getNomorInternal($trx); 
 
             $sheet[] = [
-                $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->nama_kontak_pengusul,
+                $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->name, $trx->nama_kontak_pengusul,
                 $trx->hp_pengusul, $trx->email_pengusul, $trx->alamat_kontak_pengusul,
                 $trx->nama_bayar, $trx->tipe, $trx->jns_pengujian, $trx->acuan, $trx->merek_sample,
                 $trx->penerima_contoh, $trx->lokasi, $trx->lat, $trx->lot, $trx->keterangan,

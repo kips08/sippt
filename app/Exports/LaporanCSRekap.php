@@ -103,7 +103,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] = ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] = ["Periode : ",$this->tanggalAwal ." hingga ".$this->tanggalAkhir,"","","",""];
         $valueSheet[5] = ["","","","","",""];
-        $valueSheet[6] = ["No","Nomor Order", "Nomor Internal", "Nama Perusahaan","Jenis Pengajuan","Jenis Pembayaran","Tanggal Order","Jumlah Order","Jumlah Sample","Tanggal Bayar","Tanggal Approval Uji","Status Terakhir","Nominal Order"];
+        $valueSheet[6] = ["No","Nomor Order", "Nomor Internal", "Nama Perusahaan","Jenis Pengajuan","Jenis Pembayaran","Tanggal Order","Jumlah Sample","Jumlah Parameter","Tanggal Bayar","Tanggal Approval Uji","Status Terakhir","Nominal Order"];
 
         $x=7;
         $nomer =1;
@@ -130,8 +130,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $trasaksi->pengajuan,
                     $trasaksi->nama_bayar,
                     $trasaksi->tgl_order,
-                    ' '.$trasaksi->jumlah_order,
-                    ' '.$trasaksi->jumlah_sample,
+                    $trasaksi->jumlah_sample,
+                    $trasaksi->jumlah_parameter,
                     $trasaksi->tgl_bayar,
                     $trasaksi->tgl_ttd,
                     $status,

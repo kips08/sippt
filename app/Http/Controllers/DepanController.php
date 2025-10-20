@@ -791,7 +791,8 @@ class DepanController extends Controller
 								WHEN uk.type = '03' THEN 'WNI/Perorangan'
 								WHEN uk.type = '04' THEN 'Mahasiswa'
 								ELSE 'Lain-lain'
-							END as tipe")
+							END as tipe"),
+							DB::raw("(SELECT users.name FROM users WHERE users.id = uk.created_by LIMIT 1) as name")
 						])
 						->leftJoin('tbl_type_bayar as tb', 'tb.kode_bayar', '=', 'uk.type_bayar')
 						->leftJoin('tbl_jns_uji as ju', 'ju.kode_uji', '=', 'uk.kode_uji')
@@ -906,20 +907,32 @@ class DepanController extends Controller
 					// dd('cs');
 					return $file;
 				} elseif ($request->input('export') == 'rekap_lab') {
-					$pengajuanExcel = DB::table('tbl_uji_sample')
-						->selectRaw(" DISTINCT
-							tbl_laboratorium.nama_lab ,
-							(select count(tbl_uji_sample.id_sample) from  tbl_uji_sample WHERE tbl_uji_sample.id_lab = tbl_laboratorium.id_lab and sample_satker = " . $idsatker . " limit 1) as jumlah
-						")
-						->join('tbl_laboratorium', 'tbl_laboratorium.id_lab', '=', 'tbl_uji_sample.id_lab')
-						->where('tbl_laboratorium.id_satker', $idsatker);
-					if ($based != "") {
-						$pengajuanExcel->whereBetween(DB::raw('(select tbl_uji_kalibrasi.created_at from tbl_uji_kalibrasi where tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan)'), [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+					$pengajuanExcel = DB::table('tbl_uji_sample as s')
+						->join('tbl_laboratorium as l', 'l.id_lab', '=', 's.id_lab')
+						->leftJoin('tbl_uji_kalibrasi as k', 's.id_pengajuan', '=', 'k.id_pengajuan')
+						->leftJoin('tbl_uji_parameter as p', 'p.id_sample', '=', 's.id_sample')
+						->select(
+							'l.nama_lab',
+							DB::raw('COUNT(DISTINCT s.id_sample) as jumlah_sample'),
+							DB::raw('COUNT(DISTINCT s.id_pengajuan) as jumlah_order'),
+							DB::raw('COUNT(DISTINCT p.id) as jumlah_parameter')
+						)
+						->where('l.id_satker', $idsatker);
+
+					if (!empty($based)) {
+						$tglMulai = Carbon::parse($tgl1)->startOfDay();
+						$tglSelesai = Carbon::parse($tgl2)->endOfDay();
+
+						$pengajuanExcel->whereBetween('k.created_at', [$tglMulai, $tglSelesai]);
 					}
-					if ($jenisPengujian != "All") {
-						$pengajuanExcel->whereRaw('(select tbl_uji_kalibrasi.kode_uji from tbl_uji_kalibrasi where tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan)', $jenisPengujian);
+
+					if ($jenisPengujian !== "All") {
+						$pengajuanExcel->where('k.kode_uji', $jenisPengujian);
 					}
-					$pengajuanExcels = $pengajuanExcel->get();
+
+					$pengajuanExcels = $pengajuanExcel
+						->groupBy('l.id_lab', 'l.nama_lab')
+						->get();
 
 					$namaFile = "Laporan CS Periode " . $request->tgl1 . " hingga " . $request->tgl2 . ".xlsx";
 					$user = User::find(Auth::user()->id);
@@ -953,8 +966,8 @@ class DepanController extends Controller
 							(select jns_pengujian  from tbl_jns_uji WHERE tbl_jns_uji.id_pengujian = tbl_uji_kalibrasi.id_jenis_pengujian limit 1) as pengajuan,
 							(select nama_bayar  from tbl_type_bayar WHERE tbl_type_bayar.kode_bayar = tbl_uji_kalibrasi.type_bayar limit 1) as nama_bayar,
 							tbl_uji_kalibrasi.created_at as tgl_order,
-							'1' as jumlah_order, 
 							(SELECT count(id_sample) from tbl_uji_sample WHERE tbl_uji_sample.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as jumlah_sample, 
+							(SELECT count(id) from tbl_uji_parameter WHERE tbl_uji_parameter.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as jumlah_parameter, 
 							tbl_uji_kalibrasi.tgl_bayar ,'' as tgl_approve_uji, tbl_uji_kalibrasi.status ,tbl_uji_kalibrasi.total_bayar ,tbl_approval.aktivitas,tbl_uji_kalibrasi.tgl_ttd
 						")
 						->join('tbl_jns_uji', 'tbl_jns_uji.id_pengujian', '=', 'tbl_uji_kalibrasi.id_jenis_pengujian')

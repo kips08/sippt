@@ -433,16 +433,16 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                       <i class="fa fa-check text-140 mr-2 text-yellow-l4 align-sub"></i>
                       Untuk GET gunakan api berikut :<br>	
                       TRIAL :<br>					
-            http://testing-bskji.kemenperin.go.id/api/pengujian/{{$kode}}<br>	
+            https://newtesting-bskji.kemenperin.go.id/api/pengujian/{{$kode}}<br>	
             PRODUCTION :<br>	
-            http://sippt-bskji.kemenperin.go.id/api/pengujian/{{$kode}}<br>	
+            https://sippt-bskji.kemenperin.go.id/api/pengujian/{{$kode}}<br>	
                     </div>
                       </div>
                   <div role="alert" class="alert alert-warning bgc-warning-l4 brc-warning-m3 border-2 d-flex align-items-center">
                         <i class="fas fa-exclamation-circle mr-3 fa-2x text-orange"></i>
                         <div class="text-dark-tp2">
-                          POST TRIAL :<br>http://testing-bskji.kemenperin.go.id/api/pengujian/insert/{{$kode}}<br>
-              POST PRODUCTION :<br>						http://sippt-bskji.kemenperin.go.id/api/pengujian/insert/{{$kode}}<br>
+                          POST TRIAL :<br>https://newtesting-bskji.kemenperin.go.id/api/pengujian/insert/{{$kode}}<br>
+              POST PRODUCTION :<br>						https://sippt-bskji.kemenperin.go.id/api/pengujian/insert/{{$kode}}<br>
                         </div>
 
                         <button type="button" class="close align-self-start ml-auto text-danger-d2 text-150" data-dismiss="alert" aria-label="Close">
@@ -683,8 +683,8 @@ function DeleteRpt(id){
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
     
-		$(".upload-image").attr("disabled", true);
-		$(".upload-image").text("Proses....");
+		// $(".upload-image").attr("disabled", true);
+		// $(".upload-image").text("Proses....");
 	  formData.append('id_pengajuan',id_pengajuan);
 	  formData.append('kode_uji',kode_uji);
 	  formData.append('gambar', document.querySelector('#gambar').files[0]);

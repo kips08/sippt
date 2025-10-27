@@ -60,7 +60,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["Periode : ",$this->tanggalAwal ."  hingga  ".$this->tanggalAkhir,"","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","No Order Internal","Kode Sample","Nama Sample","Jenis Sample","Nama Laboratorium","Kategori Pengujian","Nama Penyelia","Nama Analis","Parameter","Keterangan Parameter","Status Akreditasi","Status Subkon","Hasil Uji","Satuan","Acuan ","Metode Uji","Persyaratan / Baku Mutu","Tanggal Order ( Tanggal Input Dari Pelanggan )","Tanggal Mulai Uji ( Tanggal Bayar )","Tanggal Selesai Uji ( Approval MT )","Tangal Selesai LHU","SPM","SPM Real ( Hari ) tgl selesai lhu - Tgl Bayar"];
+        $valueSheet[6] =  ["No","No Order Internal","Kode Sample","Nama Sample","Jenis Sample","Nama Laboratorium","Kategori Pengujian","Nama Penyelia","Nama Analis","Parameter","Keterangan Parameter","Status Akreditasi","Status Subkon","Hasil Uji","Satuan","Acuan ","Metode Uji","Persyaratan / Baku Mutu","Tanggal Order ( Tanggal Input Dari Pelanggan )","Tanggal Mulai Uji ( Tanggal Bayar )","Tanggal Selesai Uji ( Approval MT )","Tangal Selesai LHU","SPM","SPM Real ( Hari Kerja) tgl selesai lhu - Tgl Bayar"];
 
         $x=7;
         $nomer =1;

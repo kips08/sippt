@@ -1131,8 +1131,8 @@ echo '</tr>';
 										<div class="col-md-12">
 											<table id="example88" class="table table-bordered">
 												<tr>
-													<td><b>SPM (Hari)</b></td>
-													<td style="text-align: right;"><?php echo $spm.' Hari'; ?></td>
+													<td><b>SPM (Hari Kerja)</b></td>
+													<td style="text-align: right;"><?php echo $spm.' Hari Kerja'; ?></td>
 												</tr>
 											</table>
 										</div>

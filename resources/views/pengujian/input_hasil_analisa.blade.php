@@ -538,7 +538,7 @@ $tbl_jadwalkomite = DB::table('tbl_jadwalkomite')->where('id_pengajuan', $id_pen
                 <td width="15%" align="right" class="form-control-label"><label>SPM</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
-                    <label style="color:#3A3838; font-weight:500;"><?php echo $spm;?> Hari</label>
+                    <label style="color:#3A3838; font-weight:500;"><?php echo $spm;?> Hari Kerja</label>
                 </td>
             </tr>
 

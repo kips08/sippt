@@ -75,7 +75,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         ,"Tanggal Mulai Uji" //13
                         ,"Tanggal Selesai Approve Hasil Uji" //14
                         ,"Tanggal Selesai LHU" //15
-                        ,"SPM Real Hari" //16
+                        ,"SPM Real Hari Kerja" //16
                     ];
         
         $x=7;

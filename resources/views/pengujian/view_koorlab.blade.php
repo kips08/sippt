@@ -842,7 +842,7 @@
                                                 <td class="form-control-label">
                                                     <label style="color:#3A3838; font-weight:500;">
 
-                                                        <?php echo $spm; ?> Hari</label>
+                                                        <?php echo $spm; ?> Hari Kerja</label>
                                                 </td>
                                             </tr>
 

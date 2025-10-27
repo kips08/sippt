@@ -136,7 +136,7 @@
                         </tr>
                     @endif
                     <tr>
-                        <td width="25%">SPM (Hari)</td>
+                        <td width="25%">SPM (Hari Kerja)</td>
                         <td width="2%">:</td>
                         <td width="80%"><b><?php echo $spm; ?></b></td>
                     </tr>

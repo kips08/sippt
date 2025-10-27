@@ -8,12 +8,12 @@
         </h3>
         <div class="row">
             <div class="col-md-12" style="min-height: 305px">
-                @if($app = 'SIPPT_PROD')
+                @if($app == 'SIPPT_PROD')
                     Selamat datang di Sistem Informasi Pelayanan Publik Terpadu yang akan digunakan Unit Kerja BSKJI dalam penyelenggaraan pelayanan publik. Selamat Menggunakan.
-                @elseif($app = 'SIPPT_DEV')
-                    Selamat datang di Sistem Informasi Pelayanan Publik Terpadu untuk Development.Untuk transaksi order pelayanan silahkan kunjungi http://sipptbskji.kemenperin.go.id/welcome 
+                @elseif($app == 'SIPPT_DEV')
+                    Selamat datang di Sistem Informasi Pelayanan Publik Terpadu untuk Development.Untuk transaksi order pelayanan silahkan kunjungi <a href="http://sipptbskji.kemenperin.go.id/welcome">http://sipptbskji.kemenperin.go.id/welcome</a>
                 @else
-                    Selamat datang di Sistem Informasi Pelayanan Publik Terpadu yang akan digunakan Unit Kerja BSKJI dalam mengintegrasikan data pelayanan melalui Application Programming Interface (API).Untuk transaksi order pelayanan silahkan kunjungi http://sipptbskji.kemenperin.go.id/welcome 
+                    Selamat datang di Sistem Informasi Pelayanan Publik Terpadu yang akan digunakan Unit Kerja BSKJI dalam mengintegrasikan data pelayanan melalui Application Programming Interface (API).Untuk transaksi order pelayanan silahkan kunjungi <a href="http://sipptbskji.kemenperin.go.id/welcome">http://sipptbskji.kemenperin.go.id/welcome</a>
                 @endif
             </div>
         </div>

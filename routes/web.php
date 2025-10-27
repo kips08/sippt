@@ -520,8 +520,19 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/laboratorium/hapus', 'LabController@del');
 
 	Route::get('/kop_surat', 'KopSuratController@index')->name('kop_surat');
+	Route::get('/kop_surat/list', 'KopSuratController@getList');
 	Route::post('/kop_surat/store', 'KopSuratController@simpan');
 	Route::post('/kop_surat/hapus', 'KopSuratController@del');
+
+	Route::get('/isi_surat', 'IsiSuratController@index')->name('isi_surat');
+	Route::get('/isi_surat/list', 'IsiSuratController@getList');
+	Route::post('/isi_surat/store', 'IsiSuratController@simpan');
+	Route::post('/isi_surat/hapus', 'IsiSuratController@del');
+
+	Route::get('/keterangan_surat', 'KeteranganSuratController@index')->name('keterangan_surat');
+	Route::get('/keterangan_surat/list', 'KeteranganSuratController@getList');
+	Route::post('/keterangan_surat/store', 'KeteranganSuratController@simpan');
+	Route::post('/keterangan_surat/hapus', 'KeteranganSuratController@del');
 
 	Route::get('/wm', 'WatermarkController@index')->name('wm');
 	Route::post('/wm/store', 'WatermarkController@simpan');
@@ -554,6 +565,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/nama_alat/hapus', 'NamaAlatController@del');
 
 	Route::get('/ttd', 'TtdController@index')->name('ttd');
+	Route::get('/ttd/list', 'TtdController@getList');
 	Route::post('/ttd/store', 'TtdController@simpan');
 	Route::post('/ttd/hapus', 'TtdController@del');
 
@@ -598,6 +610,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/simbol/hapus', 'SimbolController@del');
 
 	Route::get('/tembusan', 'TembusanController@index')->name('tembusan');
+	Route::get('/tembusan/list', 'TembusanController@getList');
 	Route::post('/tembusan/store', 'TembusanController@simpan');
 	Route::post('/tembusan/hapus', 'TembusanController@del');
 
@@ -838,6 +851,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/pengajuan11/HASIL3', 'DataPengajuan11Controller@HASIL3');
 
 	Route::get('/cetak/barcode/{id}', 'CetakController@barcode');
+	Route::post('/cetak/surat_penawaran', 'CetakController@surat_penawaran');
 	Route::get('/billing/{id2}/{id}', 'CetakController@billing');
 
 	Route::post('simpan/preview', 'CetakController@Simpanpreview');

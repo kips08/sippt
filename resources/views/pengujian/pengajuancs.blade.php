@@ -180,7 +180,7 @@
                                                 (*)</label> </td>
                                         <td width="2%" class="form-control-label"><label> :</label></td>
                                         <td>
-                                            <span class="label label-danger pull-right email_error"></span>
+                                            <span class="label text-danger text-95 text-600 ml-sm-2 pull-right email_error"></span>
                                             <div class="form-group">
                                                 <div class="form-line">
                                                     <label id="l5"></label>
@@ -226,7 +226,7 @@
                                                 Tempat Uji</label></td>
                                         <td width="2%" class="form-control-label"><label>:</label></td>
                                         <td>
-                                            <span class="label label-danger pull-right satker_err"></span>
+                                            <span class="label text-danger text-95 text-600 ml-sm-2 pull-right satker_err"></span>
                                             <div class="form-group">
                                                 <div class="form-line">
                                                     <select name="satker" id="satker" class="form-control layanan"
@@ -352,14 +352,12 @@
                                                         <option value="Dikirim jasa pengiriman">Dikirim jasa pengiriman
                                                         </option>
                                                         <option
-                                                            value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC">
-                                                            Diterima dibagian penerimaan contoh setelah sampel diambil oleh
-                                                            PPC</option>
-                                                        <option value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro</option>
+                                                            value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC">
+                                                            Diterima dibagian penerimaan contoh setelah diambil oleh PPC</option>
+                                                        <option value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro</option>
                                                         <option
-                                                            value="Diterima dibagian penerimaan contoh setelah sampel diantar oleh pelanggan">
-                                                            Diterima dibagian penerimaan contoh setelah sampel diantar oleh
-                                                            pelanggan</option>
+                                                            value="Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan">
+                                                            Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -738,6 +736,10 @@
 
                 $('.email_error').text('');
                 $('.jns_uji_error').text('');
+                if (id_pelanggan == '') {
+                    $('.email_error').text('harus diisi');
+                    return false;
+                }
                 if (merek_sample == '') {
                     $('.merek_error').text('harus diisi');
                     return false;

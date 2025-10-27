@@ -405,16 +405,16 @@
                     <i class="fa fa-check text-140 mr-2 text-yellow-l4 align-sub"></i>
                     Untuk GET gunakan api berikut :<br>	
                     TRIAL :<br>					
-					http://testing-bskji.kemenperin.go.id/api/pelatihan/{{$kode}}<br>	
+					https://newtesting-bskji.kemenperin.go.id/api/pelatihan/{{$kode}}<br>	
 					PRODUCTION :<br>	
-					http://sippt-bskji.kemenperin.go.id/api/pelatihan/{{$kode}}<br>	
+					https://sippt-bskji.kemenperin.go.id/api/pelatihan/{{$kode}}<br>	
                   </div>
                     </div>
 		             <div role="alert" class="alert alert-warning bgc-warning-l4 brc-warning-m3 border-2 d-flex align-items-center">
                       <i class="fas fa-exclamation-circle mr-3 fa-2x text-orange"></i>
                       <div class="text-dark-tp2">
-                   	    POST TRIAL :<br>http://testing-bskji.kemenperin.go.id/api/pelatihan/insert/{{$kode}}<br>
-						POST PRODUCTION :<br>						http://sippt-bskji.kemenperin.go.id/api/pelatihan/insert/{{$kode}}<br>
+                   	    POST TRIAL :<br>https://newtesting-bskji.kemenperin.go.id/api/pelatihan/insert/{{$kode}}<br>
+						POST PRODUCTION :<br>						https://sippt-bskji.kemenperin.go.id/api/pelatihan/insert/{{$kode}}<br>
                       </div>
 
                       <button type="button" class="close align-self-start ml-auto text-danger-d2 text-150" data-dismiss="alert" aria-label="Close">

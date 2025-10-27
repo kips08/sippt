@@ -68,7 +68,7 @@ class LaporanSPMExport implements FromArray, WithCustomStartCell,
 
         // Header awal
         $sheet = [
-            ["Laporan SPM"],
+            ["Laporan SPM (Hari Kerja)"],
             ["", "", "", "", "", ""],
             ["Dibuat oleh:", $this->namaPembuat],
             ["Tanggal:", date('d-m-Y')],

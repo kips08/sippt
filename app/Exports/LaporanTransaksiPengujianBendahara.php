@@ -64,7 +64,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 break;
             default: //based on Bendahara
                 // $valueSheet[6] =  ["No","Nomor Order","Kode Sample","ID Pelanggan","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar","Total Order","Total E-Billing","Total Bayar","Diskon","No LHU","Tanggal LHU"];
-                $valueSheet[6] =  ["No","Nomor Order", "Kode LHU","Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar", "Tanggal TTE", "Tanggal Survey", "Total Order","Total E-Billing","Total Bayar","Diskon"];
+                $valueSheet[6] =  ["No","Nomor Order", "Kode LHU", "Nama Akun", "Nama Perusahaan","Jenis Pelanggan","Jenis Pengajuan","Jenis Pembayaran","No E-Billing","Tanggal E-Billing","Tanggal Kadaluarsa","Status","No NTPN","No NTB","Tanggal Pengajuan","Tanggal Upload E-Billing","Upload E-Billing","Tanggal Bayar", "Tanggal TTE", "Tanggal Survey", "Total Order","Total E-Billing","Total Bayar","Diskon"];
                 break;
         }
         
@@ -119,6 +119,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                             $trasaksi->kode_lhu,
                             // $trasaksi->kode_sample,
                             // $kode_pelanggan->kode_pelanggan,
+							$trasaksi->name,
 							$trasaksi->nama_kontak_pengusul,
 							$trasaksi->tipe,
 							$trasaksi->jns_pengujian,
@@ -135,9 +136,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$trasaksi->tgl_bayar,
 							$trasaksi->tgl_tte,
 							$trasaksi->tgl_survey,
-							$trasaksi->total_bayar.' ',
-							$trasaksi->total_bayar.' ',
-							$trasaksi->total_bayar.' ',
+							$trasaksi->total_bayar,
+							$trasaksi->total_bayar,
+							$trasaksi->total_bayar,
 							$trasaksi->diskon.' %'
 							// $trasaksi->kode_lhu,
                             // $tgl_lhu->updated_at

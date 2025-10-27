@@ -83,7 +83,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ,"Tanggal Selesai Uji ( Approval MT )" //21
             ,"Tangal Selesai LHU" //22
             ,"SPM" //23
-            ,"SPM Real ( Hari ) tgl selesai lhu - Tgl Bayar" //24
+            ,"SPM Real ( Hari Kerja ) tgl selesai lhu - Tgl Bayar" //24
         ]; 
 
         $x=7;

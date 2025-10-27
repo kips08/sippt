@@ -60,20 +60,23 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[3] =  ["Tanggal : ",date('d-m-Y')];
         $valueSheet[4] =  ["Periode : ",$this->tanggalAwal ."  hingga  ".$this->tanggalAkhir,"","","",""];
         $valueSheet[5] =  ["","","","","",""];
-        $valueSheet[6] =  ["No","Jenis Pengujian","Jumlah Sample"];
+        $valueSheet[6] =  ["No","Jenis Pengujian","Jumlah Order","Jumlah Sample","Jumlah Parameter"];
 
         $x=7;
         $nomer =1;
 		$role_id = Session::get('_ROLEID');
 		$user_id = Auth::user()->id;
         foreach($this->listTransaksi as $trasaksi){
-            $order = DB::table('tbl_uji_kalibrasi')
-                        ->where('id_jenis_pengujian',$trasaksi->id_jenis_pengujian)
-                        ->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($this->tanggalAwal)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($this->tanggalAkhir)))->endOfDay()]])->get()->count();
+            // $order = DB::table('tbl_uji_kalibrasi')
+            //             ->where('id_jenis_pengujian',$trasaksi->id_jenis_pengujian)
+            //             ->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($this->tanggalAwal)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($this->tanggalAkhir)))->endOfDay()]])->get()->count();
             $valueSheet[$x] =  
                 [   $nomer,
                     $trasaksi->nama_lab,
-                    $trasaksi->jumlah
+                    $trasaksi->jumlah_order,
+                    $trasaksi->jumlah_sample,
+                    $trasaksi->jumlah_parameter
+                    // $order
                 ];
 
             $x++;
@@ -114,7 +117,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         return [
             AfterSheet::class    => function(AfterSheet $event) {
 
-                $stylest="B1:D1";
+                $stylest="B1:F1";
                 
                 $event->sheet->getDelegate()->getStyle($stylest)
                                 ->getAlignment()
@@ -127,7 +130,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     public function styles(Worksheet $sheet)
     {
 
-        $mergeCells="B1:D1";
+        $mergeCells="B1:F1";
         $sheet->mergeCells($mergeCells);
 
         $styleArray = [
@@ -139,7 +142,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ],
         ];
         
-        $sheet->getStyle('B7:D'.$this->rowAkhir)->applyFromArray($styleArray);
+        $sheet->getStyle('B7:F'.$this->rowAkhir)->applyFromArray($styleArray);
           
         return [
             // Style the first row as bold text.

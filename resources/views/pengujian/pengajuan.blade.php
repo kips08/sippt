@@ -447,14 +447,12 @@
                                                                     <option value="Dikirim jasa pengiriman">Dikirim jasa
                                                                         pengiriman</option>
                                                                     <option
-                                                                        value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC">
-                                                                        Diterima dibagian penerimaan contoh setelah sampel
-                                                                        diambil oleh PPC</option>
-                                                                    <option value="Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah sampel diambil oleh PPC LSPro</option>
+                                                                        value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC">
+                                                                        Diterima dibagian penerimaan contoh setelah diambil oleh PPC</option>
+                                                                    <option value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro</option>
                                                                     <option
-                                                                        value="Diterima dibagian penerimaan contoh setelah sampel diantar oleh pelanggan">
-                                                                        Diterima dibagian penerimaan contoh setelah sampel
-                                                                        diantar oleh pelanggan</option>
+                                                                        value="Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan">
+                                                                        Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan</option>
                                                                 </select>
                                                             </div>
                                                         </div>

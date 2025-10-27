@@ -1252,9 +1252,9 @@
 								// warna SLA (saya pakai pembanding terhadap total SLA penuh)
 								if ($totalMinutes > $w_full) {
 									$style = "background-color:red;color:white;";
-								} elseif ($totalMinutes > $w1) {
+								} elseif ($totalMinutes < $w1 && $totalMinutes > $w2 && $totalMinutes > $w3) {
 									$style = "background-color:yellow;color:red;";
-								} elseif ($totalMinutes > $w2) {
+								} elseif ($totalMinutes < $w1 && $totalMinutes < $w2 && $totalMinutes > $w3) {
 									$style = "background-color:green;color:white;";
 								} else {
 									$style = "";

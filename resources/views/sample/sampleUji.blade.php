@@ -43,9 +43,34 @@
 
                         <div class="row">
                             <div class="form-group">
+                                <div class="row align-items-center">
+                                    <div class="col-4">
+                                        <label>Jenis Contoh</label><span
+                                            class="label label-danger pull-right total_tarif_error"></span>
+                                    </div>
+                                    <div class="col-8">
+                                        <select id="nama_bahan2" name="nama_bahan2" class="form-control">
+                                            <option value="" disabled>Jenis Contoh</option>
+                                            <option value="cair">cair</option>
+                                            <option value="padat">padat</option>
+                                            <option value="gas">gas</option>
+                                        </select>
+                                    </div>
+                                </div>
+
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
-                                        <label>Keterangan Sample</label><span
+                                        <label>Detail Jenis Contoh</label><span
+                                            class="label label-danger pull-right total_tarif_error"></span>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="text" id="detail_nama_bahan2" name="detail_nama_bahan2" class="form-control" pattern="[A-Za-z0-9\s]+" title="Hanya huruf dan angka">
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center" style="margin-top: 20px;">
+                                    <div class="col-4">
+                                        <label>Keterangan Contoh</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
@@ -107,14 +132,14 @@
 
                                 <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
-                                        <label>Lat</label><span
+                                        <label>Titik Koordinat</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
                                     </div>
                                     <div class="col-8">
                                         <input type="text" id="latlot" name="latlot" class="form-control">
                                     </div>
                                 </div>
-                                <div class="row align-items-center" style="margin-top: 20px;">
+                                <!-- <div class="row align-items-center" style="margin-top: 20px;">
                                     <div class="col-4">
                                         <label>Lot</label><span
                                             class="label label-danger pull-right total_tarif_error"></span>
@@ -122,7 +147,7 @@
                                     <div class="col-8">
                                         <input type="text" id="latlot2" name="latlot2" class="form-control">
                                     </div>
-                                </div>
+                                </div> -->
 
 
                             </div>
@@ -182,7 +207,7 @@
                                         </a>
 
                                         <span class="step-description">
-                                            Pemilihan Sample
+                                            Pemilihan Contoh
                                         </span>
                                     </li>
 
@@ -279,14 +304,14 @@
 
                                                                     <div class="row align-items-center">
                                                                         <div class="col-4">
-                                                                            <label>Jenis Sample</label><span
+                                                                            <label>Jenis Contoh</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
                                                                             <select id="nama_bahan" name="nama_bahan"
                                                                                 class="form-control">
                                                                                 <option value="" disabled>Jenis
-                                                                                    Sample</option>
+                                                                                    Contoh</option>
                                                                                 <option value="cair">cair</option>
                                                                                 <option value="padat">padat</option>
                                                                                 <option value="gas">gas</option>
@@ -297,7 +322,19 @@
                                                                     <div class="row align-items-center"
                                                                         style="margin-top: 20px;">
                                                                         <div class="col-4">
-                                                                            <label>Keterangan Sample</label><span
+                                                                            <label>Detail Jenis Contoh</label><span
+                                                                                class="label label-danger pull-right total_tarif_error"></span>
+                                                                        </div>
+                                                                        <div class="col-8">
+                                                                            <input type="text" id="detail_nama_bahan"
+                                                                                name="detail_nama_bahan" class="form-control" pattern="[A-Za-z0-9\s]+" title="Hanya huruf dan angka">
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="row align-items-center"
+                                                                        style="margin-top: 20px;">
+                                                                        <div class="col-4">
+                                                                            <label>Keterangan Contoh</label><span
                                                                                 class="label label-danger pull-right total_tarif_error"></span>
                                                                         </div>
                                                                         <div class="col-8">
@@ -434,6 +471,20 @@
                                                                 <div class="row align-items-center"
                                                                     style="margin-top: 20px;">
                                                                     <div class="col-4">
+                                                                        <label>Titik Koordinat <span
+                                                                                style="color:red;font-weight:none;font-size:11px">
+                                                                                (* Khusus Modul
+                                                                                Sampling)</span></label><span
+                                                                            class="label label-danger pull-right total_tarif_error"></span>
+                                                                    </div>
+                                                                    <div class="col-8">
+                                                                        <input type="text" id="latlot"
+                                                                            name="latlot" class="form-control" placeholder="Lat : xxxx atau S : xxxxxx">
+                                                                    </div>
+                                                                </div>
+                                                                <!-- <div class="row align-items-center"
+                                                                    style="margin-top: 20px;">
+                                                                    <div class="col-4">
                                                                         <label>Lat <span
                                                                                 style="color:red;font-weight:none;font-size:11px">
                                                                                 (* Khusus Modul
@@ -461,13 +512,13 @@
                                                                             name="qty" class="form-control"
                                                                             value="1">
                                                                     </div>
-                                                                </div>
+                                                                </div> -->
                                                             </div>
                                                             <div class="mb-2 mb-sm-0">
                                                                 <button type="button"
                                                                     class="btn btn-primary text-95 radius-round border-2 brc-black-tp10 yes_save"
                                                                     id="yes_save"><i class="fa fa-plus"></i>Tambah
-                                                                    Sample</button>
+                                                                    Contoh</button>
 
 
                                                             </div>
@@ -488,9 +539,11 @@
                                                                     <tr>
                                                                         <th style="text-align:center; width:4%">No.</th>
                                                                         <th style="text-align:center; width:20%">Jenis
-                                                                            Sample.</th>
+                                                                            Contoh.</th>
+                                                                        <th style="text-align:center; width:20%">Detail Jenis
+                                                                            Contoh.</th>
                                                                         <th style="text-align:center; width:20%">Keterangan
-                                                                            Sample</th>
+                                                                            Contoh</th>
                                                                         <th style="text-align:center; width:10%">Acuan</th>
                                                                         <th style="text-align:center; width:10%">Metode
                                                                             Pengujian</th>
@@ -500,8 +553,8 @@
                                                                             Lainnya</th>
                                                                         <th style="text-align:center; width:12%">Lokasi
                                                                         </th>
-                                                                        <th style="text-align:center; width:10%">Lat </th>
-                                                                        <th style="text-align:center; width:10%">Lot </th>
+                                                                        <th style="text-align:center; width:10%">Titik Koordinat </th>
+                                                                        <!-- <th style="text-align:center; width:10%">Lot </th> -->
 
                                                                         <th style="text-align:center; width:20%">Action
                                                                         </th>
@@ -514,10 +567,11 @@
                                                                     if (!empty($param)) {
                                                                         foreach ($param as $n) {
                                                                             $info = '';
-                                                                            $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->acuan . 'Þ' . $n->ket_sample . 'Þ' . $n->keterangan . 'Þ' . $n->lokasi . 'Þ' . $n->latlot . 'Þ' . $n->latlot2 . 'Þ' . $n->kl_name_metode . 'Þ' . $n->bakumutu;
+                                                                            $info = $n->id_sample . 'Þ' . $n->id_pengajuan . 'Þ' . $n->acuan . 'Þ' . $n->ket_sample . 'Þ' . $n->keterangan . 'Þ' . $n->lokasi . 'Þ' . $n->latlot . 'Þ' . $n->latlot2 . 'Þ' . $n->kl_name_metode . 'Þ' . $n->bakumutu . 'Þ' . $n->nama_bahan . 'Þ' . $n->detail_nama_bahan;
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $n->detail_nama_bahan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->acuan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $n->kl_name_metode . '</td>';
@@ -526,7 +580,7 @@
                                                                             echo '<td style="vertical-align: middle;">' . $n->lokasi . '</td>';
                                                                     
                                                                             echo '<td style="vertical-align: middle;">' . $n->latlot . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $n->latlot2 . '</td>';
+                                                                            // echo '<td style="vertical-align: middle;">' . $n->latlot2 . '</td>';
                                                                     
                                                                             echo '<td align="center" style="vertical-align: middle;">
                                                                                                                                         										<a href="#" title="Edit" id="' .
@@ -646,7 +700,7 @@
                                 //console.log(id_pengajuan);
                                 var ceksample = <?php echo $jml_sample; ?>;
                                 if (ceksample == 0 || ceksample == '') {
-                                    alert('Sample tidak boleh kosong');
+                                    alert('Contoh tidak boleh kosong');
                                     return false
                                 }
                                 $("#submit").attr("disabled", true);
@@ -727,9 +781,11 @@
                 $('#keterangan2').val(dt[4]);
                 $('#lokasi2').val(dt[5]);
                 $('#latlot').val(dt[6]);
-                $('#latlot2').val(dt[7]);
+                // $('#latlot2').val(dt[7]);
                 $('#kl_name_metode2').val(dt[8]);
                 $('#bakumutu2').val(dt[9]);
+                $('#nama_bahan2').val(dt[10]).trigger('change');
+                $('#detail_nama_bahan2').val(dt[11]);
                 $('#confirm_edit').modal({
                     backdrop: 'static',
                     keyboard: false
@@ -747,6 +803,9 @@
                 var lokasi = $('#lokasi2').val();
                 var latlot = $('#latlot').val();
                 var latlot2 = $('#latlot2').val();
+                var nama_bahan = $('#nama_bahan2').val();
+                var detail_nama_bahan = $('#detail_nama_bahan2').val();
+
                 $.ajax({
                     data: {
                         id_sample: id_sample,
@@ -758,6 +817,8 @@
                         latlot2: latlot2,
                         kl_name_metode: kl_name_metode,
                         bakumutu: bakumutu,
+                        nama_bahan: nama_bahan,
+                        detail_nama_bahan: detail_nama_bahan,
                         _token: "{{ csrf_token() }}",
                     },
                     url: url,
@@ -800,6 +861,7 @@
                 var dt = $('#form_users').serialize();
                 var id_pengajuan = $('#id_pengajuan').val();
                 var nama_bahan = $('#nama_bahan').val();
+                var detail_nama_bahan = $('#detail_nama_bahan').val();
                 var ket_sample = $('#ket_sample').val();
 
                 var titik = $('#titik').val();
@@ -814,12 +876,12 @@
                 var bakumutu = $('#bakumutu').val();
                 ///alert(dt);
                 if (nama_bahan == '') {
-                    alert('Pilih Sample');
+                    alert('Pilih Contoh');
                     return false
                 }
 
                 if (id_jenis == 02 && qty == 0) {
-                    alert('Isi Sample');
+                    alert('Isi Contoh');
                     return false
                 }
                 if (id_jenis == 02 && lokasi == 0) {

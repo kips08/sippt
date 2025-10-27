@@ -33,6 +33,7 @@ $sample_array  = $sample->toArray();
 
 $jumlah_sample = count($sample);
 $array_bagi = $jumlah_sample / 2;
+$array_bagi = ceil($array_bagi);
 
 $array_baru = array_chunk($sample_array, (int)$array_bagi);
 

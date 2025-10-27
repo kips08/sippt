@@ -1226,6 +1226,20 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('isi_surat*') ? 'active' : '' }}">
+                                            <a href="{{ url('/isi_surat') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Isi Surat</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item {{ Request::is('keterangan_surat*') ? 'active' : '' }}">
+                                            <a href="{{ url('/keterangan_surat') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Keterangan Surat</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                         <li class="nav-item {{ Request::is('judul*') ? 'active' : '' }}">
                                             <a href="{{ url('/judul') }}" class="nav-link">
                                                 <span class="nav-text">

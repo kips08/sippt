@@ -2167,12 +2167,12 @@ $rupiah 		= 'Rp '.number_format($total_bayar,0,',','.');
 		$.each($("input[name='approver[]']:checked"), function(){
 			approver.push($(this).val());
 		});
-		<?php if($pengajuan->adendum == 4){ ?>
+		
 		if (approver.length == 0 && ada > 0) {
 			alert('Tidak ada approver yang dipilih');
 			return false;
 		}
-		<?php } ?>
+		
 		$('.btn_appr').attr("disabled", true);
 		$('.btn_rej').attr("disabled", true);
 		$("#yes_app").attr("disabled", true);

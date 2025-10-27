@@ -842,7 +842,7 @@
                                                 <td class="form-control-label">
                                                     <label style="color:#3A3838; font-weight:500;">
 
-                                                        <?php echo $spm; ?> Hari</label>
+                                                        <?php echo $spm; ?> Hari Kerja</label>
                                                 </td>
                                             </tr>
 
@@ -1293,6 +1293,8 @@
                                                                         </th>
                                                                         <th style="text-align:center; width:27%">Jenis
                                                                             Sample</th>
+                                                                        <th style="text-align:center; width:27%">Detail Jenis
+                                                                            Sample</th>
                                                                         <th style="text-align:center; width:27%">Nama
                                                                             Sample</th>
                                                                         <th style="text-align:center; width:35%">Acuan</th>
@@ -1312,24 +1314,26 @@
                                                                         foreach ($sample as $h) {
                                                                             $tgl = date('d-M-y H:i', strtotime($h->created_at));
                                                                             $info = '';
-                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu;
+                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu. 'Þ' . $h->detail_nama_bahan;
                                                                             $lat = '';
                                                                             $lot = '';
                                                                             if ($h->latlot != '-' && $h->latlot != null && $h->latlot != '') {
-                                                                                $lat = 'LAT : <p id="latlot-' . $h->id_sample . '">' . $h->latlot . '</p>';
+                                                                                $lat = '<p id="latlot-' . $h->id_sample . '">' . $h->latlot . '</p>';
                                                                             } else {
                                                                                 $lat = '';
                                                                             }
-                                                                            if ($h->latlot2 != '-' && $h->latlot2 != null && $h->latlot2 != '') {
-                                                                                $lot = 'LOT : <p id="latlot2-' . $h->id_sample . '">' . $h->latlot2 . '</p>';
-                                                                            } else {
-                                                                                $lot = '';
-                                                                            }
+                                                                            // if ($h->latlot2 != '-' && $h->latlot2 != null && $h->latlot2 != '') {
+                                                                            //     $lot = 'LOT : <p id="latlot2-' . $h->id_sample . '">' . $h->latlot2 . '</p>';
+                                                                            // } else {
+                                                                            //     $lot = '';
+                                                                            // }
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
-                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . $lot . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->detail_nama_bahan . '</td>';
+                                                                            // echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . $lot . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . ' </td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->acuan . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->kl_name_metode . '</td>';
                                                                             echo '<td style="vertical-align: middle;">' . $h->keterangan . '</td>';
@@ -1926,6 +1930,17 @@
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
+                                <label>Detail Jenis Sample</label><span
+                                    class="label label-danger pull-right total_tarif_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <input type="text" id="detail_nama_bahan" name="detail_nama_bahan"
+                                    class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
                                 <label>Nama Sample</label><span
                                     class="label label-danger pull-right total_tarif_error"></span>
                             </div>
@@ -1969,20 +1984,20 @@
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
-                                <label>Lat</label><span class="label label-danger pull-right kl_titik_error"></span>
+                                <label>Titik Koordinat</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="latlot" name="latlot" class="form-control">
                             </div>
                         </div>
-                        <div class="row align-items-center" style="margin-top: 20px;">
+                        <!-- <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
                                 <label>Lot</label><span class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
                                 <input type="text" id="latlot2" name="latlot2" class="form-control">
                             </div>
-                        </div>
+                        </div> -->
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
                                 <label>Keterangan LHU</label><span
@@ -2563,6 +2578,7 @@
                 $('#acuan').val(dt[4]);
                 $('#kl_name_metode').val(dt[7]);
                 $('#bakumutu').val(dt[8]);
+                $('#detail_nama_bahan').val(dt[9]);
                 $('#ket_standart').val(dt[5]);
                 $('#keterangan').val(dt[6]);
                 $('#modalres2').modal({

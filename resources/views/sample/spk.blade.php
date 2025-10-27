@@ -181,7 +181,7 @@
 			<td style="text-align: left;"> : <b>{{ $nomor_final_internal }}</b></td>
 		</tr>
 		<tr>
-			<td style="text-align: left;">SPM</td>
+			<td style="text-align: left;">SPM (Hari Kerja)</td>
 			<td style="text-align: left;"> : <b>{{ $spm }}</b></td>
 		</tr>
 	</table>

@@ -683,8 +683,8 @@ function DeleteRpt(id){
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
     
-		// $(".upload-image").attr("disabled", true);
-		// $(".upload-image").text("Proses....");
+		$(".upload-image").attr("disabled", true);
+		$(".upload-image").text("Proses....");
 	  formData.append('id_pengajuan',id_pengajuan);
 	  formData.append('kode_uji',kode_uji);
 	  formData.append('gambar', document.querySelector('#gambar').files[0]);

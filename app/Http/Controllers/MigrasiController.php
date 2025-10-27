@@ -69,36 +69,161 @@ class MigrasiController extends Controller
 					unset($Import->sheetData['Sheet1'][$i]);
 				}
 			}
-			
 			$data = [];
+			$baris = 0;
 			foreach($Import->sheetData['Sheet1'] as $row)
 			{
-				$satker = Session::get('_KODESATKER');
-				$tgl_pengujian = $this->transformDate($row["TANGGAL"]);
-				if(!$tgl_pengujian){
-					return response()->json(["status" => "400", "kode_uji" =>$kode_uji, "pesan" => "Kesalahan Format TGL"]);	
-				}
-				$tgl_selesai = $this->transformDate($row["TANGGAL SELESAI"]);
-				if(!$tgl_selesai){
-					return response()->json(["status" => "400", "kode_uji" =>$kode_uji, "pesan" => "Kesalahan Format TGL"]);	
-				}
-				$tgl_bayar = $this->transformDate($row["TANGGAL BAYAR"]);
-				$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
-				//return $vendor;
+				$baris++;
 
-				if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
-					// if(count($row) == 9){
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
+				try {
+					$satker = Session::get('_KODESATKER');
+					$tgl_pengujian = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
+					$tgl_selesai   = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
+					$tgl_bayar     = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
+					
+					$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
+					//return $vendor;
+
+					if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
+						// if(count($row) == 9){
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+												'no_berita_acara'=>$row["No order"],
+												'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+												'id_satker'=>  $satker,
+												'total_bayar'=>$row["TOTAL BAYAR"],
+												'merek_sample' =>isset($row["KETERANGAN "])?$row["KETERANGAN "]:'-',
+												'ket_pengujian' => isset($row["URAIAN "])?$row["URAIAN "]:'-', 
+												'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', 
+												'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+												'kode_uji'=> $kode_uji,
+												'st'=> 2,
+												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'created_by' => $user_id,
+												'created_at' => date('Y-m-d H:i:s')
+										]);     
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											);       
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else { 
+										// dd($row["No order"]);
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN "])?$row["KETERANGAN "]:'-',
+											'ket_pengujian'=> isset($row["URAIAN "])?$row["URAIAN "]:'-',
+											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
+											'tanggal'=> date('Y-m-d',strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at'=> date('Y-m-d H:i:s')
+										));	
+											
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Format Tidak Sesuai"
+											];
+										}
+									}
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+												
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+					} elseif($kode_uji == "03"){
+						// if(count($row) == 10){  
+							if($row["No order"] !== null){
+								if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) ){
+									if($vendor === null) {
+										$cek = Peserta::create([
 											'no_berita_acara'=>$row["No order"],
 											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
 											'id_satker'=>  $satker,
 											'total_bayar'=>$row["TOTAL BAYAR"],
-											'merek_sample' =>isset($row["KETERANGAN "])?$row["KETERANGAN "]:'-',
-											'ket_pengujian' => isset($row["URAIAN "])?$row["URAIAN "]:'-', 
-											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', 
+											'merek_sample' =>isset($row["KETERANGAN KALIBRASI"])?$row["KETERANGAN KALIBRASI"]:'-',
+											'ket_pengujian' => isset($row["URAIAN  KALIBRASI"])?$row["URAIAN  KALIBRASI"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
+											'jml_sample' => $row["JUMLAH ALAT"],
 											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
 											'kode_uji'=> $kode_uji,
 											'st'=> 2,
@@ -107,899 +232,258 @@ class MigrasiController extends Controller
 											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 											'created_by' => $user_id,
 											'created_at' => date('Y-m-d H:i:s')
-									]);     
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										);       
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else { 
-									// dd($row["No order"]);
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN "])?$row["KETERANGAN "]:'-',
-										'ket_pengujian'=> isset($row["URAIAN "])?$row["URAIAN "]:'-',
-										'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'tanggal'=> date('Y-m-d',strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at'=> date('Y-m-d H:i:s')
-									));	
-										
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Format Tidak Sesuai"
-										];
-									}
-								}
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-											
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-				} elseif($kode_uji == "03"){
-					// if(count($row) == 10){  
-						if($row["No order"] !== null){
-							if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) ){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN KALIBRASI"])?$row["KETERANGAN KALIBRASI"]:'-',
-										'ket_pengujian' => isset($row["URAIAN  KALIBRASI"])?$row["URAIAN  KALIBRASI"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
-										'jml_sample' => $row["JUMLAH ALAT"],
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);     
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}  
-								} else { 
-									// dd($row["No order"]); 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'merek_sample'=> isset($row["KETERANGAN KALIBRASI"])?$row["KETERANGAN KALIBRASI"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN  KALIBRASI"])?$row["URAIAN  KALIBRASI"]:'-',
-										'jml_sample' => $row["JUMLAH ALAT"],
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at'=> date('Y-m-d H:i:s')
-									));
-									
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}	
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-						   
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					
-				} elseif($kode_uji == "05"){
-					// if(count($row) == 11){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN SERTIFIKASI"])?$row["KETERANGAN SERTIFIKASI"]:'-',
-										'ket_pengujian' => isset($row["URAIAN  SERTIFIKASI"])?$row["URAIAN  SERTIFIKASI"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
-										'jml_sample' => $row["JUMLAH  SERTIFIKAT"],
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'jenis_sertifikasi' => $row["JENIS SERTIFIKASI"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);          
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else { 
-									// dd($row["No order"]); 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'jenis_sertifikasi'=> $row["JENIS SERTIFIKASI"],
-										'merek_sample'=> isset($row["KETERANGAN SERTIFIKASI"])?$row["KETERANGAN SERTIFIKASI"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN  SERTIFIKASI"])?$row["URAIAN  SERTIFIKASI"]:'-',
-										'jml_sample'=> $row["JUMLAH  SERTIFIKAT"],
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at'=> date('Y-m-d H:i:s')
-									));
-									
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}	
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-						   
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					
-				} elseif($kode_uji == "06"){ 
-					// if(count($row) == 10){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
-										'ket_pengujian' => isset($row["URAIAN "])?$row["URAIAN "]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', 
-										'jml_sample' => $row["JUMLAH PESERTA"],
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);   
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}    
-								} else { 
-									// dd($row["No order"]); 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN "])?$row["URAIAN "]:'-',
-										'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'jml_sample'=> $row["JUMLAH PESERTA"],
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at'=> date('Y-m-d H:i:s')
-									));
-
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}	
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-						   
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					
-				} elseif($kode_uji == "11"){ 
-					// if(count($row) == 9){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);      
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									} 
-								} else { 
-									// dd($row["No order"]); 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
-										'uraian_pengujian'=> isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at'=> date('Y-m-d H:i:s')
-									));
-
-									if($cek){											
+										]);     
+										if($cek){
 											$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}	
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-						   
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					
-				} elseif($kode_uji == "18"){
-					// if(count($row) == 11){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN VERIFIKASI"])?$row["KETERANGAN VERIFIKASI"]:'-',
-										'ket_pengujian' => isset($row["URAIAN  VERIFIKASI"])?$row["URAIAN  VERIFIKASI"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
-										'jml_sample' => $row["JUMLAH  VERIFIKASI"],
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'jenis_sertifikasi' => $row["JENIS VERIFIKASI"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);          
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else { 
-									// dd($row["No order"]); 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
-										'jenis_sertifikasi'=> $row["JENIS VERIFIKASI"],
-										'merek_sample'=> isset($row["KETERANGAN VERIFIKASI"])?$row["KETERANGAN VERIFIKASI"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN  VERIFIKASI"])?$row["URAIAN  VERIFIKASI"]:'-',
-										'jml_sample'=> $row["JUMLAH  VERIFIKASI"],
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at' => date('Y-m-d H:i:s')
-									));
-									
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}	
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
-						   
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					
-				} elseif($kode_uji == "19"){
-					// if(count($row) == 10){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
-										'jml_sample' => 1,
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);     
-									if($cek){										
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										);   
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else  { 
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
-										'jml_sample'=> 1,
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at' => date('Y-m-d H:i:s')
-									));
-									if($cek){										
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										);   
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}  
+									} else { 
+										// dd($row["No order"]); 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
+											'merek_sample'=> isset($row["KETERANGAN KALIBRASI"])?$row["KETERANGAN KALIBRASI"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN  KALIBRASI"])?$row["URAIAN  KALIBRASI"]:'-',
+											'jml_sample' => $row["JUMLAH ALAT"],
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at'=> date('Y-m-d H:i:s')
+										));
+										
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}	
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
 								}
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
 							}
-						}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
 						
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					// dd($datas);
-					
-				} elseif ($kode_uji == "12" || $kode_uji == "15") {
-					// if(count($row) == 9){
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
+					} elseif($kode_uji == "05"){
+						// if(count($row) == 11){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+											'no_berita_acara'=>$row["No order"],
+											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+											'id_satker'=>  $satker,
+											'total_bayar'=>$row["TOTAL BAYAR"],
+											'merek_sample' =>isset($row["KETERANGAN SERTIFIKASI"])?$row["KETERANGAN SERTIFIKASI"]:'-',
+											'ket_pengujian' => isset($row["URAIAN  SERTIFIKASI"])?$row["URAIAN  SERTIFIKASI"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
+											'jml_sample' => $row["JUMLAH  SERTIFIKAT"],
+											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+											'jenis_sertifikasi' => $row["JENIS SERTIFIKASI"],
+											'kode_uji'=> $kode_uji,
+											'st'=> 2,
+											'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+											'created_by' => $user_id,
+											'created_at' => date('Y-m-d H:i:s')
+										]);          
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else { 
+										// dd($row["No order"]); 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
+											'jenis_sertifikasi'=> $row["JENIS SERTIFIKASI"],
+											'merek_sample'=> isset($row["KETERANGAN SERTIFIKASI"])?$row["KETERANGAN SERTIFIKASI"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN  SERTIFIKASI"])?$row["URAIAN  SERTIFIKASI"]:'-',
+											'jml_sample'=> $row["JUMLAH  SERTIFIKAT"],
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at'=> date('Y-m-d H:i:s')
+										));
+										
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}	
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+						
+					} elseif($kode_uji == "06"){ 
+						// if(count($row) == 10){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
 											'no_berita_acara'=>$row["No order"],
 											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
 											'id_satker'=>  $satker,
 											'total_bayar'=>$row["TOTAL BAYAR"],
 											'merek_sample' =>isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
-											'ket_pengujian' => isset($row["URAIAN"])?$row["URAIAN"]:'-', 
-											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:-'', 
+											'ket_pengujian' => isset($row["URAIAN "])?$row["URAIAN "]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', 
+											'jml_sample' => $row["JUMLAH PESERTA"],
 											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
 											'kode_uji'=> $kode_uji,
 											'st'=> 2,
@@ -1008,244 +492,766 @@ class MigrasiController extends Controller
 											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 											'created_by' => $user_id,
 											'created_at' => date('Y-m-d H:i:s')
-									]);     
+										]);   
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}    
+									} else { 
+										// dd($row["No order"]); 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN "])?$row["URAIAN "]:'-',
+											'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
+											'jml_sample'=> $row["JUMLAH PESERTA"],
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at'=> date('Y-m-d H:i:s')
+										));
 
-									if($cek){										
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else { 
-									// dd($row["No order"]);
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN"])?$row["URAIAN"]:'-',
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:-'',
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at' => date('Y-m-d H:i:s')
-									));
-									if($cek){
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										); 
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-									
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}	
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
 								}
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
 							}
-						}
-											
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-				}else {
-					// if(count($row) == 10){ 
-						if($row["No order"] !== null){
-							if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
-								if($vendor === null) {
-									$cek = Peserta::create([
-										'no_berita_acara'=>$row["No order"],
-										'nama_pelanggan'=>$row["NAMA PELANGGAN"],
-										'id_satker'=>  $satker,
-										'total_bayar'=>$row["TOTAL BAYAR"],
-										'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
-										'jml_sample' => $row["JUMLAH SAMPLE"],
-										'jenis_pelanggan' => $row["JENIS PELANGGAN"],
-										'kode_uji'=> $kode_uji,
-										'st'=> 2,
-										'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
-										'created_by' => $user_id,
-										'created_at' => date('Y-m-d H:i:s')
-									]);       
-									if($cek){										
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Tambah"
-											]
-										);   
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								} else  { 
-									// dd($row[0]);
-									$cek = DB::table('rpt_uji_kalibrasi')
-									->where('no_berita_acara', '=', $row["No order"])
-									->where('id_satker', '=', $satker)
-									->where('kode_uji', '=', $kode_uji)
-									->update(array(
-										'updated_by'=>$user_id,
-										'st'=> 2,
-										'nama_pelanggan'=> $row["NAMA PELANGGAN"],
-										'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
-										'total_bayar'=> $row["TOTAL BAYAR"],
-										'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
-										'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
-										'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
-										'jml_sample'=> $row["JUMLAH SAMPLE"],
-										'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
-										'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
-										'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
-										'updated_at' => date('Y-m-d H:i:s')
-									));
-									if($cek){										
-										$datas = array_merge(
-											$row,
-											[
-												"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
-												"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
-												"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
-												"data" => "Ubah"
-											]
-										);   
-									}else{
-										$datas = [
-											"No order" => '',
-											"NAMA PELANGGAN" => '',
-											"TOTAL BAYAR" => '',
-											"KETERANGAN " => '',
-											"URAIAN " => '',
-											"KETERANGAN  LAINYA" => '',
-											"JENIS PELANGGAN" => '',
-											"TANGGAL" => '',
-											"TANGGAL SELESAI" => '',
-											"TANGGAL BAYAR" => '',
-											"data" =>"Gagal Ditambahkan"
-										];
-									}
-								}
-							}else{
-								$datas = [
-									"No order" => '',
-									"NAMA PELANGGAN" => '',
-									"TOTAL BAYAR" => '',
-									"KETERANGAN " => '',
-									"URAIAN " => '',
-									"KETERANGAN  LAINYA" => '',
-									"JENIS PELANGGAN" => '',
-									"TANGGAL" => '',
-									"TANGGAL SELESAI" => '',
-									"TANGGAL BAYAR" => '',
-									"data" =>"Gagal Format Tidak Sesuai"
-								];
-							}
-						}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
 						
-					// }else{
-					// 	$datas = [
-					// 		"No order" => '',
-					// 		"NAMA PELANGGAN" => '',
-					// 		"TOTAL BAYAR" => '',
-					// 		"KETERANGAN " => '',
-					// 		"URAIAN " => '',
-					// 		"KETERANGAN  LAINYA" => '',
-					// 		"JENIS PELANGGAN" => '',
-					// 		"TANGGAL" => '',
-					// 		"TANGGAL SELESAI" => '',
-					// 		"TANGGAL BAYAR" => '',
-					// 		"data" =>"Gagal"
-					// 	];
-					// }
-					// dd($datas);
-				} 	 
-				$data[] = $datas;			
-			} 
+					} elseif($kode_uji == "11"){ 
+						// if(count($row) == 9){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+											'no_berita_acara'=>$row["No order"],
+											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+											'id_satker'=>  $satker,
+											'total_bayar'=>$row["TOTAL BAYAR"],
+											'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
+											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+											'kode_uji'=> $kode_uji,
+											'st'=> 2,
+											'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+											'created_by' => $user_id,
+											'created_at' => date('Y-m-d H:i:s')
+										]);      
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										} 
+									} else { 
+										// dd($row["No order"]); 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
+											'uraian_pengujian'=> isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at'=> date('Y-m-d H:i:s')
+										));
 
+										if($cek){											
+												$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}	
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+						
+					} elseif($kode_uji == "18"){
+						// if(count($row) == 11){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+											'no_berita_acara'=>$row["No order"],
+											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+											'id_satker'=>  $satker,
+											'total_bayar'=>$row["TOTAL BAYAR"],
+											'merek_sample' =>isset($row["KETERANGAN VERIFIKASI"])?$row["KETERANGAN VERIFIKASI"]:'-',
+											'ket_pengujian' => isset($row["URAIAN  VERIFIKASI"])?$row["URAIAN  VERIFIKASI"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
+											'jml_sample' => $row["JUMLAH  VERIFIKASI"],
+											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+											'jenis_sertifikasi' => $row["JENIS VERIFIKASI"],
+											'kode_uji'=> $kode_uji,
+											'st'=> 2,
+											'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+											'created_by' => $user_id,
+											'created_at' => date('Y-m-d H:i:s')
+										]);          
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else { 
+										// dd($row["No order"]); 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'uraian_pengujian'=> isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-',
+											'jenis_sertifikasi'=> $row["JENIS VERIFIKASI"],
+											'merek_sample'=> isset($row["KETERANGAN VERIFIKASI"])?$row["KETERANGAN VERIFIKASI"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN  VERIFIKASI"])?$row["URAIAN  VERIFIKASI"]:'-',
+											'jml_sample'=> $row["JUMLAH  VERIFIKASI"],
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at' => date('Y-m-d H:i:s')
+										));
+										
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}	
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+						
+					} elseif($kode_uji == "19"){
+						// if(count($row) == 10){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+											'no_berita_acara'=>$row["No order"],
+											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+											'id_satker'=>  $satker,
+											'total_bayar'=>$row["TOTAL BAYAR"],
+											'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
+											'jml_sample' => 1,
+											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+											'kode_uji'=> $kode_uji,
+											'st'=> 2,
+											'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+											'created_by' => $user_id,
+											'created_at' => date('Y-m-d H:i:s')
+										]);     
+										if($cek){										
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											);   
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else  { 
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
+											'jml_sample'=> 1,
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at' => date('Y-m-d H:i:s')
+										));
+										if($cek){										
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											);   
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+						// dd($datas);
+						
+					} elseif ($kode_uji == "12" || $kode_uji == "15") {
+						// if(count($row) == 9){
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if($vendor === null) {
+										$cek = Peserta::create([
+												'no_berita_acara'=>$row["No order"],
+												'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+												'id_satker'=>  $satker,
+												'total_bayar'=>$row["TOTAL BAYAR"],
+												'merek_sample' =>isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
+												'ket_pengujian' => isset($row["URAIAN"])?$row["URAIAN"]:'-', 
+												'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:-'', 
+												'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+												'kode_uji'=> $kode_uji,
+												'st'=> 2,
+												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'created_by' => $user_id,
+												'created_at' => date('Y-m-d H:i:s')
+										]);     
+
+										if($cek){										
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else { 
+										// dd($row["No order"]);
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN"])?$row["KETERANGAN"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN"])?$row["URAIAN"]:'-',
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:-'',
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at' => date('Y-m-d H:i:s')
+										));
+										if($cek){
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											); 
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+										
+									}
+								}else{
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+												
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+					}else {
+						// if(count($row) == 10){ 
+							if($row["No order"] !== null){
+								if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){									
+									if($vendor === null) {
+										$cek = Peserta::create([
+											'no_berita_acara'=>$row["No order"],
+											'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+											'id_satker'=>  $satker,
+											'total_bayar'=>$row["TOTAL BAYAR"],
+											'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
+											'jml_sample' => $row["JUMLAH SAMPLE"],
+											'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+											'kode_uji'=> $kode_uji,
+											'st'=> 2,
+											'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+											'created_by' => $user_id,
+											'created_at' => date('Y-m-d H:i:s')
+										]);       
+										if($cek){										
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Tambah"
+												]
+											);   
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									} else  { 
+										// dd($row[0]);
+										$cek = DB::table('rpt_uji_kalibrasi')
+										->where('no_berita_acara', '=', $row["No order"])
+										->where('id_satker', '=', $satker)
+										->where('kode_uji', '=', $kode_uji)
+										->update(array(
+											'updated_by'=>$user_id,
+											'st'=> 2,
+											'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+											'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+											'total_bayar'=> $row["TOTAL BAYAR"],
+											'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+											'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
+											'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
+											'jml_sample'=> $row["JUMLAH SAMPLE"],
+											'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+											'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+											'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+											'updated_at' => date('Y-m-d H:i:s')
+										));
+										if($cek){										
+											$datas = array_merge(
+												$row,
+												[
+													"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+													"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+													"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+													"data" => "Ubah"
+												]
+											);  
+										}else{
+											$datas = [
+												"No order" => '',
+												"NAMA PELANGGAN" => '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"data" =>"Gagal Ditambahkan"
+											];
+										}
+									}
+								}else {
+									$datas = [
+										"No order" => '',
+										"NAMA PELANGGAN" => '',
+										"TOTAL BAYAR" => '',
+										"KETERANGAN " => '',
+										"URAIAN " => '',
+										"KETERANGAN  LAINYA" => '',
+										"JENIS PELANGGAN" => '',
+										"TANGGAL" => '',
+										"TANGGAL SELESAI" => '',
+										"TANGGAL BAYAR" => '',
+										"data" =>"Format Tidak Sesuai di baris {$baris}"
+									];
+								}
+							}
+							
+						// }else{
+						// 	$datas = [
+						// 		"No order" => '',
+						// 		"NAMA PELANGGAN" => '',
+						// 		"TOTAL BAYAR" => '',
+						// 		"KETERANGAN " => '',
+						// 		"URAIAN " => '',
+						// 		"KETERANGAN  LAINYA" => '',
+						// 		"JENIS PELANGGAN" => '',
+						// 		"TANGGAL" => '',
+						// 		"TANGGAL SELESAI" => '',
+						// 		"TANGGAL BAYAR" => '',
+						// 		"data" =>"Gagal"
+						// 	];
+						// }
+						// dd($datas);
+					} 	 
+					$data[] = $datas;	
+				} catch (\Throwable $e) {
+					// Tangkap error dan teruskan ke baris berikutnya
+
+					return response()->json([
+						'status' => 400,
+						'pesan'  => "❌ Error di baris {$baris}: " . $e->getMessage(),
+						'data'   => $row,
+					]);
+				}		
+			} 
 			return response()->json(["status" => "200", "kode_uji" =>$kode_uji, "pesan" => $data]);	
 		}else
 		{
@@ -1255,13 +1261,45 @@ class MigrasiController extends Controller
 		
 	}
 
-	public function transformDate($value, $format = 'Y-m-d')
+	public function transformDate($value, $baris = null, $kolom = 'tanggal')
 	{
-		try {
-			return \Carbon\Carbon::instance(\PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($value));
-		} catch (\ErrorException $e) {
-			return false;
-			// return \Carbon\Carbon::createFromFormat($format, $value);
+		// Kosong langsung null
+		if (empty($value)) return null;
+
+		// Jika berupa object DateTime (misal dari Excel), langsung format
+		if ($value instanceof \DateTime) {
+			return $value->format('Y-m-d');
 		}
+
+		// Jika berupa angka (Excel numeric date)
+		if (is_numeric($value)) {
+			// Excel serial number (mulai dari 1900)
+			return \Carbon\Carbon::createFromTimestamp(($value - 25569) * 86400)->format('Y-m-d');
+		}
+
+		// Bersihkan spasi dan ubah "/" jadi "-"
+		$value = trim(str_replace('/', '-', $value));
+
+		// Coba beberapa format umum
+		$formats = ['Y-m-d', 'd-m-Y', 'Y-m-d H:i:s', 'd-m-Y H:i:s'];
+
+		foreach ($formats as $format) {
+			$dt = \DateTime::createFromFormat($format, $value);
+			if ($dt && $dt->format($format) === $value) {
+				return $dt->format('Y-m-d');
+			}
+		}
+
+		// Terakhir, coba strtotime() biasa
+		$timestamp = strtotime($value);
+		if ($timestamp !== false) {
+			return date('Y-m-d', $timestamp);
+		}
+
+		// Kalau semua gagal → error info lengkap
+		return response()->json([
+			'status' => 400,
+			'pesan' => "❌ Format tanggal tidak dikenali di baris {$baris}, kolom {$kolom}: '{$value}'. Gunakan format Y-m-d atau Y/m/d."
+		]);
 	}
 }

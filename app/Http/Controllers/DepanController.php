@@ -28,8 +28,6 @@ use App\Exports\LaporanSPMExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
 use PDF;
-use Carbon\CarbonPeriod;
-use Grei\TanggalMerah;
 
 class DepanController extends Controller
 {
@@ -363,7 +361,6 @@ class DepanController extends Controller
 						->on('tbl_approval.urutan', '=', 'tbl_uji_kalibrasi.next_urutan');
 				})
 				->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-				// ->where([['tbl_inbox.role', '=', $role_id],])
 				->where('tbl_inbox.approval_by', $user_id);
 
 			// Filter tanggal
@@ -387,174 +384,23 @@ class DepanController extends Controller
 			$pengajuanf->groupBy('tbl_inbox.id_pengajuan', 'tbl_inbox.approval_by');
 
 			// Eksekusi dan manipulasi hasil
-    		$pengajuan = $pengajuanf->get();
-			$pengajuan = $pengajuan->map(function ($item) use ($holiday) {
-				// SLA default
-				$item->sla_text = '-';
-				$item->sla_style = '';
-				$item->view_url = '';
-				$item->jenis_pengujian_html = '';
-				$item->status_html = '';
+			$pengajuan = $pengajuanf->get()->map(function ($item) {
+				$item->waktu = null; // default null
 
-				// Hitung SLA jika ada start dan end
-				// if ($item->start && $item->end) {
-				if ($item->start) {
-					$start = Carbon::parse($item->start);
-					$end = ($item->stat == 1) ? Carbon::now() : Carbon::parse($item->end);
-					// Hitung durasi kerja tanpa akhir pekan & tanggal merah
-					$period = CarbonPeriod::create($start, '1 day', $end);
-					$totalMinutes = 0;
-
-					$holidayObj = null;
-					if (class_exists('\Grei\TanggalMerah')) {
-						try {
-							$holidayObj = new \Grei\TanggalMerah();
-						} catch (\Throwable $e) {
-							// jika konstruktornya gagal, tetap lanjutkan tanpa fitur holiday
-							// dd($e->getMessage());
-							\Log::warning("Grei\\TanggalMerah init failed: " . $e->getMessage());
-							$holidayObj = null;
-						}
+				if ($item->jns_pengujian === 'Verifikasi TKDN') {
+					if ($item->next_urutan == 11 && $item->start_date_deskreview && $item->end_date_deskreview) {
+						$item->waktu = Carbon::parse($item->start_date_deskreview)
+							->diffInHours(Carbon::parse($item->end_date_deskreview));
 					}
 
-					// cache untuk hasil is_holiday per tanggal (key = 'YYYYMMDD')
-					$holidayCache = [];
-
-					foreach ($period as $day) {
-						if ($day->isWeekend()) continue;
-
-						$ymd = $day->format('Ymd');
-
-						if (array_key_exists($ymd, $holidayCache)) {
-							$isHoliday = $holidayCache[$ymd];
-						} else {
-							$isHoliday = false;
-							if ($holidayObj !== null && method_exists($holidayObj, 'set_date') && method_exists($holidayObj, 'is_holiday')) {
-								try {
-									$holidayObj->set_date($ymd);
-									$isHoliday = (bool) $holidayObj->is_holiday();
-								} catch (\Throwable $e) {
-									// jika library gagal untuk tanggal ini, assume bukan hari libur dan log
-									\Log::warning("TanggalMerah check failed for {$ymd}: " . $e->getMessage());
-									$isHoliday = false;
-								}
-							}
-							// simpan ke cache (meskipun false)
-							$holidayCache[$ymd] = $isHoliday;
-						}
-
-						if ($isHoliday) continue;
-
-						// hitung menit kerja pada hari ini...
-						$dayStart = $day->isSameDay($start) ? $start : $day->copy()->startOfDay();
-						$dayEnd   = $day->isSameDay($end) ? $end : $day->copy()->endOfDay();
-
-						if ($dayEnd->greaterThan($dayStart)) {
-							$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
-							$totalMinutes += $minutes;
-						}
-					}
-
-					$days = intdiv($totalMinutes, 1440);
-					$hours = intdiv($totalMinutes % 1440, 60);
-					$minutes = $totalMinutes % 60;
-
-					$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
-
-					// Hitung style warna SLA
-					$w_full = ($item->waktu ?? 0) * 60;
-					$style = '';
-					if ($w_full > 0) {
-						if ($totalMinutes > $w_full) {
-							$style = "background-color:red;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.3) {
-							$style = "background-color:green;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.5) {
-							$style = "background-color:yellow;color:red;";
-						}
-					}
-
-					$item->sla_text = "<div style='{$style}'>" . ($item->waktu ?? '-') . " / " . $durasiText . "</div>";
-				}
-
-				// Warna kategori pengujian
-				$item->jenis_pengujian_html = ($item->jns_pengujian == "Pengujian")
-					? "<div style='background-color:grey;color:white;padding:2px;'>$item->jns_pengujian</div>"
-					: "<div style='background-color:yellow;color:black;padding:2px;'>$item->jns_pengujian</div>";
-
-				// Status akhir
-				// $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
-				$history_data = DB::table('tbl_inbox')
-                              ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
-                              ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
-                              ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
-                              ->where('tbl_inbox.id_pengajuan', $item->id_pengajuan)
-                              ->where('tbl_inbox.status', 1) 
-                              ->get()
-                              ->groupBy('id_pengajuan');
-
-                          // Format data history ke dalam array lookup
-                          foreach ($history_data as $id => $histories) {
-                              $info = '';
-                              foreach ($histories as $h) {
-                                  $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
-                              }
-                              $approval_history[$id] = substr($info, 2);
-                          }
-				$currentUserLevel = Session::get('_LEVEL_NAME');
-                $isAnalis = substr($currentUserLevel, 0, 6) === 'Analis';
-				if ($item->status == 4) {
-					$status = "<div style='background-color:green;color:white;'>Sudah Selesai</div>"; 
-				} else {
-					if ($isAnalis) {
-						$info = $approval_history[$item->id_pengajuan] ?? '';
-						$status = "<b>Menunggu : </b>" . $info;
-					} else {
-						$status = $item->aktivitas;
+					if ($item->next_urutan == 12 && $item->start_date_revision && $item->end_date_revision) {
+						$item->waktu = Carbon::parse($item->start_date_revision)
+							->diffInHours(Carbon::parse($item->end_date_revision));
 					}
 				}
-				$item->status_html = $status;
-
-				// View URL sesuai jenis
-				$baseURL = 'DataPengajuan';
-				$map = [
-					"Pengujian" => "{$baseURL}/view/",
-					"Sampling dan Pengujian" => "{$baseURL}/view/",
-					"Kalibrasi" => "{$baseURL}3/view/",
-					"Sertifikasi" => "{$baseURL}4/view/",
-					"Pelatihan" => "{$baseURL}5/view/",
-					"Inspeksi Teknis" => "{$baseURL}6/view/",
-					"Teknologi Proses dan Mesin" => "{$baseURL}7/view/",
-					"Konsultasi" => "{$baseURL}8/view/",
-					"Inkubator Bisnis" => "{$baseURL}9/view/",
-					"Teknologi Informasi" => "{$baseURL}10/view/",
-					"Rancang Bangun" => "{$baseURL}11/view/",
-					"GRK" => "grk/view/",
-				];
-				$prefix = $map[$item->jns_pengujian] ?? "{$baseURL}12/view/";
-				$item->view_url = url($prefix . $item->id_pengajuan);
 
 				return $item;
 			});
-			// $pengajuan = $pengajuanf->get()->map(function ($item) {
-			// 	$item->waktu = null; // default null
-
-			// 	if ($item->jns_pengujian === 'Verifikasi TKDN') {
-			// 		if ($item->next_urutan == 11 && $item->start_date_deskreview && $item->end_date_deskreview) {
-			// 			$item->waktu = Carbon::parse($item->start_date_deskreview)
-			// 				->diffInHours(Carbon::parse($item->end_date_deskreview));
-			// 		}
-
-			// 		if ($item->next_urutan == 12 && $item->start_date_revision && $item->end_date_revision) {
-			// 			$item->waktu = Carbon::parse($item->start_date_revision)
-			// 				->diffInHours(Carbon::parse($item->end_date_revision));
-			// 		}
-			// 	}
-
-			// 	return $item;
-			// });
-			$view = view('dasboard/Analis', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
-
 			// $pengajuan = $pengajuanf->get()->map(function ($item) {
 			// 	if ($item->jns_pengujian === 'Verifikasi TKDN') {
 			// 		if ($item->next_urutan == 11 && $item->start_date_deskreview && $item->end_date_deskreview) {
@@ -683,6 +529,8 @@ class DepanController extends Controller
 				}
 			}
 
+			$view = view('dasboard/Analis', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
+
 		} 
 			// elseif ($akses == "gudang") {
 			// 	//dd('demo');
@@ -767,17 +615,14 @@ class DepanController extends Controller
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status', '>', 0);
 
-			if (!empty($based) && !empty($tgl1) && !empty($tgl2)) {
-				$start = Carbon::parse($tgl1)->startOfDay();
-				$end   = Carbon::parse($tgl2)->endOfDay();
-
-				if ($based === 'pengajuan') {
-					$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [$start, $end]);
-				} elseif ($based === 'mulai') {
-					$pengajuanf->whereBetween('tbl_inbox.created_at', [$start, $end]);
+			if ($based != "") {
+				if ($based == "pengajuan") {
+					$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				}
+				if ($based == "mulai") {
+					$pengajuanf->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 				}
 			}
-
 			if ($jenisPengujian != "All") {
 				$pengajuanf->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 			}
@@ -785,147 +630,6 @@ class DepanController extends Controller
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
 			$pengajuan = $pengajuanf->get();
 
-			// ==================== Preload Data Tambahan ====================
-			$ids = $pengajuan->pluck('id_pengajuan');
-
-			$tte_status_data = DB::table('tbl_uji_sample as t')
-				->select(
-					't.id_pengajuan',
-					DB::raw("
-						CASE 
-							WHEN SUM(CASE WHEN t.lhu_tte_user_kanan IS NOT NULL THEN 1 ELSE 0 END) = 0 
-								THEN 'Tidak TTE'
-							WHEN SUM(CASE WHEN t.lhu_tte_user_kanan IS NOT NULL THEN 1 ELSE 0 END)
-								= SUM(CASE WHEN t.status_tte_kanan > 0 THEN 1 ELSE 0 END)
-								THEN CONCAT('Sudah TTE ', SUM(CASE WHEN t.status_tte_kanan > 0 THEN 1 ELSE 0 END), ' Sample dari ', COUNT(*))
-							ELSE 'Proses TTE'
-						END AS cek
-					")
-				)
-				->whereIn('t.id_pengajuan', $ids)
-				->groupBy('t.id_pengajuan')
-				->pluck('cek', 'id_pengajuan')
-				->toArray();
-
-			// ==================== Fungsi bantu (bisa dibuat private) ====================
-
-			$getViewUrl = function ($n) {
-				$baseURL = 'DataPengajuan';
-				return match ($n->jns_pengujian) {
-					"Pengujian", "Sampling dan Pengujian" => url("$baseURL/view/{$n->id_pengajuan}"),
-					"Kalibrasi" => url("{$baseURL}3/view/{$n->id_pengajuan}"),
-					"Sertifikasi" => url("{$baseURL}4/view/{$n->id_pengajuan}"),
-					"Pelatihan" => url("{$baseURL}5/view/{$n->id_pengajuan}"),
-					"Inspeksi Teknis" => url("{$baseURL}6/view/{$n->id_pengajuan}"),
-					"Teknologi Proses dan Mesin" => url("{$baseURL}7/view/{$n->id_pengajuan}"),
-					"Konsultasi" => url("{$baseURL}8/view/{$n->id_pengajuan}"),
-					"Inkubator Bisnis" => url("{$baseURL}9/view/{$n->id_pengajuan}"),
-					"Teknologi Informasi" => url("{$baseURL}10/view/{$n->id_pengajuan}"),
-					"Rancang Bangun" => url("{$baseURL}11/view/{$n->id_pengajuan}"),
-					"GRK" => url("grk/view/{$n->id_pengajuan}"),
-					default => url("{$baseURL}12/view/{$n->id_pengajuan}")
-				};
-			};
-
-			// ==================== Proses data (loop ringan di PHP) ====================
-			$holidayObj = class_exists('\Grei\TanggalMerah') ? new \Grei\TanggalMerah() : null;
-
-			$pengajuan = $pengajuan->map(function ($item) use ($tte_status_data, $getViewUrl, $holidayObj) {
-
-				// SLA default
-				$item->sla_text = '-';
-				$item->sla_style = '';
-				$item->view_url = '';
-				$item->jenis_pengujian_html = '';
-				$item->status_html = '';
-
-				// Hitung SLA jika ada start dan end
-				if ($item->start) {
-					$start = Carbon::parse($item->start);
-					$end = ($item->stat == 1) ? Carbon::now() : Carbon::parse($item->end);
-					// Hitung durasi kerja tanpa akhir pekan & tanggal merah
-					$period = CarbonPeriod::create($start, '1 day', $end);
-					$totalMinutes = 0;
-
-					$holidayObj = null;
-					if (class_exists('\Grei\TanggalMerah')) {
-						try {
-							$holidayObj = new \Grei\TanggalMerah();
-						} catch (\Throwable $e) {
-							// jika konstruktornya gagal, tetap lanjutkan tanpa fitur holiday
-							// dd($e->getMessage());
-							\Log::warning("Grei\\TanggalMerah init failed: " . $e->getMessage());
-							$holidayObj = null;
-						}
-					}
-
-					// cache untuk hasil is_holiday per tanggal (key = 'YYYYMMDD')
-					$holidayCache = [];
-
-					foreach ($period as $day) {
-						if ($day->isWeekend()) continue;
-
-						$ymd = $day->format('Ymd');
-
-						if (array_key_exists($ymd, $holidayCache)) {
-							$isHoliday = $holidayCache[$ymd];
-						} else {
-							$isHoliday = false;
-							if ($holidayObj !== null && method_exists($holidayObj, 'set_date') && method_exists($holidayObj, 'is_holiday')) {
-								try {
-									$holidayObj->set_date($ymd);
-									$isHoliday = (bool) $holidayObj->is_holiday();
-								} catch (\Throwable $e) {
-									// jika library gagal untuk tanggal ini, assume bukan hari libur dan log
-									\Log::warning("TanggalMerah check failed for {$ymd}: " . $e->getMessage());
-									$isHoliday = false;
-								}
-							}
-							// simpan ke cache (meskipun false)
-							$holidayCache[$ymd] = $isHoliday;
-						}
-
-						if ($isHoliday) continue;
-
-						// hitung menit kerja pada hari ini...
-						$dayStart = $day->isSameDay($start) ? $start : $day->copy()->startOfDay();
-						$dayEnd   = $day->isSameDay($end) ? $end : $day->copy()->endOfDay();
-
-						if ($dayEnd->greaterThan($dayStart)) {
-							$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
-							$totalMinutes += $minutes;
-						}
-					}
-
-					$days = intdiv($totalMinutes, 1440);
-					$hours = intdiv($totalMinutes % 1440, 60);
-					$minutes = $totalMinutes % 60;
-
-					$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
-
-					// Hitung style warna SLA
-					$w_full = ($item->waktu ?? 0) * 60;
-					$style = '';
-					if ($w_full > 0) {
-						if ($totalMinutes > $w_full) {
-							$style = "background-color:red;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.3) {
-							$style = "background-color:green;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.5) {
-							$style = "background-color:yellow;color:red;";
-						}
-					}
-
-					$item->sla_text = "<div style='{$style}'>" . ($item->waktu ?? '-') . " / " . $durasiText . "</div>";
-				}
-
-				// Data tambahan
-				$item->tte_status = $tte_status_data[$item->id_pengajuan] ?? 'Tidak TTE';
-				$item->view_url = $getViewUrl($item);
-
-				return $item;
-			});
-			
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan2 = DB::table('tbl_uji_kalibrasi')->select($select2)
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -933,8 +637,7 @@ class DepanController extends Controller
 				->where('tbl_uji_kalibrasi.status', 0)
 				->get();
 
-			$view = view('dasboard/Balai', ['pengajuan' => $pengajuan, 'draf' => $pengajuan2, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian]);
-			return $view;
+			//return $pengajuan;
 
 			if ($request->has('export')) {
 				switch ($request->input('export')) {
@@ -1016,196 +719,7 @@ class DepanController extends Controller
 			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
 			$pengajuan = $pengajuanf->get();
-			// Ambil ID untuk prefetch data tte
-			$pengajuanIds = $pengajuan->pluck('id_pengajuan')->toArray();
 
-			$tte_status_data = DB::table('tbl_uji_sample')
-				->select('id_pengajuan', DB::raw("
-					CASE 
-						WHEN (COUNT(*) = 0 OR SUM(CASE WHEN lhu_tte_user_kanan IS NULL THEN 1 ELSE 0 END) = COUNT(*)) THEN 'Tidak TTE'
-						WHEN SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END) = SUM(CASE WHEN lhu_tte_user_kanan IS NOT NULL THEN 1 ELSE 0 END) 
-							THEN CONCAT('Sudah TTE ', SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END), ' Sample dari ', COUNT(*))
-						ELSE 'Proses TTE'
-					END AS cek
-				"))
-				->whereIn('id_pengajuan', $pengajuanIds)
-				->groupBy('id_pengajuan')
-				->pluck('cek', 'id_pengajuan')
-				->toArray();
-
-			// Hitung nomor internal per tanggal
-			$internal_index = [];
-			$groupByTanggal = $pengajuan->groupBy(function ($n) {
-				return Carbon::parse($n->created_at_kalibrasi)->format('Y-m-d');
-			});
-			foreach ($groupByTanggal as $tanggal => $items) {
-				$index = 1;
-				foreach ($items->sortBy('id_pengajuan') as $n) {
-					$num = str_pad($index++, 4, '0', STR_PAD_LEFT);
-					$internal_index[$n->id_pengajuan] = $num;
-				}
-			}
-
-			/* ===========================================================
-			|   2. Map Data (Core Logic Dipindahkan ke Controller)
-			=========================================================== */
-			$pengajuan = $pengajuan->map(function ($n) use ($tte_status_data, $internal_index, $user_id, $role_id) {
-
-				// 1. Nomor Internal
-				$inc = $internal_index[$n->id_pengajuan] ?? '';
-				$nomor_final_internal = '';
-				if ($n->no_berita_acara && $inc) {
-					$bln = date("m", strtotime($n->created_at_kalibrasi));
-					$tgl = date("d", strtotime($n->created_at_kalibrasi));
-					$tanpa_increment_ba = substr($n->no_berita_acara, 0, 14);
-					$tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
-					$nomor_final_internal = "IN" . $tanpa_huruf_depan . $bln . $tgl . $inc;
-				}
-
-				// 2. Billing HTML
-				if ($n->no_billing) {
-					if ($n->cara_bayar == 1) {
-						$n->billing_html = $n->no_billing .
-							'<br><a href="' . URL('billing/' . $n->id_pengajuan . '/' . $n->no_billing) . '" target="_blank" download>
-							<i class="icon-download-alt"></i> Download Billing Simponi </a>';
-					} else {
-						$n->billing_html = '<a href="' . URL('BA/' . $n->file_billing) . '" target="_blank" download>
-							<i class="icon-download-alt"></i> ' . $n->no_billing . '</a>';
-					}
-				} else {
-					$n->billing_html = 'Belum Ada Pembayaran';
-				}
-
-				// 3. TTE Status
-				$n->tte_text = $tte_status_data[$n->id_pengajuan] ?? 'Tidak TTE';
-
-				// 4. Warna baris
-				$n->bg_row = ($n->approval_by == $user_id && $n->role_id == $role_id)
-					? 'background-color: #d1e7dd;'
-					: '';
-
-				// 5. Jenis Pengujian style
-				$n->jenisUji_html = ($n->jns_pengujian == "Pengujian")
-					? "<div style='background-color:grey;color:white;padding:2px;'>$n->jns_pengujian</div>"
-					: "<div style='background-color:yellow;color:black;padding:2px;'>$n->jns_pengujian</div>";
-
-				// 6. Status akhir
-				$n->status_text = match ($n->status) {
-					4 => "<div style='background-color:green;color:white;'>Sudah Selesai</div>",
-					0 => "<div style='background-color:red;color:white;'>Draft</div>",
-					default => $n->aktivitas
-				};
-
-				// 7. URL View
-				$base = 'DataPengajuan';
-				$urlMap = [
-					"Kalibrasi" => "{$base}3",
-					"Sertifikasi" => "{$base}4",
-					"Pelatihan" => "{$base}5",
-					"Inspeksi Teknis" => "{$base}6",
-					"Teknologi Proses dan Mesin" => "{$base}7",
-					"Konsultasi" => "{$base}8",
-					"Inkubator Bisnis" => "{$base}9",
-					"Teknologi Informasi" => "{$base}10",
-					"Rancang Bangun" => "{$base}11",
-					"GRK" => "grk"
-				];
-				$viewBase = $urlMap[$n->jns_pengujian] ?? "{$base}12";
-				$n->view_url = URL("$viewBase/view/" . $n->id_pengajuan);
-
-				// 8. Hitung SLA (tanpa fungsi tambahan, dengan tanggal merah & warna)
-				$start = $n->start ? Carbon::parse($n->start) : null;
-				$end   = $n->end ? Carbon::parse($n->end) : Carbon::now(); // <- jika kosong pakai tanggal sekarang
-
-				if (!$start) {
-					$n->sla = "<div style='background-color:gray;color:white;'>- / Belum Mulai</div>";
-				} else {
-					if ($n->stat == 1) {
-						$end = Carbon::now();
-					}
-					if ($end->lt($start)) $end = $start->copy();
-
-					// --- Setup tanggal merah ---
-					$holidayObj = null;
-					if (class_exists('\Grei\TanggalMerah')) {
-						try {
-							$holidayObj = new \Grei\TanggalMerah();
-						} catch (\Throwable $e) {
-							\Log::warning("Grei\\TanggalMerah init failed: " . $e->getMessage());
-							$holidayObj = null;
-						}
-					}
-
-					// --- Iterasi per hari ---
-					$period = CarbonPeriod::create($start, '1 day', $end);
-					$totalMinutes = 0;
-					$holidayCache = [];
-
-					foreach ($period as $day) {
-						if ($day->isWeekend()) continue; // skip Sabtu/Minggu
-
-						$ymd = $day->format('Ymd');
-						$isHoliday = false;
-
-						if (array_key_exists($ymd, $holidayCache)) {
-							$isHoliday = $holidayCache[$ymd];
-						} elseif ($holidayObj && method_exists($holidayObj, 'set_date') && method_exists($holidayObj, 'is_holiday')) {
-							try {
-								$holidayObj->set_date($ymd);
-								$isHoliday = (bool) $holidayObj->is_holiday();
-							} catch (\Throwable $e) {
-								\Log::warning("TanggalMerah check failed for {$ymd}: " . $e->getMessage());
-								$isHoliday = false;
-							}
-							$holidayCache[$ymd] = $isHoliday;
-						}
-
-						if ($isHoliday) continue;
-
-						$dayStart = $day->isSameDay($start) ? $start : $day->copy()->startOfDay();
-						$dayEnd   = $day->isSameDay($end) ? $end : $day->copy()->endOfDay();
-
-						if ($dayEnd->greaterThan($dayStart)) {
-							$totalMinutes += $dayStart->diffInMinutes($dayEnd);
-						}
-					}
-
-					// --- Konversi menit ke hari-jam-menit ---
-					$days = intdiv($totalMinutes, 1440);
-					$sisa = $totalMinutes % 1440;
-					$hours = intdiv($sisa, 60);
-					$minutes = $sisa % 60;
-
-					$durasi = ($days > 0)
-						? "{$days} Hari {$hours} Jam {$minutes} Menit"
-						: (($hours > 0)
-							? "{$hours} Jam {$minutes} Menit"
-							: "{$minutes} Menit");
-
-					// --- Warna indikator SLA ---
-					$w_full = ($n->waktu ?? 0) * 60;
-					$style = '';
-
-					if ($w_full > 0) {
-						if ($totalMinutes > $w_full) {
-							$style = "background-color:red;color:white;"; // Terlambat
-						} elseif ($totalMinutes < $w_full * 0.3) {
-							$style = "background-color:green;color:white;"; // Cepat
-						} elseif ($totalMinutes < $w_full * 0.5) {
-							$style = "background-color:yellow;color:red;"; // Sedang
-						}
-					}
-
-					$n->sla = "<div style='{$style}'>" . ($n->waktu ?? '-') . " / " . $durasi . "</div>";
-				}
-
-
-
-				// 9. Nomor internal disimpan
-				$n->nomor_internal = $nomor_final_internal;
-
-				return $n;
-			});
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan2 = DB::table('tbl_uji_kalibrasi')->select($select2)
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
@@ -1745,146 +1259,18 @@ class DepanController extends Controller
 			}
 			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
-			$pengajuan = $pengajuanf->get();
-			// Hitung nomor internal per tanggal
-			$internal_index = [];
-			$groupByTanggal = $pengajuan->groupBy(function ($n) {
-				return Carbon::parse($n->created_at_kalibrasi)->format('Y-m-d');
-			});
-			foreach ($groupByTanggal as $tanggal => $items) {
-				$index = 1;
-				foreach ($items->sortBy('id_pengajuan') as $n) {
-					$num = str_pad($index++, 4, '0', STR_PAD_LEFT);
-					$internal_index[$n->id_pengajuan] = $num;
-				}
-			}
-			$pengajuan = $pengajuan->map(function ($n) use ($internal_index) {
-
-				// 1. Nomor Internal
-				$inc = $internal_index[$n->id_pengajuan] ?? '';
-				$nomor_final_internal = '';
-				if ($n->no_berita_acara && $inc) {
-					$bln = date("m", strtotime($n->created_at_kalibrasi));
-					$tgl = date("d", strtotime($n->created_at_kalibrasi));
-					$tanpa_increment_ba = substr($n->no_berita_acara, 0, 14);
-					$tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
-					$nomor_final_internal = "IN" . $tanpa_huruf_depan . $bln . $tgl . $inc;
-				}
-				$n->nomor_internal = $nomor_final_internal;
-
-				// --- Default waktu ---
-				$n->waktu = null;
-				if ($n->jns_pengujian == 'Verifikasi TKDN' && $n->next_urutan == 11) {
-					$n->waktu = Carbon::parse($n->start_date_deskreview)->diffInDays($n->end_date_deskreview) * 24;
-				} else if ($n->jns_pengujian == 'Verifikasi TKDN' && $n->next_urutan == 12) {
-					$n->waktu = Carbon::parse($n->start_date_revision)->diffInDays($n->end_date_revision) * 24;
-				}
-
-				// --- Hitung SLA tanpa fungsi tambahan ---
-				$start = $n->start ? Carbon::parse($n->start) : null;
-				$end   = $n->end ? Carbon::parse($n->end) : Carbon::now();
-				if (!$start) {
-					$n->sla = "<div style='background-color:gray;color:white;'>- / Belum Mulai</div>";
-				} else {
-					if ($n->stat == 1) $end = Carbon::now();
-					if ($end->lt($start)) $end = $start->copy();
-
-					// Coba inisialisasi tanggal merah
-					$holidayObj = null;
-					if (class_exists('\Grei\TanggalMerah')) {
-						try {
-							$holidayObj = new \Grei\TanggalMerah();
-						} catch (\Throwable $e) {
-							Log::warning("Grei\\TanggalMerah init failed: " . $e->getMessage());
-						}
+			$pengajuan = $pengajuanf->get()
+				->map(function ($item) {
+					$item->waktu = null; // default null
+					if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {
+						$dateDiff = Carbon::parse($item->start_date_deskreview)->diffInDays($item->end_date_deskreview);
+						$item->waktu = (int) $dateDiff * 24;
+					} else if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 12) {
+						$dateDiff = Carbon::parse($item->start_date_revision)->diffInDays($item->end_date_revision);
+						$item->waktu = (int) $dateDiff * 24;
 					}
-
-					$period = CarbonPeriod::create($start, '1 day', $end);
-					$holidayCache = [];
-					$totalMinutes = 0;
-
-					foreach ($period as $day) {
-						if ($day->isWeekend()) continue;
-						$ymd = $day->format('Ymd');
-
-						$isHoliday = false;
-						if (isset($holidayCache[$ymd])) {
-							$isHoliday = $holidayCache[$ymd];
-						} elseif ($holidayObj) {
-							try {
-								$holidayObj->set_date($ymd);
-								$isHoliday = (bool) $holidayObj->is_holiday();
-							} catch (\Throwable $e) {
-								Log::warning("TanggalMerah check failed for {$ymd}: " . $e->getMessage());
-							}
-							$holidayCache[$ymd] = $isHoliday;
-						}
-
-						if ($isHoliday) continue;
-
-						$dayStart = $day->isSameDay($start) ? $start : $day->copy()->startOfDay();
-						$dayEnd   = $day->isSameDay($end) ? $end : $day->copy()->endOfDay();
-						if ($dayEnd->greaterThan($dayStart)) {
-							$totalMinutes += $dayStart->diffInMinutes($dayEnd);
-						}
-					}
-
-					// konversi waktu
-					$days = intdiv($totalMinutes, 1440);
-					$sisa = $totalMinutes % 1440;
-					$hours = intdiv($sisa, 60);
-					$minutes = $sisa % 60;
-
-					$durasi = ($days > 0)
-						? "{$days} Hari {$hours} Jam {$minutes} Menit"
-						: (($hours > 0)
-							? "{$hours} Jam {$minutes} Menit"
-							: "{$minutes} Menit");
-
-					// pewarnaan SLA
-					$w_full = ($n->waktu ?? 0) * 60;
-					$style = '';
-					if ($w_full > 0) {
-						if ($totalMinutes > $w_full) {
-							$style = "background-color:red;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.3) {
-							$style = "background-color:green;color:white;";
-						} elseif ($totalMinutes < $w_full * 0.5) {
-							$style = "background-color:yellow;color:red;";
-						}
-					}
-					$n->sla = "<div style='{$style}'>" . ($n->waktu ?? '-') . " / " . $durasi . "</div>";
-				}
-
-				// --- Status label ---
-				$n->status_label = ($n->status == 4)
-					? "<div style='background-color:green;color:white;'>Sudah Selesai</div>"
-					: $n->aktivitas;
-
-				// --- Jenis Pengujian style ---
-				$n->jenis_label = ($n->jns_pengujian == "Pengujian")
-					? "<div style='background-color:grey;color:white;padding:2px;'>$n->jns_pengujian</div>"
-					: "<div style='background-color:yellow;color:black;padding:2px;'>$n->jns_pengujian</div>";
-
-				// --- View URL (disederhanakan) ---
-				$baseURL = 'DataPengajuan';
-				$mapping = [
-					'Kalibrasi' => "{$baseURL}3/view/",
-					'Sertifikasi' => "{$baseURL}4/view/",
-					'Pelatihan' => "{$baseURL}5/view/",
-					'Inspeksi Teknis' => "{$baseURL}6/view/",
-					'Teknologi Proses dan Mesin' => "{$baseURL}7/view/",
-					'Konsultasi' => "{$baseURL}8/view/",
-					'Inkubator Bisnis' => "{$baseURL}9/view/",
-					'Teknologi Informasi' => "{$baseURL}10/view/",
-					'Rancang Bangun' => "{$baseURL}11/view/",
-					'GRK' => "grk/view/",
-					'default' => "{$baseURL}12/view/",
-				];
-				$n->view_url = URL($mapping[$n->jns_pengujian] ?? $mapping['default']) . "/" . $n->id_pengajuan;
-
-				return $n;
-			});
+					return $item;
+				});
 
 			$MT = substr($level, 0, 30);
 			if ($request->has('export')) {
@@ -2402,14 +1788,12 @@ class DepanController extends Controller
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 					->where('tbl_uji_kalibrasi.status', '>', 0);
 				// ->where('tbl_inbox.approval_by', $user_id);
-				if (!empty($based) && !empty($tgl1) && !empty($tgl2)) {
-					$start = Carbon::parse($tgl1)->startOfDay();
-					$end   = Carbon::parse($tgl2)->endOfDay();
-
-					if ($based === 'pengajuan') {
-						$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [$start, $end]);
-					} elseif ($based === 'mulai') {
-						$pengajuanf->whereBetween('tbl_inbox.created_at', [$start, $end]);
+				if ($based != "") {
+					if ($based == "pengajuan") {
+						$pengajuanf->whereBetween('tbl_uji_kalibrasi.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+					}
+					if ($based == "mulai") {
+						$pengajuanf->whereBetween('tbl_inbox.created_at', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 					}
 				}
 				if ($jenisPengujian != "All") {
@@ -2421,120 +1805,17 @@ class DepanController extends Controller
 				}
 				$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 				$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
-				$pengajuan = $pengajuanf->get();
-				$holiday = class_exists('\Grei\TanggalMerah') ? new \Grei\TanggalMerah() : null;
-				$today = now()->format('Y-m-d');
-
-				// Pre-fetch billing data untuk semua pengajuan
-				$billingNumbers = $pengajuan->pluck('no_billing')->filter()->unique()->values();
-				$billingRecords = collect();
-				if ($billingNumbers->isNotEmpty()) {
-					$billingRecords = DB::table('tbl_billing')
-						->select('kode_billing', 'tgl_jam_expired_billing')
-						->whereIn('kode_billing', $billingNumbers)
-						->orderByDesc('id')
-						->get()
-						->groupBy('kode_billing')
-						->map(fn($g) => $g->first());
-				}
-
-				$pengajuan = $pengajuan->map(function ($n) use ($holiday, $billingRecords, $today, $user_id) {
-					// GRK Waktu Revisi
-					if ($n->jns_pengujian == 'Verifikasi TKDN' && $n->next_urutan == 11) {
-						$n->waktu = Carbon::parse($n->start_date_deskreview)->diffInDays($n->end_date_deskreview) * 24;
-					} elseif ($n->jns_pengujian == 'Verifikasi TKDN' && $n->next_urutan == 12) {
-						$n->waktu = Carbon::parse($n->start_date_revision)->diffInDays($n->end_date_revision) * 24;
-					}
-
-					// SLA Perhitungan
-					$start = Carbon::parse($n->start);
-					$end = $n->stat == 1 ? now() : Carbon::parse($n->end);
-					if ($end->lt($start)) $end = $start;
-
-					$period = CarbonPeriod::create($start, '1 day', $end);
-					$totalMinutes = 0;
-					foreach ($period as $day) {
-						if ($day->isWeekend()) continue;
-						if ($holiday) {
-							$holiday->set_date($day->format('Ymd'));
-							if ($holiday->is_holiday()) continue;
+				$pengajuan = $pengajuanf->get()
+					->map(function ($item) {
+						if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {
+							$dateDiff = Carbon::parse($item->start_date_deskreview)->diffInDays($item->end_date_deskreview);
+							$item->waktu = (int) $dateDiff * 24;
+						} else if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 12) {
+							$dateDiff = Carbon::parse($item->start_date_revision)->diffInDays($item->end_date_revision);
+							$item->waktu = (int) $dateDiff * 24;
 						}
-
-						$dayStart = $day->isSameDay($start) ? $start : $day->copy()->startOfDay();
-						$dayEnd   = $day->isSameDay($end) ? $end : $day->copy()->endOfDay();
-
-						$totalMinutes += max(0, $dayStart->diffInMinutes($dayEnd));
-					}
-
-					$n->sla_total = $totalMinutes;
-					$n->sla_text = sprintf(
-						'%d Hari %d Jam %d Menit',
-						intdiv($totalMinutes, 1440),
-						intdiv($totalMinutes % 1440, 60),
-						$totalMinutes % 60
-					);
-
-					// Warna SLA
-					$waktuTarget = $n->waktu * 60;
-					if ($totalMinutes > $waktuTarget) {
-						$n->sla_style = 'background-color:red;color:white;';
-					} elseif ($totalMinutes < $waktuTarget * 0.5) {
-						$n->sla_style = 'background-color:green;color:white;';
-					} else {
-						$n->sla_style = 'background-color:yellow;color:red;';
-					}
-
-					// Billing status
-					$kode = $n->no_billing;
-					$exp = $billingRecords[$kode] ?? null;
-					if (!$kode && !$n->lunas) {
-						$n->billing_status = 'Manual';
-					} elseif ($n->lunas) {
-						$n->billing_status = 'Lunas';
-					} elseif ($exp) {
-						$expDate = Carbon::parse($exp->tgl_jam_expired_billing);
-						$n->billing_status = $expDate->isPast()
-							? "<div style='background-color:red;color:white;'>Expired</div>"
-							: $expDate->format('d-m-Y');
-					} else {
-						$n->billing_status = 'Lunas';
-					}
-
-					// Jenis Uji Style
-					$n->jenis_html = $n->jns_pengujian == 'Pengujian'
-						? "<div style='background-color:grey;color:white;padding:2px;'>{$n->jns_pengujian}</div>"
-						: "<div style='background-color:yellow;color:black;padding:2px;'>{$n->jns_pengujian}</div>";
-
-					// Status Akhir
-					$n->status_html = $n->status == 4
-						? "<div style='background-color:green;color:white;'>Sudah Selesai</div>"
-						: $n->aktivitas;
-
-					// View URL
-					$base = 'DataPengajuan';
-					$url = match ($n->jns_pengujian) {
-						'Pengujian', 'Sampling dan Pengujian' => "{$base}/view/",
-						'Kalibrasi' => "{$base}3/view/",
-						'Sertifikasi' => "{$base}4/view/",
-						'Pelatihan' => "{$base}5/view/",
-						'Inspeksi Teknis' => "{$base}6/view/",
-						'Teknologi Proses dan Mesin' => "{$base}7/view/",
-						'Konsultasi' => "{$base}8/view/",
-						'Inkubator Bisnis' => "{$base}9/view/",
-						'Teknologi Informasi' => "{$base}10/view/",
-						'Rancang Bangun' => "{$base}11/view/",
-						'GRK' => "grk/view/",
-						default => "{$base}12/view/"
-					};
-					$n->view_url = url($url . $n->id_pengajuan);
-
-					// Row Highlight
-					$n->row_style = ($n->approval_by == $user_id && $n->role_id == session('_ROLEID'))
-						? 'background-color:#d1e7dd;'
-						: '';
-
-					return $n;
-				});
+						return $item;
+					});
 				//$view = "dasboard/Bendaara";
 				$view = view('dasboard/Bendaara', ['pengajuan' => $pengajuan, 'based' => $based, 'tgl1' => $tgl1, 'tgl2' => $tgl2, 'jns_uji' => $jns_uji, 'jenisPengujian' => $jenisPengujian, 'list_orang' => $list_orang, 'listuser' => $listusers]);
 			}

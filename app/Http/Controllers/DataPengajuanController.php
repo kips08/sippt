@@ -1841,7 +1841,7 @@ class DataPengajuanController extends Controller
 			->join('tbl_role_permissions', 'users.id', '=', 'tbl_role_permissions.user_id')
 			->join('tbl_level', 'tbl_level.id', '=', 'tbl_role_permissions.role_id')
 			->where('tbl_level.id_satker', $pengajuan->id_satker)
-			->where('tbl_level.id', '73')
+			->whereRaw('substr(tbl_level.nama_level,1,8) = "Penyelia"')
 			->get();
 		
 		$select = array('tbl_jadwalkomite.*', 'tbl_uji_parameter.kriteria_uji','tbl_uji_parameter.id_sample','tbl_uji_parameter.id as id_parameter_uji');

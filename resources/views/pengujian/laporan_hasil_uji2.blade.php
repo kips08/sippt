@@ -109,7 +109,7 @@
             
             $lhuno 		  			    = !empty($sample->kode_lhu)? $sample->kode_lhu: ''; 
             $nama_bahan 		  			    = !empty($sample->nama_bahan)? $sample->nama_bahan: ''; 
-            $detail_nama_bahan 		  			    = !empty($sample->detail_nama_bahan)? $sample->detail_nama_bahan: ''; 
+            $detail_nama_bahan 		  			    = !empty($sample->detail_nama_bahan)? '('.$sample->detail_nama_bahan.')': '';  
             $lokasi              = !empty($sample->lokasi)? $sample->lokasi: ''; 
             $titik              = !empty($sample->latlot)? $sample->latlot: '-'; 
             $titik2              = !empty($sample->latlot2)? $sample->latlot2: '-';
@@ -291,7 +291,7 @@
 								<span class="text-en">Sample Type</span><br>
 							</td>
 							<td width="2%" class="info-text">:</td>
-							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$nama_bahan}} {{ '('.$detail_nama_bahan.')' }}</div><br></td>
+							<td class="info-text"><div style='font-size: 8pt; font-weight: normal;'>{{$nama_bahan}} {{ $detail_nama_bahan }}</div><br></td>
 						</tr>
 						<tr>		    
 							<td width="30%" class="info-text info-text-left">Keterangan Contoh / 

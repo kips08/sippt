@@ -184,29 +184,238 @@
 						<th style="text-align:center; width:17%">Keterangan Uji</th>
 						<th style="text-align:center; width:17%">Tgl Mulai</th>
 						<th style="text-align:center; width:20%">Status Terakhir</th>
-						<th style="text-align:center; width:10%">SLA/Waktu Selesai</th>
+						<!-- <th style="text-align:center; width:10%">SLA/Waktu Selesai</th> -->
 
 						<th style="text-align:center; width:7%">Detail</th>
 					</tr>
 				</thead>
 				<tbody>
-					@foreach ($pengajuan as $i => $n)
-						<tr>
-							<td class="td-toggle-details pos-rel">
-								<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-							</td>
-							<td>{{ $i + 1 }}</td>
-							<td>{{ $n->created_at_kalibrasi }}<br>{{ $n->nomor_internal ?? '-' }}</td>
-							<td>{!! $n->jenis_label !!}</td>
-							<td>{{ $n->uraian_pengujian }}</td>
-							<td>{{ $n->start }}</td>
-							<td>{!! $n->status_label !!}</td>
-							<td>{!! $n->sla !!}</td>
-							<td align="center">
-								<a href="{{ $n->view_url }}" class="btn btn-xs btn-primary">View</a>
-							</td>
-						</tr>
-					@endforeach
+					<?php
+
+						// --- 1. Helper Functions (Logic SLA & View URL Tidak Diubah) ---
+
+						/**
+						 * Menghitung waktu kerja (SLA). Logic dipertahankan sesuai permintaan.
+						 */
+						// $hitungSLA = function($n) {
+						// 	$w_full = $n->waktu * 60;
+						// 	$w1 = $w_full * 0.5; // 50%
+						// 	$w2 = $w_full * 0.3; // 30%
+						// 	$w3 = $w_full * 0.2; // 20%
+
+						// 	$start = \Carbon\Carbon::parse($n->start);
+						// 	$end   = $n->stat == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->end);
+
+						// 	if ($end->lt($start)) $end = $start->copy();
+
+						// 	$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
+						// 	$holiday = new \Grei\TanggalMerah();
+						// 	$totalMinutes = 0;
+
+						// 	foreach ($period as $day) {
+						// 		if ($day->isWeekend()) continue;
+						// 		$holiday->set_date($day->format('Ymd'));
+						// 		if ($holiday->is_holiday()) continue;
+
+						// 		$dayStart = $day->copy()->startOfDay();
+						// 		$dayEnd   = $day->copy()->endOfDay();
+
+						// 		if ($day->isSameDay($start)) $dayStart = $start->copy();
+						// 		if ($day->isSameDay($end))   $dayEnd   = $end->copy();
+
+						// 		if ($dayEnd->greaterThan($dayStart)) {
+						// 			$totalMinutes += max(0, $dayStart->diffInMinutes($dayEnd));
+						// 		}
+						// 	}
+
+						// 	$totalMinutes = max(0, (int) $totalMinutes);
+						// 	$days    = intdiv($totalMinutes, 1440);
+						// 	$sisa    = $totalMinutes % 1440;
+						// 	$hours   = intdiv($sisa, 60);
+						// 	$minutes = $sisa % 60;
+
+						// 	if ($days > 0) $durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
+						// 	elseif ($hours > 0) $durasiText = "{$hours} Jam {$minutes} Menit";
+						// 	else $durasiText = "{$minutes} Menit";
+
+						// 	if ($totalMinutes > $w_full) $style = "background-color:red;color:white;";
+						// 	elseif ($totalMinutes < $w1 && $totalMinutes > $w2 && $totalMinutes > $w3) $style = "background-color:yellow;color:red;";
+						// 	elseif ($totalMinutes < $w1 && $totalMinutes < $w2 && $totalMinutes > $w3) $style = "background-color:green;color:white;";
+						// 	else $style = "";
+
+						// 	return "<div style='{$style}'>" . $n->waktu . " / " . $durasiText . "</div>";
+						// };
+
+						/**
+						 * Menentukan URL view yang benar.
+						 */
+						$getViewUrl = function($n) {
+							$baseURL = 'DataPengajuan';
+							switch ($n->jns_pengujian) {
+								case "Pengujian":
+								case "Sampling dan Pengujian":
+									$path = "{$baseURL}/view/";
+									break;
+								case "Kalibrasi":
+									$path = "{$baseURL}3/view/";
+									break;
+								case "Sertifikasi":
+									$path = "{$baseURL}4/view/";
+									break;
+								case "Pelatihan":
+									$path = "{$baseURL}5/view/";
+									break;
+								case "Inspeksi Teknis":
+									$path = "{$baseURL}6/view/";
+									break;
+								case "Teknologi Proses dan Mesin":
+									$path = "{$baseURL}7/view/";
+									break;
+								case "Konsultasi":
+									$path = "{$baseURL}8/view/";
+									break;
+								case "Inkubator Bisnis":
+									$path = "{$baseURL}9/view/";
+									break;
+								case "Teknologi Informasi":
+									$path = "{$baseURL}10/view/";
+									break;
+								case "Rancang Bangun":
+									$path = "{$baseURL}11/view/";
+									break;
+								case "GRK":
+									return URL('grk/view/' . $n->id_pengajuan);
+								default: // Jasa lainya
+									$path = "{$baseURL}12/view/";
+									break;
+							}
+							return URL($path . $n->id_pengajuan);
+						};
+
+						// --- 2. Pre-fetching Data (Peningkatan Efisiensi KRUSIAL) ---
+
+						$internal_number_indices = [];
+
+						if (!empty($pengajuan)) {
+							// 2.1. Optimasi Perhitungan Indeks Nomor Internal (Menggantikan query DB tbl_uji_kalibrasi)
+							$submissions_by_date = [];
+
+							// Kelompokkan data yang sudah ada berdasarkan tanggal
+							foreach ($pengajuan as $n) {
+								$tgl_order = date("Y-m-d", strtotime($n->created_at_kalibrasi));
+								if (!isset($submissions_by_date[$tgl_order])) {
+									$submissions_by_date[$tgl_order] = [];
+								}
+								// Gunakan ID sebagai kunci, ini mempertahankan logic ORDER BY id_pengajuan ASC
+								$submissions_by_date[$tgl_order][$n->id_pengajuan] = $n;
+							}
+
+							// Hitung indeks urutan (increment)
+							foreach ($submissions_by_date as $submissions) {
+								ksort($submissions); // Sort by key (id_pengajuan) to maintain original logic
+								$index = 1;
+								foreach (array_keys($submissions) as $id) {
+									$kode_ba_parse = $index++;
+									$pjg = strlen($kode_ba_parse);
+									
+									$inc = match ($pjg) {
+										1 => "000" . $kode_ba_parse,
+										2 => "00" . $kode_ba_parse,
+										3 => "0" . $kode_ba_parse,
+										default => $kode_ba_parse,
+									};
+									$internal_number_indices[$id] = $inc;
+								}
+							}
+						}
+
+						// --- 3. Main Table Loop (Dibersihkan) ---
+
+						$i = 1;
+						if (!empty($pengajuan)) {
+							foreach ($pengajuan as $n) {
+								
+								// --- Redundansi Dihapus: Perhitungan waktu manual $w1,$w2,$w3, dll. di awal loop DIBIARKAN KARENA DIBUTUHKAN UNTUK LOGIC YANG DI-COMMENT (walaupun di-comment, logicnya dipertahankan) ---
+								$w1 = ($n->waktu*0.5)*60;
+								$w2 = ($n->waktu*0.3)*60;
+								$w3 = ($n->waktu*0.2)*60;
+								$date1 = strtotime($n->start);
+								$sekarang = $n->stat == 1 ? date('Y-m-d H:i:s') : $n->end;
+								$date2 = strtotime($sekarang);
+								$diff = abs($date2 - $date1);
+								$days = floor(($diff / (60 * 60 * 24)));
+								$hours = floor(($diff - $days * 60 * 60 * 24) / (60 * 60));
+								$minutes = floor(($diff - $days * 60 * 60 * 24 - $hours * 60 * 60) / 60);
+								$totalwaktu = $days * 60 * 24 + $hours * 60 + $minutes;
+								$lamakerja = round($totalwaktu / 60, 2);
+
+								// --- Status (Logic tidak diubah) ---
+								$status = $n->aktivitas;
+								if ($n->status == 4) {
+									$status ="<div style='background-color:green;color:white;'>Sudah Selesai</div>";
+								}
+
+								// --- Nomor Internal (Menggunakan data pre-fetched) ---
+								$nomor_final_internal = '';
+								$inc = $internal_number_indices[$n->id_pengajuan] ?? '';
+								
+								if ($n->no_berita_acara && $inc) {
+									$tgl_order = date("Y-m-d", strtotime($n->created_at_kalibrasi));
+									$bln = date("m", strtotime($n->created_at_kalibrasi));
+									$tgl = date("d", strtotime($n->created_at_kalibrasi));
+									$tanpa_increment_ba = substr($n->no_berita_acara,0,14);
+									$tanpa_huruf_depan = substr($tanpa_increment_ba,2);
+									$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;
+								}
+
+								// --- View URL (Logic tidak diubah) ---
+								$view = $getViewUrl($n);
+
+								// Tambahan logic override view (dipertahankan)
+								if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
+									$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
+								} elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
+									$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
+								}
+								
+								// --- SLA Carbon Status ---
+								// $sla = $hitungSLA($n);
+
+								// --- Jenis Pengujian Style ---
+								$jenisUji = ($n->jns_pengujian == "Pengujian") 
+									? "<div style='background-color:grey;color:white;padding: 2px;'> " . $n->jns_pengujian . "</div>"
+									: "<div style='background-color:yellow;color:black;padding: 2px;'> " . $n->jns_pengujian . "</div>";
+									
+								// --- Style Row ---
+								$bg = ($n->approval_by == \Auth::user()->id && $n->role_id == \Session::get('_ROLEID')) 
+									? 'style="background-color: #d1e7dd;"' 
+									: '';
+								
+								// --- Render Row ---
+								?>
+								<tr <?= $bg ?>>
+									<td class="td-toggle-details pos-rel">
+										<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+									</td>
+									<td align="center" style="vertical-align: middle;"><?= $i++ ?>.</td>
+									<td style="vertical-align: middle;"><?= $n->created_at_kalibrasi ?><br><?= $nomor_final_internal ?></td>
+									<td style="vertical-align: middle;"><?= $jenisUji ?></td>
+									<td style="vertical-align: middle;"><?= $n->uraian_pengujian ?></td>
+									<td style="vertical-align: middle;"><?= $n->start ?></td>
+									<td style="vertical-align: middle;"><?= $status ?></td>
+									<!-- <td style="vertical-align: middle;"><?php //$sla ?></td> -->
+
+									<td align="center" style="vertical-align: middle;">
+										<a href="<?= $view ?>" title="View Pengajuan"><button class="btn btn-xs btn-primary">View</button></a>
+										<br>
+										<br>
+										<button type="button" class="btn btn-xs btn-success" data-id="<?= $n->id_pengajuan ?>" id="btn-show">Show</button>
+									</td>
+								</tr>
+								<?php
+							}
+						}
+					?>
 				</tbody>
 
 			</table>

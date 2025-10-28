@@ -363,6 +363,7 @@ class DepanController extends Controller
 						->on('tbl_approval.urutan', '=', 'tbl_uji_kalibrasi.next_urutan');
 				})
 				->leftJoin('tbl_grk', 'tbl_grk.tbl_uji_kalibrasi_id', '=', 'tbl_uji_kalibrasi.id_pengajuan')
+				// ->where([['tbl_inbox.role', '=', $role_id],])
 				->where('tbl_inbox.approval_by', $user_id);
 
 			// Filter tanggal
@@ -482,9 +483,37 @@ class DepanController extends Controller
 					: "<div style='background-color:yellow;color:black;padding:2px;'>$item->jns_pengujian</div>";
 
 				// Status akhir
-				$item->status_html = ($item->status == 4)
-					? "<div style='background-color:green;color:white;'>Sudah Selesai</div>"
-					: $item->aktivitas;
+				// $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
+				$history_data = DB::table('tbl_inbox')
+                              ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
+                              ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
+                              ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
+                              ->where('tbl_inbox.id_pengajuan', $item->id_pengajuan)
+                              ->where('tbl_inbox.status', 1) 
+                              ->get()
+                              ->groupBy('id_pengajuan');
+
+                          // Format data history ke dalam array lookup
+                          foreach ($history_data as $id => $histories) {
+                              $info = '';
+                              foreach ($histories as $h) {
+                                  $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
+                              }
+                              $approval_history[$id] = substr($info, 2);
+                          }
+				$currentUserLevel = Session::get('_LEVEL_NAME');
+                $isAnalis = substr($currentUserLevel, 0, 6) === 'Analis';
+				if ($item->status == 4) {
+					$status = "<div style='background-color:green;color:white;'>Sudah Selesai</div>"; 
+				} else {
+					if ($isAnalis) {
+						$info = $approval_history[$item->id_pengajuan] ?? '';
+						$status = "<b>Menunggu : </b>" . $info;
+					} else {
+						$status = $item->aktivitas;
+					}
+				}
+				$item->status_html = $status;
 
 				// View URL sesuai jenis
 				$baseURL = 'DataPengajuan';

@@ -252,63 +252,74 @@
 
                       // --- 2. Pre-fetching Data (Meningkatkan Efisiensi KRUSIAL) ---
 
-                      $approval_history = [];
-                      $internal_number_indices = [];
+                      // $approval_history = [];
+                      // $internal_number_indices = [];
 
-                      if (!empty($pengajuan)) {
-                          $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
+                      // if (!empty($pengajuan)) {
+                      //     $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
 
-                          // 2.1. Optimasi Status Approval History (Menggantikan query DB tbl_inbox)
-                          // Ambil semua history approval untuk semua pengajuan dalam 1 query.
-                          $history_data = \DB::table('tbl_inbox')
-                              ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
-                              ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
-                              ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
-                              ->whereIn('tbl_inbox.id_pengajuan', $pengajuanIds)
-                              ->where('tbl_inbox.status', 1) 
-                              ->get()
-                              ->groupBy('id_pengajuan');
+                      //     // 2.1. Optimasi Status Approval History (Menggantikan query DB tbl_inbox)
+                      //     // Ambil semua history approval untuk semua pengajuan dalam 1 query.
+                      //     $history_data = \DB::table('tbl_inbox')
+                      //         ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
+                      //         ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
+                      //         ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
+                      //         ->whereIn('tbl_inbox.id_pengajuan', $pengajuanIds)
+                      //         ->where('tbl_inbox.status', 1) 
+                      //         ->get()
+                      //         ->groupBy('id_pengajuan');
 
-                          // Format data history ke dalam array lookup
-                          foreach ($history_data as $id => $histories) {
-                              $info = '';
-                              foreach ($histories as $h) {
-                                  $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
-                              }
-                              $approval_history[$id] = substr($info, 2);
-                          }
+                      //     // Format data history ke dalam array lookup
+                      //     foreach ($history_data as $id => $histories) {
+                      //         $info = '';
+                      //         foreach ($histories as $h) {
+                      //             $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
+                      //         }
+                      //         $approval_history[$id] = substr($info, 2);
+                      //     }
                           
-                          // 2.2. Optimasi Perhitungan Indeks Nomor Internal (Menggantikan query DB tbl_uji_kalibrasi)
-                          $submissions_by_date = [];
+                      //     // 2.2. Optimasi Perhitungan Indeks Nomor Internal (Menggantikan query DB tbl_uji_kalibrasi)
+                      //     $submissions_by_date = [];
 
-                          // Kelompokkan data yang sudah ada berdasarkan tanggal
-                          foreach ($pengajuan as $n) {
-                              $tgl_order = date("Y-m-d", strtotime($n->created_at_kalibrasi));
-                              if (!isset($submissions_by_date[$tgl_order])) {
-                                  $submissions_by_date[$tgl_order] = [];
-                              }
-                              // Gunakan ID sebagai kunci, ini mempertahankan logic ORDER BY id_pengajuan ASC
-                              $submissions_by_date[$tgl_order][$n->id_pengajuan] = $n;
-                          }
+                      //     // Kelompokkan data yang sudah ada berdasarkan tanggal
+                      //     foreach ($pengajuan as $n) {
+                      //         $tgl_order = date("Y-m-d", strtotime($n->created_at_kalibrasi));
+                      //         if (!isset($submissions_by_date[$tgl_order])) {
+                      //             $submissions_by_date[$tgl_order] = [];
+                      //         }
+                      //         // Gunakan ID sebagai kunci, ini mempertahankan logic ORDER BY id_pengajuan ASC
+                      //         $submissions_by_date[$tgl_order][$n->id_pengajuan] = $n;
+                      //     }
 
-                          // Hitung indeks urutan (increment)
-                          foreach ($submissions_by_date as $submissions) {
-                              ksort($submissions);
-                              $index = 1;
-                              foreach (array_keys($submissions) as $id) {
-                                  $kode_ba_parse = $index++;
-                                  $pjg = strlen($kode_ba_parse);
+                      //     // Hitung indeks urutan (increment)
+                      //     foreach ($submissions_by_date as $submissions) {
+                      //         ksort($submissions);
+                      //         $index = 1;
+                      //         foreach (array_keys($submissions) as $id) {
+                      //             $kode_ba_parse = $index++;
+                      //             $pjg = strlen($kode_ba_parse);
                                   
-                                  $inc = match ($pjg) {
-                                      1 => "000" . $kode_ba_parse,
-                                      2 => "00" . $kode_ba_parse,
-                                      3 => "0" . $kode_ba_parse,
-                                      default => $kode_ba_parse,
-                                  };
-                                  $internal_number_indices[$id] = $inc;
-                              }
-                          }
-                      }
+                      //             $inc = match ($pjg) {
+                      //                 1 => "000" . $kode_ba_parse,
+                      //                 2 => "00" . $kode_ba_parse,
+                      //                 3 => "0" . $kode_ba_parse,
+                      //                 default => $kode_ba_parse,
+                      //             };
+                      //             $internal_number_indices[$id] = $inc;
+                      //         }
+                      //     }
+                      // }
+
+                      // --- Ambil semua tanggal unik dulu ---
+                      $tanggalKalibrasi = $pengajuan->pluck('created_at_kalibrasi')->map(fn($t) => date('Y-m-d', strtotime($t)))->unique();
+
+                      // --- Query semua data inc_no_order sekaligus ---
+                      $incNoOrders = DB::table('tbl_uji_kalibrasi')
+                        ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+                        ->whereIn(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), $tanggalKalibrasi)
+                        ->orderBy('id_pengajuan', 'asc')
+                        ->get()
+                        ->groupBy('created'); // hasil per tanggal
 
                       // --- 3. Main Table Loop (Dibersihkan) ---
 
@@ -339,15 +350,36 @@
                               $view = $getViewUrl($n);
                                   
                               // --- Nomor Internal (Logic tidak diubah, menggunakan data pre-fetched) ---
-                              $nomor_final_internal = '';
-                              $inc = $internal_number_indices[$n->id_pengajuan] ?? '';
+                              // $nomor_final_internal = '';
+                              // $inc = $internal_number_indices[$n->id_pengajuan] ?? '';
                               
-                              if ($n->no_berita_acara && $inc) {
-                                  $bln = date("m", strtotime($n->created_at_kalibrasi));
-                                  $tgl = date("d", strtotime($n->created_at_kalibrasi)); 
-                                  $tanpa_increment_ba = substr($n->no_berita_acara,0,14);
-                                  $tanpa_huruf_depan = substr($tanpa_increment_ba,2);
-                                  $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;
+                              // if ($n->no_berita_acara && $inc) {
+                              //     $bln = date("m", strtotime($n->created_at_kalibrasi));
+                              //     $tgl = date("d", strtotime($n->created_at_kalibrasi)); 
+                              //     $tanpa_increment_ba = substr($n->no_berita_acara,0,14);
+                              //     $tanpa_huruf_depan = substr($tanpa_increment_ba,2);
+                              //     $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;
+                              // }
+
+                              // --- Nomor Internal ---
+                              $tglOrder = \Carbon\Carbon::parse($n->created_at_kalibrasi);
+                              $tgl_order_str = $tglOrder->format('Y-m-d');
+                              $bln = $tglOrder->format('m');
+                              $tgl = $tglOrder->format('d');
+
+                              // Ambil data inc_no_order dari hasil query di atas
+                              $incSet = $incNoOrders->get($tgl_order_str, collect());
+                              $ids = $incSet->pluck('id_pengajuan')->toArray();
+                              $index = array_search($n->id_pengajuan, $ids);
+
+                              $inc = str_pad(($index !== false ? $index + 1 : 0), 4, '0', STR_PAD_LEFT);
+
+                              // Nomor internal final
+                              $nomor_final_internal = '';
+                              if (!empty($n->no_berita_acara)) {
+                                $tanpa_increment_ba = substr($n->no_berita_acara, 0, 14);
+                                $tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
+                                $nomor_final_internal = "IN{$tanpa_huruf_depan}{$bln}{$tgl}{$inc}";
                               }
 
                               // --- SLA Status ---

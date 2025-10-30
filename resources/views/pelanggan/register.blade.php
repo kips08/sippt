@@ -31,8 +31,9 @@
             <div class="wrap-input100 validate-input" data-validate="NIK is required">
                 <span class="label-input100 nik"></span>
                 <input id="nik" type="number" name="nik" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="NIK" data-maxlength="16" oninput="this.value=this.value.slice(0,this.dataset.maxlength)" required>
-                <input id="npwp" style="display:none" type="text" name="npwp" data-mask="00.000.000.0-000.000" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="NPWP">
-                <input id="kartu" style="display:none" type="text" name="kartu" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="Kartu Mahasiswa" maxlength="16">
+                <!-- <input id="npwp" style="display:none" type="text" name="npwp" data-mask="00.000.000.0-000.000" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="NPWP"> -->
+                <input id="npwp" style="display:none" type="number" name="npwp" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="NPWP" maxlength="16" >
+                <input id="kartu" style="display:none" type="number" name="kartu" class="input100 {{ $errors->has('nik') ? 'is-invalid' : ''}}" value="{{ old('nik') }}" placeholder="Kartu Mahasiswa" maxlength="16">
                 <span class="focus-input100"></span>
             </div>
 

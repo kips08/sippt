@@ -2551,6 +2551,7 @@ class DepanController extends Controller
 		$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_jns_uji.jns_pengujian');
 		if (substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai') {
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
+			$tgl1 = date('01-01-Y');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
 				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')

@@ -925,7 +925,7 @@ class CetakController extends Controller
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
 			if($tampung_temp[10] > 0){
-				$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[9])->first();
+				$temp_kop_lampiran = DB::table('tbl_kop_surat')->select('kop')->where('id',$tampung_temp[10])->first();
 				$kop_lampiran = 'kop/'.$temp_kop_lampiran->kop;
 			}else{
 				$kop_lampiran = 'kosong';
@@ -1194,6 +1194,53 @@ class CetakController extends Controller
 				'tte' => $tte,
 				'nomor_surat' => $nomor_surat,
 				'hal_surat' => $hal_surat
+			]);
+			
+		}
+	}
+
+	public function kwitansi(Request $request)
+	{
+		$id = $request->id_pengajuan;
+		$id_kop = $request->kop_kwitansi;
+		$catatan = $request->catatan_kwitansi;
+		$id_tte = $request->tte_kwitansi;
+
+		$pengajuan  = DB::table('tbl_uji_kalibrasi')
+			->where('tbl_uji_kalibrasi.id_pengajuan', $id)
+			->first();
+		$satker     = $pengajuan->id_satker;
+		$datasatker  = DB::table('tbl_satuankerja')->where('tbl_satuankerja.id_satker', $satker)->first();
+		$pelanggan  = DB::table('tbl_pelanggan')->where('id_pelanggan', $pengajuan->id_kontak_pengusul)->first();
+
+		if (!empty($pengajuan)) {
+			$parameter = DB::table('tbl_uji_sample')
+				->join('tbl_uji_parameter', 'tbl_uji_parameter.id_sample', '=', 'tbl_uji_sample.id_sample')
+				->where('tbl_uji_sample.id_pengajuan', $pengajuan->id_pengajuan)
+				->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+				->get();
+			$sample = DB::table('tbl_uji_sample')->where('id_pengajuan', $pengajuan->id_pengajuan)->get();
+			
+			$form = 'pengujian/kwitansi';
+			
+			$kop_surat = DB::table('tbl_kop_surat')->where('id', $id_kop)->first();	
+			if ($kop_surat) {
+				$kop = 'kop/' . $kop_surat->kop;
+			} else {
+				$kop = null;
+			}
+			$tte = DB::table('tbl_ttd')->where('id', $id_tte)->first();
+
+			
+			return view($form, [
+				'pengajuan' => $pengajuan,
+				'parameter' => $parameter,
+				'datasatker' => $datasatker,
+				'pelanggan' => $pelanggan, 
+				'sample' => $sample, 
+				'kop' => $kop,
+				'catatan' => $catatan,
+				'tte' => $tte
 			]);
 			
 		}

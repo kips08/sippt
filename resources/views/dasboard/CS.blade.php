@@ -308,21 +308,21 @@
 
 							// if (!empty($pengajuan)) {
 							// 	// Ambil semua ID yang diperlukan
-							// 	$pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
+								$pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
 
-							// 	// 2.1. Optimasi Status TTE (Menggantikan query DB di dalam loop)
-							// 	$tte_status_data = \DB::table('tbl_uji_sample')
-							// 		->select('id_pengajuan', \DB::raw("
-							// 			CASE 
-							// 				WHEN (COUNT(*) = 0 OR SUM(CASE WHEN lhu_tte_user_kanan IS NULL THEN 1 ELSE 0 END) = COUNT(*)) THEN 'Tidak TTE'
-							// 				WHEN SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END) = SUM(CASE WHEN lhu_tte_user_kanan IS NOT NULL THEN 1 ELSE 0 END) THEN CONCAT('Sudah TTE ', SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END), ' Sample dari ', COUNT(*))
-							// 				ELSE 'Proses TTE'
-							// 			END AS cek
-							// 		"))
-							// 		->whereIn('id_pengajuan', $pengajuanIds)
-							// 		->groupBy('id_pengajuan')
-							// 		->pluck('cek', 'id_pengajuan')
-							// 		->toArray();
+								// 2.1. Optimasi Status TTE (Menggantikan query DB di dalam loop)
+								$tte_status_data = \DB::table('tbl_uji_sample')
+									->select('id_pengajuan', \DB::raw("
+										CASE 
+											WHEN (COUNT(*) = 0 OR SUM(CASE WHEN lhu_tte_user_kanan IS NULL THEN 1 ELSE 0 END) = COUNT(*)) THEN 'Tidak TTE'
+											WHEN SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END) = SUM(CASE WHEN lhu_tte_user_kanan IS NOT NULL THEN 1 ELSE 0 END) THEN CONCAT('Sudah TTE ', SUM(CASE WHEN status_tte_kanan > 0 THEN 1 ELSE 0 END), ' Sample dari ', COUNT(*))
+											ELSE 'Proses TTE'
+										END AS cek
+									"))
+									->whereIn('id_pengajuan', $pengajuanIds)
+									->groupBy('id_pengajuan')
+									->pluck('cek', 'id_pengajuan')
+									->toArray();
 
 							// 	// 2.2. Optimasi Perhitungan Indeks Nomor Internal (Menggantikan query DB tbl_uji_kalibrasi di dalam loop)
 							// 	$submissions_by_date = [];

@@ -252,31 +252,31 @@
 
                       // --- 2. Pre-fetching Data (Meningkatkan Efisiensi KRUSIAL) ---
 
-                      // $approval_history = [];
+                      $approval_history = [];
                       // $internal_number_indices = [];
 
                       // if (!empty($pengajuan)) {
-                      //     $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
+                          $pengajuanIds = array_column(json_decode(json_encode($pengajuan)), 'id_pengajuan');
 
-                      //     // 2.1. Optimasi Status Approval History (Menggantikan query DB tbl_inbox)
-                      //     // Ambil semua history approval untuk semua pengajuan dalam 1 query.
-                      //     $history_data = \DB::table('tbl_inbox')
-                      //         ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
-                      //         ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
-                      //         ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
-                      //         ->whereIn('tbl_inbox.id_pengajuan', $pengajuanIds)
-                      //         ->where('tbl_inbox.status', 1) 
-                      //         ->get()
-                      //         ->groupBy('id_pengajuan');
+                          // 2.1. Optimasi Status Approval History (Menggantikan query DB tbl_inbox)
+                          // Ambil semua history approval untuk semua pengajuan dalam 1 query.
+                          $history_data = \DB::table('tbl_inbox')
+                              ->select('tbl_inbox.id_pengajuan', 'users.name', 'tbl_level.nama_level')
+                              ->leftJoin('users', 'tbl_inbox.approval_by', '=', 'users.id') 
+                              ->leftJoin('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
+                              ->whereIn('tbl_inbox.id_pengajuan', $pengajuanIds)
+                              ->where('tbl_inbox.status', 1) 
+                              ->get()
+                              ->groupBy('id_pengajuan');
 
-                      //     // Format data history ke dalam array lookup
-                      //     foreach ($history_data as $id => $histories) {
-                      //         $info = '';
-                      //         foreach ($histories as $h) {
-                      //             $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
-                      //         }
-                      //         $approval_history[$id] = substr($info, 2);
-                      //     }
+                          // Format data history ke dalam array lookup
+                          foreach ($history_data as $id => $histories) {
+                              $info = '';
+                              foreach ($histories as $h) {
+                                  $info .= ', ' . $h->name . ' (' . $h->nama_level . ')';
+                              }
+                              $approval_history[$id] = substr($info, 2);
+                          }
                           
                       //     // 2.2. Optimasi Perhitungan Indeks Nomor Internal (Menggantikan query DB tbl_uji_kalibrasi)
                       //     $submissions_by_date = [];

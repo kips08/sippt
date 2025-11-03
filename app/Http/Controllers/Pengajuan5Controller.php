@@ -147,19 +147,19 @@ class Pengajuan5Controller extends Controller
 
 		$id_kontak = !empty($request->kode_pelanggan) ? $request->kode_pelanggan : 0;
 		$id_kontrak = !empty($request->kontrak) ? $request->kontrak : 0;
-		$kontak = !empty($request->kontak) ? ucwords($request->kontak) : '';
+		$kontak = !empty($request->kontak) ? $request->kontak : '';
 		$al_kontak = !empty($request->al_kontak) ? $request->al_kontak : 0;
 		$tel_kontak = !empty($request->tel_kontak) ? $request->tel_kontak : '';
 		$email = !empty($request->email) ? $request->email : '';
-		$perusahaan = !empty($request->perusahaan) ? ucwords($request->perusahaan) : '';
+		$perusahaan = !empty($request->perusahaan) ? $request->perusahaan : '';
 		$negara = !empty($request->negara) ? ($request->negara) : 0;
 		$provinsi = !empty($request->provinsi) ? ($request->provinsi) : 0;
 		$kabupaten = !empty($request->kabupaten) ? ($request->kabupaten) : 0;
 		$al_prs = !empty($request->al_prs) ? $request->al_prs : '';
-		$tel_prs = !empty($request->tel_prs) ? ucwords($request->tel_prs) : '';
+		$tel_prs = !empty($request->tel_prs) ? $request->tel_prs : '';
 		$tgl_pengujian = !empty($request->tgl_pengujian) ? date('Y-m-d', strtotime($request->tgl_pengujian)) : '';
-		$nama_barang = !empty($request->nama_barang) ? ucwords($request->nama_barang) : '';
-		$merek_sample = !empty($request->merek_sample) ? ucwords($request->merek_sample) : '';
+		$nama_barang = !empty($request->nama_barang) ? $request->nama_barang : '';
+		$merek_sample = !empty($request->merek_sample) ? $request->merek_sample : '';
 		//$qty = !empty($request->qty) ? $request->qty : '';
 		$keterangan = !empty($request->keterangan) ? $request->keterangan : '';
 		$uraian = !empty($request->uraian) ? $request->uraian : '';

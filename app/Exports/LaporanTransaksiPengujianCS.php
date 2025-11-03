@@ -126,7 +126,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         $sheet[] = ["", "", "", "", "", ""];
 
         $headers = [
-            "No", "Nomor Order", "Nomor Internal", "Nama Laporan", "Alamat Laporan", "Nama Perusahaan", 
+            "No", "Nomor Order", "Nomor Internal", "Nama Laporan", "Alamat Laporan", "Nama Akun", 
             "No Hp", "Email", "Alamat",
             "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
             "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",

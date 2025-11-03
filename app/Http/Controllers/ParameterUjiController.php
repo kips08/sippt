@@ -183,7 +183,7 @@ class ParameterUjiController extends Controller
 				->get();
 		}
 		$paket_param = DB::table('tbl_paket_param')
-						->where('id_satker', $idsatker)
+						->where('id_satker', $pengajuan->id_satker)
 						->where('jns_tarif', strtoupper($jns_tarif))->get();
 		
 

@@ -190,6 +190,7 @@
 				<th style="text-align:center; width:20%">Nama</th>
 				<th style="text-align:center; width:20%">No Order</th>
 				<th style="text-align:center; width:20%">Tanggal Order</th>
+				<th style="text-align:center; width:20%">Tanggal Survey</th>
 				<th style="text-align:center; width:15%">Aksi</th>
 			</tr>
 			</thead>
@@ -208,7 +209,8 @@
 							echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 							echo '<td style="vertical-align: middle;">'.$n->name.'</td>';
 							echo '<td style="vertical-align: middle;">'.$n->no_berita_acara.'</td>';
-							echo '<td style="vertical-align: middle;">'.date('d-m-Y',strtotime($n->created_at)).'</td>';
+							echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->created_at)).'</td>';
+							echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->survey_date)).'</td>';
 							echo '<td align="center" style="vertical-align: middle;">'.
 								'<a href="survey-hasil/'.$n->id_answer.'" class="btn btn-success btn-xs"><i class="fa fa-eye"></i></a>'
 							.'</td>';

@@ -944,12 +944,14 @@ $('.yes_save').click(function(){
 });
 
 $('.fa-eye').click(function(){
-    if('password' == $('#passphrase').attr('type') || 'password' == $('#passphrase_adendum').attr('type')){
+    if('password' == $('#passphrase').attr('type') || 'password' == $('#passphrase_adendum').attr('type') || 'password' == $('#passphrase_kwitansi').attr('type')){
          $('#passphrase').prop('type', 'text');
          $('#passphrase_adendum').prop('type', 'text');
+         $('#passphrase_kwitansi').prop('type', 'text');
     }else{
          $('#passphrase').prop('type', 'password');
          $('#passphrase_adendum').prop('type', 'password');
+         $('#passphrase_kwitansi').prop('type', 'password');
     }
 });
 

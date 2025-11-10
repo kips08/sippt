@@ -1279,7 +1279,7 @@ class CetakController extends Controller
 					$pdf_simpan->setPaper('A4');
 					file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
 
-					return view($form, [
+					$pdf = PDF::loadview($form, [
 						'pengajuan' => $pengajuan,
 						'parameter' => $parameter,
 						'datasatker' => $datasatker,
@@ -1292,13 +1292,15 @@ class CetakController extends Controller
 						'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
 						'nama_kanan' => $nama_kanan
 					]);
+					$pdf->setPaper('A4');
+					return $pdf->download($filename);
 				}else{
 					$form = 'sample/laporan_error';	
 					$pdf = PDF::loadview($form);
 					return $pdf->download($filename);
 				}
 			}else{				
-				return view($form, [
+				$pdf = PDF::loadview($form, [
 					'pengajuan' => $pengajuan,
 					'parameter' => $parameter,
 					'datasatker' => $datasatker,
@@ -1311,6 +1313,8 @@ class CetakController extends Controller
 					'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
 					'nama_kanan' => $nama_kanan
 				]);
+				$pdf->setPaper('A4');
+				return $pdf->download($filename);
 			}			
 			
 		}

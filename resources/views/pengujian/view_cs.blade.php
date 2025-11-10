@@ -2208,6 +2208,22 @@
                                         <i class="fa fa-download"></i>
                                         Kwitansi
                                     </button>
+
+                                    @if($pengajuan->file_kwitansi != null && $pengajuan->status_tte_kwitansi == 1)
+                                        <?php
+                                        $file = URL('/LHU/sign/' . $pengajuan->file_kwitansi);
+                                        $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> Download Kwitansi </a>';
+                                        ?>
+                                        <br>
+                                        <?= 'File Kwitansi :' . $link . '<br>'; ?>
+                                    @elseif($pengajuan->file_kwitansi != null && $pengajuan->status_tte_kwitansi == 0)
+                                        <br>
+                                        <?php 
+                                            echo '<i>File Kwitansi dengan nomer billing ' . $pengajuan->no_billing . ' sudah terkirim dan akan <b>dilakukan TTE</b></i><br>';
+                                        ?>
+                                    @else
+                                    @endif
+                                    
                                 @endif
                             </td>
                         </tr>

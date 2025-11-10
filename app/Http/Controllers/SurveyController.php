@@ -332,7 +332,7 @@ class SurveyController extends Controller
 		}
 		if (Session::get('_LEVEL_NAME') == 'Admin') {
 			$data['survey'] = DB::table('tbl_survey_answer')
-								->select('tbl_survey_answer.id_answer', 'tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.created_at', 'users.name')
+								->select('tbl_survey_answer.id_answer', 'tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.created_at', 'tbl_survey_answer.created_at as survey_date', 'users.name')
 								->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_survey_answer.id_pengajuan')
 								->join('users', 'users.id', '=', 'tbl_survey_answer.id_user')
 								->whereBetween('tbl_uji_kalibrasi.created_at', [
@@ -345,7 +345,7 @@ class SurveyController extends Controller
 								->get();
 		}else{
 			$data['survey'] = DB::table('tbl_survey_answer')
-								->select('tbl_survey_answer.id_answer', 'tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.created_at', 'users.name')
+								->select('tbl_survey_answer.id_answer', 'tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.created_at', 'tbl_survey_answer.created_at as survey_date', 'users.name')
 								->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_survey_answer.id_pengajuan')
 								->join('users', 'users.id', '=', 'tbl_survey_answer.id_user')
 								->where('tbl_uji_kalibrasi.id_satker', $idsatker)
@@ -418,6 +418,7 @@ class SurveyController extends Controller
 			$namaFile = "Laporan Hasil Survey .xlsx";
 			
 			$data = DB::table('tbl_survey_answer')
+						->select('tbl_survey_answer.*', 'tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as order_date', 'tbl_survey_answer.created_at as survey_date', 'users.name')
 						->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_survey_answer.id_pengajuan')
 						->join('users', 'users.id', '=', 'tbl_survey_answer.id_user')
 						->whereBetween('tbl_uji_kalibrasi.created_at', [
@@ -433,6 +434,7 @@ class SurveyController extends Controller
 			$namaFile = "Laporan Hasil Survey ".$satker->nama_satker.".xlsx";
 			
 			$data = DB::table('tbl_survey_answer')
+						->select('tbl_survey_answer.*', 'tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as order_date', 'tbl_survey_answer.created_at as survey_date', 'users.name')
 						->join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_survey_answer.id_pengajuan')
 						->join('users', 'users.id', '=', 'tbl_survey_answer.id_user')
 						->where('tbl_uji_kalibrasi.id_satker', $kode_satker)

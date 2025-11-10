@@ -1205,6 +1205,7 @@ class CetakController extends Controller
 		$id_kop = $request->kop_kwitansi;
 		$catatan = $request->catatan_kwitansi;
 		$id_tte = $request->tte_kwitansi;
+		$layanan = $request->opsiLayanan;
 
 		$pengajuan  = DB::table('tbl_uji_kalibrasi')
 			->where('tbl_uji_kalibrasi.id_pengajuan', $id)
@@ -1229,19 +1230,88 @@ class CetakController extends Controller
 			} else {
 				$kop = null;
 			}
-			$tte = DB::table('tbl_ttd')->where('id', $id_tte)->first();
+			$temp_ttd_kanan = DB::table('tbl_ttd')->select('jabatan','nama','jabatan_inggris','user_id')->where('id',$id_tte)->first();
+			$jabatan_kanan = $temp_ttd_kanan->jabatan;
+			$jabatan_inggris_kanan = $temp_ttd_kanan->jabatan_inggris;
+			$nama_kanan = $temp_ttd_kanan->nama;
+			$user_kanan = $temp_ttd_kanan->user_id;
 
-			
-			return view($form, [
-				'pengajuan' => $pengajuan,
-				'parameter' => $parameter,
-				'datasatker' => $datasatker,
-				'pelanggan' => $pelanggan, 
-				'sample' => $sample, 
-				'kop' => $kop,
-				'catatan' => $catatan,
-				'tte' => $tte
-			]);
+			$filename = 'Kwitansi_'.$pengajuan->no_berita_acara.'_'.$pengajuan->no_billing.'.pdf';
+			if($layanan == 1){		
+
+				if($pengajuan->file_kwitansi == null){
+					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $pengajuan->id_pengajuan)
+						->update(
+							array(
+								'file_kwitansi'=>$filename,
+								'tte_kwitansi' => $user_kanan
+							)
+						);
+					// $pdf = PDF::loadview($form, [
+					// 	'pengajuan' => $pengajuan,
+					// 	'parameter' => $parameter,
+					// 	'datasatker' => $datasatker,
+					// 	'pelanggan' => $pelanggan, 
+					// 	'sample' => $sample, 
+					// 	'kop' => $kop,
+					// 	'catatan' => $catatan,
+					// 	'layanan' => $layanan,
+					// 	'jabatan_kanan' => $jabatan_kanan,
+					// 	'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
+					// 	'nama_kanan' => $nama_kanan
+					// ]);
+					// $pdf->setPaper('A4');
+
+					//simpan
+					$pdf_simpan = PDF::loadview($form, [
+						'pengajuan' => $pengajuan,
+						'parameter' => $parameter,
+						'datasatker' => $datasatker,
+						'pelanggan' => $pelanggan, 
+						'sample' => $sample, 
+						'kop' => $kop,
+						'catatan' => $catatan,
+						'layanan' => $layanan,
+						'jabatan_kanan' => $jabatan_kanan,
+						'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
+						'nama_kanan' => $nama_kanan
+					]);
+					$pdf_simpan->setPaper('A4');
+					file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
+
+					return view($form, [
+						'pengajuan' => $pengajuan,
+						'parameter' => $parameter,
+						'datasatker' => $datasatker,
+						'pelanggan' => $pelanggan, 
+						'sample' => $sample, 
+						'kop' => $kop,
+						'catatan' => $catatan,
+						'layanan' => $layanan,
+						'jabatan_kanan' => $jabatan_kanan,
+						'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
+						'nama_kanan' => $nama_kanan
+					]);
+				}else{
+					$form = 'sample/laporan_error';	
+					$pdf = PDF::loadview($form);
+					return $pdf->download($filename);
+				}
+			}else{				
+				return view($form, [
+					'pengajuan' => $pengajuan,
+					'parameter' => $parameter,
+					'datasatker' => $datasatker,
+					'pelanggan' => $pelanggan, 
+					'sample' => $sample, 
+					'kop' => $kop,
+					'catatan' => $catatan,
+					'layanan' => $layanan,
+					'jabatan_kanan' => $jabatan_kanan,
+					'jabatan_inggris_kanan' => $jabatan_inggris_kanan,
+					'nama_kanan' => $nama_kanan
+				]);
+			}			
 			
 		}
 	}

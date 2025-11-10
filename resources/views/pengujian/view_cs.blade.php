@@ -1990,6 +1990,82 @@
                                     </div>
                                 </div>
 
+                                {{-- modal kwitansi --}}
+                                <div class="modal fade" id="unduh-kwitansi-modal" data-backdrop="static"
+                                    data-keyboard="false" tabindex="-1" aria-labelledby="unduh-penawaran-label"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">
+                                                    Cetak Kwitansi
+                                                </h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close">
+                                                </button>
+                                            </div>
+                                            <form action="{{ url('cetak/kwitansi') }}" method="POST" target="_blank">
+                                                @csrf
+                                                <input type="hidden" name="id_pengajuan" value="{{ $id_pengajuan }}">
+                                                <div class="modal-body">                                                    
+                                                    <div class="form-group">                                                        
+                                                        <label>Jenis Tampilan :</label><span
+                                                            class="label label-danger pull-right layanan_uji_error"></span><br>
+                                                        <div class="radio-inline">
+                                                            <label>
+                                                                <input type="radio" name="opsiLayanan" value="1" checked="checked">
+                                                                Asli
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio-inline">
+                                                            <label>
+                                                                <input type="radio" name="opsiLayanan" value="2">
+                                                                Salinan<br>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="kop_kwitansi">Pilih Kop Surat</label>
+                                                            <select name="kop_kwitansi"
+                                                                class="form-control select2" id="kop_kwitansi">
+                                                                <option value="0" selected>
+                                                                    -Pilih Kop-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group" style="display:none;">
+                                                        <div class="form-line">
+                                                            <label for="catatan_kwitansi">Catatan</label>
+                                                            <input type="text" name="catatan_kwitansi" class="form-control"
+                                                                id="catatan_kwitansi" placeholder="Catatan">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="form-line">
+                                                            <label for="tte_kwitansi">Pilih TTE</label>
+                                                            <select name="tte_kwitansi"
+                                                                class="form-control select2" id="tte_kwitansi">
+                                                                <option value="0" selected>
+                                                                    -Pilih TTE-
+                                                                </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-dismiss="modal">Kembali</button>
+                                                    <button type="submit" class="btn btn-primary">Lihat
+                                                        Kwitansi</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </tr>
                         </table>
                     </div>
@@ -2125,6 +2201,13 @@
 
                                 @if ($lunas > 0)
                                     <label>PEMBAYARAN LUNAS</label>
+
+                                    <button type="button" class="btn btn-success" id="modal-lihat-kwitansi"
+                                        style="margin-left:10px; width: 200px;" data-toggle="modal"
+                                        data-target="#unduh-kwitansi-modal">
+                                        <i class="fa fa-download"></i>
+                                        Kwitansi
+                                    </button>
                                 @endif
                             </td>
                         </tr>
@@ -4025,6 +4108,36 @@
                     $('#tte_penawaran').append('<option value="0" selected>-Pilih TTE-</option>');
                     $.each(response.data, function(key, value) {
                         $('#tte_penawaran').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/kop_surat/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#kop_kwitansi').empty();
+                    $('#kop_kwitansi').append('<option value="0" selected>-Pilih KOP-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#kop_kwitansi').append('<option value="' + value.id + '">' + value
+                            .nama + '</option>');
+                    });
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                }
+            });
+            $.ajax({
+                url: '/ttd/list',
+                method: 'GET',
+                success: function(response) {
+                    $('#tte_kwitansi').empty();
+                    $('#tte_kwitansi').append('<option value="0" selected>-Pilih TTE-</option>');
+                    $.each(response.data, function(key, value) {
+                        $('#tte_kwitansi').append('<option value="' + value.id + '">' + value
                             .nama + '</option>');
                     });
                 },

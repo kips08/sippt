@@ -1546,6 +1546,7 @@
                             substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' ||
                             Session::get('_LEVEL_NAME') == 'Admin')
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-toggle collapsed">

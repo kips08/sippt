@@ -187,6 +187,7 @@
 				<tr>			
 				<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
 				<th style="text-align:center; width:5%">No</th>
+				<th style="text-align:center; width:20%">Satuan kerja</th>
 				<th style="text-align:center; width:20%">Nama</th>
 				<th style="text-align:center; width:20%">No Order</th>
 				<th style="text-align:center; width:20%">Tanggal Order</th>
@@ -207,6 +208,7 @@
 									<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
 								</td>';
 							echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
+							echo '<td style="vertical-align: middle;">'.$n->nama_satker.'</td>';
 							echo '<td style="vertical-align: middle;">'.$n->name.'</td>';
 							echo '<td style="vertical-align: middle;">'.$n->no_berita_acara.'</td>';
 							echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->created_at)).'</td>';

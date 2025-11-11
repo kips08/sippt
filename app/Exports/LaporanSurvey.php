@@ -55,7 +55,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[4] =  ["","","","","",""];
         $valueSheet[5] =  ["","","","","",""];
 
-        $header = ["No", "Tanggal Order", "Tanggal Survey", "Nama", "No Order"];
+        $header = ["No", "Satuan Kerja", "Tanggal Order", "Tanggal Survey", "Nama", "No Order"];
         $jumlah_pertanyaan = count($this->question);
         for ($i = 1; $i <= $jumlah_pertanyaan; $i++) {
             $header[] = "Pertanyaan " . $i;
@@ -68,6 +68,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         foreach ($this->data as $row) {
             $tampung = [
                 $nomer,  // Column for "No"
+                $row->nama_satker,  // Column for "No"
                 date('d-m-Y H:i:s', strtotime($row->order_date)),  // Column for "Nama"
                 date('d-m-Y H:i:s', strtotime($row->survey_date)),  // Column for "Nama"
                 $row->name,  // Column for "Nama"

@@ -331,13 +331,13 @@
 								
 								// --- View URL (Logic tidak diubah) ---
 								// Logika view URL ini rumit karena ada 2 penentu (status 4 DAN jns_pengujian)
-								if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
-									$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
-								} elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
-									$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
-								} else {
+								// if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
+								// 	$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
+								// } elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
+								// 	$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
+								// } else {
 									$view = $getViewUrl($n); // Menggunakan helper untuk status != 4
-								}
+								// }
 				
 								
 								// --- Jenis Pengujian Style ---

@@ -477,52 +477,64 @@ class PengajuanController extends Controller
 	}
 	public function areaFetch(Request $request)
 	{
-		$table 	= '';
+		$table  = '';
 		$output = '';
-		$select = !empty($request->select) ? 'id_' . $request->select : ' ';
-		$value	= !empty($request->value) ? $request->value : 0;
-		$dependent = !empty($request->dependent) ? 'kode_' . $request->dependent : ' ';
-		if (isset($dependent) && !empty($dependent)) {
+		$select = !empty($request->select) ? 'id_' . $request->select : '';
+		$value  = !empty($request->value) ? $request->value : 0;
+		$dependent = !empty($request->dependent) ? 'kode_' . $request->dependent : '';
 
-			if ($dependent == 'kode_provinsi') {
+		if (!empty($dependent)) {
+
+			if ($dependent === 'kode_provinsi') {
 				$table = 'tbl_provinsi';
-
-				$area = DB::table('tbl_provinsi')->where([
-					['deleted_at', '=', null],
-					['id_negara', '=', $value]
-				])->groupBy('kode_provinsi')->get();
-			} else if ($dependent == 'kode_kabupaten') {
+				$area = DB::table($table)
+					->whereNull('deleted_at')
+					->where('id_negara', $value)
+					->groupBy('kode_provinsi')
+					->get();
+			} elseif ($dependent === 'kode_kabupaten') {
 				$table = 'tbl_kabupaten';
-				$area = DB::table('tbl_kabupaten')->where([
-					['deleted_at', '=', null],
-					['id_provinsi', '=', $value]
-				])->groupBy('kode_kabupaten')->get();
+				$area = DB::table($table)
+					->whereNull('deleted_at')
+					->where('id_provinsi', $value)
+					->groupBy('kode_kabupaten')
+					->get();
 			} else {
-				echo "";
-				$area = [];
+				$area = collect();
 			}
 
+			$output = '<option value="" disabled selected>Pilih ' . e(ucfirst($request->dependent)) . '</option>';
 
-			$output = '<option value="" disabled selected>Pilih ' . ucfirst($request->dependent) . '</option>';
 			foreach ($area as $a) {
-				$id = 0;
-				$val = '';
-				if ($request->dependent == 'provinsi') {
-					$id 	= $a->kode_provinsi;
-					$val 	= $a->nama_provinsi;
+				if ($request->dependent === 'provinsi') {
+					$id  = e($a->kode_provinsi);
+					$val = e($a->nama_provinsi);
 				} else {
-					$id 	= $a->kode_kabupaten;
-					$val 	= $a->nama_kabupaten;
+					$id  = e($a->kode_kabupaten);
+					$val = e($a->nama_kabupaten);
 				}
+
 				$output .= '<option value="' . $id . '">' . $val . '</option>';
 			}
-			echo "$output";
+
+			echo $output;
+
 		} else {
-			$output = "";
-			if (isset($request->select, $request->value) && !empty($request->select) && !empty($request->value) && $request->select == 'kabupaten') {
-				$kab = DB::table('tbl_kabupaten')->where([['deleted_at', '=', null], ['kode_kabupaten', '=', $value]])->first();
-				$output = json_encode(['lat' => $kab->lat, 'long' => $kab->long]);
+			$output = '';
+			if (!empty($request->select) && !empty($request->value) && $request->select === 'kabupaten') {
+				$kab = DB::table('tbl_kabupaten')
+					->whereNull('deleted_at')
+					->where('kode_kabupaten', $value)
+					->first();
+
+				if ($kab) {
+					$output = json_encode([
+						'lat' => $kab->lat,
+						'long' => $kab->long,
+					], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); // Mencegah XSS via JSON
+				}
 			}
+
 			echo $output;
 		}
 	}

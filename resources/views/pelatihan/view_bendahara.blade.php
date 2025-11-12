@@ -829,7 +829,7 @@ $cek_simponi3 = $cekbayar3->count;
 						@else
 						@if($lunas == 0)
 						@if ($oto->bayar == 1)
-						@if($bukti_bayar)
+						@if ($bukti_bayar && $next_urutan == $role_urutan->urutan)
 						<button type="button" class="btn btn-danger pull-left" id="bayar">TERIMA BAYAR</button>
 						@else
 						<button type="button" class="btn btn-danger pull-left" id="bayar" disabled>TERIMA BAYAR</button>

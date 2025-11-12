@@ -368,11 +368,11 @@
 								
 								// --- View URL (Logic gabungan dipertahankan) ---
 								$view = $getViewUrl($n);
-								if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
-									$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
-								} elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
-									$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
-								}
+								// if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
+								// 	$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
+								// } elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
+								// 	$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
+								// }
 								
 								// --- SLA Carbon Status ---
 								// $sla = $hitungSLA($n);

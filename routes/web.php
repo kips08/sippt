@@ -603,6 +603,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/tte', 'TteController@index')->name('tte');
 	Route::post('/tte/store', 'TteController@simpan');
 	Route::post('/tte/store_adendum', 'TteController@simpan_adendum');
+	Route::post('/tte/store_kwitansi', 'TteController@simpan_kwitansi');
 	Route::post('/tte/hapus', 'TteController@del');
 
 	Route::get('/simbol', 'SimbolController@index')->name('simbol');
@@ -656,6 +657,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/DataPengajuan/resetlhuelektronik', 'DataPengajuanController@resetlhuelektronik');
 	Route::post('/DataPengajuan/resetlhuadendum', 'DataPengajuanController@resetlhuadendum');
 	Route::post('/DataPengajuan/resetlhuadendumelektronik', 'DataPengajuanController@resetlhuadendumelektronik');
+	Route::post('/DataPengajuan/resetkwitansi', 'DataPengajuanController@resetkwitansi');
 
 	//untuk view sampling 2
 	Route::get('/DataPengajuan2', 'DataPengajuan2Controller@index')->name('DataPengajuan2');
@@ -852,6 +854,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 	Route::get('/cetak/barcode/{id}', 'CetakController@barcode');
 	Route::post('/cetak/surat_penawaran', 'CetakController@surat_penawaran');
+	Route::post('/cetak/kwitansi', 'CetakController@kwitansi');
 	Route::get('/billing/{id2}/{id}', 'CetakController@billing');
 
 	Route::post('simpan/preview', 'CetakController@Simpanpreview');

@@ -1835,7 +1835,8 @@
                                 substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
                                 substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||
-                                substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis')
+                                substr(Session::get('_LEVEL_NAME'), 0, 14) == 'Manajer Teknis' ||
+                                substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara')
                             <li class="nav-item">
                                 <a href="{{ url('tte') }}" class="nav-link">
                                     <i class="nav-icon fa fa-tachometer-alt"></i>

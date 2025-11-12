@@ -226,6 +226,90 @@
           <!-- /.modal-dialog -->
 </div>
 
+<div class="modal fade" role="dialog" id="frm_user_kwitansi">
+          <div class="modal-dialog" style="width:400px">
+            <div class="modal-content">
+              <div class="modal-header">
+               <h4 class="modal-title"><p id="title_frm_kwitansi"></p></h4>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">×</span></button>
+
+              </div>
+
+              <div class="modal-body" style="padding-bottom:2px;">
+			  <!-- <form action="" ></form> -->
+				<form role="form" id="form_users_kwitansi" autocomplete="off"  enctype="multipart/form-data">
+				{{ csrf_field() }}
+                <!-- text input -->
+
+				<div class="row">
+
+               <!-- <div class="form-group" style="width: 100%;">
+                  <label>Nama</label><span class="label label-danger pull-right nama_error"></span>
+				  <select class="form-control" name="user_id" id="user_id">
+		              	<option value="" disabled selected>--Pilih User--</option>
+		                  	@if(!empty($users))
+		                  		@foreach($users as $u)
+		                  			<option value="{{$u->id}}">{{$u->name}}</option>
+		                  		@endforeach
+		                  	@endif
+		            </select>
+                  <input type="hidden" class="form-control" name="nama" id="nama" value="" placeholder="Nama" autocomplete="off" />
+                </div> -->
+
+               <!-- <div class="form-group" style="width: 100%;display:none;">
+                  <label>NIP</label><span class="label label-danger pull-right nip_error"></span>
+                  <input type="text" class="form-control" name="nip" id="nip" value="" placeholder="NIP" autocomplete="off" />
+                </div> -->
+
+                <!-- <div class="form-group">
+		            <label>Satuan Kerja</label><span class="label label-danger pull-right nama_satker_error"></span>
+		            <select class="form-control" name="id_satker" id="id_satker">
+		              	<option value="" disabled selected>--Pilih Satuan Kerja--</option>
+		                  	@if(!empty($satker))
+		                  		@foreach($satker as $s)
+		                  			<option value="{{$s->id_satker}}">{{$s->kode_satker}} - {{$s->nama_satker}}</option>
+		                  		@endforeach
+		                  	@endif
+		            </select>
+		        </div> -->
+
+			   <div class="form-group" style="width: 100%;">
+					<label>Passphrase</label><span class="label label-danger pull-right passphrase_error"></span>
+						<div class="input-group mb-3">
+						<input type="password" class="form-control" name="passphrase" id="passphrase_kwitansi" placeholder="Passphrase" autocomplete="off" >
+						<span class="input-group-text"><i class="fa fa-eye"></i></span>
+					</div>
+	
+                  <!-- <label>File</label><span class="label label-danger pull-right jabatan_inggris_error"></span>
+                  <input type="file" class="form-control" name="file" id="file"/> -->
+
+                  <!-- <label style="display:none">TTD</label><span class="label label-danger pull-right ttd_error"></span>
+                  <canvas id="canvas" class="canvas" style="display:none"></canvas>
+				  <button onclick="javascript:clearArea();return false;"class="btn btn-danger" id="clear" style="display:none">
+						<span class="fas fa-eraser"></span>
+						Clear
+					</button> -->
+                </div>
+
+                </div>
+
+				
+			</div>
+			<div class="modal-footer" style="margin-top:1px;">
+				<input type="hidden" name="id" id="id_kwitansi">
+                <!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button> -->
+                <!-- <button type="submit" class="btn btn-success">Kirim</button> -->
+                <button type="button" class="btn btn-success yes_save_kwitansi">Kirim</button>
+			</div>
+		</form>
+		</div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+</div>
+
  <div class="box box-success">
  <div class="box-header">
     <!-- <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add ttd </button></a> -->
@@ -462,6 +546,81 @@
 									}else{
 										echo '<td style="vertical-align: middle;"></td>'; //<img src="'.$n->ttd.'" alt="">
 										echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalAdendum(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										echo '</tr>';
+									}
+								}
+							}
+						?>
+					</tbody>
+
+				</table>
+			</div>
+
+			<h1>TTE Kwitansi</h1>
+			<div class="table-responsive">
+				<table id="example89" class="table table-bordered table-striped" style="width: 100%;">
+					<thead>
+						<tr>			
+							<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
+							<th style="text-align:center; width:5%">No.</th>
+							<th style="text-align:center; width:20%">Tanggal Order</th>
+							<th style="text-align:center; width:20%">Tanggal TTE</th>
+							<th style="text-align:center; width:20%">No Order</th>
+							<th style="text-align:center; width:20%">No Billing</th>
+							<th style="text-align:center; width:15%">File Asli</th>
+							<th style="text-align:center; width:15%">File TTE</th>
+							<th style="text-align:center; width:15%">Action</th>
+						</tr>
+					</thead>
+					<tbody class="pos-rel">
+						<?php
+							$i =1;
+
+							if(!empty($tte_kwitansi)){
+								foreach($tte_kwitansi as $n){
+									$info = '';
+
+									$info = $n->id_pengajuan;
+									$tgl = isset($n->tgl_tte)?date('d-m-Y h:i:s',strtotime($n->tgl_tte)):'';
+									$file = URL('LHU/ori/'.$n->file_kwitansi);
+									$file_tte = URL('LHU/sign/'.$n->file_kwitansi);
+
+									$filePath = public_path('LHU/sign/'.$n->file_kwitansi);
+									if (File::exists($filePath)) {
+										$fileSize = filesize($filePath); // Hanya jika file ada
+										$isFileSmall = $fileSize < 1 * 50 * 1024; // Cek apakah ukuran file di bawah 1MB
+										$rowColor = $isFileSmall ? 'style="vertical-align: middle;background-color: yellow;"' : 'style="vertical-align: middle;"';
+									} else {
+										// Jika file tidak ada, set warna default atau beri pesan kesalahan
+										$fileSize = 0;
+										$rowColor = 'style="vertical-align: middle;background-color: red;"';
+									}
+
+									echo '<tr>';
+									echo '<td class="td-toggle-details pos-rel">
+											<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+										</td>';
+									echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
+									echo '<td style="vertical-align: middle;">'.date('d-m-Y h:i:s',strtotime($n->tgl_order)).'</td>';
+									if($n->file_kwitansi != null && $n->file_kwitansi != '' && $n->status_tte_kwitansi > 0){
+										echo '<td style="vertical-align: middle;">'.$tgl.'</td>';
+									}else{
+										echo '<td style="vertical-align: middle;"></td>';
+									}
+									echo '<td style="vertical-align: middle;">'.$n->no_berita_acara.'</td>';
+									echo '<td style="vertical-align: middle;">'.$n->no_billing.'</td>';
+									echo '<td style="vertical-align: middle;"><a href="' . $file . '" target="_blank" >' . $n->no_billing . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+									if($n->status_tte_kwitansi > 0){
+										echo '<td '.$rowColor.'><a href="' . $file_tte . '" target="_blank" >' . $n->no_billing . ' </a></td>'; //<img src="'.$n->ttd.'" alt="">
+										if($fileSize == 0){
+											echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalKwitansi(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
+										}else{
+											echo '<td align="center" style="vertical-align: middle;">Signed</td>';
+										}
+										echo '</tr>';
+									}else{
+										echo '<td style="vertical-align: middle;"></td>'; //<img src="'.$n->ttd.'" alt="">
+										echo '<td align="center" style="vertical-align: middle;"><a href="#" title="Edit" id="'.$info.'" class="edit_user" onClick="showModalKwitansi(this)"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i>Signed</button></a></td>';
 										echo '</tr>';
 									}
 								}
@@ -785,18 +944,25 @@ $('.yes_save').click(function(){
 });
 
 $('.fa-eye').click(function(){
-    if('password' == $('#passphrase').attr('type') || 'password' == $('#passphrase_adendum').attr('type')){
+    if('password' == $('#passphrase').attr('type') || 'password' == $('#passphrase_adendum').attr('type') || 'password' == $('#passphrase_kwitansi').attr('type')){
          $('#passphrase').prop('type', 'text');
          $('#passphrase_adendum').prop('type', 'text');
+         $('#passphrase_kwitansi').prop('type', 'text');
     }else{
          $('#passphrase').prop('type', 'password');
          $('#passphrase_adendum').prop('type', 'password');
+         $('#passphrase_kwitansi').prop('type', 'password');
     }
 });
 
 $('#frm_user_adendum').on('hidden.bs.modal', function () {
 	$('.yes_save_adendum').attr("disabled", false);
 	$('.yes_save_adendum').text('Kirim');
+})
+
+$('#frm_user_kwitansi').on('hidden.bs.modal', function () {
+	$('.yes_save_kwitansi').attr("disabled", false);
+	$('.yes_save_kwitansi').text('Kirim');
 })
 
 $('.yes_save_adendum').click(function(){
@@ -822,6 +988,79 @@ $('.yes_save_adendum').click(function(){
 
 	var dt = $('#form_users_adendum').serialize();
 	var url = "{{ URL('tte/store_adendum') }}";
+
+	$.ajax({
+		data:{
+        	"_token": "{{ csrf_token() }}",
+			id : id,
+			passphrase : passphrase
+			// nip : nip,
+			// id_satker : id_satker,
+			// jabatan : jabatan,
+			// jabatan_inggris : jabatan_inggris,
+			// user_id : user_id,
+			// tte : tte
+		},
+		type:'POST',
+		url : url,
+		success:function(response){
+			// console.log(response);
+			$('#frm_user').modal('hide');
+
+			if (response == 'taken') {
+				showAlert('error', 'Gagal', 'Jaringan Atau Server Bermasalah');
+			} else if (response == 'pass') {
+				showAlert('error', 'Gagal', 'Passphrase Salah');
+			} else if (response == 'nik') {
+				showAlert('error', 'Gagal', 'Akun Tidak Terdaftar');
+			} else if (response == 'file') {
+				showAlert('error', 'Gagal', 'File Bermasalah');
+			} else if (response == 'error') {
+				showAlert('error', 'Gagal', 'Error');
+			} else if (response == 'server') {
+				showAlert('error', 'Gagal', 'Server BSRE Bermasalah');
+			} else if (response == 'akun') {
+				showAlert('error', 'Gagal', 'Akun Tidak Memiliki Sertifikat Aktif');
+			} else if (response == 'sertifikat') {
+				showAlert('error', 'Gagal', 'Status Sertifikat Anda Expired');
+			} else {
+				showAlert('success', 'Berhasil', 'Data telah disimpan');
+			}
+			// if(response > 0){
+
+				
+			// }
+		},
+		error: function(xhr, status, error) {
+			$('#frm_user').modal('hide');
+			showAlert('error', 'Gagal', 'Terjadi kesalahan: ' + error);
+		}
+	})
+});
+
+$('.yes_save_kwitansi').click(function(){
+	var id	= $('#id_kwitansi').val();
+	var passphrase = $('#passphrase_kwitansi').val();
+
+	$('.yes_save_kwitansi').attr("disabled", true);
+	$('.yes_save_kwitansi').text('Loading...');
+	// var nip = $('#nip').val();
+	// var id_satker = $('#id_satker').val();
+	// var jabatan = $('#jabatan').val();
+	// var jabatan_inggris = $('#jabatan_inggris').val();
+	// var user_id = $('#user_id').val();
+	// var tte = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+	
+	$('.passphrase_error').text('');
+	$('.tte_error').text('');
+
+	if(passphrase <= 0 || passphrase == '') {
+		$('.passphrase_error').text('passphrase harus diisi');
+		return false;
+	}
+
+	var dt = $('#form_users_kwitansi').serialize();
+	var url = "{{ URL('tte/store_kwitansi') }}";
 
 	$.ajax({
 		data:{
@@ -949,6 +1188,23 @@ function showModalAdendum(e){
 	});
     $("#title_frm_adendum").text("TTE Adendum");
 	$('#frm_user_adendum').modal('show');
+}
+function showModalKwitansi(e){
+	
+	$('.kode_lab_error').text('');
+	$('.passphrase_error').text('');
+	$('#form_users_kwitansi').find("input[type=text], select").val("");
+	var val = $(e).get(0).id;
+	var dt = val.split('Þ');
+	// console.log(dt);
+	$('#id_kwitansi').val(dt[0]);
+
+	$('#frm_user_kwitansi').modal({
+		backdrop: 'static',
+		keyboard: false
+	});
+    $("#title_frm_kwitansi").text("TTE kwitansi");
+	$('#frm_user_kwitansi').modal('show');
 }
 </script>
 @endsection

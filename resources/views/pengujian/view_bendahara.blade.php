@@ -998,7 +998,7 @@
                                 @else
                                     @if ($lunas == 0)
                                         @if ($oto->bayar == 1)
-                                            @if ($bukti_bayar)
+                                            @if ($bukti_bayar && $next_urutan == $role_urutan->urutan)
                                                 <button type="button" class="btn btn-danger pull-left" id="bayar"
                                                     style="margin-left:10px;">TERIMA BAYAR</button>
                                             @else

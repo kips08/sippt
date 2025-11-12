@@ -404,11 +404,11 @@
 								$view = $getViewUrl($n);
 
 								// Tambahan logic override view (dipertahankan)
-								if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
-									$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
-								} elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
-									$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
-								}
+								// if ($n->status == 4 && $n->jns_pengujian == "Pengujian") {
+								// 	$view = URL('DataPengajuan/view/'.$n->id_pengajuan);
+								// } elseif ($n->status == 4 && $n->jns_pengujian != "Pengujian") {
+								// 	$view = URL('DataPengajuan3/view/'.$n->id_pengajuan);
+								// }
 								
 								// --- SLA Carbon Status ---
 								// $sla = $hitungSLA($n);

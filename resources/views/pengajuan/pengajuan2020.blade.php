@@ -385,7 +385,7 @@
                                 <span class="label label-danger pull-right biaya_nama_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="biaya_nama" id="biaya_nama" class="form-control" placeholder="Name" required="">
+                                        <input type="text" name="biaya_nama" id="biaya_nama"  oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')"class="form-control" placeholder="Name" required="">
                                     </div>
                                 </div>
                             </td>
@@ -869,7 +869,7 @@
 			<span class="label label-danger pull-right biaya_nama_error"></span>
 			<div class="form-group">
                 <div class="form-line">
-                    <input type="text" name="biaya_nama" id="biaya_nama" class="form-control" placeholder="Name" required="">
+                    <input type="text" name="biaya_nama" id="biaya_nama"  oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')"class="form-control" placeholder="Name" required="">
                 </div>
             </div>
 

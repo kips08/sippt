@@ -3849,7 +3849,7 @@ class DataPengajuanController extends Controller
 		$user_id = Auth::user()->id;
 
 		DB::beginTransaction();
-			$del =  DB::table("tbl_uji_kalibrasi")->where("id_pengajuan",$request->id_pengajuan)->update(array('status_tte_kwitansi'=>0));
+			$del =  DB::table("tbl_uji_kalibrasi")->where("id_pengajuan",$request->id_pengajuan)->update(array('status_tte_kwitansi'=>0,'file_kwitansi' => null,'tte_kwitansi' => null));
 			$data_tte = [
 				'tgl_order' => $order->tgl_order,
 				'no_order' => $order->no_berita_acara,

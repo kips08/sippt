@@ -2962,10 +2962,11 @@ class DataPengajuanController extends Controller
 			// ->groupBy('tbl_uji_kalibrasi.id_pengajuan')
 			->get();	
 		$pengajuan_kwitansi = DB::table('tbl_uji_kalibrasi')
-				->select('tbl_uji_kalibrasi.id_pengajuan','tbl_uji_kalibrasi.status_tte_kwitansi','tbl_uji_kalibrasi.ket_jns_pengujian','tbl_uji_kalibrasi.file_kwitansi','tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.no_billing','tbl_uji_kalibrasi.created_at as tgl_order')
+				->select('tbl_uji_kalibrasi.id_pengajuan','tbl_uji_kalibrasi.status_tte_kwitansi','tbl_uji_kalibrasi.tte_kwitansi','tbl_uji_kalibrasi.ket_jns_pengujian','tbl_uji_kalibrasi.file_kwitansi','tbl_uji_kalibrasi.no_berita_acara','tbl_uji_kalibrasi.no_billing','tbl_uji_kalibrasi.created_at as tgl_order')
 				->selectRaw('(select tgl_tte from tbl_tte where tbl_tte.kode_sample = tbl_uji_kalibrasi.no_billing order by tbl_tte.id DESC limit 1) as tgl_tte')
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status','>', 0)		
+				->where('tbl_uji_kalibrasi.tte_kwitansi','>', 0)		
 				->get();	
 		$view = view('lhu',['pengajuan' => $pengajuan,'pengajuan_adendum' => $pengajuan_adendum,'pengajuan_kwitansi' => $pengajuan_kwitansi]);
 		return $view;	
@@ -3841,6 +3842,7 @@ class DataPengajuanController extends Controller
 					'tbl_uji_kalibrasi.tte_kwitansi',
 					'tbl_uji_kalibrasi.no_berita_acara',
 					'tbl_uji_kalibrasi.no_billing',
+					'tbl_uji_kalibrasi.merek_sample',
 					'tbl_uji_kalibrasi.created_at as tgl_order'
 				)
 				->selectRaw('(select tgl_tte from tbl_tte where tbl_tte.kode_sample = tbl_uji_kalibrasi.no_billing order by tbl_tte.id DESC limit 1) as tgl_tte')

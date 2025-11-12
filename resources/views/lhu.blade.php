@@ -145,6 +145,7 @@
 						$i = 1;
 						if (!empty($pengajuan_kwitansi)) {
 							foreach ($pengajuan_kwitansi as $n) {
+								$status = $n->tte_kwitansi > 0 ? "1" : "0"; 
 								echo '<tr>';
 								echo '<td class="td-toggle-details pos-rel">
 									<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
@@ -153,7 +154,7 @@
 								echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '</td>';
 								echo '<td style="vertical-align: center;">' . $n->no_billing . '</td>';
 								echo '<td style="text-align: center;">' . $n->ket_jns_pengujian . '</td>';	
-								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_pengajuan . '" class="btn btn-danger btn_delete_param_kwitansi">'.$n->status_tte_kwitansi.'</button></td>';							
+								echo '<td style="text-align: center;"><button type="button" id="' . $n->id_pengajuan . '" class="btn btn-danger btn_delete_param_kwitansi">'.$status.'</button></td>';							
 								
 								echo '</tr>';
 							}

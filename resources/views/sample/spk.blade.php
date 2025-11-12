@@ -118,6 +118,8 @@
 		$tgl_mulai	= !empty($jdw->tgl_mulai)? date_format(date_create($jdw->tgl_mulai), 'd-m-Y'): '';
 		$tgl_berakhir	= !empty($jdw->tgl_berakhir)? (date_format(date_create($jdw->tgl_berakhir), 'd-m-Y')): '';
 
+		$temp_tgl_penyelia	= DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $no_pengajuan)->where('urutan',7)->latest()->first() ?? date('d-m-Y');
+		$tgl_penyelia = date_format(date_create($temp_tgl_penyelia->created_at),'d-m-Y');
 		$tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
 		$tanpa_huruf_depan = substr($tanpa_increment_ba,2);	 
 		$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));  
@@ -230,7 +232,7 @@
 					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
 				</td>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div>
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>KETUA TIM KERJA PJI,</div>
 					<br>
 					<br>
 					<br>
@@ -259,7 +261,7 @@
 					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
 				</td>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	 
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo date('d-m-Y'); ?><br>KETUA TIM KERJA PJI,</div> 
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>KETUA TIM KERJA PJI,</div> 
 					<br>
 					<br>
 					<br>

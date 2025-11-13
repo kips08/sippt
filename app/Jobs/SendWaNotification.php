@@ -110,7 +110,7 @@ class SendWaNotification implements ShouldQueue
                 substr($data_user->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis'
             ) {
                 $no_hp = "62" . $data_user->no_hp;
-                $pesan .= $nomor_final_internal . ' & ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
+                $pesan .= $nomor_final_internal . ' - ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
             } else {
                 $no_hp = "62" . $data_user->no_hp;
                 $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';

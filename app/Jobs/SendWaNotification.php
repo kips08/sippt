@@ -79,7 +79,8 @@ class SendWaNotification implements ShouldQueue
 
             // ini n query need to be optimized
             $data_user = DB::table('users')
-                ->select('users.email', 'users.no_hp', 'users.id')
+                ->select('users.email', 'users.no_hp', 'users.id', 'tbl_level.nama_level')
+                ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
                 ->where('users.id', (int)$val[0])
                 ->first();
 
@@ -90,7 +91,7 @@ class SendWaNotification implements ShouldQueue
                 ->where('tbl_role_permissions.role_id', (int)$val[3])
                 ->first();
 
-            $data_user->nama_level = $level ? $level->nama_level : '';
+            $data_user->nama_level = $level ? $level->nama_level : $data_user->nama_level;
 
             if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                 $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();
@@ -98,8 +99,8 @@ class SendWaNotification implements ShouldQueue
                 $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';
             } else if (
                 substr($data_user->nama_level, 0, 8) == 'Penyelia' ||
-                substr($data_user->nama_level, 0, 6) == 'Anilis' ||
-                substr($data_user->nama_level, 0, 42) == 'Manajer/Pengelola Laboratorium (Palembang)'
+                substr($data_user->nama_level, 0, 6) == 'Analis' ||
+                substr($data_user->nama_level, 0, 30) == 'Manajer/Pengelola Laboratorium'
             ) {
                 $no_hp = "62" . $data_user->no_hp;
                 $pesan .= $nomor_final_internal . ' akan dilakukan ';
@@ -109,7 +110,7 @@ class SendWaNotification implements ShouldQueue
                 substr($data_user->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis'
             ) {
                 $no_hp = "62" . $data_user->no_hp;
-                $pesan .= $nomor_final_internal . ' & ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
+                $pesan .= $nomor_final_internal . ' - ' . $this->pengajuan->no_berita_acara . ' akan dilakukan ';
             } else {
                 $no_hp = "62" . $data_user->no_hp;
                 $pesan .= $this->pengajuan->no_berita_acara . ' akan dilakukan ';

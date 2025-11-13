@@ -1185,143 +1185,143 @@
 								<th style="text-align:center; width:7%">Ket Lainnya</th>
 								<th style="text-align:center; width:7%">Total Bayar</th>
 								<th style="text-align:center; width:7%">Status Terakhir</th>
-								<th style="text-align:center; width:6%">SLA</th>
-								<th style="text-align:center; width:6%">SPM</th>
+								<!-- <th style="text-align:center; width:6%">SLA</th>
+								<th style="text-align:center; width:6%">SPM</th> -->
 							</tr>
 						</thead>
 						<tbody class="pos-rel">
 							<?php
 							// closure untuk hitung SLA (tidak memakai deklarasi function global)
-							$hitungSLA = function($n) {
-								// SLA thresholds (konversi jam -> menit)
-								$w_full = $n->waktu * 60;
-								$w1 = $w_full * 0.5; // 50%
-								$w2 = $w_full * 0.3; // 30%
-								$w3 = $w_full * 0.2; // 20%
+							// $hitungSLA = function($n) {
+							// 	// SLA thresholds (konversi jam -> menit)
+							// 	$w_full = $n->waktu * 60;
+							// 	$w1 = $w_full * 0.5; // 50%
+							// 	$w2 = $w_full * 0.3; // 30%
+							// 	$w3 = $w_full * 0.2; // 20%
 
-								$start = \Carbon\Carbon::parse($n->start);
-								$end   = $n->stat == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->end);
+							// 	$start = \Carbon\Carbon::parse($n->start);
+							// 	$end   = $n->stat == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->end);
 
-								// safeguard
-								if ($end->lt($start)) {
-									$end = $start->copy();
-								}
+							// 	// safeguard
+							// 	if ($end->lt($start)) {
+							// 		$end = $start->copy();
+							// 	}
 
-								// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
-								$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
-								$holiday = new \Grei\TanggalMerah();
-								$totalMinutes = 0;
+							// 	// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
+							// 	$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
+							// 	$holiday = new \Grei\TanggalMerah();
+							// 	$totalMinutes = 0;
 
-								foreach ($period as $day) {
-									// skip weekend
-									if ($day->isWeekend()) continue;
+							// 	foreach ($period as $day) {
+							// 		// skip weekend
+							// 		if ($day->isWeekend()) continue;
 
-									// skip tanggal merah
-									$holiday->set_date($day->format('Ymd'));
-									if ($holiday->is_holiday()) continue;
+							// 		// skip tanggal merah
+							// 		$holiday->set_date($day->format('Ymd'));
+							// 		if ($holiday->is_holiday()) continue;
 
-									// tentukan batas per-hari
-									$dayStart = $day->copy()->startOfDay();
-									$dayEnd   = $day->copy()->endOfDay();
+							// 		// tentukan batas per-hari
+							// 		$dayStart = $day->copy()->startOfDay();
+							// 		$dayEnd   = $day->copy()->endOfDay();
 
-									if ($day->isSameDay($start)) $dayStart = $start->copy();
-									if ($day->isSameDay($end))   $dayEnd   = $end->copy();
+							// 		if ($day->isSameDay($start)) $dayStart = $start->copy();
+							// 		if ($day->isSameDay($end))   $dayEnd   = $end->copy();
 
-									if ($dayEnd->greaterThan($dayStart)) {
-										// pastikan hitung dari start ke end (positif)
-										$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
-										$totalMinutes += $minutes;
-									}
-								}
+							// 		if ($dayEnd->greaterThan($dayStart)) {
+							// 			// pastikan hitung dari start ke end (positif)
+							// 			$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
+							// 			$totalMinutes += $minutes;
+							// 		}
+							// 	}
 
-								// format durasi
-								$totalMinutes = max(0, (int) $totalMinutes);
-								$days    = intdiv($totalMinutes, 1440);
-								$sisa    = $totalMinutes % 1440;
-								$hours   = intdiv($sisa, 60);
-								$minutes = $sisa % 60;
+							// 	// format durasi
+							// 	$totalMinutes = max(0, (int) $totalMinutes);
+							// 	$days    = intdiv($totalMinutes, 1440);
+							// 	$sisa    = $totalMinutes % 1440;
+							// 	$hours   = intdiv($sisa, 60);
+							// 	$minutes = $sisa % 60;
 
-								if ($days > 0) {
-									$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
-								} elseif ($hours > 0) {
-									$durasiText = "{$hours} Jam {$minutes} Menit";
-								} else {
-									$durasiText = "{$minutes} Menit";
-								}
+							// 	if ($days > 0) {
+							// 		$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
+							// 	} elseif ($hours > 0) {
+							// 		$durasiText = "{$hours} Jam {$minutes} Menit";
+							// 	} else {
+							// 		$durasiText = "{$minutes} Menit";
+							// 	}
 
-								// warna SLA (saya pakai pembanding terhadap total SLA penuh)
-								if ($totalMinutes > $w_full) {
-									$style = "background-color:red;color:white;";
-								} elseif ($totalMinutes < $w1 && $totalMinutes > $w2 && $totalMinutes > $w3) {
-									$style = "background-color:yellow;color:red;";
-								} elseif ($totalMinutes < $w1 && $totalMinutes < $w2 && $totalMinutes > $w3) {
-									$style = "background-color:green;color:white;";
-								} else {
-									$style = "";
-								}
+							// 	// warna SLA (saya pakai pembanding terhadap total SLA penuh)
+							// 	if ($totalMinutes > $w_full) {
+							// 		$style = "background-color:red;color:white;";
+							// 	} elseif ($totalMinutes < $w1 && $totalMinutes > $w2 && $totalMinutes > $w3) {
+							// 		$style = "background-color:yellow;color:red;";
+							// 	} elseif ($totalMinutes < $w1 && $totalMinutes < $w2 && $totalMinutes > $w3) {
+							// 		$style = "background-color:green;color:white;";
+							// 	} else {
+							// 		$style = "";
+							// 	}
 
-								return "<div style='{$style}'>" . $n->waktu . " / " . $durasiText . "</div>";
-							};
+							// 	return "<div style='{$style}'>" . $n->waktu . " / " . $durasiText . "</div>";
+							// };
 
-							$hitungSPM = function($n) {
-								// SLA thresholds (konversi jam -> menit)
-								$w_full = $n->waktu * 60;
-								$w1 = $w_full * 0.5; // 50%
-								$w2 = $w_full * 0.3; // 30%
-								$w3 = $w_full * 0.2; // 20%
+							// $hitungSPM = function($n) {
+							// 	// SLA thresholds (konversi jam -> menit)
+							// 	$w_full = $n->waktu * 60;
+							// 	$w1 = $w_full * 0.5; // 50%
+							// 	$w2 = $w_full * 0.3; // 30%
+							// 	$w3 = $w_full * 0.2; // 20%
 
-								$start = \Carbon\Carbon::parse($n->start_order);
-								$end   = $n->last_order == null ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->last_order);
+							// 	$start = \Carbon\Carbon::parse($n->start_order);
+							// 	$end   = $n->last_order == null ? \Carbon\Carbon::now() : \Carbon\Carbon::parse($n->last_order);
 
-								// safeguard
-								if ($end->lt($start)) {
-									$end = $start->copy();
-								}
+							// 	// safeguard
+							// 	if ($end->lt($start)) {
+							// 		$end = $start->copy();
+							// 	}
 
-								// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
-								$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
-								$holiday = new \Grei\TanggalMerah();
-								$totalMinutes = 0;
+							// 	// iterate per-hari (gunakan tanggal lengkap agar jam dipertahankan)
+							// 	$period = \Carbon\CarbonPeriod::create($start->copy(), '1 day', $end->copy());
+							// 	$holiday = new \Grei\TanggalMerah();
+							// 	$totalMinutes = 0;
 
-								foreach ($period as $day) {
-									// skip weekend
-									if ($day->isWeekend()) continue;
+							// 	foreach ($period as $day) {
+							// 		// skip weekend
+							// 		if ($day->isWeekend()) continue;
 
-									// skip tanggal merah
-									$holiday->set_date($day->format('Ymd'));
-									if ($holiday->is_holiday()) continue;
+							// 		// skip tanggal merah
+							// 		$holiday->set_date($day->format('Ymd'));
+							// 		if ($holiday->is_holiday()) continue;
 
-									// tentukan batas per-hari
-									$dayStart = $day->copy()->startOfDay();
-									$dayEnd   = $day->copy()->endOfDay();
+							// 		// tentukan batas per-hari
+							// 		$dayStart = $day->copy()->startOfDay();
+							// 		$dayEnd   = $day->copy()->endOfDay();
 
-									if ($day->isSameDay($start)) $dayStart = $start->copy();
-									if ($day->isSameDay($end))   $dayEnd   = $end->copy();
+							// 		if ($day->isSameDay($start)) $dayStart = $start->copy();
+							// 		if ($day->isSameDay($end))   $dayEnd   = $end->copy();
 
-									if ($dayEnd->greaterThan($dayStart)) {
-										// pastikan hitung dari start ke end (positif)
-										$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
-										$totalMinutes += $minutes;
-									}
-								}
+							// 		if ($dayEnd->greaterThan($dayStart)) {
+							// 			// pastikan hitung dari start ke end (positif)
+							// 			$minutes = max(0, $dayStart->diffInMinutes($dayEnd));
+							// 			$totalMinutes += $minutes;
+							// 		}
+							// 	}
 
-								// format durasi
-								$totalMinutes = max(0, (int) $totalMinutes);
-								$days    = intdiv($totalMinutes, 1440);
-								$sisa    = $totalMinutes % 1440;
-								$hours   = intdiv($sisa, 60);
-								$minutes = $sisa % 60;
+							// 	// format durasi
+							// 	$totalMinutes = max(0, (int) $totalMinutes);
+							// 	$days    = intdiv($totalMinutes, 1440);
+							// 	$sisa    = $totalMinutes % 1440;
+							// 	$hours   = intdiv($sisa, 60);
+							// 	$minutes = $sisa % 60;
 
-								if ($days > 0) {
-									$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
-								} elseif ($hours > 0) {
-									$durasiText = "{$hours} Jam {$minutes} Menit";
-								} else {
-									$durasiText = "{$minutes} Menit";
-								}
+							// 	if ($days > 0) {
+							// 		$durasiText = "{$days} Hari {$hours} Jam {$minutes} Menit";
+							// 	} elseif ($hours > 0) {
+							// 		$durasiText = "{$hours} Jam {$minutes} Menit";
+							// 	} else {
+							// 		$durasiText = "{$minutes} Menit";
+							// 	}
 
-								return "<div>" . $durasiText . "</div>";
-							};
+							// 	return "<div>" . $durasiText . "</div>";
+							// };
 
 							$i = 1;
 							if (!empty($pengajuan)) {
@@ -1359,8 +1359,8 @@
 									$jenisUji = "<div style='{$jenisStyle}padding:2px;'>{$n->jns_pengujian}</div>";
 
 									// SLA (pakai closure)
-									$sla = $hitungSLA($n);
-									$spm = $hitungSPM($n);
+									// $sla = $hitungSLA($n);
+									// $spm = $hitungSPM($n);
 
 									// OUTPUT ROW (heredoc-like echo)
 									echo "
@@ -1379,9 +1379,10 @@
 										<td style='vertical-align:middle;'>{$n->ket_pengujian}</td>
 										<td style='vertical-align:middle;'>".number_format($n->total_bayar, 0, ',', '.')."</td>
 										<td style='vertical-align:middle;'>{$status}</td>
-										<td style='vertical-align:middle;'>{$sla}</td>
-										<td style='vertical-align:middle;'>{$spm}</td>
+										
 									</tr>";
+									// <td style='vertical-align:middle;'>{$sla}</td>
+									// 	<td style='vertical-align:middle;'>{$spm}</td>
 									$i++;
 								}
 							}

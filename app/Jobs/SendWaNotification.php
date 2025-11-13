@@ -79,7 +79,8 @@ class SendWaNotification implements ShouldQueue
 
             // ini n query need to be optimized
             $data_user = DB::table('users')
-                ->select('users.email', 'users.no_hp', 'users.id')
+                ->select('users.email', 'users.no_hp', 'users.id', 'tbl_level.nama_level')
+                ->join('tbl_level', 'tbl_level.id', '=', 'users.level')
                 ->where('users.id', (int)$val[0])
                 ->first();
 
@@ -90,7 +91,7 @@ class SendWaNotification implements ShouldQueue
                 ->where('tbl_role_permissions.role_id', (int)$val[3])
                 ->first();
 
-            $data_user->nama_level = $level ? $level->nama_level : '';
+            $data_user->nama_level = $level ? $level->nama_level : $data_user->nama_level;
 
             if (substr($data_user->nama_level, 0, 9) == 'Pelanggan') {
                 $data_pelanggan = DB::table('tbl_pelanggan')->where('emails', $data_user->email)->first();

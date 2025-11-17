@@ -2013,7 +2013,7 @@
                                                             class="label label-danger pull-right layanan_uji_error"></span><br>
                                                         <div class="radio-inline">
                                                             <label>
-                                                                <input type="radio" name="opsiLayanan" value="1" checked="checked">
+                                                                <input type="radio" name="opsiLayanan" value="1" >
                                                                 Asli
                                                             </label>
                                                         </div>

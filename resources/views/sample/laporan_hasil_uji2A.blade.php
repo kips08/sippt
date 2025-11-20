@@ -399,7 +399,7 @@
 								<td width="2%" class="info-text"></td>
 								<td class="info-text"></td>
 
-								<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+								<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 								<td width="2%" class="info-text">:</td>
 								<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>2 dari <?= $total_page ?></div></td>
 							</tr>
@@ -663,7 +663,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>3 dari <?= $total_pendukung ?></div></td>
 								</tr>
@@ -930,7 +930,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>3 dari <?= $total_page ?></div></td>
 								</tr>
@@ -1197,7 +1197,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>4 dari <?= $total_pendukung ?></div></td>
 								</tr>
@@ -1465,7 +1465,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>4 dari <?= $total_page ?></div></td>
 								</tr>
@@ -1732,7 +1732,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
 								</tr>
@@ -2000,7 +2000,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
 								</tr>
@@ -2267,7 +2267,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_pendukung ?></div></td>
 								</tr>
@@ -2535,7 +2535,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_page ?></div></td>
 								</tr>
@@ -2802,7 +2802,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
 								</tr>
@@ -3070,7 +3070,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
 								</tr>
@@ -3337,7 +3337,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
 								</tr>
@@ -3605,7 +3605,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
 								</tr>
@@ -3872,7 +3872,7 @@
 									<td width="2%" class="info-text"></td>
 									<td class="info-text"></td>
 
-									<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
 									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>9 dari <?= $total_page ?></div></td>
 								</tr>

@@ -284,7 +284,7 @@ $noseri = $noseri[0];
 			<td width="2%" class="info-text"></td>
 			<td class="info-text"></td>
 
-			<td width="20%" class="info-text info-text-right">Halaman/Page (s)<br><span class="text-en"></span></td>
+			<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 			<td width="2%" class="info-text">:</td>
 			<td class="info-text ">2 dari 2</td>
 		</tr>

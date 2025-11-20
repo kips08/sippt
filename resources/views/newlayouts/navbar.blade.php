@@ -244,9 +244,14 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link btn-sm api-filter" id="followers-tab" data-toggle="pill" href="#api"
-                        role="tab">
-                        API <span class="badge badge-secondary api"></span>
+                    <a class="nav-link btn-sm api-success-filter" id="api-success-tab" data-toggle="pill" href="#api-success" role="tab">
+                        API Success <span class="badge badge-success api-success"></span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link btn-sm api-failed-filter" id="api-failed-tab" data-toggle="pill" href="#api-failed" role="tab">
+                        API Failed <span class="badge badge-danger api-failed"></span>
                     </a>
                 </li>
             </ul>
@@ -453,12 +458,14 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
             success: function(response) {
                 const count = response.data;
                 $('.view-all').addClass(count.all > 0 ? 'unread' : '');
-                $('.api').addClass(count.api > 0 ? 'unread' : '');
+                $('.api-success').addClass(count.api_success > 0 ? 'unread' : '');
+                $('.api-failed').addClass(count.api_failed > 0 ? 'unread' : '');
                 $('.aplikasi').addClass(count.app > 0 ? 'unread' : '');
 
                 $('.view-all').text(count.all > 0 ? count.all : '');
                 $('.overall-notif').text(count.all > 0 ? count.all : '');
-                $('.api').text(count.api > 0 ? count.api : '');
+                $('.api-success').text(count.api_success > 0 ? count.api_success : '');
+                $('.api-failed').text(count.api_failed > 0 ? count.api_failed : '');
                 $('.aplikasi').text(count.app > 0 ? count.app : '');
             },
             error: function(xhr) {
@@ -545,12 +552,14 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
                 success: function(response) {
                     const count = response.data;
                     $('.view-all').addClass(count.all > 0 ? 'unread' : '');
-                    $('.api').addClass(count.api > 0 ? 'unread' : '');
+                    $('.api-success').addClass(count.api_success > 0 ? 'unread' : '');
+                    $('.api-failed').addClass(count.api_failed > 0 ? 'unread' : '');
                     $('.aplikasi').addClass(count.app > 0 ? 'unread' : '');
 
                     $('.view-all').text(count.all > 0 ? count.all : '');
                     $('.overall-notif').text(count.all > 0 ? count.all : '');
-                    $('.api').text(count.api > 0 ? count.api : '');
+                    $('.api-success').text(count.api_success > 0 ? count.api_success : '');
+                    $('.api-failed').text(count.api_failed > 0 ? count.api_failed : '');
                     $('.aplikasi').text(count.app > 0 ? count.app : '');
                 },
                 error: function(xhr) {
@@ -582,10 +591,18 @@ https://cdn.jsdelivr.net/npm/@provide/nats.ws@1.0.6/dist/umd/index.min.js
             })
         });
 
-        $(document).on('click', '.api-filter', function() {
-            fetch({
-                category: 'api'
-            })
+        $(document).on('click', '.api-success-filter', function() {
+            fetch({ 
+                category: 'api',
+                status: 'success' 
+            });
+        });
+
+        $(document).on('click', '.api-failed-filter', function() {
+            fetch({ 
+                category: 'api',
+                status: 'failed' 
+            });
         });
 
         $(document).on('click', '.notification-item', function() {

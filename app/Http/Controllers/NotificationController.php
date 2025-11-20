@@ -25,6 +25,10 @@ class NotificationController extends Controller
             $data->where('category', $request->category);
         }
 
+        if ($request->has('status')) {
+            $data->where('status', $request->status);
+        }
+
         if ($request->has('is_read')) {
             $data->where('is_read', $request->is_read);
         }
@@ -52,6 +56,12 @@ class NotificationController extends Controller
         $api = NotificationMessage::where('user_id', $user->id)
             ->where('is_read', false)
             ->where('category', 'api')
+            ->where('status', 'Success')
+            ->count('id');
+        $api_fail = NotificationMessage::where('user_id', $user->id)
+            ->where('is_read', false)
+            ->where('category', 'api')
+            ->where('status', 'Failed')
             ->count('id');
         $app = NotificationMessage::where('user_id', $user->id)
             ->where('is_read', false)
@@ -61,7 +71,8 @@ class NotificationController extends Controller
         return response()->json([
             'data' => [
                 'all' => $all,
-                'api' => $api,
+                'api_success'=> $api_success,
+                'api_failed' => $api_failed,
                 'app' => $app
             ]
         ]);

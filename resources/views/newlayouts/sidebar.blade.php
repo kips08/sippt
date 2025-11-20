@@ -382,6 +382,7 @@
                             substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' ||
+                            substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')

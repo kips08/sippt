@@ -429,7 +429,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '01')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -722,7 +722,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '03')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_kalibrasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_kalibrasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_alat, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_kalibrasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_kalibrasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_alat, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -1048,7 +1048,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_sertifikasi, 'ket_pengujian' => $request->uraian_sertifikasi, 'uraian_pengujian' => $request->keterangan_lainya, 'jenis_sertifikasi' => $jenis_sertifikasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sertifikat, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_sertifikasi, 'ket_pengujian' => $request->uraian_sertifikasi, 'uraian_pengujian' => $request->keterangan_lainya, 'jenis_sertifikasi' => $jenis_sertifikasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sertifikat, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1335,7 +1335,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_pelatihan, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pelatihan, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_peserta, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_pelatihan, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pelatihan, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_peserta, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1621,7 +1621,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inspeksi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inspeksi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inspeksi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inspeksi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1905,7 +1905,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_tekpro, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_tekpro, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_tekpro, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_tekpro, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2191,7 +2191,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_konsultasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_konsultasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_konsultasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_konsultasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2477,7 +2477,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inkubasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inkubasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inkubasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inkubasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2762,7 +2762,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3047,7 +3047,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_jasalainya, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_jasalainya, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_jasalainya, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_jasalainya, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3331,7 +3331,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_rbpi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_rbpi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_rbpi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_rbpi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3629,6 +3629,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
@@ -3946,6 +3947,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
@@ -7152,6 +7154,7 @@ class Api2Controller extends Controller
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
+						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
@@ -8054,6 +8057,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),

@@ -254,7 +254,7 @@ class TteController extends Controller
 
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:3842a?#$")
+			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
 		));
 
 		$response = curl_exec($curl); 
@@ -610,7 +610,7 @@ class TteController extends Controller
 
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:3842a?#$")
+			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
 		));
 
 		$response = curl_exec($curl); 
@@ -954,7 +954,7 @@ class TteController extends Controller
 
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:3842a?#$")
+			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
 		));
 
 		$response = curl_exec($curl); 
@@ -1202,7 +1202,7 @@ class TteController extends Controller
 
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:3842a?#$")
+			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
 		));
 
 		$response = curl_exec($curl); 

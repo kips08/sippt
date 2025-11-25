@@ -1,6 +1,7 @@
 @extends('layouts.app')
-@section('title','Home')
-@section('judul_utama','Home')
+@section('title','Dashboard Transaksi')
+@section('judul_utama','Dashboard')
+@section('judul_sub','Transaksi')
 <link href="{{url('highcarts/code/css/highcharts.css')}}" rel="stylesheet" type="text/css" />
 @section('isi')
 <div class="card-body">	

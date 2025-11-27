@@ -351,7 +351,7 @@
 			</div>
 
 			<!-- normal 0 -->
-				<?php if($jumlah_param <= 20 && $jumlah_pendukung == 0){ ?>				
+				<?php if($jumlah_param <= 15 && $jumlah_pendukung == 0){ ?>				
 					<div style='page-break-after: never;'>
 				<?php }else{ ?>				
 					<div style='page-break-after: always;'>					
@@ -420,8 +420,8 @@
 									
 									if(!empty($normal)){
 									$i = 1;
-									if($jumlah_param > 20){
-										$for_loop = 20;
+									if($jumlah_param > 15){
+										$for_loop = 15;
 									}else{
 										$for_loop = $jumlah_param;
 									}
@@ -519,7 +519,7 @@
 							</table>
 						</div>
 
-						<?php if($jumlah_param <= 20 && $jumlah_pendukung == 0){ ?>
+						<?php if($jumlah_param <= 15 && $jumlah_pendukung == 0){ ?>
 								
 								<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 									<tr>
@@ -614,9 +614,8 @@
 					</div>
 				</div>
 			<!-- pendukung 0 -->
-			 
 				<?php if($jumlah_pendukung > 0){ ?>
-					<?php if($jumlah_pendukung <= 20){ ?>				
+					<?php if($jumlah_pendukung <= 15){ ?>				
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>				
 						<div style='page-break-after: always;'>					
@@ -685,8 +684,8 @@
 										
 										if(!empty($pendukung)){
 										$i = 1;
-										if($jumlah_pendukung > 20){
-											$for_loop = 20;
+										if($jumlah_pendukung > 15){
+											$for_loop = 15;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
@@ -784,7 +783,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_pendukung <= 20){ ?>
+							<?php if($jumlah_pendukung <= 15){ ?>
 									
 									<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 										<tr>
@@ -881,9 +880,9 @@
 				<?php } ?>
 			<!-- end -->
 
-			<!-- normal 20 -->
-				<?php if($jumlah_param > 20){ ?>
-					<?php if($jumlah_param <= 40 && $jumlah_pendukung == 0){ ?>
+			<!-- normal 15 -->
+				<?php if($jumlah_param > 15){ ?>
+					<?php if($jumlah_param <= 30 && $jumlah_pendukung == 0){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -951,13 +950,13 @@
 									<?php
 										
 										if(!empty($normal)){
-										$i = 21;
-										if($jumlah_param > 40){
-											$for_loop = 40;
+										$i = 16;
+										if($jumlah_param > 30){
+											$for_loop = 30;
 										}else{
 											$for_loop = $jumlah_param;
 										}
-										for ($x=20; $x < $for_loop; $x++) { 
+										for ($x=15; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
 											$akreditasi 	= $normal[$x]->akreditasi;
 											$subkon 	= $normal[$x]->subkon;
@@ -1051,7 +1050,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_param <= 40 && $jumlah_pendukung == 0){ ?>
+							<?php if($jumlah_param <= 30 && $jumlah_pendukung == 0){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -1146,11 +1145,11 @@
 						</div>
 					</div>
 				<?php } ?>
-			<!-- pendukung 20 -->
+			<!-- pendukung 15 -->
 			 
 				<?php if($jumlah_pendukung > 0){ ?>
-				<?php if($jumlah_pendukung > 20){ ?>
-					<?php if($jumlah_pendukung <= 40){ ?>
+				<?php if($jumlah_pendukung > 15){ ?>
+					<?php if($jumlah_pendukung <= 30){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -1218,13 +1217,13 @@
 									<?php
 										
 										if(!empty($pendukung)){
-										$i = 21;
-										if($jumlah_pendukung > 40){
-											$for_loop = 40;
+										$i = 16;
+										if($jumlah_pendukung > 30){
+											$for_loop = 30;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
-										for ($x=20; $x < $for_loop; $x++) { 
+										for ($x=15; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
 											$akreditasi 	= $pendukung[$x]->akreditasi;
 											$subkon 	= $pendukung[$x]->subkon;
@@ -1318,7 +1317,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_pendukung <= 40){ ?>
+							<?php if($jumlah_pendukung <= 30){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -1416,9 +1415,9 @@
 				<?php } ?>
 			<!-- end -->
 
-			<!-- normal 40 -->
-				<?php if($jumlah_param > 40){ ?>
-					<?php if($jumlah_param <= 60 && $jumlah_pendukung == 0){ ?>
+			<!-- normal 30 -->
+				<?php if($jumlah_param > 30){ ?>
+					<?php if($jumlah_param <= 45 && $jumlah_pendukung == 0){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -1486,13 +1485,548 @@
 									<?php
 										
 										if(!empty($normal)){
-										$i = 41;
+										$i = 31;
+										if($jumlah_param > 45){
+											$for_loop = 45;
+										}else{
+											$for_loop = $jumlah_param;
+										}
+										for ($x=30; $x < $for_loop; $x++) { 
+											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
+											$akreditasi 	= $normal[$x]->akreditasi;
+											$subkon 	= $normal[$x]->subkon;
+											$metode_uji		= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
+											$satuan 		= isset($normal[$x]->satuan)? $normal[$x]->satuan : '';
+											$metode_uji 	= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
+											$baku_mutu		= isset($normal[$x]->bakumutu)? $normal[$x]->bakumutu : '';
+											$hasil_analisa 	= isset($normal[$x]->hasil_analisa)? $normal[$x]->hasil_analisa : '';
+											$id_sample	= isset($normal[$x]->id_sample2)? $normal[$x]->id_sample2 : '';
+											$standart = isset($normal[$x]->standart)? str_replace($search, $replace, $normal[$x]->standart) : '';
+											$catatan_analis 	= isset($normal[$x]->catatan_analis)? $normal[$x]->catatan_analis : '';
+											$keterangans 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
+											$keterangan 	= '';
+											$tampung = '';
+											$tampung_deui = '';
+											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
+											// $param2 = explode('->', $normal[$x]->kriteria_uji);
+											if($pengajuan->tarif_baru == 'tidak'){
+												$param2 = explode('->', $normal[$x]->kriteria_uji);
+											}else{
+		
+												$param2 = explode('|', $normal[$x]->kriteria_uji);
+											}
+											$jml = count($param2);
+
+											if($jml == 4){
+												$param3 = $param2[3];
+											}elseif($jml == 3){
+												$param3 = $param2[2];
+											}elseif($jml == 2)
+											{
+												$param3 = $param2[1];	
+											}
+											else{
+												$param3 = $param2[4];
+											}
+
+											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
+												// $tampung = $param; 
+												$explode = explode(".",$param3);
+												if($explode == null){
+													$tampung = $explode[1];
+												}else{
+													$tampung = $param3;
+												}
+											}else{
+												$tampung = $catatan_analis;
+											}
+
+											if($akreditasi  == 1){
+												$tampung_deui = $tampung;
+
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui);
+												}
+
+											}else
+											{
+												$tampung_deui = $tampung;
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
+												}
+											}
+
+											
+											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
+											$test = 'Parameter <sup> a)</sup>';
+										?>	
+											
+											<?php if($keterangan != '-'){ ?>
+											<tr>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
+											</tr>
+											<?php }else{} ?>
+											<?php
+											$i++;
+											}
+										}
+									?>
+								</table>
+							</div>
+
+							<?php if($jumlah_param <= 45 && $jumlah_pendukung == 0){ ?>
+								
+										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+											<tr>
+												<td colspan="2">
+													<br>
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														
+														@if($titik != '-')
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
+														
+														@endif
+														
+				
+														
+														@if($cekakre > 0)												
+															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+														@endif
+														
+														
+														@if($ceksubkon > 0)												
+															<sup> c) </sup>Tersubkon<br>
+														@endif
+														
+														<br>Acuan : {{ $acuan }}
+														<br>{{ $kl_name_metode }}
+														<br>
+													</div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($jabatan_kiri != null){ ?>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+													<?php } ?>
+												</td>
+												<td>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($nama_kiri != null){ ?>
+														
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+													<?php } ?>
+												</td>
+												<td>	  
+													
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+												</td>
+											</tr>   
+											<tr>
+												<td colspan="2">
+													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+													Tembusan :<br>
+												{{ $tembusan_1 }}<br>
+												{{ $tembusan_2 }}<br>                   
+													
+													</div>
+												</td>
+											</tr>   
+										</table>
+										<div style="position: fixed;bottom: 0px;width: 100%;">
+											<div style="position: relative;width: 100%;">
+												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+												<br>
+												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+												
+												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+											</div>
+										</div>
+							<?php }else{ ?>
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+										
+											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+										
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+				<?php } ?>
+			<!-- pendukung 30 -->
+			 
+				<?php if($jumlah_pendukung > 0){ ?>
+				<?php if($jumlah_pendukung > 30){ ?>
+					<?php if($jumlah_pendukung <= 45){ ?>
+						<div style='page-break-after: never;'>
+					<?php }else{ ?>
+						<div style='page-break-after: always;'>	
+					<?php } ?>
+					@if($watermark != 'kosong')
+						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
+					@endif
+					@if($kop_lampiran != 'kosong')
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
+					@endif
+						<div>
+							<br>
+							<br>
+
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+									<td class="info-text ">
+										<div style='font-size: 10pt; font-weight: normal;'>
+											{{ $lhuno }}
+										</div>
+										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+									</td>
+								<?php }else{ ?>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+								<?php } ?>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
+								</tr>
+							</table>
+
+
+							<div class="margin-left-25 margin-right-25">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+									<tr>
+										<th width="3%">NO</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
+										<th width="5%">SATUAN</th>
+										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
+										<th width="10%">HASIL UJI</th>
+										<th width="15%">METODE UJI</th>
+									</tr>
+									<?php
+										
+										if(!empty($pendukung)){
+										$i = 31;
+										if($jumlah_pendukung > 45){
+											$for_loop = 45;
+										}else{
+											$for_loop = $jumlah_pendukung;
+										}
+										for ($x=30; $x < $for_loop; $x++) { 
+											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
+											$akreditasi 	= $pendukung[$x]->akreditasi;
+											$subkon 	= $pendukung[$x]->subkon;
+											$metode_uji		= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
+											$satuan 		= isset($pendukung[$x]->satuan)? $pendukung[$x]->satuan : '';
+											$metode_uji 	= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
+											$baku_mutu		= isset($pendukung[$x]->bakumutu)? $pendukung[$x]->bakumutu : '';
+											$hasil_analisa 	= isset($pendukung[$x]->hasil_analisa)? $pendukung[$x]->hasil_analisa : '';
+											$id_sample	= isset($pendukung[$x]->id_sample2)? $pendukung[$x]->id_sample2 : '';
+											$standart = isset($pendukung[$x]->standart)? str_replace($search, $replace, $pendukung[$x]->standart) : '';
+											$catatan_analis 	= isset($pendukung[$x]->catatan_analis)? $pendukung[$x]->catatan_analis : '';
+											$keterangans 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
+											$keterangan 	= '';
+											$tampung = '';
+											$tampung_deui = '';
+											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
+											// $param2 = explode('->', $pendukung[$x]->kriteria_uji);
+											if($pengajuan->tarif_baru == 'tidak'){
+												$param2 = explode('->', $pendukung[$x]->kriteria_uji);
+											}else{
+		
+												$param2 = explode('|', $pendukung[$x]->kriteria_uji);
+											}
+											$jml = count($param2);
+
+											if($jml == 4){
+												$param3 = $param2[3];
+											}elseif($jml == 3){
+												$param3 = $param2[2];
+											}elseif($jml == 2)
+											{
+												$param3 = $param2[1];	
+											}
+											else{
+												$param3 = $param2[4];
+											}
+
+											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
+												// $tampung = $param; 
+												$explode = explode(".",$param3);
+												if($explode == null){
+													$tampung = $explode[1];
+												}else{
+													$tampung = $param3;
+												}
+											}else{
+												$tampung = $catatan_analis;
+											}
+
+											if($akreditasi  == 1){
+												$tampung_deui = $tampung;
+
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui);
+												}
+
+											}else
+											{
+												$tampung_deui = $tampung;
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
+												}
+											}
+
+											
+											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
+											$test = 'Parameter <sup> a)</sup>';
+										?>	
+											
+											<?php if($keterangan != '-'){ ?>
+											<tr>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
+											</tr>
+											<?php }else{} ?>
+											<?php
+											$i++;
+											}
+										}
+									?>
+								</table>
+							</div>
+
+							<?php if($jumlah_pendukung <= 45){ ?>
+								
+										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+											<tr>
+												<td colspan="2">
+													<br>
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														
+														@if($titik != '-')
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
+														
+														@endif
+														
+				
+														
+														@if($cekakre > 0)												
+															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+														@endif
+														
+														
+														@if($ceksubkon > 0)												
+															<sup> c) </sup>Tersubkon<br>
+														@endif
+														
+														<br>Acuan : {{ $acuan }}
+														<br>{{ $kl_name_metode }}
+														<br>
+													</div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($jabatan_kiri != null){ ?>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+													<?php } ?>
+												</td>
+												<td>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($nama_kiri != null){ ?>
+														
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+													<?php } ?>
+												</td>
+												<td>	  
+													
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+												</td>
+											</tr>   
+											<tr>
+												<td colspan="2">
+													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+													Tembusan :<br>
+												{{ $tembusan_1 }}<br>
+												{{ $tembusan_2 }}<br>                   
+													
+													</div>
+												</td>
+											</tr>   
+										</table>
+										<div style="position: fixed;bottom: 0px;width: 100%;">
+											<div style="position: relative;width: 100%;">
+												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+												<br>
+												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+												
+												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+											</div>
+										</div>
+							<?php }else{ ?>
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+										
+											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+										
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+				<?php } ?>
+				<?php } ?>
+			<!-- end -->
+
+			<!-- normal 45 -->
+				<?php if($jumlah_param > 45){ ?>
+					<?php if($jumlah_param <= 60 && $jumlah_pendukung == 0){ ?>
+						<div style='page-break-after: never;'>
+					<?php }else{ ?>
+						<div style='page-break-after: always;'>	
+					<?php } ?>
+					@if($watermark != 'kosong')
+						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
+					@endif
+					@if($kop_lampiran != 'kosong')
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
+					@endif
+						<div>
+							<br>
+							<br>
+
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+									<td class="info-text ">
+										<div style='font-size: 10pt; font-weight: normal;'>
+											{{ $lhuno }}
+										</div>
+										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+									</td>
+								<?php }else{ ?>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+								<?php } ?>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
+								</tr>
+							</table>
+
+
+							<div class="margin-left-25 margin-right-25">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+									<tr>
+										<th width="3%">NO</th>			
+										<th width="20%">PARAMETER UJI</th>			
+										<th width="5%">SATUAN</th>
+										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
+										<th width="10%">HASIL UJI</th>
+										<th width="15%">METODE UJI</th>
+									</tr>
+									<?php
+										
+										if(!empty($normal)){
+										$i = 46;
 										if($jumlah_param > 60){
 											$for_loop = 60;
 										}else{
 											$for_loop = $jumlah_param;
 										}
-										for ($x=40; $x < $for_loop; $x++) { 
+										for ($x=45; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
 											$akreditasi 	= $normal[$x]->akreditasi;
 											$subkon 	= $normal[$x]->subkon;
@@ -1681,10 +2215,10 @@
 						</div>
 					</div>
 				<?php } ?>
-			<!-- pendukung 40 -->
+			<!-- pendukung 45 -->
 			 
 				<?php if($jumlah_pendukung > 0){ ?>
-				<?php if($jumlah_pendukung > 40){ ?>
+				<?php if($jumlah_pendukung > 45){ ?>
 					<?php if($jumlah_pendukung <= 60){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
@@ -1735,7 +2269,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_pendukung ?></div></td>
 								</tr>
 							</table>
 
@@ -1753,13 +2287,13 @@
 									<?php
 										
 										if(!empty($pendukung)){
-										$i = 41;
+										$i = 46;
 										if($jumlah_pendukung > 60){
 											$for_loop = 60;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
-										for ($x=40; $x < $for_loop; $x++) { 
+										for ($x=45; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
 											$akreditasi 	= $pendukung[$x]->akreditasi;
 											$subkon 	= $pendukung[$x]->subkon;
@@ -1953,7 +2487,7 @@
 
 			<!-- normal 60 -->
 				<?php if($jumlah_param > 60){ ?>
-					<?php if($jumlah_param <= 80 && $jumlah_pendukung == 0){ ?>
+					<?php if($jumlah_param <= 75 && $jumlah_pendukung == 0){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -2003,7 +2537,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>5 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -2021,13 +2555,13 @@
 									<?php
 										
 										if(!empty($normal)){
-										$i = 41;
-										if($jumlah_param > 80){
-											$for_loop = 80;
+										$i = 61;
+										if($jumlah_param > 75){
+											$for_loop = 75;
 										}else{
 											$for_loop = $jumlah_param;
 										}
-										for ($x=40; $x < $for_loop; $x++) { 
+										for ($x=60; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
 											$akreditasi 	= $normal[$x]->akreditasi;
 											$subkon 	= $normal[$x]->subkon;
@@ -2121,7 +2655,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_param <= 80 && $jumlah_pendukung == 0){ ?>
+							<?php if($jumlah_param <= 75 && $jumlah_pendukung == 0){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -2220,7 +2754,7 @@
 			 
 				<?php if($jumlah_pendukung > 0){ ?>
 				<?php if($jumlah_pendukung > 60){ ?>
-					<?php if($jumlah_pendukung <= 80){ ?>
+					<?php if($jumlah_pendukung <= 75){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -2270,7 +2804,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_pendukung ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -2288,13 +2822,13 @@
 									<?php
 										
 										if(!empty($pendukung)){
-										$i = 41;
-										if($jumlah_pendukung > 80){
-											$for_loop = 80;
+										$i = 61;
+										if($jumlah_pendukung > 75){
+											$for_loop = 75;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
-										for ($x=40; $x < $for_loop; $x++) { 
+										for ($x=60; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
 											$akreditasi 	= $pendukung[$x]->akreditasi;
 											$subkon 	= $pendukung[$x]->subkon;
@@ -2388,7 +2922,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_pendukung <= 80){ ?>
+							<?php if($jumlah_pendukung <= 75){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -2486,9 +3020,9 @@
 				<?php } ?>
 			<!-- end -->
 
-			<!-- normal 80 -->
-				<?php if($jumlah_param > 80){ ?>
-					<?php if($jumlah_param <= 100 && $jumlah_pendukung == 0){ ?>
+			<!-- normal 75 -->
+				<?php if($jumlah_param > 75){ ?>
+					<?php if($jumlah_param <= 90 && $jumlah_pendukung == 0){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -2538,7 +3072,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>6 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -2556,13 +3090,13 @@
 									<?php
 										
 										if(!empty($normal)){
-										$i = 81;
-										if($jumlah_param > 100){
-											$for_loop = 100;
+										$i = 76;
+										if($jumlah_param > 90){
+											$for_loop = 90;
 										}else{
 											$for_loop = $jumlah_param;
 										}
-										for ($x=80; $x < $for_loop; $x++) { 
+										for ($x=75; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
 											$akreditasi 	= $normal[$x]->akreditasi;
 											$subkon 	= $normal[$x]->subkon;
@@ -2656,7 +3190,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_param <= 100 && $jumlah_pendukung == 0){ ?>
+							<?php if($jumlah_param <= 90 && $jumlah_pendukung == 0){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -2751,11 +3285,11 @@
 						</div>
 					</div>
 				<?php } ?>
-			<!-- pendukung 80 -->
+			<!-- pendukung 75 -->
 			 
 				<?php if($jumlah_pendukung > 0){ ?>
-				<?php if($jumlah_pendukung > 80){ ?>
-					<?php if($jumlah_pendukung <= 100){ ?>
+				<?php if($jumlah_pendukung > 75){ ?>
+					<?php if($jumlah_pendukung <= 90){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
 						<div style='page-break-after: always;'>	
@@ -2805,7 +3339,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -2823,13 +3357,13 @@
 									<?php
 										
 										if(!empty($pendukung)){
-										$i = 81;
-										if($jumlah_pendukung > 100){
-											$for_loop = 100;
+										$i = 76;
+										if($jumlah_pendukung > 90){
+											$for_loop = 90;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
-										for ($x=80; $x < $for_loop; $x++) { 
+										for ($x=75; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
 											$akreditasi 	= $pendukung[$x]->akreditasi;
 											$subkon 	= $pendukung[$x]->subkon;
@@ -2923,7 +3457,7 @@
 								</table>
 							</div>
 
-							<?php if($jumlah_pendukung <= 100){ ?>
+							<?php if($jumlah_pendukung <= 90){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>
@@ -3021,8 +3555,543 @@
 				<?php } ?>
 			<!-- end -->
 
-			<!-- normal 100 -->
-				<?php if($jumlah_param > 100){ ?>
+			<!-- normal 90 -->
+				<?php if($jumlah_param > 90){ ?>
+					<?php if($jumlah_param <= 105 && $jumlah_pendukung == 0){ ?>
+						<div style='page-break-after: never;'>
+					<?php }else{ ?>
+						<div style='page-break-after: always;'>	
+					<?php } ?>
+					@if($watermark != 'kosong')
+						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
+					@endif
+					@if($kop_lampiran != 'kosong')
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
+					@endif
+						<div>
+							<br>
+							<br>
+
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+									<td class="info-text ">
+										<div style='font-size: 10pt; font-weight: normal;'>
+											{{ $lhuno }}
+										</div>
+										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+									</td>
+								<?php }else{ ?>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+								<?php } ?>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
+								</tr>
+							</table>
+
+
+							<div class="margin-left-25 margin-right-25">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+									<tr>
+										<th width="3%">NO</th>			
+										<th width="20%">PARAMETER UJI</th>			
+										<th width="5%">SATUAN</th>
+										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
+										<th width="10%">HASIL UJI</th>
+										<th width="15%">METODE UJI</th>
+									</tr>
+									<?php
+										
+										if(!empty($normal)){
+										$i = 91;
+										if($jumlah_param > 105){
+											$for_loop = 105;
+										}else{
+											$for_loop = $jumlah_param;
+										}
+										for ($x=90; $x < $for_loop; $x++) { 
+											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
+											$akreditasi 	= $normal[$x]->akreditasi;
+											$subkon 	= $normal[$x]->subkon;
+											$metode_uji		= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
+											$satuan 		= isset($normal[$x]->satuan)? $normal[$x]->satuan : '';
+											$metode_uji 	= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
+											$baku_mutu		= isset($normal[$x]->bakumutu)? $normal[$x]->bakumutu : '';
+											$hasil_analisa 	= isset($normal[$x]->hasil_analisa)? $normal[$x]->hasil_analisa : '';
+											$id_sample	= isset($normal[$x]->id_sample2)? $normal[$x]->id_sample2 : '';
+											$standart = isset($normal[$x]->standart)? str_replace($search, $replace, $normal[$x]->standart) : '';
+											$catatan_analis 	= isset($normal[$x]->catatan_analis)? $normal[$x]->catatan_analis : '';
+											$keterangans 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
+											$keterangan 	= '';
+											$tampung = '';
+											$tampung_deui = '';
+											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
+											// $param2 = explode('->', $normal[$x]->kriteria_uji);
+											if($pengajuan->tarif_baru == 'tidak'){
+												$param2 = explode('->', $normal[$x]->kriteria_uji);
+											}else{
+		
+												$param2 = explode('|', $normal[$x]->kriteria_uji);
+											}
+											$jml = count($param2);
+
+											if($jml == 4){
+												$param3 = $param2[3];
+											}elseif($jml == 3){
+												$param3 = $param2[2];
+											}elseif($jml == 2)
+											{
+												$param3 = $param2[1];	
+											}
+											else{
+												$param3 = $param2[4];
+											}
+
+											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
+												// $tampung = $param; 
+												$explode = explode(".",$param3);
+												if($explode == null){
+													$tampung = $explode[1];
+												}else{
+													$tampung = $param3;
+												}
+											}else{
+												$tampung = $catatan_analis;
+											}
+
+											if($akreditasi  == 1){
+												$tampung_deui = $tampung;
+
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui);
+												}
+
+											}else
+											{
+												$tampung_deui = $tampung;
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
+												}
+											}
+
+											
+											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
+											$test = 'Parameter <sup> a)</sup>';
+										?>	
+											
+											<?php if($keterangan != '-'){ ?>
+											<tr>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
+											</tr>
+											<?php }else{} ?>
+											<?php
+											$i++;
+											}
+										}
+									?>
+								</table>
+							</div>
+
+							<?php if($jumlah_param <= 105 && $jumlah_pendukung == 0){ ?>
+								
+										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+											<tr>
+												<td colspan="2">
+													<br>
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														
+														@if($titik != '-')
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
+														
+														@endif
+														
+				
+														
+														@if($cekakre > 0)												
+															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+														@endif
+														
+														
+														@if($ceksubkon > 0)												
+															<sup> c) </sup>Tersubkon<br>
+														@endif
+														
+														<br>Acuan : {{ $acuan }}
+														<br>{{ $kl_name_metode }}
+														<br>
+													</div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($jabatan_kiri != null){ ?>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+													<?php } ?>
+												</td>
+												<td>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($nama_kiri != null){ ?>
+														
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+													<?php } ?>
+												</td>
+												<td>	  
+													
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+												</td>
+											</tr>   
+											<tr>
+												<td colspan="2">
+													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+													Tembusan :<br>
+												{{ $tembusan_1 }}<br>
+												{{ $tembusan_2 }}<br>                   
+													
+													</div>
+												</td>
+											</tr>   
+										</table>
+										<div style="position: fixed;bottom: 0px;width: 100%;">
+											<div style="position: relative;width: 100%;">
+												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+												<br>
+												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+												
+												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+											</div>
+										</div>
+							<?php }else{ ?>
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+										
+											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+										
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+				<?php } ?>
+			<!-- pendukung 90 -->
+			 
+				<?php if($jumlah_pendukung > 0){ ?>
+				<?php if($jumlah_pendukung > 90){ ?>
+					<?php if($jumlah_pendukung <= 105){ ?>
+						<div style='page-break-after: never;'>
+					<?php }else{ ?>
+						<div style='page-break-after: always;'>	
+					<?php } ?>
+					@if($watermark != 'kosong')
+						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
+					@endif
+					@if($kop_lampiran != 'kosong')
+					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
+					@endif
+						<div>
+							<br>
+							<br>
+
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+									<td class="info-text ">
+										<div style='font-size: 10pt; font-weight: normal;'>
+											{{ $lhuno }}
+										</div>
+										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+									</td>
+								<?php }else{ ?>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+								<?php } ?>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>9 dari <?= $total_page ?></div></td>
+								</tr>
+							</table>
+
+
+							<div class="margin-left-25 margin-right-25">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+									<tr>
+										<th width="3%">NO</th>			
+										<th width="20%">PARAMETER PENDUKUNG</th>			
+										<th width="5%">SATUAN</th>
+										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
+										<th width="10%">HASIL UJI</th>
+										<th width="15%">METODE UJI</th>
+									</tr>
+									<?php
+										
+										if(!empty($pendukung)){
+										$i = 91;
+										if($jumlah_pendukung > 105){
+											$for_loop = 105;
+										}else{
+											$for_loop = $jumlah_pendukung;
+										}
+										for ($x=90; $x < $for_loop; $x++) { 
+											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
+											$akreditasi 	= $pendukung[$x]->akreditasi;
+											$subkon 	= $pendukung[$x]->subkon;
+											$metode_uji		= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
+											$satuan 		= isset($pendukung[$x]->satuan)? $pendukung[$x]->satuan : '';
+											$metode_uji 	= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
+											$baku_mutu		= isset($pendukung[$x]->bakumutu)? $pendukung[$x]->bakumutu : '';
+											$hasil_analisa 	= isset($pendukung[$x]->hasil_analisa)? $pendukung[$x]->hasil_analisa : '';
+											$id_sample	= isset($pendukung[$x]->id_sample2)? $pendukung[$x]->id_sample2 : '';
+											$standart = isset($pendukung[$x]->standart)? str_replace($search, $replace, $pendukung[$x]->standart) : '';
+											$catatan_analis 	= isset($pendukung[$x]->catatan_analis)? $pendukung[$x]->catatan_analis : '';
+											$keterangans 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
+											$keterangan 	= '';
+											$tampung = '';
+											$tampung_deui = '';
+											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
+											// $param2 = explode('->', $pendukung[$x]->kriteria_uji);
+											if($pengajuan->tarif_baru == 'tidak'){
+												$param2 = explode('->', $pendukung[$x]->kriteria_uji);
+											}else{
+		
+												$param2 = explode('|', $pendukung[$x]->kriteria_uji);
+											}
+											$jml = count($param2);
+
+											if($jml == 4){
+												$param3 = $param2[3];
+											}elseif($jml == 3){
+												$param3 = $param2[2];
+											}elseif($jml == 2)
+											{
+												$param3 = $param2[1];	
+											}
+											else{
+												$param3 = $param2[4];
+											}
+
+											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
+												// $tampung = $param; 
+												$explode = explode(".",$param3);
+												if($explode == null){
+													$tampung = $explode[1];
+												}else{
+													$tampung = $param3;
+												}
+											}else{
+												$tampung = $catatan_analis;
+											}
+
+											if($akreditasi  == 1){
+												$tampung_deui = $tampung;
+
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui);
+												}
+
+											}else
+											{
+												$tampung_deui = $tampung;
+												if($subkon  == 1){
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
+												}else
+												{
+													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
+												}
+											}
+
+											
+											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
+											$test = 'Parameter <sup> a)</sup>';
+										?>	
+											
+											<?php if($keterangan != '-'){ ?>
+											<tr>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
+												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
+												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
+											</tr>
+											<?php }else{} ?>
+											<?php
+											$i++;
+											}
+										}
+									?>
+								</table>
+							</div>
+
+							<?php if($jumlah_pendukung <= 105){ ?>
+								
+										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+											<tr>
+												<td colspan="2">
+													<br>
+													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														
+														@if($titik != '-')
+														@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
+														
+														@endif
+														
+				
+														
+														@if($cekakre > 0)												
+															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+														@endif
+														
+														
+														@if($ceksubkon > 0)												
+															<sup> c) </sup>Tersubkon<br>
+														@endif
+														
+														<br>Acuan : {{ $acuan }}
+														<br>{{ $kl_name_metode }}
+														<br>
+													</div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($jabatan_kiri != null){ ?>
+														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+													<?php } ?>
+												</td>
+												<td>
+													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+												</td>
+											</tr>
+											<tr>
+												<td>	
+													<?php if($nama_kiri != null){ ?>
+														
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+													<?php } ?>
+												</td>
+												<td>	  
+													
+														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
+													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+												</td>
+											</tr>   
+											<tr>
+												<td colspan="2">
+													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+													Tembusan :<br>
+												{{ $tembusan_1 }}<br>
+												{{ $tembusan_2 }}<br>                   
+													
+													</div>
+												</td>
+											</tr>   
+										</table>
+										<div style="position: fixed;bottom: 0px;width: 100%;">
+											<div style="position: relative;width: 100%;">
+												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+												<br>
+												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+												
+												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+											</div>
+										</div>
+							<?php }else{ ?>
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+										
+											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+										
+									</div>
+								</div>
+							<?php } ?>
+						</div>
+					</div>
+				<?php } ?>
+				<?php } ?>
+			<!-- end -->
+
+			<!-- normal 105 -->
+				<?php if($jumlah_param > 105){ ?>
 					<?php if($jumlah_param <= 120 && $jumlah_pendukung == 0){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
@@ -3073,7 +4142,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>7 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -3091,13 +4160,13 @@
 									<?php
 										
 										if(!empty($normal)){
-										$i = 101;
+										$i = 106;
 										if($jumlah_param > 120){
 											$for_loop = 120;
 										}else{
 											$for_loop = $jumlah_param;
 										}
-										for ($x=100; $x < $for_loop; $x++) { 
+										for ($x=105; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
 											$akreditasi 	= $normal[$x]->akreditasi;
 											$subkon 	= $normal[$x]->subkon;
@@ -3286,10 +4355,10 @@
 						</div>
 					</div>
 				<?php } ?>
-			<!-- pendukung 100 -->
+			<!-- pendukung 105 -->
 			 
 				<?php if($jumlah_pendukung > 0){ ?>
-				<?php if($jumlah_pendukung > 100){ ?>
+				<?php if($jumlah_pendukung > 105){ ?>
 					<?php if($jumlah_pendukung <= 120){ ?>
 						<div style='page-break-after: never;'>
 					<?php }else{ ?>
@@ -3340,7 +4409,7 @@
 
 									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
 									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>9 dari <?= $total_page ?></div></td>
 								</tr>
 							</table>
 
@@ -3358,13 +4427,13 @@
 									<?php
 										
 										if(!empty($pendukung)){
-										$i = 101;
+										$i = 106;
 										if($jumlah_pendukung > 120){
 											$for_loop = 120;
 										}else{
 											$for_loop = $jumlah_pendukung;
 										}
-										for ($x=100; $x < $for_loop; $x++) { 
+										for ($x=105; $x < $for_loop; $x++) { 
 											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
 											$akreditasi 	= $pendukung[$x]->akreditasi;
 											$subkon 	= $pendukung[$x]->subkon;
@@ -3459,541 +4528,6 @@
 							</div>
 
 							<?php if($jumlah_pendukung <= 120){ ?>
-								
-										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
-											<tr>
-												<td colspan="2">
-													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
-														
-														@if($titik != '-')
-														@if($titik2 != '-')
-														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
-													@else
-														<?php $titik = $titik; ?>
-													@endif
-													<br>{{$titik}},&nbsp;
-														
-														@endif
-														
-				
-														
-														@if($cekakre > 0)												
-															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
-														@endif
-														
-														
-														@if($ceksubkon > 0)												
-															<sup> c) </sup>Tersubkon<br>
-														@endif
-														
-														<br>Acuan : {{ $acuan }}
-														<br>{{ $kl_name_metode }}
-														<br>
-													</div>
-												</td>
-											</tr>
-											<tr>
-												<td>	
-													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
-													<?php } ?>
-												</td>
-												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
-												</td>
-											</tr>
-											<tr>
-												<td>	
-													<?php if($nama_kiri != null){ ?>
-														
-														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
-														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
-													<?php } ?>
-												</td>
-												<td>	  
-													
-														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
-													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
-												</td>
-											</tr>   
-											<tr>
-												<td colspan="2">
-													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
-												{{ $tembusan_1 }}<br>
-												{{ $tembusan_2 }}<br>                   
-													
-													</div>
-												</td>
-											</tr>   
-										</table>
-										<div style="position: fixed;bottom: 0px;width: 100%;">
-											<div style="position: relative;width: 100%;">
-												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
-												<br>
-												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
-												
-												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
-											</div>
-										</div>
-							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;width: 100%;">
-									<div style="position: relative;width: 100%;">
-										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
-										<br>
-										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
-										
-											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
-										
-									</div>
-								</div>
-							<?php } ?>
-						</div>
-					</div>
-				<?php } ?>
-				<?php } ?>
-			<!-- end -->
-
-			<!-- normal 125 -->
-				<?php if($jumlah_param > 120){ ?>
-					<?php if($jumlah_param <= 125 && $jumlah_pendukung == 0){ ?>
-						<div style='page-break-after: never;'>
-					<?php }else{ ?>
-						<div style='page-break-after: always;'>	
-					<?php } ?>
-					@if($watermark != 'kosong')
-						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
-					@endif
-					@if($kop_lampiran != 'kosong')
-					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
-					@endif
-						<div>
-							<br>
-							<br>
-
-							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
-								<tr>
-									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
-
-									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
-									<td class="info-text ">
-										<div style='font-size: 10pt; font-weight: normal;'>
-											{{ $lhuno }}
-										</div>
-										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
-									</td>
-								<?php }else{ ?>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
-								<?php } ?>
-								</tr>
-								<tr>
-									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
-									<td width="2%" class="info-text"></td>
-									<td class="info-text"></td>
-
-									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
-								</tr>
-								<tr>
-									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
-									<td width="2%" class="info-text"></td>
-									<td class="info-text"></td>
-
-									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>8 dari <?= $total_page ?></div></td>
-								</tr>
-							</table>
-
-
-							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
-									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
-									</tr>
-									<?php
-										
-										if(!empty($normal)){
-										$i = 121;
-										if($jumlah_param > 125){
-											$for_loop = 125;
-										}else{
-											$for_loop = $jumlah_param;
-										}
-										for ($x=120; $x < $for_loop; $x++) { 
-											$kriteria_uji 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
-											$akreditasi 	= $normal[$x]->akreditasi;
-											$subkon 	= $normal[$x]->subkon;
-											$metode_uji		= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
-											$satuan 		= isset($normal[$x]->satuan)? $normal[$x]->satuan : '';
-											$metode_uji 	= isset($normal[$x]->metode_uji)? $normal[$x]->metode_uji : '';
-											$baku_mutu		= isset($normal[$x]->bakumutu)? $normal[$x]->bakumutu : '';
-											$hasil_analisa 	= isset($normal[$x]->hasil_analisa)? $normal[$x]->hasil_analisa : '';
-											$id_sample	= isset($normal[$x]->id_sample2)? $normal[$x]->id_sample2 : '';
-											$standart = isset($normal[$x]->standart)? str_replace($search, $replace, $normal[$x]->standart) : '';
-											$catatan_analis 	= isset($normal[$x]->catatan_analis)? $normal[$x]->catatan_analis : '';
-											$keterangans 	= isset($normal[$x]->kriteria_uji)? $normal[$x]->kriteria_uji : '';
-											$keterangan 	= '';
-											$tampung = '';
-											$tampung_deui = '';
-											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
-											// $param2 = explode('->', $normal[$x]->kriteria_uji);
-											if($pengajuan->tarif_baru == 'tidak'){
-												$param2 = explode('->', $normal[$x]->kriteria_uji);
-											}else{
-		
-												$param2 = explode('|', $normal[$x]->kriteria_uji);
-											}
-											$jml = count($param2);
-
-											if($jml == 4){
-												$param3 = $param2[3];
-											}elseif($jml == 3){
-												$param3 = $param2[2];
-											}elseif($jml == 2)
-											{
-												$param3 = $param2[1];	
-											}
-											else{
-												$param3 = $param2[4];
-											}
-
-											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
-												// $tampung = $param; 
-												$explode = explode(".",$param3);
-												if($explode == null){
-													$tampung = $explode[1];
-												}else{
-													$tampung = $param3;
-												}
-											}else{
-												$tampung = $catatan_analis;
-											}
-
-											if($akreditasi  == 1){
-												$tampung_deui = $tampung;
-
-												if($subkon  == 1){
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
-												}else
-												{
-													$keterangan = str_replace($search, $replace, $tampung_deui);
-												}
-
-											}else
-											{
-												$tampung_deui = $tampung;
-												if($subkon  == 1){
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
-												}else
-												{
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
-												}
-											}
-
-											
-											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
-											$test = 'Parameter <sup> a)</sup>';
-										?>	
-											
-											<?php if($keterangan != '-'){ ?>
-											<tr>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
-											</tr>
-											<?php }else{} ?>
-											<?php
-											$i++;
-											}
-										}
-									?>
-								</table>
-							</div>
-
-							<?php if($jumlah_param <= 125 && $jumlah_pendukung == 0){ ?>
-								
-										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
-											<tr>
-												<td colspan="2">
-													<br>
-													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
-														
-														@if($titik != '-')
-														@if($titik2 != '-')
-														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
-													@else
-														<?php $titik = $titik; ?>
-													@endif
-													<br>{{$titik}},&nbsp;
-														
-														@endif
-														
-				
-														
-														@if($cekakre > 0)												
-															<sup> a) </sup>Tidak Terakreditasi, &nbsp;
-														@endif
-														
-														
-														@if($ceksubkon > 0)												
-															<sup> c) </sup>Tersubkon<br>
-														@endif
-														
-														<br>Acuan : {{ $acuan }}
-														<br>{{ $kl_name_metode }}
-														<br>
-													</div>
-												</td>
-											</tr>
-											<tr>
-												<td>	
-													<?php if($jabatan_kiri != null){ ?>
-														<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
-													<?php } ?>
-												</td>
-												<td>
-													<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
-												</td>
-											</tr>
-											<tr>
-												<td>	
-													<?php if($nama_kiri != null){ ?>
-														
-														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
-														<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
-													<?php } ?>
-												</td>
-												<td>	  
-													
-														<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
-													<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
-												</td>
-											</tr>   
-											<tr>
-												<td colspan="2">
-													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
-												{{ $tembusan_1 }}<br>
-												{{ $tembusan_2 }}<br>                   
-													
-													</div>
-												</td>
-											</tr>   
-										</table>
-										<div style="position: fixed;bottom: 0px;width: 100%;">
-											<div style="position: relative;width: 100%;">
-												<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
-												<br>
-												<!-- <hr style="margin-top: -20px;height: 3px;"> -->
-												
-												<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
-											</div>
-										</div>
-							<?php }else{ ?>
-								<div style="position: fixed;bottom: 0px;width: 100%;">
-									<div style="position: relative;width: 100%;">
-										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
-										<br>
-										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
-										
-											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
-										
-									</div>
-								</div>
-							<?php } ?>
-						</div>
-					</div>
-				<?php } ?>
-			<!-- pendukung 125 -->
-			 
-				<?php if($jumlah_pendukung > 0){ ?>
-				<?php if($jumlah_pendukung > 120){ ?>
-					<?php if($jumlah_pendukung <= 125){ ?>
-						<div style='page-break-after: never;'>
-					<?php }else{ ?>
-						<div style='page-break-after: always;'>	
-					<?php } ?>
-					@if($watermark != 'kosong')
-						<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
-					@endif
-					@if($kop_lampiran != 'kosong')
-					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
-					@endif
-						<div>
-							<br>
-							<br>
-
-							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
-								<tr>
-									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
-
-									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
-									<td class="info-text ">
-										<div style='font-size: 10pt; font-weight: normal;'>
-											{{ $lhuno }}
-										</div>
-										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
-									</td>
-								<?php }else{ ?>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
-								<?php } ?>
-								</tr>
-								<tr>
-									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
-									<td width="2%" class="info-text"></td>
-									<td class="info-text"></td>
-
-									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
-								</tr>
-								<tr>
-									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
-									<td width="2%" class="info-text"></td>
-									<td class="info-text"></td>
-
-									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
-									<td width="2%" class="info-text">:</td>
-									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>9 dari <?= $total_page ?></div></td>
-								</tr>
-							</table>
-
-
-							<div class="margin-left-25 margin-right-25">
-								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
-									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
-									</tr>
-									<?php
-										
-										if(!empty($pendukung)){
-										$i = 121;
-										if($jumlah_pendukung > 125){
-											$for_loop = 125;
-										}else{
-											$for_loop = $jumlah_pendukung;
-										}
-										for ($x=120; $x < $for_loop; $x++) { 
-											$kriteria_uji 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
-											$akreditasi 	= $pendukung[$x]->akreditasi;
-											$subkon 	= $pendukung[$x]->subkon;
-											$metode_uji		= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
-											$satuan 		= isset($pendukung[$x]->satuan)? $pendukung[$x]->satuan : '';
-											$metode_uji 	= isset($pendukung[$x]->metode_uji)? $pendukung[$x]->metode_uji : '';
-											$baku_mutu		= isset($pendukung[$x]->bakumutu)? $pendukung[$x]->bakumutu : '';
-											$hasil_analisa 	= isset($pendukung[$x]->hasil_analisa)? $pendukung[$x]->hasil_analisa : '';
-											$id_sample	= isset($pendukung[$x]->id_sample2)? $pendukung[$x]->id_sample2 : '';
-											$standart = isset($pendukung[$x]->standart)? str_replace($search, $replace, $pendukung[$x]->standart) : '';
-											$catatan_analis 	= isset($pendukung[$x]->catatan_analis)? $pendukung[$x]->catatan_analis : '';
-											$keterangans 	= isset($pendukung[$x]->kriteria_uji)? $pendukung[$x]->kriteria_uji : '';
-											$keterangan 	= '';
-											$tampung = '';
-											$tampung_deui = '';
-											$kode_sample	 = DB::table('tbl_uji_sample')->where('id_sample', $id_sample)->first();
-											// $param2 = explode('->', $pendukung[$x]->kriteria_uji);
-											if($pengajuan->tarif_baru == 'tidak'){
-												$param2 = explode('->', $pendukung[$x]->kriteria_uji);
-											}else{
-		
-												$param2 = explode('|', $pendukung[$x]->kriteria_uji);
-											}
-											$jml = count($param2);
-
-											if($jml == 4){
-												$param3 = $param2[3];
-											}elseif($jml == 3){
-												$param3 = $param2[2];
-											}elseif($jml == 2)
-											{
-												$param3 = $param2[1];	
-											}
-											else{
-												$param3 = $param2[4];
-											}
-
-											if($catatan_analis == '' || $catatan_analis == null || $catatan_analis == '-' || $catatan_analis == ','){
-												// $tampung = $param; 
-												$explode = explode(".",$param3);
-												if($explode == null){
-													$tampung = $explode[1];
-												}else{
-													$tampung = $param3;
-												}
-											}else{
-												$tampung = $catatan_analis;
-											}
-
-											if($akreditasi  == 1){
-												$tampung_deui = $tampung;
-
-												if($subkon  == 1){
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> c)</sup>';
-												}else
-												{
-													$keterangan = str_replace($search, $replace, $tampung_deui);
-												}
-
-											}else
-											{
-												$tampung_deui = $tampung;
-												if($subkon  == 1){
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>'.'<sup> c)</sup>';
-												}else
-												{
-													$keterangan = str_replace($search, $replace, $tampung_deui).'<sup> a)</sup>';
-												}
-											}
-
-											
-											$hasil_analisa2 = str_replace($search, $replace, $hasil_analisa);
-											$test = 'Parameter <sup> a)</sup>';
-										?>	
-											
-											<?php if($keterangan != '-'){ ?>
-											<tr>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $i!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'><?php echo $keterangan;?></div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! $satuan!!}</div></td>	
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($standart) !!}</div></td>								
-												<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($hasil_analisa2) !!}</div></td>
-												<td><div style='font-size: 7.5pt; font-weight: normal;text-align: left;'>{!! $metode_uji!!}</div></td>
-											</tr>
-											<?php }else{} ?>
-											<?php
-											$i++;
-											}
-										}
-									?>
-								</table>
-							</div>
-
-							<?php if($jumlah_pendukung <= 125){ ?>
 								
 										<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 											<tr>

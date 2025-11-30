@@ -2926,26 +2926,27 @@ class DepanController extends Controller
 		//dd('01');			
 		$pengajuanf = DB::table('tbl_uji_kalibrasi')
 			->select($select)
+			// case when file_lhu = 'TTE' 
+			// 	then (select tgl_tte from tbl_tte where tbl_tte.kode_sample = tbl_uji_sample.kode_sample limit 1) 
+			// 	else tbl_uji_kalibrasi.tgl_upload_lhu
+			// end as tgl_lhu,
+			// (select created_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan and tbl_inbox.urutan = 1 limit 1) as start,
+			// (
+			// 			select created_at 
+			// 			from tbl_inbox 
+			// 			where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
+			// 			and tbl_inbox.urutan = 9
+			// 			limit 1
+			// 		) as tanggal_pengajuan,
+					// CASE 
+					// 	when tbl_uji_kalibrasi.status = 4 then 
+					// 		(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) 
+					// 	else '' end as tgl_terima,
 			->selectRaw("
-					case when file_lhu = 'TTE' 
-						then (select tgl_tte from tbl_tte where tbl_tte.kode_sample = tbl_uji_sample.kode_sample limit 1) 
-						else tbl_uji_kalibrasi.tgl_upload_lhu
-					end as tgl_lhu,
-					(select created_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan and tbl_inbox.urutan = 1 limit 1) as start,
-					(
-						select created_at 
-						from tbl_inbox 
-						where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan 
-						and tbl_inbox.urutan = 9
-						limit 1
-					) as tanggal_pengajuan,
+					
 					(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) as end,
 					(select status from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) as stat,
 					(select count(id)from tbl_uji_parameter where tbl_uji_parameter.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan) as jumlah_param,
-					CASE 
-						when tbl_uji_kalibrasi.status = 4 then 
-							(select updated_at from tbl_inbox where tbl_inbox.id_pengajuan = tbl_uji_kalibrasi.id_pengajuan order by tbl_inbox.id desc limit 1) 
-						else '' end as tgl_terima,
 					(select jns_pengujian from tbl_jns_uji where tbl_jns_uji.kode_uji = tbl_uji_kalibrasi.kode_uji limit 1) as jns_pengujian,
 					'' as lama_penyelesaian,
 					(select kode_pelanggan 

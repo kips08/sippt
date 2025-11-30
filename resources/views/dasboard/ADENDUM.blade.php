@@ -1,7 +1,7 @@
 @extends('layouts.app')
-@section('title','Dashboard Pengujian')
+@section('title','Dashboard Transaksi Addendum')
 @section('judul_utama','Dashboard')
-@section('judul_sub','Pengujian')
+@section('judul_sub','Transaksi Addendum')
 <link href="{{url('highcarts/code/css/highcharts.css')}}" rel="stylesheet" type="text/css" />
 @section('isi')
 <div class="card-body">
@@ -149,141 +149,124 @@
 				</thead>
 				<tbody class="pos-rel">
 					<?php
-					$i = 1;
-					if (!empty($pengajuan)) {
-						foreach ($pengajuan as $n) {
-							$info = '';
-							$view = '';
-							$view = URL('DataPengajuan/adendum/' . $n->id_pengajuan);
-							//$waktu=date_create($n->waktu);
-							$w1 = ($n->waktu * 0.5) * 60;
-							$w2 = ($n->waktu * 0.3) * 60;
-							$w3 = ($n->waktu * 0.2) * 60;
-							$date1 = strtotime($n->start);
-							if ($n->stat == 1) {
-								$sekarang = date('Y-m-d H:i:s');
-							} else {
-								$sekarang = $n->end;
+						$i = 1;
+
+						// CACHE untuk nomor BA per tanggal
+						$cacheKodeBA = [];
+
+						if (!empty($pengajuan)) {
+
+							foreach ($pengajuan as $n) {
+
+								/* ----------------------------------------
+								* PERSIAPAN TANGGAL
+								* ---------------------------------------- */
+								$tglOrder = date("Y-m-d", strtotime($n->created_at_kalibrasi));
+								$bln = substr($tglOrder, 5, 2);
+								$tgl = substr($tglOrder, 8, 2);
+
+								/* ----------------------------------------
+								* CACHE QUERY BERAT (HANYA 1x PER TANGGAL)
+								* ---------------------------------------- */
+								if (!isset($cacheKodeBA[$tglOrder])) {
+
+									$cacheKodeBA[$tglOrder] = DB::table('tbl_uji_kalibrasi')
+										->selectRaw("id_pengajuan")
+										->whereDate('created_at', $tglOrder)
+										->orderBy("id_pengajuan")
+										->pluck('id_pengajuan')
+										->toArray();
+								}
+
+								$ids = $cacheKodeBA[$tglOrder];
+								$index = array_search($n->id_pengajuan, $ids);
+								$inc = str_pad(($index !== false ? $index + 1 : 1), 4, '0', STR_PAD_LEFT);
+
+								/* ----------------------------------------
+								* NOMOR INTERNAL
+								* ---------------------------------------- */
+								$nomor_final_internal = '';
+								if (!empty($n->no_berita_acara)) {
+									$nomor_final_internal = "IN" . substr($n->no_berita_acara, 2, 12) . $bln . $tgl . $inc;
+								}
+
+								/* ----------------------------------------
+								* HITUNG SLA
+								* ---------------------------------------- */
+								$mulai = strtotime($n->start);
+								$akhir = $n->stat == 1 ? time() : strtotime($n->end);
+
+								$diffMenit = intdiv(abs($akhir - $mulai), 60);
+								$lamaKerjaJam = round($diffMenit / 60, 2);
+
+								$w1 = $n->waktu * 30;  // 0.5 * 60
+								$w2 = $n->waktu * 18;  // 0.3 * 60
+								$w3 = $n->waktu * 12;  // 0.2 * 60
+
+								if ($diffMenit > $w1) {
+									$st = "<div style='background-color:red;color:white;'>$n->waktu/$lamaKerjaJam -Jam</div>";
+								} elseif ($diffMenit > $w2) {
+									$st = "<div style='background-color:yellow;color:red;'>$n->waktu/$lamaKerjaJam -Jam</div>";
+								} elseif ($diffMenit > $w3) {
+									$st = "<div style='background-color:green;color:white;'>$n->waktu/$lamaKerjaJam -Jam</div>";
+								} else {
+									$st = "<div>$n->waktu/$lamaKerjaJam -Jam</div>";
+								}
+
+								/* ----------------------------------------
+								* STATUS UTAMA
+								* ---------------------------------------- */
+								if ($n->status == 4) {
+									$status = "<div style='background-color:green;color:white;'>Sudah Selesai</div>";
+									$view   = URL('DataPengajuan/adendum/'.$n->id_pengajuan);
+								} elseif ($n->status == 0) {
+									$status = "<div style='background-color:red;color:white;'>Draft</div>";
+									$view   = URL('sample/'.$n->id_pengajuan);
+								} else {
+									$status = $n->aktivitas;
+									$view   = URL('DataPengajuan/adendum/'.$n->id_pengajuan);
+								}
+
+								/* ----------------------------------------
+								* STATUS ADENDUM
+								* ---------------------------------------- */
+								$status_adendum = $n->name_approve
+									? "Menunggu Dari <b>$n->name_approve</b>"
+									: "";
+
+								/* ----------------------------------------
+								* LABEL JENIS UJI
+								* ---------------------------------------- */
+								$warnaUji = ($n->jns_pengujian == "Pengujian")
+									? "background-color:grey;color:white;"
+									: "background-color:yellow;color:black;";
+
+								$jenisUji = "<div style='$warnaUji padding:2px;'>$n->jns_pengujian</div>";
+
+								/* ----------------------------------------
+								* OUTPUT
+								* ---------------------------------------- */
+								echo "
+								<tr>
+									<td class='td-toggle-details pos-rel'><div class='position-lc h-95 ml-1px border-l-3 brc-purple-m1'></div></td>
+									<td align='center'>{$i}.</td>
+									<td>{$n->no_berita_acara}<br>{$nomor_final_internal}</td>
+									<td>{$n->created_at_kalibrasi}</td>
+									<td>{$jenisUji}</td>
+									<td>{$n->uraian_pengujian}</td>
+									<td>{$n->jns_tarif}</td>
+									<td>{$n->start}</td>
+									<td>{$status}</td>
+									<td>{$status_adendum}</td>
+									<td>{$st}</td>
+									<td align='center'>
+										<a href='{$view}'><button class='btn btn-xs btn-primary'><i class='fa fa-eye'></i> View</button></a>
+									</td>
+								</tr>";
+
+								$i++;
 							}
-
-							$date2 = strtotime($sekarang);
-							$diff = abs($date2 - $date1);
-							$years = floor($diff / (365 * 60 * 60 * 24));
-							$months = floor(($diff - $years * 365 * 60 * 60 * 24) / (30 * 60 * 60 * 24));
-							$days = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24) / (60 * 60 * 24));
-							$hours = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24) / (60 * 60));
-							$minutes = floor(($diff - $years * 365 * 60 * 60 * 24 - $months * 30 * 60 * 60 * 24 - $days * 60 * 60 * 24 - $hours * 60 * 60) / 60);
-							$totalwaktu = $days * 60 * 24 + $hours * 60 + $minutes;
-							$lamakerja = round($totalwaktu / 60, 2);
-
-							if ($n->status == 4) {
-								$status = "<div style='background-color:green;color:white;'>Sudah Selesai</div>";
-								//$view = URL('DataPengajuan/adendum/' . $n->id_pengajuan);
-							} else if ($n->status == 0) {
-								$status = "<div style='background-color:red;color:white;'>Draft</div>";
-								$view = URL('sample/' . $n->id_pengajuan);
-							} else {
-								
-					         $status = $n->aktivitas;
-							}
-
-							if($n->name_approve == null){
-								$status_adendum = '';
-							}else{
-								$status_adendum = 'Menunggu Dari <b>'.$n->name_approve.'</b>';
-							}
-								
-								
-								$view = URL('DataPengajuan/adendum/'.$n->id_pengajuan);
-								
-
-							if ($totalwaktu > $w1 && $totalwaktu > $w2 && $totalwaktu > $w3) {
-								$st = "<div style='background-color:red;color:white;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else if ($totalwaktu > $w2 && $totalwaktu < $w1 && $totalwaktu > $w3) {
-								$st = "<div style='background-color:yellow;color:red;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else if ($totalwaktu < $w2 && $totalwaktu < $w1 && $totalwaktu > $w3) {
-								$st = "<div style='background-color:green;color:white;'> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							} else {
-								$st = "<div> " . $n->waktu . "/" . $lamakerja . " -Jam</div>";
-							}
-
-							 if($n->jns_pengujian=="Pengujian"){
-								$jenisUji = "<div style='background-color:grey;color:white;padding: 2px;'> " . $n->jns_pengujian . "</div>";
-							 } else { 
-							 	$jenisUji = "<div style='background-color:yellow;color:black;padding: 2px;'> " . $n->jns_pengujian . "</div>";
-							 }
-							 $nomor = substr($n->no_berita_acara,2, 18);  // returns "cde"
-							 $digit = substr($n->no_berita_acara,17, 3); 
-							 $digit2 = date("d",strtotime($n->created_at_kalibrasi));	   
-							 $nomor2 = "IN".$nomor.''.$digit2;
-							 $digit3 = substr($nomor2,20, 2);
-							 $nomor3 = substr($nomor2,0, -5);					   
-							 $digit4 = (int)$digit3 + (int)$digit;
-							 $nomor4 = $nomor3.''.$digit4;
-	  
-							 $tgl_order = date("Y-m-d",strtotime($n->created_at_kalibrasi));	 
-							 $bln = date("m",strtotime($n->created_at_kalibrasi));  
-							 $tgl = date("d",strtotime($n->created_at_kalibrasi));  
-							 $increment = substr($n->no_berita_acara,14);		   
-							 $nomor_internal = "IN".$nomor.$tgl_order.$increment;
-									   $nomor4 = $nomor3.''.$digit4;
-							 
-							
-							
-							$kode_ba = DB::table('tbl_uji_kalibrasi')
-										->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-										->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
-										->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
-										->orderBy("id_pengajuan", "asc")
-										->get();
-										
-							$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
-							$index = array_search($n->id_pengajuan, $ids);
-				
-							$kode_ba_parse = $index + 1;
-							$pjg = strlen($kode_ba_parse);
-				
-							if ($pjg == 1) {
-							  $inc = "000" . $kode_ba_parse;
-							} else if ($pjg == 2) {
-							  $inc = "00" . $kode_ba_parse;
-							} else if ($pjg == 3) {
-							  $inc = "0" . $kode_ba_parse;
-							} else {
-							  $inc = $kode_ba_parse;
-							}
-				
-							$tanpa_increment_ba = substr($n->no_berita_acara,0,14);		   
-							$tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   
-				
-							  if($n->no_berita_acara != null || $n->no_berita_acara != "") {
-								  $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;						
-							  }else{
-							  $nomor_final_internal = '';
-							  }
-
-
-							echo '<tr>';
-							echo '<td class="td-toggle-details pos-rel">
-                       			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-                      		</td>';
-							echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-							echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '<br>'.$nomor_final_internal.'</td>';
-							echo '<td style="vertical-align: middle;">' . $n->created_at_kalibrasi . '</td>';
-							echo '<td style="vertical-align: middle;">' . $jenisUji . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->uraian_pengujian . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->jns_tarif . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
-							echo '<td style="vertical-align: middle;">' . $status . ' </td>';
-							echo '<td style="vertical-align: middle;">' . $status_adendum . ' </td>';
-							echo '<td style="vertical-align: middle;">' . $st . '</td>';
-
-							echo '<td align="center" style="vertical-align: middle;">
-						<a href="' . $view . '" title="View Pengajuan"><button class="btn btn-xs btn-primary"><i class="fa fa-eye"></i> View</button></a>
-			</td>';
-							echo '</tr>';
 						}
-					}
 					?>
 				</tbody>
 

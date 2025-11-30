@@ -138,9 +138,9 @@
 						<th style="text-align:center; width:17%">Jenis Pengajuan</th>
 						<th style="text-align:center; width:5%">No. LHU</th>
 						<th style="text-align:center; width:17%">Kode Contoh</th>
-						<th style="text-align:center; width:17%">Tanggal Selesai LHU</th>
-						<th style="text-align:center; width:17%">Tanggal Pengajuan</th>
-						<th style="text-align:center; width:17%">Tanggal Pengujian</th>
+						<!-- <th style="text-align:center; width:17%">Tanggal Selesai LHU</th> -->
+						<!-- <th style="text-align:center; width:17%">Tanggal Pengajuan</th> -->
+						<!-- <th style="text-align:center; width:17%">Tanggal Pengujian</th> -->
 						<th style="text-align:center; width:17%">Nama Perusahaan</th>
 						<th style="text-align:center; width:20%">Jenis Contoh</th>
 						<th style="text-align:center; width:10%">No Order</th>
@@ -148,7 +148,7 @@
 						<th style="text-align:center; width:10%">Lama Penyelesaian</th>
 						<th style="text-align:center; width:10%">Total Parameter</th>
 						<!-- <th style="text-align:center; width:10%">Tanggal LHU Selesai TTD</th> -->
-						<th style="text-align:center; width:10%">Tanggal LHU Diterima Pelanggan</th>
+						<!-- <th style="text-align:center; width:10%">Tanggal LHU Diterima Pelanggan</th> -->
 
 						<th style="text-align:center; width:7%">Detail</th>
 					</tr>
@@ -267,9 +267,9 @@
 							echo '<td style="vertical-align: middle;">' . $n->jns_pengujian.'</td>';
 							echo '<td style="vertical-align: middle;">' . $n->kode_lhu.'</td>';
 							echo '<td style="vertical-align: middle;">' . $n->kode_sample . '</td>';
-							echo '<td style="vertical-align: middle;">' . $tgl_lhu . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->tanggal_pengajuan . '</td>';
+							// echo '<td style="vertical-align: middle;">' . $tgl_lhu . '</td>';
+							// echo '<td style="vertical-align: middle;">' . $n->start . '</td>';
+							// echo '<td style="vertical-align: middle;">' . $n->tanggal_pengajuan . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->nama_kontak_pengusul . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
 							echo '<td style="vertical-align: middle;">' . $n->no_berita_acara . '</td>';
@@ -277,7 +277,7 @@
 							echo '<td style="vertical-align: middle;">' . $st . ' </td>';
 							echo '<td style="vertical-align: middle;">' . $n->jumlah_param . '</td>';
 							// echo '<td style="vertical-align: middle;">' . $n->tglttd . '</td>';
-							echo '<td style="vertical-align: middle;">' . $n->tgl_terima . '</td>';
+							// echo '<td style="vertical-align: middle;">' . $n->tgl_terima . '</td>';
 
 							echo '<td align="center" style="vertical-align: middle;">
 									<a href="' . $view . '" title="View Pengajuan"><button class="btn btn-xs btn-primary"><i class="fa fa-eye"></i> View</button></a>

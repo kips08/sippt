@@ -1872,7 +1872,7 @@ class DataPengajuanController extends Controller
 			$view = 'pengujian/view_pjt_adendum';
 
 			return view($view, ['pengajuan' => $pengajuan, 'list_bayar' => $list_bayar,'statuse' => $status, 'sample' => $sample,'selected_param_adendum' => $selected_param_adendum, 'pic_ppc' => $pic_ppc, 'ppc' => $ppc, 'jdwl' => $pic_ppc, 'lab' => $lab, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji,'penyelia_adendum' => $penyelia_adendum, 'next_approver_reject' => $next_approver_reject,'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan, 'sample_adendum' => $sample_adendum,'status_adendum' => $status_adendum]);
-		} else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
+		} else if (substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia') {
 			
 
 			$view = 'pengujian/view_koorlab_adendum';
@@ -1882,7 +1882,7 @@ class DataPengajuanController extends Controller
 				
 			$nama_penyelia = DB::table('users')->select('name')->where('id',$pengajuan->adendum_penyelia)->first();
 			return view('pengujian/view_kalab_adendum', ['pengajuan' => $pengajuan, 'list_bayar' => $list_bayar,'statuse' => $status, 'pic_ppc' => $pic_ppc, 'selected_param_adendum' => $selected_param_adendum,'list_ppc' => $list_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'idjadwal' => $idjadwal, 'lab' => $lab, 'alat' => $alat, 'sample' => $sample, 'sample2' => $sample, 'hasiluji' => $hasil_param2, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver_reject' => $next_approver_reject,'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'nama_penyelia' => $nama_penyelia->name,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan, 'sample_adendum' => $sample_adendum,'status_adendum' => $status_adendum]);
-		} else if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
+		} else if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' || substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium') {
 			$nama_penyelia = DB::table('users')->select('name')->where('id',$pengajuan->adendum_penyelia)->first();
 			return view('pengujian/view_cs_adendum', ['pengajuan' => $pengajuan,'list_bayar' => $list_bayar, 'statuse' => $status, 'pic_ppc' => $pic_ppc, 'list_ppc' => $list_ppc, 'ppc' => $ppc, 'pic_ppc' => $pic_ppc, 'idjadwal' => $idjadwal, 'lab' => $lab, 'alat' => $alat, 'sample' => $sample, 'sample2' => $sample, 'hasiluji' => $hasil_param2, 'history' => $history, 'files' => $files, 'parameter_uji' => $parameter_uji, 'next_approver_reject' => $next_approver_reject,'next_approver' => $next_approver, 'oto' => $stat, 'total_bayar' => $total_bayar,'nama_penyelia' => $nama_penyelia->name,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'watermark'=>$watermark,'judul'=>$judul,'tembusan' => $tembusan,'status_adendum' => $status_adendum, 'sample_adendum' => $sample_adendum]);
 		} else {

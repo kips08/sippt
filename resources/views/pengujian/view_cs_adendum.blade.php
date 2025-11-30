@@ -237,26 +237,24 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 </div>
 
 <div class="modal fade" role="dialog" id="modalres3">
-          <div class="modal-dialog" style="width:600px">
-            <div class="modal-content">
-              <div class="modal-header">
-			  <h4 class="modal-title"><strong>Edit Keterangan</strong></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">X</span></button>
-              </div>
-              <div class="modal-body">
-                <div class="form-group" id="showtableLayanan"></div>
-			   </div>  
-				<div class="modal-footer">
-				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-				<button type="button" class="btn btn-success yes_param3">Simpan</button>
-			</div>
-			
-		
-             
-            </div>
-          </div>
-
+	<div class="modal-dialog" style="width:600px">
+	<div class="modal-content">
+		<div class="modal-header">
+		<h4 class="modal-title"><strong>Edit Keterangan</strong></h4>
+		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">X</span></button>
+		</div>
+		<div class="modal-body">
+		<div class="form-group" id="showtableLayanan"></div>
+		</div>  
+		<div class="modal-footer">
+		<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+		<button type="button" class="btn btn-success yes_param3">Simpan</button>
+	</div>
+	</div>
+	<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
 </div>
 <div class="modal fade" role="dialog" id="modallab">
 	<div class="modal-dialog" style="width:370px">
@@ -418,53 +416,53 @@ $rupiah 		= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 </div>
 
 <div class="modal fade" role="dialog" id="confirm_rej">
-          <div class="modal-dialog" style="width:370px">
-            <div class="modal-content">
-              <div class="modal-header">
-			  <h4 class="modal-title"><strong>Konfirmasi</strong></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>
+	<div class="modal-dialog" style="width:370px">
+	<div class="modal-content">
+		<div class="modal-header">
+		<h4 class="modal-title"><strong>Konfirmasi</strong></h4>
+		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">×</span></button>
 
-              </div>
+		</div>
 
-              <div class="modal-body">
-				<h4 class="text-center text_warning">Apakah anda yakin untuk <br><strong> membatalkan</strong> pengajuan ini ?</h4>
-				<label>Note:</label>
-				<textarea name="notes" id="notes" class="form-control" style="width:94%;" rows="5">Reject Adendum oleh {{Auth::user()->name}}</textarea>
-				<div class="row">
-				  <label></label><span class="label label-danger pull-right next_approver_errors"></span>
-			  </div>
-			  <div class="row">
-				  <div class="form-control-label">
-					  <?php
-					  $hidden = '';
-					  $checked = '';
-					  if ($next_approver_reject->count() > 1) {
-						  foreach($next_approver_reject as $key => $n){
-							  $val = ''.
-							  $val = $n->id_user.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-							  echo '<input type="checkbox" name="approvers[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'"><label >'.$n->name.'</label><br>';
-						  }
-					  }elseif ($next_approver_reject->count() == 1) {
-						  foreach($next_approver_reject as $key => $n){
-							  $val = ''.
-							  $val = $n->id_user.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-							  echo '<input type="checkbox" name="approvers[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'"><label >' .$n->name.'</label><br>';
-						  }
-					  }
+		<div class="modal-body">
+		<h4 class="text-center text_warning">Apakah anda yakin untuk <br><strong> membatalkan</strong> pengajuan ini ?</h4>
+		<label>Note:</label>
+		<textarea name="notes" id="notes" class="form-control" style="width:94%;" rows="5">Reject Adendum oleh {{Auth::user()->name}}</textarea>
+		<div class="row">
+			<label></label><span class="label label-danger pull-right next_approver_errors"></span>
+		</div>
+		<div class="row">
+			<div class="form-control-label">
+				<?php
+				$hidden = '';
+				$checked = '';
+				if ($next_approver_reject->count() > 1) {
+					foreach($next_approver_reject as $key => $n){
+						$val = ''.
+						$val = $n->id_user.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
+						echo '<input type="checkbox" name="approvers[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'"><label >'.$n->name.'</label><br>';
+					}
+				}elseif ($next_approver_reject->count() == 1) {
+					foreach($next_approver_reject as $key => $n){
+						$val = ''.
+						$val = $n->id_user.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
+						echo '<input type="checkbox" name="approvers[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'"><label >' .$n->name.'</label><br>';
+					}
+				}
 
-					  ?>
-				  </div>
-			  </div>
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-warning yes_rej" id="yes_rej">Reject</button>
-              </div>
-            </div>
-            <!-- /.modal-content -->
-          </div>
-          <!-- /.modal-dialog -->
+				?>
+			</div>
+		</div>
+		</div>
+		<div class="modal-footer">
+		<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+		<button type="button" class="btn btn-warning yes_rej" id="yes_rej">Reject</button>
+		</div>
+	</div>
+	<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
 </div>
 
 <div class="modal fade" role="dialog" id="confirm_bayar">
@@ -1788,43 +1786,42 @@ echo '</tr>';
 							}
 
 							//$no_billing
-							if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
-								$download = '';
-								$download = URL('LHU/' . $file_lhu_adendum);
-								$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
-								//$no_billing
-								echo "File Addendum LHU :" . $link;
-								if($pengajuan->adendum == 5){
-									echo '<br><button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE ADDENDUM LHU </button>';
-								}
-							} else {
-								if($pengajuan->adendum == 5){
-									echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD ADDENDUM LHU </button>';
+							if(substr(Session::get('_LEVEL_NAME'), 0, 30) != 'Manajer/Pengelola Laboratorium'){
+								if ($file_lhu_adendum && $file_lhu_adendum != 'TTE') {
+									$download = '';
+									$download = URL('LHU/' . $file_lhu_adendum);
+									$link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_lhu_adendum . ' </a>';
+									//$no_billing
+									echo "File Addendum LHU :" . $link;
+									if($pengajuan->adendum == 5){
+										echo '<br><button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPDATE ADDENDUM LHU </button>';
+									}
+								} else {
+									if($pengajuan->adendum == 5){
+										echo '<button type="button" class="btn btn-danger pull-left" id="upload2" name="upload2" style="margin-left:10px;">UPLOAD ADDENDUM LHU </button>';
+									}
 								}
 							}
 							?>
 						</td>
 					</tr>
-					
-		</tr>
-		<tr class="header_kolom">
-			<th style="vertical-align: middle; text-align:left">File BA</th>
-		</tr>
 
-		<tr>
-		<td style='text-align:left;vertical-align:middle'>
-		<?PHP
-		if($file_ba_adendum){
-		$download = '';
-		$download = URL('LHU/'.$file_ba_adendum);
-        $link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$file_ba_adendum.' </a>' ;
-		echo "File BA :" .$link."<br><br>";
+					<tr class="header_kolom">
+						<th style="vertical-align: middle; text-align:left">File BA</th>
+					</tr>
 
-			
-		}
-	    ?>
-		</td>
-		</tr>
+					<tr>
+						<td style='text-align:left;vertical-align:middle'>
+						<?PHP
+						if($file_ba_adendum){
+							$download = '';
+							$download = URL('LHU/'.$file_ba_adendum);
+							$link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$file_ba_adendum.' </a>' ;
+							echo "File BA :" .$link."<br><br>";
+						}
+						?>
+						</td>
+					</tr>
 					@endif
 				</table>
 			</form>

@@ -410,12 +410,12 @@
 						<div class="margin-left-25 margin-right-25">
 							<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 								<tr>
-									<th width="3%">NO</th>			
-									<th width="20%">PARAMETER UJI</th>			
-									<th width="5%">SATUAN</th>
-									<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-									<th width="10%">HASIL UJI</th>
-									<th width="15%">METODE UJI</th>
+									<th width="5%">NO</th>			
+									<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+									<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+									<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+									<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+									<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 								</tr>
 								<?php
 									
@@ -527,7 +527,7 @@
 										<td colspan="2">
 											<br>
 											<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-												Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+												<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 												
 												@if($titik != '-')
 												@if($titik2 != '-')
@@ -550,7 +550,7 @@
 													<sup> c) </sup>Tersubkon<br>
 												@endif
 												
-												<br>Acuan : {{ $acuan }}
+												<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 												<br>{{ $kl_name_metode }}
 												<br>
 											</div>
@@ -583,7 +583,7 @@
 									<tr>
 										<td colspan="2">
 											<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-											Tembusan :<br>
+											<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 										{{ $tembusan_1 }}<br>
 										{{ $tembusan_2 }}<br>                   
 											
@@ -674,12 +674,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -791,7 +791,7 @@
 											<td colspan="2">
 												<br>
 												<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-													Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+													<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 													
 													@if($titik != '-')
 													@if($titik2 != '-')
@@ -814,7 +814,7 @@
 														<sup> c) </sup>Tersubkon<br>
 													@endif
 													
-													<br>Acuan : {{ $acuan }}
+													<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 													<br>{{ $kl_name_metode }}
 													<br>
 												</div>
@@ -847,7 +847,7 @@
 										<tr>
 											<td colspan="2">
 												<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-												Tembusan :<br>
+												<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 											{{ $tembusan_1 }}<br>
 											{{ $tembusan_2 }}<br>                   
 												
@@ -941,12 +941,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -1058,7 +1058,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -1081,7 +1081,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -1114,7 +1114,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -1208,12 +1208,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -1325,7 +1325,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -1348,7 +1348,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -1381,7 +1381,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -1476,12 +1476,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -1593,7 +1593,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -1616,7 +1616,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -1649,7 +1649,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -1743,12 +1743,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -1860,7 +1860,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -1883,7 +1883,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -1916,7 +1916,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -2011,12 +2011,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -2128,7 +2128,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -2151,7 +2151,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -2184,7 +2184,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -2278,12 +2278,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -2395,7 +2395,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -2418,7 +2418,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -2451,7 +2451,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -2546,12 +2546,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -2663,7 +2663,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -2686,7 +2686,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -2719,7 +2719,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -2813,12 +2813,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -2930,7 +2930,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -2953,7 +2953,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -2986,7 +2986,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -3081,12 +3081,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -3198,7 +3198,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -3221,7 +3221,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -3254,7 +3254,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -3348,12 +3348,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -3465,7 +3465,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -3488,7 +3488,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -3521,7 +3521,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -3616,12 +3616,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -3733,7 +3733,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -3756,7 +3756,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -3789,7 +3789,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -3883,12 +3883,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -4000,7 +4000,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -4023,7 +4023,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -4056,7 +4056,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -4151,12 +4151,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER UJI</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER UJI / <span class="text-en">Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -4268,7 +4268,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -4291,7 +4291,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -4324,7 +4324,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													
@@ -4418,12 +4418,12 @@
 							<div class="margin-left-25 margin-right-25">
 								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
 									<tr>
-										<th width="3%">NO</th>			
-										<th width="20%">PARAMETER PENDUKUNG</th>			
-										<th width="5%">SATUAN</th>
-										<th width="10%">PERSYARATAN/<br>BAKU MUTU</th>				
-										<th width="10%">HASIL UJI</th>
-										<th width="15%">METODE UJI</th>
+										<th width="5%">NO</th>			
+										<th width="40%">PARAMETER PENDUKUNG / <span class="text-en">Supporting Parameter</span></th>			
+										<th width="5%">SATUAN / <span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>				
+										<th width="15%">HASIL UJI / <span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI / <span class="text-en">Method</span></th>
 									</tr>
 									<?php
 										
@@ -4535,7 +4535,7 @@
 												<td colspan="2">
 													<br>
 													<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
-														Keterangan : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+														<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
 														
 														@if($titik != '-')
 														@if($titik2 != '-')
@@ -4558,7 +4558,7 @@
 															<sup> c) </sup>Tersubkon<br>
 														@endif
 														
-														<br>Acuan : {{ $acuan }}
+														<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
 														<br>{{ $kl_name_metode }}
 														<br>
 													</div>
@@ -4591,7 +4591,7 @@
 											<tr>
 												<td colspan="2">
 													<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
-													Tembusan :<br>
+													<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 												{{ $tembusan_1 }}<br>
 												{{ $tembusan_2 }}<br>                   
 													

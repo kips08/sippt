@@ -1238,12 +1238,12 @@
                                     <td width="25%" align="right" class="form-control-label"></td>
                                     <td width="2%" class="form-control-label"><label></label></td>
                                     <td class="form-control-label">
-                                        <?php //if($next_urutan == 1){
+                                        <?php if($status != 4){
                                         ?>
                                         <a href="#" title="Edit" id="{{ @$id_pengajuan }}"
                                             class="edit_param2"><button class="btn btn-xs btn-danger"><i
                                                     class="fa fa-trash-o"></i> Ubah data</button></a>
-                                        <?php //}else{
+                                        <?php }
                                         ?>
 
                                         <?php //}

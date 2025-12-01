@@ -915,6 +915,42 @@ $cek_tte = DB::table('tbl_uji_sample_adendum')
 						</td>
 					</tr>
 					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Biaya Pengujian
+								di Tanggung Oleh</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_biaya" id="company_biaya"
+										class="form-control" value="<?php echo $pengajuan->company_biaya; ?>" placeholder="Nama">
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_biaya"
+										id="alamat_company_biaya" class="form-control"
+										value="<?php echo $pengajuan->alamat_company_biaya; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
+						<td width="25%" align="right" class="form-control-label"><label>Laporan dibuat
+								untuk</label> </td>
+						<td width="2%" class="form-control-label"><label> :</label></td>
+						<td class="form-control-label">
+							<div class="row">
+								<div class="col-md-6">
+									<input type="text" name="company_laporan" id="company_laporan"
+										class="form-control" value="<?php echo $pengajuan->company_laporan; ?>" placeholder="Nama">
+								</div>
+								<div class="col-md-6">
+									<input type="text" name="alamat_company_laporan"
+										id="alamat_company_laporan" class="form-control"
+										value="<?php echo $pengajuan->alamat_company_laporan; ?>" placeholder="Alamat">
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr style="vertical-align:middle;">
 						<td width="25%" align="right" class="form-control-label"><label>Catatan Adendum</label> </td>
 						<td width="2%" class="form-control-label"><label> :</label></td>
 						<td class="form-control-label">
@@ -2313,6 +2349,11 @@ echo '</tr>';
 				var penerima_contoh = $('#penerima_contoh').val();
 				var catatan_adendum = $('#catatan_adendum').val();
 				var catatan_adendum_2 = $('#catatan_adendum_2').val();
+
+                var company_biaya = $('#company_biaya').val();
+                var alamat_company_biaya = $('#alamat_company_biaya').val();
+                var company_laporan = $('#company_laporan').val();
+                var alamat_company_laporan = $('#alamat_company_laporan').val();
 				
 				$("#edit_param2").attr("disabled", true);			
 				var url = "{{ URL('pengujian/updatedata2adendum')}}";
@@ -2332,6 +2373,10 @@ echo '</tr>';
 							penerima_contoh:penerima_contoh, 
 							catatan_adendum:catatan_adendum, 
 							catatan_adendum_2:catatan_adendum_2, 
+							company_biaya:company_biaya,
+							alamat_company_biaya:alamat_company_biaya,
+							company_laporan:company_laporan,
+							alamat_company_laporan:alamat_company_laporan,
 							_token : "{{ csrf_token() }}"},				
 						url: url,
 						type: 'POST',

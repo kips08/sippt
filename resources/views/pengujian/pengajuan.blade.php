@@ -440,19 +440,31 @@
                                                                     class="form-control">
                                                                     <option value="Diantar pemilik contoh">Diantar pemilik
                                                                         contoh</option>
+                                                                    <option value="Delivered by the owner of the example">Delivered by the owner of the
+                                                                        example</option>
                                                                     <option value="Diambil oleh PPC Internal">Diambil oleh
                                                                         PPC Internal</option>
+                                                                    <option value="Taken by Internal PPC">Taken by Internal
+                                                                        PPC</option>
                                                                     <option value="Diambil oleh PPC Eksternal">Diambil oleh
                                                                         PPC Eksternal</option>
+                                                                    <option value="Taken by External PPC">Taken by External
+                                                                        PPC</option>
                                                                     <option value="Dikirim jasa pengiriman">Dikirim jasa
                                                                         pengiriman</option>
+                                                                    <option value="Sent by courier service">Sent by courier
+                                                                        service</option>
                                                                     <option
                                                                         value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC">
                                                                         Diterima dibagian penerimaan contoh setelah diambil oleh PPC</option>
+                                                                    <option value="Received at the sample receiving section after being taken by PPC">
+                                                                        Received at the sample receiving section after being taken by PPC</option>
                                                                     <option value="Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro">Diterima dibagian penerimaan contoh setelah diambil oleh PPC LSPro</option>
+                                                                    <option value="Received at the sample receiving section after being taken by PPC LSPro">Received at the sample receiving section after being taken by PPC LSPro</option>
                                                                     <option
                                                                         value="Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan">
                                                                         Diterima dibagian penerimaan contoh setelah diantar oleh pelanggan</option>
+                                                                    <option value="Received at the sample receiving section after being delivered by the customer">Received at the sample receiving section after being delivered by the customer</option>
                                                                 </select>
                                                             </div>
                                                         </div>

@@ -460,6 +460,11 @@ class PengajuanController extends Controller
 		$catatan_adendum = !empty($request->catatan_adendum) ? $request->catatan_adendum : 0;
 		$catatan_adendum_2 = !empty($request->catatan_adendum_2) ? $request->catatan_adendum_2 : 0;
 
+		$company_biaya = !empty($request->company_biaya) ? $request->company_biaya : 0;
+		$alamat_company_biaya = !empty($request->alamat_company_biaya) ? $request->alamat_company_biaya : 0;
+		$company_laporan = !empty($request->company_laporan) ? $request->company_laporan : 0;
+		$alamat_company_laporan = !empty($request->alamat_company_laporan) ? $request->alamat_company_laporan : 0;
+
 		$data = array(
 			'merek_sample'	=> $sample,
 			'penerima_contoh'	=> $penerima_contoh,
@@ -470,6 +475,10 @@ class PengajuanController extends Controller
 			// 'company_pengusul'	=> $company_pengusul,
 			// 'alamat_company_pengusul'	=> $alamat_company_pengusul,
 			'ket_pengujian'	=> $ket_pen,
+			'company_biaya'	=> $company_biaya,
+			'alamat_company_biaya'	=> $alamat_company_biaya,
+			'company_laporan'	=> $company_laporan,
+			'alamat_company_laporan'	=> $alamat_company_laporan,
 			'catatan_adendum'	=> $catatan_adendum,
 			'catatan_adendum_2'	=> $catatan_adendum_2
 		);

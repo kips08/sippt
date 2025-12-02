@@ -211,7 +211,50 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             // foreach ($list_ketTar as $row) {
             //     $kettar .= $row->catatan_analis.', ';
             // }
-            $tgl_lhu = $trasaksi->tgl_lhu ? date_format(date_create($trasaksi->tgl_lhu), 'Y-m-d h:i:s') : '';
+
+            if($trasaksi->file_lhu == 'TTE'){
+                $tgl_lhu_db = DB::table('tbl_tte')->select('tgl_tte')
+                                ->where('no_order', $trasaksi->no_berita_acara)
+                                ->where('kode_sample', $trasaksi->kode_sample)
+                                ->first();
+                if ($tgl_lhu_db == null || $tgl_lhu_db->tgl_tte == null) {
+                    $tgl_lhu = '';
+                } else {
+                    $tgl_lhu = date_format(date_create($tgl_lhu_db->tgl_tte), 'Y-m-d h:i:s');
+                }
+            }else{
+                $tgl_lhu = $trasaksi->tgl_upload_lhu ? date_format(date_create($trasaksi->tgl_upload_lhu), 'Y-m-d h:i:s') : '';
+            }
+            // $tgl_lhu = $trasaksi->tgl_lhu ? date_format(date_create($trasaksi->tgl_lhu), 'Y-m-d h:i:s') : '';
+
+            $tgl_start = DB::table('tbl_inbox')->select('created_at')
+                                ->where('id_pengajuan', $trasaksi->id_pengajuan)
+                                ->where('urutan', '1')
+                                ->orderBy('id', 'asc')
+                                ->first();
+            $start = $tgl_start ? date_format(date_create($tgl_start->created_at), 'Y-m-d h:i:s') : '';
+
+            $tgl_pengujian = DB::table('tbl_inbox')->select('created_at')
+                                ->where('id_pengajuan', $trasaksi->id_pengajuan)
+                                ->where('urutan', '9')
+                                ->orderBy('id', 'asc')
+                                ->first();
+            $tanggal_pengujian = $tgl_pengujian ? date_format(date_create($tgl_pengujian->created_at), 'Y-m-d h:i:s') : '';
+
+            if($trasaksi->status == 4){
+                $tgl_terima_db = DB::table('tbl_inbox')->select('updated_at')
+                                ->where('id_pengajuan', $trasaksi->id_pengajuan)
+                                ->orderBy('id', 'desc')
+                                ->first();
+                if ($tgl_terima_db == null || $tgl_terima_db->updated_at == null) {
+                    $tanggal_terima = '';
+                } else {
+                    $tanggal_terima = date_format(date_create($tgl_terima_db->updated_at), 'Y-m-d h:i:s');
+                }
+
+            }else{
+                $tanggal_terima = '';
+            }
 
             $survey = DB::table('tbl_survey_answer')->select('created_at')
                                                 ->where('id_pengajuan', $trasaksi->id_pengajuan)->first();
@@ -257,16 +300,16 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 							$trasaksi->nama_kontak_pengusul, //8
 							$trasaksi->kode_sample, //4
 							$tgl_lhu, //5
-							$trasaksi->start, //6
-							$trasaksi->tanggal_pengajuan, //7
+							$start, //6
+							$tanggal_pengujian, //7
 							$trasaksi->ket_sample, //9
 							$trasaksi->no_berita_acara, //10
 							$trasaksi->spm, //11
 							$st, //12
 							$trasaksi->jumlah_param, //13
 							// $trasaksi->tgl_generate_lhu, //14
-							$trasaksi->tgl_terima, //15
-							$trasaksi->tbl_bayar, //16
+							$tanggal_terima, //15
+							$tbl_bayar, //16
 							$trasaksi->tgl_cetak_lhu, //17
 							$tgl_tte, //18
 							$survey->created_at, //19
@@ -314,7 +357,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $stylest="B1:H1";
                         break;
                     default: //based on CS
-                        $stylest="B1:R1";
+                        $stylest="B1:S1";
                         break;
                 }
 
@@ -335,7 +378,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $mergeCells="B1:H1";
                 break;
             default: //based on CS
-                $mergeCells="B1:R1";
+                $mergeCells="B1:S1";
                 break;
         }
 
@@ -355,7 +398,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $sheet->getStyle('B7:H'.$this->rowAkhir)->applyFromArray($styleArray);
                 break;
             default: //based on CS
-                $sheet->getStyle('B7:R'.$this->rowAkhir)->applyFromArray($styleArray);
+                $sheet->getStyle('B7:S'.$this->rowAkhir)->applyFromArray($styleArray);
 				//$sheet->getStyle('C7:C')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('D1:D')->getAlignment()->setWrapText(true);
 				//$sheet->getStyle('E7:E')->getAlignment()->setWrapText(true);

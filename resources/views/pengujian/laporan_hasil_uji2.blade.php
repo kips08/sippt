@@ -253,13 +253,13 @@
 				// SET groups
 				$groups = [
 					'normal' => [
-						'data' => $normal_first,
+						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => 10
 					],
 					'pendukung' => [
-						'data' => $pendukung_first,
+						'data' => $pendukung,
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
 						'max_page' => 10
@@ -275,7 +275,7 @@
 						'max_page' => 10
 					],
 					'pendukung' => [
-						'data' => $pendukung->take(-5),
+						'data' => collect([]), // 'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
 						'max_page' => 10
@@ -286,7 +286,7 @@
 
 				$groups = [
 					'normal' => [
-						'data' => $normal->slice(0, max(0, $jumlah_param - 5)),
+						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => 10
@@ -300,7 +300,7 @@
 				];
 				$groups_last = [
 					'normal' => [
-						'data' => $normal->take(-5),
+						'data' => collect([]), // 'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => 10
@@ -576,16 +576,96 @@
 								@endforeach
 							</table>
 						</div>
-						<div style="position: fixed;bottom: 0px;width: 100%;">
-							<div style="position: relative;width: 100%;">
-								<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
-								<br>
-								<!-- <hr style="margin-top: -20px;height: 3px;"> -->
-								
-									<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
-								
+						@if($pageCurrent == $total_page)
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td colspan="2">
+										<br>
+										<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+											<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+											
+											@if($titik != '-')
+											@if($titik2 != '-')
+													<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+												@else
+													<?php $titik = $titik; ?>
+												@endif
+												<br>{{$titik}},&nbsp;
+											
+											@endif
+											
+
+											
+											@if($cekakre > 0)												
+												<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+											@endif
+											
+											
+											@if($ceksubkon > 0)												
+												<sup> c) </sup>Tersubkon<br>
+											@endif
+											
+											<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
+											<br>{{ $kl_name_metode }}
+											<br>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td>	
+										<?php if($jabatan_kiri != null){ ?>
+											<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+										<?php } ?>
+									</td>
+									<td>
+										<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+									</td>
+								</tr>
+								<tr>
+									<td>	
+										<?php if($nama_kiri != null){ ?>
+											
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+											<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+										<?php } ?>
+									</td>
+									<td>	  
+										
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+										<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+									</td>
+								</tr>   
+								<tr>
+									<td colspan="2">
+										<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+									{{ $tembusan_1 }}<br>
+									{{ $tembusan_2 }}<br>                   
+										
+										</div>
+									</td>
+								</tr>   
+							</table>
+							<div style="position: fixed;bottom: 0px;width: 100%;">
+								<div style="position: relative;width: 100%;">
+									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+									<br>
+									<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+									
+									<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+								</div>
 							</div>
-						</div>
+						@else
+							<div style="position: fixed;bottom: 0px;width: 100%;">
+								<div style="position: relative;width: 100%;">
+									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+									<br>
+									
+										<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+									
+								</div>
+							</div>
+						@endif
 
 					</div>
 					@php 

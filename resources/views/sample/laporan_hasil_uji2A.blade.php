@@ -269,7 +269,7 @@
 						'max_page' => 20
 					],
 					'pendukung' => [
-						'data' => $pendukung->take(5),
+						'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
 						'max_page' => 20
@@ -294,7 +294,7 @@
 				];
 				$groups_last = [
 					'normal' => [
-						'data' => $normal->take(5),
+						'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => 20

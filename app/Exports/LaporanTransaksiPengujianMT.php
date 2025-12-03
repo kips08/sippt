@@ -56,7 +56,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[5] =  ["","","","","",""];
        // dd($this->jnsRpt);
         
-        $valueSheet[6] =  ["No","Tanggal Pengajuan","Tanggal Mulai","Tanggal Selesai","Kategori","Nama Penyelia","Nama Analis","Kode Laboratorium","Nama Laboratorium","Nama Sample","Acuan Peraturan","Parameter Uji","Keterangan","Metode Uji","Hasil Uji","Satuan","Baku Mutu","Keterangan Uji","Status Akhir","SLA/Waktu Selesai"];
+        $valueSheet[6] =  ["No","Nomor Internal","Tanggal Pengajuan","Tanggal Mulai","Tanggal Selesai","Kategori","Nama Penyelia","Nama Analis","Kode Laboratorium","Nama Laboratorium","Nama Sample","Acuan Peraturan","Parameter Uji","Keterangan","Metode Uji","Hasil Uji","Satuan","Baku Mutu","Keterangan Uji","Status Akhir","SLA/Waktu Selesai"];
 
         
         $x=7;
@@ -100,6 +100,16 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
 
         }
         //dd($this->listTransaksi);
+        // --- Ambil semua tanggal unik dulu ---
+        $tanggalKalibrasi = $this->listTransaksi->pluck('created_at_kalibrasi')->map(fn($t) => date('Y-m-d', strtotime($t)))->unique();
+
+        // --- Query semua data inc_no_order sekaligus ---
+        $incNoOrders = DB::table('tbl_uji_kalibrasi')
+            ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+            ->whereIn(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), $tanggalKalibrasi)
+            ->orderBy('id_pengajuan', 'asc')
+            ->get()
+            ->groupBy('created'); // hasil per tanggal
         foreach($this->listTransaksi as $trasaksi){
 					
             $date1 = strtotime($trasaksi->start);
@@ -150,9 +160,31 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             } else {
                 $status = $trasaksi->aktivitas;
             }
+
+            // --- Nomor Internal ---
+            $tglOrder = \Carbon\Carbon::parse($trasaksi->created_at_kalibrasi);
+            $tgl_order_str = $tglOrder->format('Y-m-d');
+            $bln = $tglOrder->format('m');
+            $tgl = $tglOrder->format('d');
+
+            // Ambil data inc_no_order dari hasil query di atas
+            $incSet = $incNoOrders->get($tgl_order_str, collect());
+            $ids = $incSet->pluck('id_pengajuan')->toArray();
+            $index = array_search($trasaksi->id_pengajuan, $ids);
+
+            $inc = str_pad(($index !== false ? $index + 1 : 0), 4, '0', STR_PAD_LEFT);
+
+            // Nomor internal final
+            $nomor_final_internal = '';
+            if (!empty($trasaksi->no_berita_acara)) {
+                $tanpa_increment_ba = substr($trasaksi->no_berita_acara, 0, 14);
+                $tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
+                $nomor_final_internal = "IN{$tanpa_huruf_depan}{$bln}{$tgl}{$inc}";
+            }
            			
             $valueSheet[$x] =  
                 [   $nomer,
+                    $nomor_final_internal,
                     $trasaksi->created_at_kalibrasi,
                     $trasaksi->start,
                     $trasaksi->end,

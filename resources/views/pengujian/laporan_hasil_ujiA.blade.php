@@ -162,7 +162,9 @@
 			$jumlah_param = $normal->count();
 			$jumlah_pendukung = $pendukung->count();
 			if($jumlah_pendukung == 0){
-				if($jumlah_param <= 20){
+				if($jumlah_param <= 5){
+					$total_page = 2;					
+				}elseif($jumlah_param <= 20){
 					$total_page = 3;					
 				}elseif ($jumlah_param <= 40) {
 					$total_page = 4;					
@@ -178,7 +180,9 @@
 					$total_page = 9;					
 				}				
 			}else{
-				if($jumlah_param + $jumlah_pendukung <= 20){
+				if($jumlah_param + $jumlah_pendukung <= 5){
+					$total_page = 3;					
+				}elseif($jumlah_param + $jumlah_pendukung <= 20){
 					$total_page = 4;					
 				}elseif ($jumlah_param + $jumlah_pendukung <= 40) {
 					$total_page = 5;					
@@ -212,18 +216,20 @@
 						: $item->catatan_analis;
 
 					// Akreditasi & Subkon handling
+					$str_tampung = str_replace($search,$replace,$tampung);
+					
 					if ($item->akreditasi == 1){
 						$ket = $item->subkon == 1
-							? $tampung.'<sup> c)</sup>'
-							: $tampung;
+							? $str_tampung.'<sup> c)</sup>'
+							: $str_tampung;
 					} else {
 						$ket = $item->subkon == 1
-							? $tampung.'<sup> a)</sup><sup> c)</sup>'
-							: $tampung.'<sup> a)</sup>';
+							? $str_tampung.'<sup> a)</sup><sup> c)</sup>'
+							: $str_tampung.'<sup> a)</sup>';
 					}
 
 					return [
-						'keterangan' => str_replace($search,$replace,$ket),
+						'keterangan' => $ket,
 						'satuan'     => $item->satuan,
 						'standart'   => str_replace($search,$replace,$item->standart),
 						'hasil'      => str_replace($search,$replace,$item->hasil_analisa),
@@ -605,7 +611,7 @@
 				@endphp
 
 				@foreach($chunks as $page_index => $chunk)
-					<div style="page-break-before: always">
+					<div style="page-break-before: {{ ($jumlah_param + $jumlah_pendukung <= 5) ? 'never' : 'always' }}">
 
 						{{-- Kop & Watermark --}}
 						@if($watermark != 'kosong')

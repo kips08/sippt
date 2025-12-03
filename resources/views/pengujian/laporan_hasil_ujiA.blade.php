@@ -162,40 +162,60 @@
 			$jumlah_param = $normal->count();
 			$jumlah_pendukung = $pendukung->count();
 			if($jumlah_pendukung == 0){
-				if($jumlah_param <= 5){
+				if($jumlah_param <= 10){
 					$total_page = 2;					
 				}elseif($jumlah_param <= 20){
 					$total_page = 3;					
-				}elseif ($jumlah_param <= 40) {
+				}elseif ($jumlah_param <= 30) {
 					$total_page = 4;					
-				}elseif ($jumlah_param <= 60) {
+				}elseif ($jumlah_param <= 40) {
 					$total_page = 5;					
-				}elseif ($jumlah_param <= 80) {
+				}elseif ($jumlah_param <= 50) {
 					$total_page = 6;					
-				}elseif ($jumlah_param <= 100) {
+				}elseif ($jumlah_param <= 60) {
 					$total_page = 7;					
-				}elseif ($jumlah_param <= 120) {
+				}elseif ($jumlah_param <= 70) {
 					$total_page = 8;					
-				}else{
+				}elseif ($jumlah_param <= 80) {
 					$total_page = 9;					
+				}elseif ($jumlah_param <= 90) {
+					$total_page = 10;					
+				}elseif ($jumlah_param <= 100) {
+					$total_page = 11;					
+				}elseif ($jumlah_param <= 110) {
+					$total_page = 12;					
+				}elseif ($jumlah_param <= 120) {
+					$total_page = 13;					
+				}else{
+					$total_page = 14;					
 				}				
 			}else{
-				if($jumlah_param + $jumlah_pendukung <= 5){
+				if($jumlah_param + $jumlah_pendukung <= 10){
 					$total_page = 3;					
 				}elseif($jumlah_param + $jumlah_pendukung <= 20){
 					$total_page = 4;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 40) {
+				}elseif ($jumlah_param + $jumlah_pendukung <= 30) {
 					$total_page = 5;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 60) {
+				}elseif ($jumlah_param + $jumlah_pendukung <= 40) {
 					$total_page = 6;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 80) {
+				}elseif ($jumlah_param + $jumlah_pendukung <= 50) {
 					$total_page = 7;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 100) {
+				}elseif ($jumlah_param + $jumlah_pendukung <= 60) {
 					$total_page = 8;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 120) {
+				}elseif ($jumlah_param + $jumlah_pendukung <= 70) {
 					$total_page = 9;					
-				}else{
+				}elseif ($jumlah_param + $jumlah_pendukung <= 80) {
 					$total_page = 10;					
+				}elseif ($jumlah_param + $jumlah_pendukung <= 90) {
+					$total_page = 11;					
+				}elseif ($jumlah_param + $jumlah_pendukung <= 100) {
+					$total_page = 12;					
+				}elseif ($jumlah_param + $jumlah_pendukung <= 110) {
+					$total_page = 13;					
+				}elseif ($jumlah_param + $jumlah_pendukung <= 120) {
+					$total_page = 14;					
+				}else{
+					$total_page = 15;					
 				}		
 			}
 

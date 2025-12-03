@@ -199,35 +199,37 @@
 			$replace = array('&lt;','&gt;');	
         ?>
 		@php
-			function mappingParam($item, $search, $replace, $pengajuan){
-				$param2 = $pengajuan->tarif_baru == 'tidak'
-					? explode('->', $item->kriteria_uji)
-					: explode('|', $item->kriteria_uji);
+			if (!function_exists('mappingParam')) {
+				function mappingParam($item, $search, $replace, $pengajuan){
+					$param2 = $pengajuan->tarif_baru == 'tidak'
+						? explode('->', $item->kriteria_uji)
+						: explode('|', $item->kriteria_uji);
 
-				$param3 = $param2[count($param2)-1] ?? '';
+					$param3 = $param2[count($param2)-1] ?? '';
 
-				$tampung = ($item->catatan_analis == '' || $item->catatan_analis == '-' || $item->catatan_analis == ',')
-					? $param3
-					: $item->catatan_analis;
+					$tampung = ($item->catatan_analis == '' || $item->catatan_analis == '-' || $item->catatan_analis == ',')
+						? $param3
+						: $item->catatan_analis;
 
-				// Akreditasi & Subkon handling
-				if ($item->akreditasi == 1){
-					$ket = $item->subkon == 1
-						? $tampung.'<sup> c)</sup>'
-						: $tampung;
-				} else {
-					$ket = $item->subkon == 1
-						? $tampung.'<sup> a)</sup><sup> c)</sup>'
-						: $tampung.'<sup> a)</sup>';
+					// Akreditasi & Subkon handling
+					if ($item->akreditasi == 1){
+						$ket = $item->subkon == 1
+							? $tampung.'<sup> c)</sup>'
+							: $tampung;
+					} else {
+						$ket = $item->subkon == 1
+							? $tampung.'<sup> a)</sup><sup> c)</sup>'
+							: $tampung.'<sup> a)</sup>';
+					}
+
+					return [
+						'keterangan' => str_replace($search,$replace,$ket),
+						'satuan'     => $item->satuan,
+						'standart'   => str_replace($search,$replace,$item->standart),
+						'hasil'      => str_replace($search,$replace,$item->hasil_analisa),
+						'metode'     => $item->metode_uji,
+					];
 				}
-
-				return [
-					'keterangan' => str_replace($search,$replace,$ket),
-					'satuan'     => $item->satuan,
-					'standart'   => str_replace($search,$replace,$item->standart),
-					'hasil'      => str_replace($search,$replace,$item->hasil_analisa),
-					'metode'     => $item->metode_uji,
-				];
 			}
 		@endphp
 		@php

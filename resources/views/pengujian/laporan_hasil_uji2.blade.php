@@ -256,13 +256,13 @@
 						'data' => $normal_first,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					],
 					'pendukung' => [
 						'data' => $pendukung_first,
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					]
 				];
 
@@ -272,13 +272,13 @@
 						'data' => collect([]), // normal tidak punya last
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					],
 					'pendukung' => [
 						'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					]
 				];
 
@@ -289,13 +289,13 @@
 						'data' => $normal->slice(0, max(0, $jumlah_param - 5)),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					]
 				];
 				$groups_last = [
@@ -303,13 +303,13 @@
 						'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 20
+						'max_page' => 10
 					]
 				];
 			}

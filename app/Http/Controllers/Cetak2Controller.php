@@ -108,7 +108,9 @@ class Cetak2Controller extends Controller
 					$kop = null;
 				}
 				$footnote = DB::table('tbl_footnote')->where('id', $request->footnoteId)->first();
+				$menyerahkan = $request->menyerahkan;
 				$pengajuan->footnote = $footnote;
+				$pengajuan->menyerahkan = $menyerahkan;
 			}
 
 			if ($form_type == "hasil_uji" || $form_type == "hasil_uji2") {

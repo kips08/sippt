@@ -214,7 +214,7 @@
 		}
 		?>
     </table>
-	@if($pengajuan->kode_uji == '05')
+	
 		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
 			<!-- <tr>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
@@ -224,55 +224,26 @@
 			</tr> -->
 			<tr>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA SS,</div>
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;">{{$pengajuan->ttd_kiri->jabatan}}<br>{{$pengajuan->ttd_kiri->jabatan_inggris}}</div>
 					<br>
 					<br>
 					<br>
 					<br>
-					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>({{$pengajuan->ttd_kiri->nama}})</p>	
 				</td>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>KETUA TIM KERJA PJI,</div>
+					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>{{$pengajuan->ttd_kanan->jabatan}}<br>{{$pengajuan->ttd_kanan->jabatan_inggris}}</div>
 					<br>
 					<br>
 					<br>
 					<br>
-					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>({{$pengajuan->ttd_kanan->nama}})</p>		
 				</td>
 			</tr>
 		
 		
 		</table>
-	@else
-		<table style="margin-top: -1px;width: 100%;border: 0px solid;">
-			<!-- <tr>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-				</td>    
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">
-				</td>
-			</tr> -->
-			<tr>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;">KETUA TIM KERJA PKIV,</div>
-					<br>
-					<br>
-					<br>
-					<br>
-					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>	
-				</td>
-				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	 
-					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>KETUA TIM KERJA PJI,</div> 
-					<br>
-					<br>
-					<br>
-					<br>
-					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>(.................................................)</p>		
-				</td>
-			</tr>
-		
-		
-		</table>
-	@endif
+	
 
 	<div style="position: fixed; bottom: 0; right: 0; font-size: 8pt; margin-right: 64px">
 		{{$pengajuan->footnote->footnote}}

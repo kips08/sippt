@@ -283,8 +283,8 @@
                             </div>
                             <p>&nbsp;</p>
                             <p>&nbsp;</p>
-                            <div align="left">
-                                <p><b>(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</b>
+                            <div align="left" style="margin-left:50px;">
+                                <p><b>({{$pengajuan->menyerahkan}})</b>
                                 </p>
                             </div>
                         </td>

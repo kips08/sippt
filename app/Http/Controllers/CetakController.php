@@ -133,7 +133,11 @@ class CetakController extends Controller
 			$pengajuan->footnote;
 			if(in_array($form_type, ['kaji', 'ik'])){
 				$footnote = DB::table('tbl_footnote')->where('id', $request->footnoteId)->first();
+				$ttd_kanan = DB::table('tbl_ttd')->where('id', $request->ttdKananId)->first();
+				$ttd_kiri = DB::table('tbl_ttd')->where('id', $request->ttdKiriId)->first();
 				$pengajuan->footnote = $footnote;
+				$pengajuan->ttd_kanan = $ttd_kanan;
+				$pengajuan->ttd_kiri = $ttd_kiri;
 			}
 
 			if($form_type == "penerimaan2"){

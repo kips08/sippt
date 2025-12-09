@@ -257,7 +257,8 @@
                                     class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="ket_standart" name="ket_standart" class="form-control">
+                                <textarea id="ket_standart" name="ket_standart" class="form-control"></textarea>
+                                <!-- <input type="text" id="ket_standart" name="ket_standart" class="form-control"> -->
                             </div>
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">
@@ -1834,14 +1835,20 @@
                                             </div>
                                             <div class="modal-body">
                                                 <div class="form-group">
-                                                    <div class="form-line">
-                                                        <select name="footnote_id"
-                                                            class="form-control select2 footnote" id="footnote-p">
-                                                            <option value="0" selected>
-                                                                -Pilih Footnote-
-                                                            </option>
-                                                        </select>
-                                                    </div>
+                                                    <label><br>Pilih Footnote</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <select name="footnote_id"
+                                                        class="form-control select2 footnote" id="footnote-p">
+                                                        <option value="0" selected>
+                                                            -Pilih Footnote-
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label><br>Menyerahkan Kepada</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <input type="text" name="menyerahkan-p" class="form-control"
+                                                        id="menyerahkan-p" placeholder="Menyerahkan Kepada" required>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
@@ -1970,14 +1977,36 @@
                                             </div>
                                             <div class="modal-body">
                                                 <div class="form-group">
-                                                    <div class="form-line">
-                                                        <select name="footnote_id"
-                                                            class="form-control select2 footnote" id="footnote-spk">
-                                                            <option value="0" selected>
-                                                                -Pilih Footnote-
-                                                            </option>
-                                                        </select>
-                                                    </div>
+                                                    <label><br>Pilih Footnote</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <select name="footnote_id"
+                                                        class="form-control select2 footnote" id="footnote-spk">
+                                                        <option value="0" selected>
+                                                            -Pilih Footnote-
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label><br>Pilih TTD Kiri</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <select name="ttd_kiri" id="ttd_kiri-spk" class="form-control">
+                                                        @if (!empty($ttd))
+                                                            @foreach ($ttd as $data)
+                                                                <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                                            @endforeach
+                                                        @endif
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label><br>Pilih TTD Kanan</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <select name="ttd_kanan" id="ttd_kanan-spk" class="form-control">
+                                                        @if (!empty($ttd))
+                                                            @foreach ($ttd as $data)
+                                                                <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                                            @endforeach
+                                                        @endif
+                                                    </select>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
@@ -3524,7 +3553,9 @@
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
                 var footnote_id = $('#footnote-spk').val();
-                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var ttd_kiri_id = $('#ttd_kiri-spk').val();
+                var ttd_kanan_id = $('#ttd_kanan-spk').val();
+                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}&ttdKiriId=${ttd_kiri_id}&ttdKananId=${ttd_kanan_id}`;
                 window.open(url, '_blank');
             });
             $('#printk2').click(function() {
@@ -3541,8 +3572,9 @@
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var footnote_id = $('#footnote-p').val();
+                var menyerahkan = $('#menyerahkan-p').val();
                 var form = '';
-                var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}&menyerahkan=${menyerahkan}`;
                 window.open(url, '_blank');
             });
             $('#printlhu2').click(function() {

@@ -257,7 +257,8 @@
                                     class="label label-danger pull-right kl_titik_error"></span>
                             </div>
                             <div class="col-8">
-                                <input type="text" id="ket_standart" name="ket_standart" class="form-control">
+                                <textarea id="ket_standart" name="ket_standart" class="form-control"></textarea>
+                                <!-- <input type="text" id="ket_standart" name="ket_standart" class="form-control"> -->
                             </div>
                         </div>
                         <div class="row align-items-center" style="margin-top: 20px;">

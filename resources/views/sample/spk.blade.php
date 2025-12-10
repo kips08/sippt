@@ -229,7 +229,7 @@
 					<br>
 					<br>
 					<br>
-					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>({{$pengajuan->ttd_kiri->nama}})</p>	
+					<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>{{$pengajuan->ttd_kiri->nama ? '('.$pengajuan->ttd_kiri->nama.')' : ''}}</p>	
 				</td>
 				<td style="margin-top: -1px;width: 40%;border: 0px solid;">	  
 					<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>{{$pengajuan->ttd_kanan->jabatan}}<br>{{$pengajuan->ttd_kanan->jabatan_inggris}}</div>

@@ -1989,6 +1989,7 @@
                                                         class="label label-danger pull-right sample_uji_error"></span>
                                                     <select name="ttd_kiri" id="ttd_kiri-spk" class="form-control">
                                                         <option value="0" selected>Kosong</option>
+                                                        <option value="-1">titik-titik</option>
                                                         @if (!empty($ttd))
                                                             @foreach ($ttd as $data)
                                                                 <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -2000,6 +2001,7 @@
                                                     <label><br>Pilih TTD Kanan</label><span
                                                         class="label label-danger pull-right sample_uji_error"></span>
                                                     <select name="ttd_kanan" id="ttd_kanan-spk" class="form-control">
+                                                        <option value="-1">titik-titik</option>
                                                         @if (!empty($ttd))
                                                             @foreach ($ttd as $data)
                                                                 <option value="{{ $data->id }}">{{ $data->nama }}</option>

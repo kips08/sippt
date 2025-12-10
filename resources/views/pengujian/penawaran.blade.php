@@ -250,47 +250,30 @@
         <tr>
             <td>
                 <table width="770" border="0" class="fontStyle">
+                    
                     <tr>
-                        <td colspan="4">
-
+                        <td width="50%">
                         </td>
-                        <td colspan="1">
-                            <div align="right">
-                                <p>
-                                    <b>
-                                        <?php //echo $datasatker->singkatan;
-                                        ?>
-                                        {{-- ,  --}}
-                                        <?php //echo $tgl_penerimaan;
-                                        ?>
-                                    </b>
-                                </p>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="4">
-                        </td>
-                        <td colspan="1">
+                        <td  width="50%">
                             <div align="right">
                                 <p><b><?php echo $datasatker->singkatan; ?> , <?php echo $tgl_penerimaan; ?></b></p>
                             </div>
                         </td>
                     </tr>
                     <tr>
-                        <td colspan="4">
-                            <div align="left" style="margin-left:50px;">
+                        <td >
+                            <div align="center">
                                 <p><b>Menyerahkan</b></p>
                             </div>
                             <p>&nbsp;</p>
                             <p>&nbsp;</p>
-                            <div align="left" style="margin-left:50px;">
+                            <div align="center">
                                 <p><b>({{$pengajuan->menyerahkan}})</b>
                                 </p>
                             </div>
                         </td>
                         <td style="text-align: center;">
-                            <div align="right" style="margin-right:50px;">
+                            <div align="center" >
                                 <p><b>Menerima</b></p>
                             </div>
                             <p>&nbsp;</p>
@@ -299,14 +282,14 @@
                             @if ($pengajuan->nama_ttd_penawaran != null)
                                 <b>{{ $pengajuan->nama_ttd_penawaran }}<b>
                                     @else
-                                        <div align="right">
+                                        <div align="center">
                                             <p><b>({{ Auth::user()->name }})</b></p>
                                         </div>
                             @endif
                         </td>
                     </tr>
 					<tr>
-						<td colspan="4"></td>
+						<td ></td>
 						<td style="text-align: right;">
 							<br>
 							<br>

@@ -132,9 +132,21 @@ class CetakController extends Controller
             // dd($form);
 			$pengajuan->footnote;
 			if(in_array($form_type, ['kaji', 'ik'])){
+				if($request->ttdKananId == -1){
+					$ttd_kanan = 'titik';
+				}elseif($request->ttdKananId == 0){
+					$ttd_kanan = 'kosong';
+				}else{
+					$ttd_kanan = DB::table('tbl_ttd')->where('id', $request->ttdKananId)->first();
+				}
+				if($request->ttdKiriId == -1){
+					$ttd_kiri = 'titik';
+				}elseif($request->ttdKiriId == 0){
+					$ttd_kiri = 'kosong';
+				}else{
+					$ttd_kiri = DB::table('tbl_ttd')->where('id', $request->ttdKiriId)->first();
+				}
 				$footnote = DB::table('tbl_footnote')->where('id', $request->footnoteId)->first();
-				$ttd_kanan = DB::table('tbl_ttd')->where('id', $request->ttdKananId)->first();
-				$ttd_kiri = DB::table('tbl_ttd')->where('id', $request->ttdKiriId)->first();
 				$pengajuan->footnote = $footnote;
 				$pengajuan->ttd_kanan = $ttd_kanan;
 				$pengajuan->ttd_kiri = $ttd_kiri;

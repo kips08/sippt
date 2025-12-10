@@ -661,9 +661,18 @@
 								<tr>
 									<td colspan="2">
 										<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+										@if($tembusan_1 != '' && $tembusan_2 != '')
 										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
-									{{ $tembusan_1 }}<br>
-									{{ $tembusan_2 }}<br>                   
+											{{ $tembusan_1 }}<br>
+											{{ $tembusan_2 }}<br>
+										@elseif($tembusan_1 != '' && $tembusan_2 == '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_1 }}<br>
+										@eleif($tembusan_1 == '' && $tembusan_2 != '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_2 }}<br>
+										@else
+										@endif                   
 										
 										</div>
 									</td>
@@ -855,9 +864,18 @@
 								<tr>
 									<td colspan="2">
 										<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+										@if($tembusan_1 != '' && $tembusan_2 != '')
 										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
-									{{ $tembusan_1 }}<br>
-									{{ $tembusan_2 }}<br>                   
+											{{ $tembusan_1 }}<br>
+											{{ $tembusan_2 }}<br>
+										@elseif($tembusan_1 != '' && $tembusan_2 == '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_1 }}<br>
+										@eleif($tembusan_1 == '' && $tembusan_2 != '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_2 }}<br>
+										@else
+										@endif                
 										
 										</div>
 									</td>

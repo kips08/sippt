@@ -2159,6 +2159,7 @@
                                 <label><br>Pilih Tembusan</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="tembusan" id="tembusan" class="form-control">
+                                    <option value="0">Kosong</option>
                                     @if (!empty($tembusan))
                                         @foreach ($tembusan as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>

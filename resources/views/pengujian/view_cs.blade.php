@@ -1845,10 +1845,10 @@
                                                     </select>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label><br>Menyerahkan Kepada</label><span
+                                                    <label><br>Yang Menyerahkan</label><span
                                                         class="label label-danger pull-right sample_uji_error"></span>
                                                     <input type="text" name="menyerahkan-p" class="form-control"
-                                                        id="menyerahkan-p" placeholder="Menyerahkan Kepada" required>
+                                                        id="menyerahkan-p" placeholder="Yang Menyerahkan" required>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
@@ -1920,9 +1920,7 @@
                                                             <label for="tembusan_penawaran">Pilih Tembusan</label>
                                                             <select name="tembusan_penawaran"
                                                                 class="form-control select2" id="tembusan_penawaran">
-                                                                <option value="0" selected>
-                                                                    -Pilih Tembusan-
-                                                                </option>
+                                                                <option value="0">Kosong</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -1990,6 +1988,7 @@
                                                     <label><br>Pilih TTD Kiri</label><span
                                                         class="label label-danger pull-right sample_uji_error"></span>
                                                     <select name="ttd_kiri" id="ttd_kiri-spk" class="form-control">
+                                                        <option value="0" selected>Kosong</option>
                                                         @if (!empty($ttd))
                                                             @foreach ($ttd as $data)
                                                                 <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -2630,6 +2629,7 @@
                                 <label><br>Pilih Tembusan</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="tembusan" id="tembusan" class="form-control">
+                                    <option value="0">Kosong</option>
                                     @if (!empty($tembusan))
                                         @foreach ($tembusan as $data)
                                             <option value="{{ $data->id }}">{{ $data->nama }}</option>
@@ -4123,7 +4123,7 @@
                 method: 'GET',
                 success: function(response) {
                     $('#tembusan_penawaran').empty();
-                    $('#tembusan_penawaran').append('<option value="0" selected>-Pilih Tembusan-</option>');
+                    $('#tembusan_penawaran').append('<option value="0">Kosong</option>');
                     $.each(response.data, function(key, value) {
                         $('#tembusan_penawaran').append('<option value="' + value.id + '">' + value
                             .nama + '</option>');

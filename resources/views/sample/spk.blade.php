@@ -227,7 +227,7 @@
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;"><br></td>
 				@elseif($pengajuan->ttd_kiri == 'titik')
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-						<div style="text-align: center; font-size: 10pt; font-weight: bold;">.................................</div>
+						<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>.................................</div>
 						<br>
 						<br>
 						<br>
@@ -241,14 +241,14 @@
 						<br>
 						<br>
 						<br>
-						<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>{{$pengajuan->ttd_kanan->nama}}</p>	
+						<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>{{$pengajuan->ttd_kiri->nama}}</p>	
 					</td>
 				@endif
 				@if($pengajuan->ttd_kanan == 'kosong')
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;"><br></td>
 				@elseif($pengajuan->ttd_kanan == 'titik')
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-						<div style="text-align: center; font-size: 10pt; font-weight: bold;">.................................</div>
+						<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>.................................</div>
 						<br>
 						<br>
 						<br>

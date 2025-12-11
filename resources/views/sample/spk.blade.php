@@ -227,7 +227,7 @@
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;"><br></td>
 				@elseif($pengajuan->ttd_kiri == 'titik')
 					<td style="margin-top: -1px;width: 40%;border: 0px solid;">	
-						<div style="text-align: center; font-size: 10pt; font-weight: bold;"><?php echo $tgl_penyelia; ?><br>.................................</div>
+						<div style="text-align: center; font-size: 10pt; font-weight: bold;">.................................</div>
 						<br>
 						<br>
 						<br>

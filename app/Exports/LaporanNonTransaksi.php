@@ -243,7 +243,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $trasaksi->nama_satker, //satker
                         $trasaksi->nama_pelanggan, //nama
                         $trasaksi->jenis_pelanggan, //jenis pelanggan
-                        $trasaksi->jenis_sertifikat, //jenis sertifikat
+                        $trasaksi->jenis_sertifikasi, //jenis sertifikat
                         $trasaksi->merek_sample, // keterangan 
                         $trasaksi->uraian_pengujian, //uraian
                         $trasaksi->ket_pengujian, //Lainnya
@@ -423,7 +423,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                         $trasaksi->nama_satker, //satker
                         $trasaksi->nama_pelanggan, //nama
                         $trasaksi->jenis_pelanggan, //jenis pelanggan
-                        $trasaksi->jenis_sertifikat, //jenis sertifikat
+                        $trasaksi->jenis_sertifikasi, //jenis sertifikat
                         $trasaksi->merek_sample, // keterangan 
                         $trasaksi->uraian_pengujian, //uraian
                         $trasaksi->ket_pengujian, //Lainnya

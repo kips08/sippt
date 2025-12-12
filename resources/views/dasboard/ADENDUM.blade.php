@@ -140,7 +140,7 @@
 						<th style="text-align:center; width:17%">Keterangan Uji</th>
 						<th style="text-align:center; width:17%">Jenis Tarif</th>
 						<th style="text-align:center; width:17%">Tgl Mulai</th>
-						<th style="text-align:center; width:20%">Status Terakhir</th>
+						<!-- <th style="text-align:center; width:20%">Status Terakhir</th> -->
 						<th style="text-align:center; width:20%">Status Addendum</th>
 						<th style="text-align:center; width:10%">SLA/Waktu Selesai</th>
 
@@ -230,9 +230,13 @@
 								/* ----------------------------------------
 								* STATUS ADENDUM
 								* ---------------------------------------- */
-								$status_adendum = $n->name_approve
-									? "Menunggu Dari <b>$n->name_approve</b>"
-									: "";
+								if($n->adendum > 5){
+									$status_adendum = 'Selesai';
+								}else{
+									$status_adendum = $n->name_approve
+										? "Menunggu Dari <b>$n->name_approve</b>"
+										: "";
+								}
 
 								/* ----------------------------------------
 								* LABEL JENIS UJI
@@ -256,13 +260,14 @@
 									<td>{$n->uraian_pengujian}</td>
 									<td>{$n->jns_tarif}</td>
 									<td>{$n->start}</td>
-									<td>{$status}</td>
+									
 									<td>{$status_adendum}</td>
 									<td>{$st}</td>
 									<td align='center'>
 										<a href='{$view}'><button class='btn btn-xs btn-primary'><i class='fa fa-eye'></i> View</button></a>
 									</td>
 								</tr>";
+								// <td>{$status}</td>
 
 								$i++;
 							}

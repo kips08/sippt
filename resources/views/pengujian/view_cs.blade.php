@@ -1365,19 +1365,13 @@
                                                     
                                                             $total = $n->tarif_kriteria_uji;
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
-                                                            if ($oto->param == 1) {
+                                                            if ($next_urutan < 8) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                        															<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                        															<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .
-                                                                    $n->id .
-                                                                    '" data-catatan_cs="' .
-                                                                    $n->catatan_cs .
-                                                                    '">
-                                                                                                        																<i class="fa fa-edit"></i>
-                                                                                                        															</button>
-                                                                                                        														</td>';
+                                                                    <button type="button" id=' .$n->id .' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
                                                             } else {
                                                                 echo '<td style="vertical-align: middle;"><button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }

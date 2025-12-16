@@ -248,16 +248,6 @@
         $("#success-alert").hide();
         $("input").attr("autocomplete", "off");
 
-        $('.del_user').click(function() {
-            var val = $(this).get(0).id;
-            $('#del_id').val(val);
-            $('#confirm_del').modal({
-                backdrop: 'static',
-                keyboard: false
-            });
-            $("#confirm_del").modal('show');
-        });
-
         $('.yes_del').click(function() {
             var id = $('#del_id').val();
             var url = "{{ URL('acuan/hapus') }}";
@@ -355,7 +345,9 @@
                 responsive: true
             });
         });
-        $('.edit_user').click(function() {
+        $(document).on('click', '.edit_user', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
             $('.kode_lab_error').text('');
             $('.nama_error').text('');
             $('#form_users').find("input[type=text], select").val("");
@@ -377,6 +369,18 @@
             });
             $("#title_frm").text("Edit Acuan ");
             $('#frm_user').modal('show');
+        });
+
+        $(document).on('click', '.del_user', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var val = $(this).get(0).id;
+            $('#del_id').val(val);
+            $('#confirm_del').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $("#confirm_del").modal('show');
         });
     </script>
 @endsection

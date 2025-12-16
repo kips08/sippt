@@ -188,7 +188,9 @@
 	function currencyFormat(num) {
 		return 'Rp' + num.toFixed(2).replace(/(\d)(?=(\d{3})+(?!\d))/g, 'Rp.1,')
 	}
-    $(".btn_delete_param").click(function(){
+	$(document).on('click', '.btn_delete_param', function (e) {
+		e.preventDefault();
+		e.stopPropagation();
 			var id = $(this).attr('id');
 			if(confirm("Apakah anda yakin akan mereset print LHU?")){
 				//alert(id);
@@ -206,7 +208,9 @@
 				return false;
 			}
 	});
-    $(".btn_delete_param_elektronik").click(function(){
+	$(document).on('click', '.btn_delete_param_elektronik', function (e) {
+		e.preventDefault();
+		e.stopPropagation();
 			var id = $(this).attr('id');			
 			if(confirm("Apakah anda yakin akan mereset print LHU?")){
 				//alert(id);
@@ -224,7 +228,9 @@
 				return false;
 			}
 	});
-    $(".btn_delete_param_adendum").click(function(){
+	$(document).on('click', '.btn_delete_param_adendum', function (e) {
+		e.preventDefault();
+		e.stopPropagation();
 			var id = $(this).attr('id');
 			if(confirm("Apakah anda yakin akan mereset print LHU?")){
 				//alert(id);
@@ -242,7 +248,9 @@
 				return false;
 			}
 	});
-    $(".btn_delete_param_adendum_elektronik").click(function(){
+	$(document).on('click', '.btn_delete_param_adendum_elektronik', function (e) {
+		e.preventDefault();
+		e.stopPropagation();
 			var id = $(this).attr('id');
 			if(confirm("Apakah anda yakin akan mereset print LHU?")){
 				//alert(id);
@@ -260,7 +268,9 @@
 				return false;
 			}
 	});
-    $(".btn_delete_param_kwitansi").click(function(){
+	$(document).on('click', '.btn_delete_param_kwitansi', function (e) {
+		e.preventDefault();
+		e.stopPropagation();
 			var id = $(this).attr('id');
 			if(confirm("Apakah anda yakin akan mereset print Kwitansi?")){
 				//alert(id);

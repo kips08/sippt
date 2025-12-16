@@ -252,9 +252,11 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
+		$tte_akun = env('TTE_AKUN');
+		$tte_cre = env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
+			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
 		));
 
 		$response = curl_exec($curl); 
@@ -608,9 +610,11 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
+		$tte_akun = env('TTE_AKUN');
+		$tte_cre = env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
+			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
 		));
 
 		$response = curl_exec($curl); 
@@ -952,9 +956,11 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
+		$tte_akun = env('TTE_AKUN');
+		$tte_cre = env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
+			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
 		));
 
 		$response = curl_exec($curl); 
@@ -1200,9 +1206,11 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
+		$tte_akun = env('TTE_AKUN');
+		$tte_cre = env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:zehju4-cobwuw-ryKjaf")
+			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
 		));
 
 		$response = curl_exec($curl); 

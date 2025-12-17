@@ -2124,6 +2124,12 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label><br>Jumlah Param Per Halaman</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <input type="number" name="jml_param" id="jml_param" class="form-control"
+                                    value="5" min="5">
+                            </div>
+                            <div class="form-group">
                                 <label><br>Pilih KOP</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="kop" id="kop" class="form-control">
@@ -3274,6 +3280,7 @@
                 var watermark = $('#watermark').val();
                 var judul = $('#judul').val();
                 var tembusan = $('#tembusan').val();
+                var jml_param = $('#jml_param').val();
 
                 //alert('dee');
 
@@ -3281,12 +3288,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form3/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form3/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     }
                 } else {
@@ -3294,12 +3301,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form4/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form4/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     }
                 }

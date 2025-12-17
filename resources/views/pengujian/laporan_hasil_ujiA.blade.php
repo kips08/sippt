@@ -162,61 +162,9 @@
 			$jumlah_param = $normal->count();
 			$jumlah_pendukung = $pendukung->count();
 			if($jumlah_pendukung == 0){
-				if($jumlah_param <= 10){
-					$total_page = 2;					
-				}elseif($jumlah_param <= 20){
-					$total_page = 3;					
-				}elseif ($jumlah_param <= 30) {
-					$total_page = 4;					
-				}elseif ($jumlah_param <= 40) {
-					$total_page = 5;					
-				}elseif ($jumlah_param <= 50) {
-					$total_page = 6;					
-				}elseif ($jumlah_param <= 60) {
-					$total_page = 7;					
-				}elseif ($jumlah_param <= 70) {
-					$total_page = 8;					
-				}elseif ($jumlah_param <= 80) {
-					$total_page = 9;					
-				}elseif ($jumlah_param <= 90) {
-					$total_page = 10;					
-				}elseif ($jumlah_param <= 100) {
-					$total_page = 11;					
-				}elseif ($jumlah_param <= 110) {
-					$total_page = 12;					
-				}elseif ($jumlah_param <= 120) {
-					$total_page = 13;					
-				}else{
-					$total_page = 14;					
-				}				
+				$total_page = ceil($jumlah_param / $jml_param) + 1;
 			}else{
-				if($jumlah_param + $jumlah_pendukung <= 10){
-					$total_page = 3;					
-				}elseif($jumlah_param + $jumlah_pendukung <= 20){
-					$total_page = 4;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 30) {
-					$total_page = 5;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 40) {
-					$total_page = 6;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 50) {
-					$total_page = 7;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 60) {
-					$total_page = 8;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 70) {
-					$total_page = 9;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 80) {
-					$total_page = 10;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 90) {
-					$total_page = 11;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 100) {
-					$total_page = 12;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 110) {
-					$total_page = 13;					
-				}elseif ($jumlah_param + $jumlah_pendukung <= 120) {
-					$total_page = 14;					
-				}else{
-					$total_page = 15;					
-				}		
+				$total_page = ceil(($jumlah_param + $jumlah_pendukung) / $jml_param) + 2;
 			}
 
 			$search = array('<', '>');
@@ -276,13 +224,13 @@
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					],
 					'pendukung' => [
 						'data' => $pendukung,
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					]
 				];
 
@@ -292,13 +240,13 @@
 						'data' => collect([]), // normal tidak punya last
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					],
 					'pendukung' => [
 						'data' => collect([]), // 'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					]
 				];
 
@@ -309,13 +257,13 @@
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					]
 				];
 				$groups_last = [
@@ -323,13 +271,13 @@
 						'data' => collect([]), // 'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => 10
+						'max_page' => $jml_param
 					]
 				];
 			}

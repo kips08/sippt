@@ -25,7 +25,7 @@
 <!-- ace.css -->
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/dist/css/ace.css')}}">
 <!-- favicon -->
-<link rel="icon" type="image/png" href="{{asset('assets/favicon.png')}}" />
+<link rel="icon" type="image/png" href="{{asset('assets/theme_home/img/logo-2b.png')}}" />
 <!-- "Dashboard 4" page styles, specific to this page for demo only -->
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/views/pages/dashboard-4/@page-style.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/dist/css/ace-themes.css')}}">

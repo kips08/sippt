@@ -20,7 +20,7 @@
 <!-- ace.css -->
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/dist/css/ace.css')}}">
 <!-- favicon -->
-<link rel="icon" type="image/png" href="{{asset('assets/favicon.png')}}" />
+<link rel="icon" type="image/png" href="{{asset('assets/theme_home/img/logo-2b.png')}}" />
 <!-- "Dashboard 4" page styles, specific to this page for demo only -->
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/views/pages/dashboard-4/@page-style.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('theme2021/dist/css/ace-themes.css')}}">
@@ -30,7 +30,7 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <!--Source From Old Template-->
 <!-- Ionicons -->      
-<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+<!-- <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css"> -->
 <!-- Google Font: Source Sans Pro -->
 <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
 <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>

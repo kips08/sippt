@@ -23,7 +23,7 @@
                             <h5 class="modal-title" id="sopModalLabel1">{{ $page->title }}</h5>
                         </div>
                         <div class="modal-body">
-                            {!! $page->content !!}
+                            <a href="{{ asset($page->content) }}" target="_blank"><img src="{{ asset($page->content) }}" alt="" width="100%" /></a>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

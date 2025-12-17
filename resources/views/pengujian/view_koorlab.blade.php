@@ -2127,7 +2127,7 @@
                                 <label><br>Jumlah Param Per Halaman</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <input type="number" name="jml_param" id="jml_param" class="form-control"
-                                    value="5" min="5">
+                                    value="5" min="5" max="15" oninput="validity.valid || (value='5')">
                             </div>
                             <div class="form-group">
                                 <label><br>Pilih KOP</label><span

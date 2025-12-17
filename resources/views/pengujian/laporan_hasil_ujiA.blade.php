@@ -637,11 +637,11 @@
 								<tr>
 									<td>	
 										<?php if($jabatan_kiri != null){ ?>
-											<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+											<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
 										<?php } ?>
 									</td>
 									<td>
-										<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+										<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
 									</td>
 								</tr>
 								<tr>

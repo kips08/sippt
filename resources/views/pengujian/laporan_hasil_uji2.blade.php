@@ -645,13 +645,13 @@
 									<td>	
 										<?php if($nama_kiri != null){ ?>
 											
-											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
 											<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
 										<?php } ?>
 									</td>
 									<td>	  
 										
-											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"></p>
 										<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
 									</td>
 								</tr>   

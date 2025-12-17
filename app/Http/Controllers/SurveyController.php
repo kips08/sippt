@@ -197,7 +197,7 @@ class SurveyController extends Controller
 			if($id > 0){
 				$choice = DB::table('tbl_survey_question_choice')->where([['deleted_at', null]])->orderBy('order_number', 'ASC')->get();
 				$question = DB::table('tbl_survey_question')->where([['deleted_at', null],['id_survey', $id],])->orderBy('order_number', 'ASC')->get();
-				$survey = DB::table('survey')->where([['deleted_at', null],['id_survey', $id],])->first();
+				$survey = DB::table('tbl_survey')->where([['deleted_at', null],['id_survey', $id],])->first();
 			}
 			return view('preview',['question' => $question,'survey'=>$survey,'choice'=>$choice]);
 		}else{

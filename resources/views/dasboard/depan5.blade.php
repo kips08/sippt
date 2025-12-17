@@ -793,7 +793,9 @@ function getJml3(){
             // debugger;
             console.log(response);			
           	var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
 			$('#pnbp').val(pnbp);	
       if(rp==''){
         rp="0";

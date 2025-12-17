@@ -37,9 +37,11 @@
 
             <div class="row">
                 <div class="col-md-12">
-                    <button class="btn btn-success float-right" data-toggle="modal" data-target="#import-modal">
-                        Import Tarif BLU
-                    </button>
+                    @if(substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+                        <button class="btn btn-success float-right" data-toggle="modal" data-target="#import-modal">
+                            Import Tarif BLU
+                        </button>
+                    @endif
                     <button class="btn float-right btn-primary mr-2" onclick="document.location='{{url('/template/contoh_blu.xlsx')}}'" >Download Template</button>
                     <!-- Button trigger modal -->
                     <button type="button" class="btn btn-warning float-right mr-2" data-toggle="modal" data-target="#warningModal">

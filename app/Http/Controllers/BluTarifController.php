@@ -23,8 +23,10 @@ class BluTarifController extends Controller
         $akses = Session::get('_AKSES');
         $idsatker = Session::get('_KODESATKER');
 
-        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_') {
+        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || Session::get('_LEVEL_NAME') == 'Admin') {
             return view('blu-tarif.index');
+        }else{
+            return abort(401);
         }
     }
 
@@ -34,8 +36,11 @@ class BluTarifController extends Controller
         $perPage = $paramms['length'] ?? 10;
         $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
         $search = $paramms['search']['value'] ?? null;
-
-        $data = DB::table('t_tarif')->where('id_satker', Session::get('_KODESATKER'));
+        if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_'){
+            $data = DB::table('t_tarif')->where('id_satker', Session::get('_KODESATKER'));
+        }else{
+            $data = DB::table('t_tarif');
+        }
         if (!empty($search)) {
             $data->where(function ($query) use ($search) {
                 $query->where('turaian', 'like', '%' . $search . '%')

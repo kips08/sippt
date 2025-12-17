@@ -79,48 +79,22 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                    <table class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" id="tbl_tarif">
-                        <thead>
-                            <tr>
-                                <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
-                                <th>No</th>                                        
-                                <th>Kode</th>                                   
-                                <th>No Peraturan</th>
-                                <th>Uraian</th>
-                                <th>Satuan</th>  		
-                                <th>Tarif</th>	
-                                <!-- <th>Action</th> -->
-                            </tr>
-                        </thead>
+                    <table id="tbl_tarif"
+       class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11">
+    <thead>
+        <tr>
+            <th></th>
+            <th>No</th>
+            <th>Kode</th>
+            <th>No Peraturan</th>
+            <th>Uraian</th>
+            <th>Satuan</th>
+            <th>Tarif</th>
+        </tr>
+    </thead>
+</table>
 
-                        <tbody>
-                        <?php $x=1; ?>
-                        @foreach ($layanan as $tariff)
-                            <tr>
-                                <td class="td-toggle-details pos-rel">
-                       			    <div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
-                      		    </td>
-                                <th>{{$x}}</th> 
-							   <?php  
-							   $kode = $tariff->id.'Þ'.@$tariff->TRF.'Þ'.@$tariff->uraian.'Þ'.@$tariff->harga_tarif;					
-                                ?>	
-                                <td>{{$tariff->kdtarif}}</td>
-                                <td>{{$tariff->no_peraturan}}</td>							
-                                <td>{{$tariff->ALIAS}}</td>                       
-                                <td>{{$tariff->satuan}}</td>
-                                <td>Rp.<?php echo number_format((float)$tariff->tarif,0,",","."); ?></td>
-								<!-- <td>Kode:{{@$tariff->TRF}}<br>Kode akun:{{@$tariff->KDAKUN}}<br>Parameter :{{@$tariff->TURAIAN}}<br>satuan : {{@$tariff->sat}}<br>Harga : Rp. {{ number_format((float)@$tariff->JMLTARIF, 0,",",".") }} </td> -->
-                                <!-- <td>
-                                <button id='{{$kode}}' class="bt btn-warning btn-xs show_form_edit">
-                                        <i class="fa fa-edit"></i>Kode Simponi
-                                  </button>                                  
-                                </td> -->
-                            </tr>
-                            <?php $x++; ?>
-                        @endforeach
-                        </tbody>
 
-                    </table>
                     </div>
                     
                 </div>
@@ -311,8 +285,50 @@
     // console.log(dataTarif);
     $(document).ready(function () {
         bsCustomFileInput.init();
+       
+        if ($.fn.DataTable.isDataTable('#tbl_tarif')) {
+            $('#tbl_tarif').DataTable().destroy();
+        }
 
-        $('#tbl_tarif').dataTable({responsive:true});
+        $('#tbl_tarif').DataTable({
+            processing: true,
+            responsive:true,
+            serverSide: true,
+            ajax: {
+                url: '/mtarif/datatables',
+                type: 'GET'
+            },
+            order: [[1, 'asc']],
+            columns: [
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    render: function () {
+                        return `<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>`;
+                    }
+                },
+                {
+                    data: null,
+                    searchable: false,
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                { data: 'kdtarif' },
+                { data: 'no_peraturan' },
+                { data: 'ALIAS' },
+                { data: 'satuan' },
+                {
+                    data: 'tarif',
+                    render: function (data) {
+                        return 'Rp. ' + new Intl.NumberFormat('id-ID', {
+                            maximumFractionDigits: 0
+                        }).format(data || 0);
+                    }
+                }
+            ]
+        });
         $('#tbl_pengajuan_tarif').dataTable({responsive:true});
     });
 

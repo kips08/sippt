@@ -406,4 +406,55 @@ class TarifController extends Controller
             return response()->json(["status" => "400", "pesan" => "KODE tidak ditemukan"]);
         }
     }
+
+    public function Tarifdatatable(Request $request)
+    {
+        $columns = [
+            0 => 'id',
+            1 => 'kdtarif',
+            2 => 'no_peraturan',
+            3 => 'ALIAS',
+            4 => 'satuan',
+            5 => 'tarif'
+        ];
+
+        $totalData = DB::table('t_simponi')->count();
+        $totalFiltered = $totalData;
+
+        $limit  = $request->length;
+        $start  = $request->start;
+        $order  = $columns[$request->input('order.0.column')];
+        $dir    = $request->input('order.0.dir');
+
+        $query = DB::table('t_simponi')
+            ->select('id','kdtarif','no_peraturan','ALIAS','satuan','tarif');
+
+        // 🔎 SEARCH
+        if (!empty($request->search['value'])) {
+            $search = $request->search['value'];
+
+            $query->where(function ($q) use ($search) {
+                $q->where('kdtarif', 'LIKE', "%{$search}%")
+                ->orWhere('no_peraturan', 'LIKE', "%{$search}%")
+                ->orWhere('ALIAS', 'LIKE', "%{$search}%")
+                ->orWhere('satuan', 'LIKE', "%{$search}%");
+            });
+
+            $totalFiltered = $query->count();
+        }
+
+        $data = $query
+            ->offset($start)
+            ->limit($limit)
+            ->orderBy($order, $dir)
+            ->get();
+
+        return response()->json([
+            "draw"            => intval($request->draw),
+            "recordsTotal"    => $totalData,
+            "recordsFiltered" => $totalFiltered,
+            "data"            => $data
+        ]);
+    }
+
 }

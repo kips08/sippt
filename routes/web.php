@@ -1130,6 +1130,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 	// Added by Asmud (temporary)
 	Route::get('/mtarif', 'TarifController@index');
+	Route::get('/mtarif/datatables', 'TarifController@Tarifdatatable');
 	Route::get('/mtarifs', 'TarifController@simponi');
 	Route::get('/mtarifall', 'TarifController@allsippt');
 	Route::get('/mtarifaktivasi', 'TarifController@sipptaktivasi');

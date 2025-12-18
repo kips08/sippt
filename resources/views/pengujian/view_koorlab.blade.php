@@ -1479,6 +1479,76 @@
                                                             </table>
                                                         </div>
                                                         </p>
+
+                                                        <div class="table-responsive">
+                                                            <table id="example88"
+                                                                class="table table-bordered table-striped">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th style="text-align:center; width:4%">No</th>
+                                                                        <th style="text-align:center; width:20%">Kode LHU
+                                                                        </th>
+                                                                        <th style="text-align:center; width:27%">Jenis
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:27%">Detail Jenis
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:27%">Nama
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:35%">Acuan</th>
+                                                                        <th style="text-align:center; width:35%">Metode
+                                                                            Pengujian</th>
+                                                                        <th style="text-align:center; width:20%">Keterangan
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:20%">Keterangan
+                                                                            LHU</th>
+                                                                        <th style="text-align:center; width:20%">Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <?php
+                                                                    $i = 1;
+                                                                    if (!empty($sample)) {
+                                                                        foreach ($sample as $h) {
+                                                                            $tgl = date('d-M-y H:i', strtotime($h->created_at));
+                                                                            $info = '';
+                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu. 'Þ' . $h->detail_nama_bahan;
+                                                                            $lat = '';
+                                                                            $lot = '';
+                                                                            if ($h->latlot != '-' && $h->latlot != null && $h->latlot != '') {
+                                                                                $lat = '<p id="latlot-' . $h->id_sample . '">' . $h->latlot . '</p>';
+                                                                            } else {
+                                                                                $lat = '';
+                                                                            }
+                                                                            // if ($h->latlot2 != '-' && $h->latlot2 != null && $h->latlot2 != '') {
+                                                                            //     $lot = 'LOT : <p id="latlot2-' . $h->id_sample . '">' . $h->latlot2 . '</p>';
+                                                                            // } else {
+                                                                            //     $lot = '';
+                                                                            // }
+                                                                            echo '<tr>';
+                                                                            echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->detail_nama_bahan . '</td>';
+                                                                            // echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . $lot . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->acuan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->kl_name_metode . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->keterangan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_standart . '</td>';
+                                                                            if ($next_urutan < 14 && $next_urutan > 0) {
+                                                                                echo '<td style="vertical-align: middle;">' . "<button type='button' id='" . $info . "' class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button></td>";
+                                                                            } else {
+                                                                                echo '<td align="center" style="vertical-align: middle;">					
+                                                                                                                                                                                                            																				</td>';
+                                                                            }
+                                                                            echo '</tr>';
+                                                                        }
+                                                                    }
+                                                                    
+                                                                    ?>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
                                                     @endif
                                                     
                                                  

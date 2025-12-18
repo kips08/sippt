@@ -10,28 +10,39 @@
         @if($pages)
         <ul>
             @foreach($pages as $page)
-            <li style="border-bottom: 1px dashed #bcbcbc; padding-bottom:10px; padding-top: 10px;">
-                <img src="{{url('assets/theme_home/img/jpg.svg')}}" style="width: 10%;" alt="">
-                <a href="#" class="kt-widget4__title" data-toggle="modal" role="button" data-target="#sop-{{ $page->id }}">
+@php $modalId = 'sop-'.$page->id; @endphp
+
+<li style="border-bottom:1px dashed #bcbcbc;padding:10px 0">
+    <img src="{{ url('assets/theme_home/img/jpg.svg') }}" style="width:10%">
+    <button type="button"
+            class="btn btn-link p-0 kt-widget4__title"
+            data-toggle="modal"
+            data-target="#{{ $modalId }}">
+        {{ $page->title }}
+    </button>
+</li>
+
+<div class="modal fade"
+     id="{{ $modalId }}"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="label-{{ $modalId }}">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="label-{{ $modalId }}">
                     {{ $page->title }}
-                </a>
-            </li>
-            <div class="modal fade" id="sop-{{ strtolower($page->id) }}" tabindex="-1" role="dialog" aria-labelledby="sopModalLabel1" aria-hidden="true">
-                <div class="modal-dialog modal-xl" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="sopModalLabel1">{{ $page->title }}</h5>
-                        </div>
-                        <div class="modal-body">
-                            <a href="{{ asset($page->content) }}" target="_blank"><img src="{{ asset($page->content) }}" alt="" width="100%" /></a>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        </div>
-                    </div>
-                </div>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
             </div>
-            @endforeach
+            <div class="modal-body">
+                <img src="{{ asset($page->content) }}" width="100%">
+            </div>
+        </div>
+    </div>
+</div>
+@endforeach
+
         </ul>
         @endif
     </div>
@@ -39,7 +50,19 @@
         @include('page.img_right')
     </div>
 </div>
-<!-- <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script> -->
-<!-- <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script> -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+<!-- <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script> -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).on('hide.bs.modal', '.modal', function () {
+    $(this).find('.close').blur();
+});
+
+$(document).on('hidden.bs.modal', '.modal', function () {
+    document.activeElement.blur();
+});
+</script>
 @endsection

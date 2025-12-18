@@ -1025,7 +1025,7 @@
 
                     <!-- region KM  -->
                     @if (Session::get('_KM') > 0 || Session::get('_KAT_KM') > 0)
-                        <li
+                        <li style="display: none;"
                             class="nav-item {{ Request::is('knowledge_managemnent*') || Request::is('kategori_km*') ? 'active open' : '' }}">
                             <a href="#" class="nav-link dropdown-toggle collapsed">
                                 <i class="nav-icon fa fa-table"></i>

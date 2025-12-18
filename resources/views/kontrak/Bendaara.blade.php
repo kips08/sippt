@@ -168,7 +168,9 @@ function getJml1(){
         success:function(response){
             //var pnbp = parseFloat(response)/1000;
             var pnbp = response;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
 			$("#totalbox1").text("Rp. "+rp);
         }
     });
@@ -188,7 +190,9 @@ function getJml2(){
 
   			//var pnbp = parseFloat(response)/1000;
             var pnbp = response ;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
 			$("#totalbox2").text("Rp. "+rp);
         }
     });
@@ -208,7 +212,9 @@ function getJml3(){
 
             //var pnbp = parseFloat(response)/1000;
             var pnbp = response;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
 			$("#totalbox3").text("Rp. "+rp);
         }
     });

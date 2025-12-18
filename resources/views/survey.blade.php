@@ -132,7 +132,7 @@
 						$view_sub = '';
 						$info = $n->id_survey.'Þ'.$n->survey_name.'Þ'.$n->status;
 						$view_sub = URL('question/'.$n->id_survey);
-						$view_live = URL('preview/'.$n->id_survey);
+						$view_live = URL('survey-preview/'.$n->id_survey);
 						$status = (int)$n->status > 0 ? 'Publish' : 'Draft';
 						echo '<tr>';
 						echo '<td class="td-toggle-details pos-rel">

@@ -61,7 +61,6 @@
         @include('newlayouts.footer')
       </div>
 
-      @include('newlayouts.setting')
     </div>
 
   </div>

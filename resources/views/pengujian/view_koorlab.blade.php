@@ -1479,6 +1479,76 @@
                                                             </table>
                                                         </div>
                                                         </p>
+
+                                                        <div class="table-responsive">
+                                                            <table id="example88"
+                                                                class="table table-bordered table-striped">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th style="text-align:center; width:4%">No</th>
+                                                                        <th style="text-align:center; width:20%">Kode LHU
+                                                                        </th>
+                                                                        <th style="text-align:center; width:27%">Jenis
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:27%">Detail Jenis
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:27%">Nama
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:35%">Acuan</th>
+                                                                        <th style="text-align:center; width:35%">Metode
+                                                                            Pengujian</th>
+                                                                        <th style="text-align:center; width:20%">Keterangan
+                                                                            Sample</th>
+                                                                        <th style="text-align:center; width:20%">Keterangan
+                                                                            LHU</th>
+                                                                        <th style="text-align:center; width:20%">Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <?php
+                                                                    $i = 1;
+                                                                    if (!empty($sample)) {
+                                                                        foreach ($sample as $h) {
+                                                                            $tgl = date('d-M-y H:i', strtotime($h->created_at));
+                                                                            $info = '';
+                                                                            $info = $h->id_sample . 'Þ' . $h->nama_bahan . 'Þ' . $h->ket_sample . 'Þ' . $h->lokasi . 'Þ' . $h->acuan . 'Þ' . $h->ket_standart . 'Þ' . $h->keterangan . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu. 'Þ' . $h->detail_nama_bahan;
+                                                                            $lat = '';
+                                                                            $lot = '';
+                                                                            if ($h->latlot != '-' && $h->latlot != null && $h->latlot != '') {
+                                                                                $lat = '<p id="latlot-' . $h->id_sample . '">' . $h->latlot . '</p>';
+                                                                            } else {
+                                                                                $lat = '';
+                                                                            }
+                                                                            // if ($h->latlot2 != '-' && $h->latlot2 != null && $h->latlot2 != '') {
+                                                                            //     $lot = 'LOT : <p id="latlot2-' . $h->id_sample . '">' . $h->latlot2 . '</p>';
+                                                                            // } else {
+                                                                            //     $lot = '';
+                                                                            // }
+                                                                            echo '<tr>';
+                                                                            echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->kode_lhu . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->detail_nama_bahan . '</td>';
+                                                                            // echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . $lot . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '<br>' . $lat . ' </td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->acuan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->kl_name_metode . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->keterangan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_standart . '</td>';
+                                                                            if ($next_urutan < 14 && $next_urutan > 0) {
+                                                                                echo '<td style="vertical-align: middle;">' . "<button type='button' id='" . $info . "' class='btn btn-success pull-left inputres2'> <i class='fa fa fa-edit'></i></button></td>";
+                                                                            } else {
+                                                                                echo '<td align="center" style="vertical-align: middle;">					
+                                                                                                                                                                                                            																				</td>';
+                                                                            }
+                                                                            echo '</tr>';
+                                                                        }
+                                                                    }
+                                                                    
+                                                                    ?>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
                                                     @endif
                                                     
                                                  
@@ -2122,6 +2192,12 @@
                                     <option id="t1" value="t1">Elektronik</option>
                                     <option id="t2" value="t2">Cap Basah</option>
                                 </select>
+                            </div>
+                            <div class="form-group">
+                                <label><br>Jumlah Param Per Halaman</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <input type="number" name="jml_param" id="jml_param" class="form-control"
+                                    value="5" min="5" max="15" oninput="validity.valid || (value='5')">
                             </div>
                             <div class="form-group">
                                 <label><br>Pilih KOP</label><span
@@ -3274,6 +3350,7 @@
                 var watermark = $('#watermark').val();
                 var judul = $('#judul').val();
                 var tembusan = $('#tembusan').val();
+                var jml_param = $('#jml_param').val();
 
                 //alert('dee');
 
@@ -3281,12 +3358,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form3/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form3/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     }
                 } else {
@@ -3294,12 +3371,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('form4/hasil_uji') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('form4/hasil_uji2') }}/" + kodesample + "/" + template + "&" +
                             kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan + "&" +
-                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + jml_param;
                         window.open(url, '_blank');
                     }
                 }

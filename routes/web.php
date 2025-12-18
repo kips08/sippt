@@ -626,7 +626,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/question/store', 'SurveyController@simpan_question');
 	Route::post('/question/hapus', 'SurveyController@del_question');
 
-	Route::get('/preview/{id}', 'SurveyController@preview')->name('preview');
+	Route::get('/survey-preview/{id}', 'SurveyController@preview')->name('preview');
 	Route::post('/simpan_answer', 'SurveyController@simpan_answer');
 
 	Route::get('/choice/{id}', 'SurveyController@choice')->name('choice');
@@ -1130,6 +1130,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 
 	// Added by Asmud (temporary)
 	Route::get('/mtarif', 'TarifController@index');
+	Route::get('/mtarif/datatables', 'TarifController@Tarifdatatable');
 	Route::get('/mtarifs', 'TarifController@simponi');
 	Route::get('/mtarifall', 'TarifController@allsippt');
 	Route::get('/mtarifaktivasi', 'TarifController@sipptaktivasi');

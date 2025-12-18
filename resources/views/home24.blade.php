@@ -941,7 +941,9 @@ function getJml3(){
             //error_log('sarwo');
             console.log(response);			
           	var pnbp = parseFloat(response)/1000000;
-			var rp = $.number(pnbp,0, ',' );
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
 			$('#pnbp').val(pnbp);	
 			$("#totalbox4").text(rp);	
             //error_log			

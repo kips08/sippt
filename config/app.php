@@ -184,4 +184,12 @@ return [
     'pusher_secret' => env("PUSHER_APP_SECRET"),
     'pusher_key' => env("PUSHER_APP_KEY"),
 
+    'tte_akun' => env("TTE_AKUN"),
+    'tte_cre' => env("TTE_CRE"),
+    'tte_url' => env("TTE_URL"),
+    'cek_tte_url' => env("CEK_TTE_URL"),
+
+    'simponi_user' => env("SIMPONI_USER"),
+    'simponi_url' => env("SIMPONI_URL"),
+
 ];

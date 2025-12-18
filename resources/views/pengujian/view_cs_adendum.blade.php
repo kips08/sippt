@@ -1945,6 +1945,12 @@ echo '</tr>';
 							<option id="t2" value="t2">Cap Basah</option>
 							</select>
 		                </div>
+                            <div class="form-group">
+                                <label><br>Jumlah Param Per Halaman</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <input type="number" name="jml_param" id="jml_param" class="form-control"
+                                    value="5" min="5" max="15" oninput="validity.valid || (value='5')">
+                            </div>
 						<div class="form-group">
 		                  <label><br>Pilih KOP</label><span class="label label-danger pull-right sample_uji_error"></span>
 		                  <select name="kop" id="kop" class="form-control">
@@ -2474,6 +2480,7 @@ echo '</tr>';
 						var watermark 		= $('#watermark').val();
 						var judul 			= $('#judul').val();
 						var tembusan 			= $('#tembusan').val();
+                		var jml_param = $('#jml_param').val();
 						
 						var id_pengajuan 	= "{{$id_pengajuan}}";
 						
@@ -2481,12 +2488,12 @@ echo '</tr>';
 						
 						if (opsi == 2) {
 							if(template == 't1'){
-							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
+							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
+							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}
@@ -2495,12 +2502,12 @@ echo '</tr>';
 					{
 						//alert('dev');
 							if(template == 't1'){
-							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
+							var url 	= "{{ URL('form_adendum/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran;
+							var url 	= "{{ URL('form_adendum/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan+"&"+opsi+ "&" + kop_lampiran + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}
@@ -2533,17 +2540,18 @@ echo '</tr>';
 						var watermark 		= $('#watermark').val();
 						var judul 			= $('#judul').val();
 						var tembusan 			= $('#tembusan').val();
+                		var jml_param = $('#jml_param').val();
 						
 						//alert('dee');
 						
 						if (opsi == 2) {
 							if(template == 't1'){
-							var url 	= "{{ URL('form3/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
+							var url 	= "{{ URL('form3/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form3/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
+							var url 	= "{{ URL('form3/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}
@@ -2552,12 +2560,12 @@ echo '</tr>';
 					{
 						//alert('dev');
 							if(template == 't1'){
-							var url 	= "{{ URL('form4/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
+							var url 	= "{{ URL('form4/hasil_uji') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');
 							}else
 							{
-							var url 	= "{{ URL('form4/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan;
+							var url 	= "{{ URL('form4/hasil_uji2') }}/"+kodesample+"/"+template+"&"+kop+"&"+footer+"&"+footnote+"&"+ttd_kiri+"&"+ttd_kanan+"&"+watermark+"&"+judul+"&"+tembusan + "&" + jml_param;
 							window.open(url, '_blank');
 							$('#confirm_printlhu').modal('hide');	
 							}

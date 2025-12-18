@@ -103,9 +103,9 @@ if($survey->status <= 0){
 <div class="box-footer" style="height:35px;">
 	<div class="clearfix"></div>
 	<div class="pull-right">
-    	<a href="{{ url('/survey') }}" > <button type="button" class="btn btn-danger"><i class="glyphicon glyphicon-remove"></i> Cancel</button></a>	
+    	<a href="{{ url('/survey') }}" > <button type="button" class="btn btn-danger"><i class="glyphicon glyphicon-remove"></i> Kembali</button></a>	
 		
-		<button type="button" class="btn btn-success btn_save"><i class="glyphicon glyphicon-ok"></i> Save</button>		
+		<!-- <button type="button" class="btn btn-success btn_save"><i class="glyphicon glyphicon-ok"></i> Save</button>		 -->
 	</div>
 </div>				
                 

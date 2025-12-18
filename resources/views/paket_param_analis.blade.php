@@ -234,7 +234,9 @@ $("input").attr("autocomplete", "off");
 
 $('.select2').select2();
 
-$('.del_user').click(function(){
+$(document).on('click', '.del_user', function (e) {
+	e.preventDefault();
+	e.stopPropagation();
 	var val = $(this).get(0).id;
 	$('#del_id').val(val);
 	$('#confirm_del').modal({
@@ -333,7 +335,9 @@ $('.add_user').click(function(){
 $(function() {
     $('#example88').dataTable({responsive: true});
 });
-$('.edit_user').click(function(){
+$(document).on('click', '.edit_user', function (e) {
+	e.preventDefault();
+	e.stopPropagation();
 	$('.kode_lab_error').text('');
 	$('.nama_error').text('');
 	$('#form_users').find("input[type=text], select").val("");

@@ -15,9 +15,9 @@
 	<!--===============================================================================================-->
 	<link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/fonts/font-awesome-4.7.0/css/font-awesome.min.css')}}">
 	<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/fonts/Linearicons-Free-v1.0.0/icon-font.min.css')}}">
+	<!-- <link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/fonts/Linearicons-Free-v1.0.0/icon-font.min.css')}}"> -->
 	<!--===============================================================================================-->
-	<link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/fonts/iconic/css/material-design-iconic-font.min.css')}}">
+	<!-- <link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/fonts/iconic/css/material-design-iconic-font.min.css')}}"> -->
 	<!--===============================================================================================-->
 	<link rel="stylesheet" type="text/css" href="{{url('assets/theme_home2/vendor/animate/animate.css')}}">
 	<!--===============================================================================================-->

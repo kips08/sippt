@@ -177,9 +177,8 @@ class UploadController extends Controller
 		return redirect('Upload2/lhu/'.$id_pengajuan);	   
 	   }   
      
-      }
-	//   202306088542909752	820230608037859
-	// 202308038787440746	820230803452986
+    }
+	
 	public function Checksimponi(Request $request)
     {
 		$idsatker = Session::get('_ID_SATKER');
@@ -189,10 +188,11 @@ class UploadController extends Controller
 		$id_pengajuan = $request->id_pengajuan;
 		$cekbill = DB::table('tbl_billing')->select('trx_id','kode_billing')->where('id_pengajuan',$id_pengajuan)->orderBy('id','DESC')->first();
 		
-		$simponi_url = env('SIMPONI_URL');
+		$simponi_url = config('app.simponi_url'); //env('SIMPONI_URL');
+		$simponi_user = config('app.simponi_user'); //env('SIMPONI_USER');
 		$bill = [
 			$cekbill->trx_id,   //TR ID Kl
-			env('SIMPONI_USER'),  //User ID
+			$simponi_user,  //User ID
 			"SIBskji47g55#%a", //Password
 			$cekbill->kode_billing,  //kode billing 
 			"019",   //kode KL
@@ -304,10 +304,11 @@ class UploadController extends Controller
 			}  
 
 			// Prepare request data
-			$simponi_url = env('SIMPONI_URL'); 
+			$simponi_url = config('app.simponi_url'); //env('SIMPONI_URL');
+			$simponi_user = config('app.simponi_user'); //env('SIMPONI_USER');
 			$req_header = [
 				$id_pengajuan, // TR ID Kl
-				env('SIMPONI_USER'),  //User ID
+				$simponi_user,  //User ID
 				"SIBskji47g55#%a", //Password
 				$tgl, //expire date
 				"019",   //KDDEPT -> kode kl

@@ -122,7 +122,7 @@ class TteController extends Controller
 		
 		$result = array();
 
-		$api_url = env('TTE_URL');
+		$api_url = config('app.tte_url'); //env('TTE_URL');
 		if($data = @file_get_contents($file) !== false){
 			$file_name = basename($file);
 			$file_data = file_get_contents($file);
@@ -158,7 +158,7 @@ class TteController extends Controller
 		// // print_r($r);
 		// curl_close($ch);
 
-		$cek_url = env('CEK_TTE_URL');
+		$cek_url = config('app.cek_tte_url'); //env('CEK_TTE_URL');
 		$socket = fsockopen($cek_url, 80, $errno, $errstr);
 		if ($socket === false) {
 			$data_tte = [
@@ -252,8 +252,8 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
-		$tte_akun = env('TTE_AKUN');
-		$tte_cre = env('TTE_CRE');
+		$tte_akun = config('app.tte_akun');//env('TTE_AKUN');
+		$tte_cre = config('app.tte_cre');//env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
 			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
@@ -480,7 +480,7 @@ class TteController extends Controller
 		
 		$result = array();
 
-		$api_url = env('TTE_URL');
+		$api_url = config('app.tte_url');
 		if($data = @file_get_contents($file) !== false){
 			$file_name = basename($file);
 			$file_data = file_get_contents($file);
@@ -516,7 +516,7 @@ class TteController extends Controller
 		// // print_r($r);
 		// curl_close($ch);
 
-		$cek_url = env('CEK_TTE_URL');
+		$cek_url = config('app.cek_tte_url'); //env('CEK_TTE_URL');
 		$socket = fsockopen($cek_url, 80, $errno, $errstr);
 		if ($socket === false) {
 			$data_tte = [
@@ -610,8 +610,8 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
-		$tte_akun = env('TTE_AKUN');
-		$tte_cre = env('TTE_CRE');
+		$tte_akun = config('app.tte_akun');//env('TTE_AKUN');
+		$tte_cre = config('app.tte_cre');//env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
 			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
@@ -826,7 +826,7 @@ class TteController extends Controller
 		
 		$result = array();
 
-		$api_url = env('TTE_URL');
+		$api_url = config('app.tte_url');
 		if($data = @file_get_contents($file) !== false){
 			$file_name = basename($file);
 			$file_data = file_get_contents($file);
@@ -862,7 +862,7 @@ class TteController extends Controller
 		// // print_r($r);
 		// curl_close($ch);
 
-		$cek_url = env('CEK_TTE_URL');
+		$cek_url = config('app.cek_tte_url'); //env('CEK_TTE_URL');
 		$socket = fsockopen($cek_url, 80, $errno, $errstr);
 		if ($socket === false) {
 			$data_tte = [
@@ -956,8 +956,8 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
-		$tte_akun = env('TTE_AKUN');
-		$tte_cre = env('TTE_CRE');
+		$tte_akun = config('app.tte_akun');//env('TTE_AKUN');
+		$tte_cre = config('app.tte_cre');//env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
 			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
@@ -1206,8 +1206,8 @@ class TteController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
-		$tte_akun = env('TTE_AKUN');
-		$tte_cre = env('TTE_CRE');
+		$tte_akun = config('app.tte_akun');//env('TTE_AKUN');
+		$tte_cre = config('app.tte_cre');//env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
 			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")

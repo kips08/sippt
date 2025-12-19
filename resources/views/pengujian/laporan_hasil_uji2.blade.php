@@ -161,10 +161,11 @@
 
 			$jumlah_param = $normal->count();
 			$jumlah_pendukung = $pendukung->count();
+			$jumlah_param_total = $jml_param > 0 ? $jml_param : 5;
 			if($jumlah_pendukung == 0){
-				$total_page = ceil($jumlah_param / $jml_param) + 1;
+				$total_page = ceil($jumlah_param / $jumlah_param_total) + 1;
 			}else{
-				$total_page = ceil(($jumlah_param + $jumlah_pendukung) / $jml_param) + 2;
+				$total_page = ceil(($jumlah_param + $jumlah_pendukung) / $jumlah_param_total) + 2;
 			}
 
 			$search = array('<', '>');
@@ -224,13 +225,13 @@
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					],
 					'pendukung' => [
 						'data' => $pendukung,
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					]
 				];
 
@@ -240,13 +241,13 @@
 						'data' => collect([]), // normal tidak punya last
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					],
 					'pendukung' => [
 						'data' => collect([]), // 'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					]
 				];
 
@@ -257,13 +258,13 @@
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					]
 				];
 				$groups_last = [
@@ -271,13 +272,13 @@
 						'data' => collect([]), // 'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					],
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
 						'title_en' => 'Supporting Parameter',
-						'max_page' => $jml_param
+						'max_page' => $jumlah_param_total
 					]
 				];
 			}

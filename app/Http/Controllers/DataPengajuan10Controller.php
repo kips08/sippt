@@ -138,7 +138,7 @@ class DataPengajuan10Controller extends Controller
 			$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");

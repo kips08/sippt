@@ -426,7 +426,7 @@ class UploadController extends Controller
 
 			$data = DB::table('tbl_uji_kalibrasi')
 						->select('tbl_uji_kalibrasi.*','tbl_jns_uji.jns_pengujian')
-						->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+						->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 						->where('id_pengajuan', $id_pengajuan)->first();
 			
 			if($data->jns_pengujian=="Pengujian"){						   

@@ -181,7 +181,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_inbox.id_pengajuan', '=', 'tbl_uji_kalibrasi.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -250,7 +250,7 @@ class DepanController extends Controller
 			$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -606,7 +606,7 @@ class DepanController extends Controller
 			// , 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -632,7 +632,7 @@ class DepanController extends Controller
 
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan2 = DB::table('tbl_uji_kalibrasi')->select($select2)
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->where('tbl_uji_kalibrasi.created_pic', $user_id)
 				->where('tbl_uji_kalibrasi.status', 0)
 				->get();
@@ -682,7 +682,7 @@ class DepanController extends Controller
 			);
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -722,7 +722,7 @@ class DepanController extends Controller
 
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan2 = DB::table('tbl_uji_kalibrasi')->select($select2)
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->where('tbl_uji_kalibrasi.created_pic', $user_id)
 				->where('tbl_uji_kalibrasi.status', 0)
 				->get()
@@ -1003,7 +1003,7 @@ class DepanController extends Controller
 			// 	$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			// 	$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 			// 		->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-			// 		->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+			// 		->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 			// 		->leftjoin("tbl_approval", function ($join) {
 			// 			$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 			// 				->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1057,7 +1057,7 @@ class DepanController extends Controller
 			// 	// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			// 	$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 			// 		->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-			// 		->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+			// 		->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 			// 		->leftjoin("tbl_approval", function ($join) {
 			// 			$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 			// 				->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1128,7 +1128,7 @@ class DepanController extends Controller
 			// $select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi','tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.status as stat', 'tbl_inbox.updated_at as end',  'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1226,7 +1226,7 @@ class DepanController extends Controller
 				// 	limit 1) AS kode_sample
 		 		// ')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1285,7 +1285,7 @@ class DepanController extends Controller
 								$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_inbox.created_at as start', 'tbl_inbox.updated_at as end', 'tbl_inbox.status as stat', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian', 'tbl_uji_parameter.id as id_uji_param', 'tbl_uji_parameter.id_sample', 'tbl_uji_parameter.kriteria_uji', 'tbl_uji_parameter.metode_uji', 'tbl_uji_parameter.hasil_analisa', 'tbl_uji_parameter.satuan', 'tbl_uji_parameter.bakumutu');
 								$pengajuanfMT = DB::table('tbl_uji_kalibrasi')->select($select)
 									->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-									->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+									->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 									->join('tbl_uji_parameter', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_parameter.id_pengajuan')
 									->leftjoin("tbl_approval", function ($join) {
 										$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
@@ -1778,7 +1778,7 @@ class DepanController extends Controller
 					// 	limit 1) as total_tarif'
 					// )
 					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 					->leftjoin("tbl_approval", function ($join) {
 						$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 							->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1828,7 +1828,7 @@ class DepanController extends Controller
 			$select = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.ket_jns_pengujian as jenis_pengujian', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_approval.*', 'tbl_jns_uji.jns_pengujian');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				//->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->leftjoin("tbl_approval", function ($join) {
 					$join->on("tbl_approval.id_jns_uji", "=", "tbl_uji_kalibrasi.id_jenis_pengujian")
 						->on("tbl_approval.urutan", "=", "tbl_uji_kalibrasi.next_urutan");
@@ -1854,7 +1854,7 @@ class DepanController extends Controller
 
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
 			$pengajuan2 = DB::table('tbl_uji_kalibrasi')->select($select2)
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				//->where('tbl_uji_kalibrasi.created_pic', $user_id)
 				->where('tbl_uji_kalibrasi.status', 0)
 				->get();
@@ -2556,7 +2556,7 @@ class DepanController extends Controller
 			$tgl1 = date('01-01-Y');
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status', 4)
@@ -2621,7 +2621,7 @@ class DepanController extends Controller
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status', 4);
 			if ($based != "") {
@@ -2641,7 +2641,7 @@ class DepanController extends Controller
 
 			if ($request->has('export')) {
 				$pengajuanfI = DB::table('tbl_uji_kalibrasi')->select($select)
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 					->where('tbl_uji_kalibrasi.adendum', '>', '0')
@@ -2689,7 +2689,7 @@ class DepanController extends Controller
 			//$pengajuan = DB::table('tbl_uji_kalibrasi')->get();
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status', 4)
@@ -2754,7 +2754,7 @@ class DepanController extends Controller
 			//dd('01');			
 			$pengajuanf = DB::table('tbl_uji_kalibrasi')->select($select)
 				->selectRaw('(SELECT name FROM users WHERE users.id = tbl_uji_kalibrasi.adendum_approve limit 1) as name_approve')
-				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+				->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 				->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 				->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 				->where('tbl_uji_kalibrasi.status', 4);
@@ -2778,7 +2778,7 @@ class DepanController extends Controller
 
 			if ($request->has('export')) {
 				$pengajuanfI = DB::table('tbl_uji_kalibrasi')->select($select)
-					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.kode_uji', '=', 'tbl_jns_uji.kode_uji')
+					->join('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
 					->join('tbl_inbox', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_inbox.id_pengajuan')
 					->where('tbl_uji_kalibrasi.id_satker', $idsatker)
 					->where('tbl_uji_kalibrasi.adendum', '>', '0')

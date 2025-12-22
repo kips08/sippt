@@ -55,7 +55,7 @@
 
                 </div>
 
-                <div class="modal-body">
+                <div class="modal-body" style="overflow-y: auto;max-height: 500px;">
                     <div class="row">
                         <div class="form-group col-md-2">
                             <button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>&nbsp;

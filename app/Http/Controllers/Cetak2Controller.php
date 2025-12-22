@@ -292,12 +292,14 @@ class Cetak2Controller extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1', 'tembusan_2')->where('id', $tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
+			$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
+			$logos = 'logo/' . $temp_logos->logo;
 
 			//dd($form);
 			//  DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1));		
 			if ($form_type == "hasil_uji" || $form_type == "hasil_uji2") {
 				$kode = str_replace("/", "_", $sample->kode_lhu);
-				$pdf = PDF::loadview($form, ['pengajuan' => $pengajuan, 'listalat' => $listalat, 'param' => $parameter, 'biaya' => $biaya, 'datasatker' => $datasatker, 'jdw' => $jdw, 'ppc' => $ppc, 'pelanggan' => $pelanggan, 'dinas' => $dinas, 'total_bayar' => $total_bayar, 'sample' => $sample, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'jabatan_kiri' => $jabatan_kiri, 'jabatan_inggris_kiri' => $jabatan_inggris_kiri, 'nama_kiri' => $nama_kiri, 'jabatan_kanan' => $jabatan_kanan, 'jabatan_inggris_kanan' => $jabatan_inggris_kanan, 'nama_kanan' => $nama_kanan, 'watermark' => $watermark, 'judul' => $judul, 'sub_judul' => $sub_judul, 'tembusan_1' => $tembusan_1, 'tembusan_2' => $tembusan_2]);
+				$pdf = PDF::loadview($form, ['pengajuan' => $pengajuan, 'listalat' => $listalat, 'param' => $parameter, 'biaya' => $biaya, 'datasatker' => $datasatker, 'jdw' => $jdw, 'ppc' => $ppc, 'pelanggan' => $pelanggan, 'dinas' => $dinas, 'total_bayar' => $total_bayar, 'sample' => $sample, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'jabatan_kiri' => $jabatan_kiri, 'jabatan_inggris_kiri' => $jabatan_inggris_kiri, 'nama_kiri' => $nama_kiri, 'jabatan_kanan' => $jabatan_kanan, 'jabatan_inggris_kanan' => $jabatan_inggris_kanan, 'nama_kanan' => $nama_kanan, 'watermark' => $watermark, 'judul' => $judul, 'sub_judul' => $sub_judul, 'tembusan_1' => $tembusan_1, 'tembusan_2' => $tembusan_2, 'logos' => $logos]);
 				$pdf->setPaper('A4');
 				if ($sample->kode_lhu == null) {
 					$filename = 'LHU_preview_' . $sample->kode_sample . '.pdf';
@@ -430,11 +432,12 @@ class Cetak2Controller extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1', 'tembusan_2')->where('id', $tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
+			$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
+			$logos = 'logo/' . $temp_logos->logo;
 
-			// dd($form);	
 			if ($form_type == "hasil_uji" || $form_type == "hasil_uji2") {
 				$kode = str_replace("/", "_", $sample->kode_lhu);
-				$pdf = PDF::loadview($form, ['pengajuan' => $pengajuan, 'listalat' => $listalat, 'param' => $parameter, 'biaya' => $biaya, 'datasatker' => $datasatker, 'jdw' => $jdw, 'ppc' => $ppc, 'pelanggan' => $pelanggan, 'dinas' => $dinas, 'total_bayar' => $total_bayar, 'sample' => $sample, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'jabatan_kiri' => $jabatan_kiri, 'jabatan_inggris_kiri' => $jabatan_inggris_kiri, 'nama_kiri' => $nama_kiri, 'jabatan_kanan' => $jabatan_kanan, 'jabatan_inggris_kanan' => $jabatan_inggris_kanan, 'nama_kanan' => $nama_kanan, 'watermark' => $watermark, 'judul' => $judul, 'sub_judul' => $sub_judul, 'tembusan_1' => $tembusan_1, 'tembusan_2' => $tembusan_2]);
+				$pdf = PDF::loadview($form, ['pengajuan' => $pengajuan, 'listalat' => $listalat, 'param' => $parameter, 'biaya' => $biaya, 'datasatker' => $datasatker, 'jdw' => $jdw, 'ppc' => $ppc, 'pelanggan' => $pelanggan, 'dinas' => $dinas, 'total_bayar' => $total_bayar, 'sample' => $sample, 'kop' => $kop, 'footer' => $footer, 'footnote' => $footnote, 'jabatan_kiri' => $jabatan_kiri, 'jabatan_inggris_kiri' => $jabatan_inggris_kiri, 'nama_kiri' => $nama_kiri, 'jabatan_kanan' => $jabatan_kanan, 'jabatan_inggris_kanan' => $jabatan_inggris_kanan, 'nama_kanan' => $nama_kanan, 'watermark' => $watermark, 'judul' => $judul, 'sub_judul' => $sub_judul, 'tembusan_1' => $tembusan_1, 'tembusan_2' => $tembusan_2, 'logos' => $logos]);
 				$pdf->setPaper('A4');
 				if ($sample->kode_lhu == null) {
 					$filename = 'LHU_preview_' . $sample->kode_sample . '.pdf';

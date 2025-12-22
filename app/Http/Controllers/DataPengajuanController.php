@@ -1379,9 +1379,21 @@ class DataPengajuanController extends Controller
 					->select($select2)
 					->LeftJoin('tbl_uji_parameter','tbl_uji_parameter.id', '=', 'tbl_jadwalkomite.id_param')
 					->where('tbl_jadwalkomite.id_pengajuan', $id_pengajuan)
-					->where('tbl_jadwalkomite.user_id', Auth::user()->id)
+					->where('tbl_jadwalkomite.user_id', Auth::user()->id);
 					//->where('tbl_uji_parameter.st',1)
-					->get();
+					
+					$selected_param->when($allOrdersEmpty, function ($query) {
+						return $query->orderBy('tbl_uji_parameter.id_sample', 'ASC')
+									->orderBy('tbl_uji_parameter.kriteria_uji', 'ASC')
+									->orderBy('tbl_jadwalkomite.catatan_analis', 'ASC');
+					}, function ($query) {
+						return $query->orderBy('tbl_uji_parameter.id_sample', 'ASC')
+									->orderByRaw('tbl_jadwalkomite.urutan IS NULL ASC')
+									->orderBy('tbl_jadwalkomite.urutan', 'ASC');
+					});
+
+					$selected_param = $selected_param->get();
+
 			
 					$select2 = array('tbl_uji_parameter.*','tbl_tarif.*','tbl_uji_sample.kode_sample');
 

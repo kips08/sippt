@@ -1247,6 +1247,13 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('logos*') ? 'active' : '' }}">
+                                            <a href="{{ url('/logos') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Logo</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                         <li class="nav-item {{ Request::is('footers*') ? 'active' : '' }}">
                                             <a href="{{ url('/footers') }}" class="nav-link">
                                                 <span class="nav-text">

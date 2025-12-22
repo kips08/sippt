@@ -1277,7 +1277,7 @@
                                                 if (!empty($sample)) {
                                                     foreach ($sample as $n) {
                                                         $info = '';
-                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->lokasi . 'Þ' . $n->acuan . 'Þ' . $n->keterangan . 'Þ' . $h->ket_standart . 'Þ' . $h->kl_name_metode . 'Þ' . $h->bakumutu . 'Þ' . $n->detail_nama_bahan;
+                                                        $info = $n->id_sample . 'Þ' . $n->nama_bahan . 'Þ' . $n->ket_sample . 'Þ' . $n->lokasi . 'Þ' . $n->acuan . 'Þ' . $n->keterangan . 'Þ' . $n->ket_standart . 'Þ' . $n->kl_name_metode . 'Þ' . $n->bakumutu . 'Þ' . $n->detail_nama_bahan;
                                                         echo '<tr>';
                                                         echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                         echo '<td style="vertical-align: middle;">' . $n->nama_bahan . '</td>';

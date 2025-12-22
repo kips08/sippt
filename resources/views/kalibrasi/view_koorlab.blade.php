@@ -1624,6 +1624,18 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label><br>Pilih Logo Kiri</label><span
+                                    class="label label-danger pull-right sample_uji_error"></span>
+                                <select name="logo_kiri" id="logo_kiri" class="form-control">
+                                    <option value="0">Kosong</option>
+                                    @if (!empty($logos))
+                                        @foreach ($logos as $data)
+                                            <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label><br>Pilih TTD Kanan</label><span
                                     class="label label-danger pull-right sample_uji_error"></span>
                                 <select name="ttd_kanan" id="ttd_kanan" class="form-control">
@@ -2070,17 +2082,18 @@
                 var watermark = $('#watermark').val();
                 var judul = $('#judul').val();
                 var tembusan = $('#tembusan').val();
+                var logo_kiri = $('#logo_kiri').val();
 
                 if (opsi == 2) {
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + logo_kiri;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('gabunganform51/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + logo_kiri;
                         window.open(url, '_blank');
                     }
                 } else {
@@ -2088,12 +2101,12 @@
                     if (template == 't1') {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + logo_kiri;
                         window.open(url, '_blank');
                     } else {
                         var url = "{{ URL('gabunganform52/hasil_uji') }}/" + kodesample + "/" + template +
                             "&" + kop + "&" + footer + "&" + footnote + "&" + ttd_kiri + "&" + ttd_kanan +
-                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran;
+                            "&" + watermark + "&" + judul + "&" + tembusan + "&" + kop_lampiran + "&" + logo_kiri;
                         window.open(url, '_blank');
                     }
                 }

@@ -458,12 +458,16 @@
                 </tr>
                 <tr>
                     <td>
-                        <?php if($nama_kiri != null){ ?>
-
-                        <p style="font-size: 9pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
-                        <div style="font-size: 9pt; text-align: center; font-weight: bold;">
-                            <p>{{ $nama_kiri }}</p>
-                        </div>
+                        <?php if($nama_kiri != null && $logos == null){ ?>
+                            <p style="font-size: 9pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
+                            <div style="font-size: 9pt; text-align: center; font-weight: bold;">
+                                <p>{{ $nama_kiri }}</p>
+                            </div>
+                        <?php }elseif($nama_kiri == null && $logos != null){ ?>
+                        <div style="text-align: center; font-size: 9pt; font-weight: bold;">
+                            <img alt="" src="<?php echo public_path($logos); ?>" style="width: 80px; height: 80px;">
+                        <?php }else{ ?>
+                        
                         <?php } ?>
                     </td>
                     <td></td>

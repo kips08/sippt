@@ -546,6 +546,10 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/footers/store', 'FootersController@simpan');
 	Route::post('/footers/hapus', 'FootersController@del');
 
+	Route::get('/logos', 'LogoController@index')->name('logos');
+	Route::post('/logos/store', 'LogoController@simpan');
+	Route::post('/logos/hapus', 'LogoController@del');
+
 	Route::get('/footnote', 'FootnoteController@index')->name('footnote');
 	Route::get('/footnote/list', 'FootnoteController@getList');
 	Route::post('/footnote/store', 'FootnoteController@simpan');

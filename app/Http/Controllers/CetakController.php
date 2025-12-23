@@ -493,7 +493,7 @@ class CetakController extends Controller
 							DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu'=>'TTE'));
 	
 							//simpan
-							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'lampiran' => $lampiran,'kop_lampiran' => $kop_lampiran]);
+							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'lampiran' => $lampiran,'kop_lampiran' => $kop_lampiran,'jml_param' => $jml_param]);
 							$pdf_simpan->setPaper('A4');
 							file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
 							// Storage::put('LHU/ori/'.$filename, $pdf->output());
@@ -970,7 +970,7 @@ class CetakController extends Controller
 							DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu_adendum'=>'TTE'));
 
 							//simpan
-							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'kop_lampiran' => $kop_lampiran]);
+							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'kop_lampiran' => $kop_lampiran,'jml_param' => $jml_param]);
 							$pdf_simpan->setPaper('A4');
 							file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
 							// Storage::put('LHU/ori/'.$filename, $pdf->output());

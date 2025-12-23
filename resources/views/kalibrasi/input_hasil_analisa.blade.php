@@ -95,7 +95,7 @@
            
 				<input type="hidden" class="form-control" id="id_prm3" name="id_prm3" value="">		
                 <div id="hs" name="hs" >
-				 <label>Identitas Ketelusuran</label>
+				 <label>Identitas Ketertelusuran</label>
 				 <!-- <input type="text" class="form-control" id="kl_name_standart" name="kl_name_standart"> -->
 				 <div>
 					<div class="input-group" id="input-group-1">
@@ -112,12 +112,12 @@
 					<div id="identitas-container"></div>
 				</div>
 
-				 <label>Ketelusuran</label>
+				 <label>Ketertelusuran</label>
 				 <!-- <input type="text" class="form-control" id="kl_val_standart" name="kl_val_standart"> -->
 				<div>
 					<div class="input-group" id="input-group-ketelusuran-1">
 						<select class="form-control" id="kl_val_standart_1" name="kl_val_standart[]">
-							<option value="">-pilih ketelusuran-</option>
+							<option value="">-pilih Ketertelusuran-</option>
 							@foreach($ketelusuran as $row2)
 								<option value="{{ $row2->ketelusuran }}">{{ $row2->ketelusuran }}</option>
 							@endforeach
@@ -1165,7 +1165,7 @@ $('.inputcatat').click(function(){
             var newInputGroup = `
                 <div class="input-group" id="input-group-ketelusuran-${index + 1}">
                     <select class="form-control" id="kl_val_standart_${index + 1}" name="kl_val_standart[]">
-                        <option value="">-pilih ketelusuran-</option>
+                        <option value="">-pilih Ketertelusuran-</option>
                         @foreach($ketelusuran as $row2)
                             <option value="{{ $row2->ketelusuran }}" ${'{{ $row2->ketelusuran }}' == value.trim() ? 'selected' : ''}>{{ $row2->ketelusuran }}</option>
                         @endforeach
@@ -1261,7 +1261,7 @@ $('.tbh_catat').click(function(){
 
       // Validasi: Pastikan setidaknya ada satu nilai yang dipilih
       if (kl_val_standart.some(function(value) { return value === ""; })) {
-        alert('Semua pilihan ketelusuran harus dipilih!');
+        alert('Semua pilihan Ketertelusuran harus dipilih!');
         return false;
       }
 	//alert(id_prm);
@@ -1526,7 +1526,7 @@ $('.yes_rej').click(function(){
 			var newInputGroup = `
 				<div class="input-group" id="input-group-ketelusuran-${counter_ketelusuran}">
 				<select class="form-control" id="kl_val_standart${counter_ketelusuran}" name="kl_val_standart[]">
-					<option value="">-pilih ketelusuran-</option>
+					<option value="">-pilih Ketertelusuran-</option>
 					@foreach($ketelusuran as $row2)
 					<option value="{{ $row2->ketelusuran }}">{{ $row2->ketelusuran }}</option>
 					@endforeach

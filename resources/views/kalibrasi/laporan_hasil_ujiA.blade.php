@@ -218,7 +218,7 @@
 
                 <div align="center">
                     <p class="text-title">
-                        <span class="text-id" style="text-decoration: underline;">SERTIFIKAT KALIBRASI </span>
+                        <span class="text-id" style="text-decoration: underline;">SERTIFIKAT KALIBRASI /</span>
                         <br><span style="font-size: 8pt;" class="text-en">CALIBRATION CERTIFICATE</span>
                         <!-- <br><span style="font-size: 8pt;" class="text-en">$lhuno</span> -->
                     </p>
@@ -247,7 +247,7 @@
                     style="margin-top: 10px; margin-left: 25px;width: 95%;">
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS SERTIFIKAT,<span
+                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS SERTIFIKAT /<span
                                     class="text-en">Certificate Identity</span> </p>
                         </td>
                     </tr>
@@ -279,7 +279,7 @@
 
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS ALAT,<span
+                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS ALAT /<span
                                     class="text-en">Equipment Identity</span> </p>
                         </td>
                     </tr>
@@ -341,7 +341,7 @@
 
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS PEMILIK,<span
+                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS PEMILIK /<span
                                     class="text-en">Owner Identity</span> </p>
                         </td>
                     </tr>
@@ -361,8 +361,8 @@
 
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS STANDART,<span
-                                    class="text-en">Standart Identity</span></p>
+                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS STANDARD /<span
+                                    class="text-en">Standard Identity</span></p>
                         </td>
                     </tr>
                     <tr>
@@ -372,7 +372,7 @@
                         <td class="info-text"><?php echo $kl_name_standart; ?></td>
                     </tr>
                     <tr>
-                        <td width="40%" class="info-text info-text-left">Ketelusuran /<span
+                        <td width="40%" class="info-text info-text-left">Ketertelusuran /<span
                                 class="text-en">Traceability</span></td>
                         <td width="2%" class="info-text">:</td>
                         <td class="info-text"><?php echo $kl_val_standart; ?></td>
@@ -381,7 +381,7 @@
 
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">METODE KALIBRASI,<span
+                            <p style="text-decoration: underline;margin-bottom: 0px;">METODE KALIBRASI /<span
                                     class="text-en">Calibration Method</span></p>
                         </td>
                     </tr>
@@ -439,7 +439,7 @@
                     </tr>
                     <tr>
                         <td width="40%" class="info-text info-text-left " style="text-decoration: underline;">
-                            HASIL KALIBRASI,<span class="text-en">Result of Calibrations</span> </td>
+                            HASIL KALIBRASI /<span class="text-en">Result of Calibrations</span> </td>
                         <td width="2%" class="info-text">:</td>
                         <td class="info-text">Pada Halaman ke-2</td>
                     </tr>

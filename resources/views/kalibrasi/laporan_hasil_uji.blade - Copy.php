@@ -229,16 +229,16 @@
 	    <tr>		    
 			<td width="40%" class="info-text info-text-left">Alamat /<span class="text-en">Address</span></td>
 			<td width="2%" class="info-text">:</td>
-			<td class="info-text"><?php $alamat_company_pengusul; ?><br></td>
+			<td class="info-text"><?php echo $alamat_company_pengusul; ?><br></td>
 		</tr>		
-	   <tr><td colspan="3"><p>IDENTITAS STANDART,<span class="text-en">Standart Identity</span> </p></td></tr>
+	   <tr><td colspan="3"><p>IDENTITAS STANDARD,<span class="text-en">Standard Identity</span> </p></td></tr>
 		<tr>		    
 			<td width="40%" class="info-text info-text-left">Nama /<span class="text-en">Name</span></td>
 			<td width="2%" class="info-text">:</td>
 			<td class="info-text"><?php echo $merk_sample; ?><br></td>
 		</tr>
 		<tr>		    
-			<td width="40%" class="info-text info-text-left">Ketelusuran /<span class="text-en">Traceability</span></td>
+			<td width="40%" class="info-text info-text-left">Ketertelusuran /<span class="text-en">Traceability</span></td>
 			<td width="2%" class="info-text">:</td>
 			<td class="info-text"><?php echo $ket_pengujian; ?><br></td>
 		</tr>

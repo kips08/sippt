@@ -194,7 +194,7 @@
 			<th width="10%"  style="text-align: left;"> KETERANGAN SAMPLE</th>
             <th width="30%"  style="text-align: left;"> PARAMETER UJI</th>			
 			<th width="10%"  style="text-align: left;"> METODE</th>
-			<th width="10%"  style="text-align: left;"> STANDART</th>	
+			<th width="10%"  style="text-align: left;"> STANDARD</th>	
 			<!-- <th width="18%"  style="text-align: center;"> HASIL UJI</th>	
 			<th width="10%"  style="text-align: left;"> ANALIS</th>				 -->
 		</tr>

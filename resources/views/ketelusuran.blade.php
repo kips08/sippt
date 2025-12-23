@@ -1,6 +1,6 @@
 @extends('layouts/app')
-@section('title','ketelusuran ')
-@section('judul_utama','ketelusuran ')
+@section('title','Ketertelusuran')
+@section('judul_utama','Ketertelusuran')
 @section('judul_sub','List')
 
 
@@ -88,7 +88,7 @@
 		        </div>
 
 				<div class="form-group" style="width: 100%;">
-					<label>Ketelusuran</label><span class="label label-danger pull-right ketelusuran_error"></span>
+					<label>Ketertelusuran</label><span class="label label-danger pull-right ketelusuran_error"></span>
 					<input type="text" class="form-control" name="ketelusuran" id="ketelusuran" value="" placeholder="Ketelusuran" autocomplete="off" />
 				</div>
 
@@ -111,7 +111,7 @@
 
  <div class="box box-success">
  <div class="box-header">
-    <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Ketelusuran </button></a>
+    <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Ketertelusuran </button></a>
 
 </div>
 <div class="card-body">
@@ -128,7 +128,7 @@
 			<th style="text-align:center; width:5%">No.</th>
 			<th style="text-align:center; width:20%">Nama</th>
 			<th style="text-align:center; width:15%">Satuan Kerja</th>
-			<th style="text-align:center; width:15%">Ketelusuran</th>
+			<th style="text-align:center; width:15%">Ketertelusuran</th>
 			<th style="text-align:center; width:15%">Action</th>
 		</tr>
 		</thead>
@@ -233,7 +233,7 @@ $('.yes_save').click(function(){
 		url : url,
 		success:function(response){
 			if(response == 'taken'){
-				$('.kode_lab_error').text('Ketelusuran sudah digunakan');
+				$('.kode_lab_error').text('Ketertelusuran sudah digunakan');
 				return false;
 			}
 			if(response > 0){
@@ -259,7 +259,7 @@ $('.add_user').click(function(){
 		backdrop: 'static',
 		keyboard: false
 	});
-    $("#title_frm").text("Add Ketelusuran ");
+    $("#title_frm").text("Add Ketertelusuran ");
 	$('#frm_user').modal('show');
 });
 $(function() {
@@ -282,7 +282,7 @@ $(document).on('click', '.edit_user', function (e) {
 		backdrop: 'static',
 		keyboard: false
 	});
-    $("#title_frm").text("Edit Ketelusuran ");
+    $("#title_frm").text("Edit Ketertelusuran ");
 	$('#frm_user').modal('show');
 });
 

@@ -1321,7 +1321,7 @@
                                         <li class="nav-item {{ Request::is('ketelusuran*') ? 'active' : '' }}">
                                             <a href="{{ url('/ketelusuran') }}" class="nav-link">
                                                 <span class="nav-text">
-                                                    <span>Ketelusuran</span>
+                                                    <span>Ketertelusuran</span>
                                                 </span>
                                             </a>
                                         </li>

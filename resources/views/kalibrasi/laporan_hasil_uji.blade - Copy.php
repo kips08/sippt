@@ -238,7 +238,7 @@
 			<td class="info-text"><?php echo $merk_sample; ?><br></td>
 		</tr>
 		<tr>		    
-			<td width="40%" class="info-text info-text-left">Ketelusuran /<span class="text-en">Traceability</span></td>
+			<td width="40%" class="info-text info-text-left">Ketertelusuran /<span class="text-en">Traceability</span></td>
 			<td width="2%" class="info-text">:</td>
 			<td class="info-text"><?php echo $ket_pengujian; ?><br></td>
 		</tr>

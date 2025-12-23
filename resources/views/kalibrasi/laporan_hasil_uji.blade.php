@@ -362,8 +362,8 @@
 
                     <tr>
                         <td colspan="3">
-                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS STANDART,<span
-                                    class="text-en">Standart Identity</span></p>
+                            <p style="text-decoration: underline;margin-bottom: 0px;">IDENTITAS STANDARD,<span
+                                    class="text-en">Standard Identity</span></p>
                         </td>
                     </tr>
                     <tr>

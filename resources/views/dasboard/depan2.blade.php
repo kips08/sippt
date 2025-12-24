@@ -125,6 +125,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <select class="ace-select text-dark-m1 bgc-default-l5 bgc-h-warning-l3 brc-default-m3 brc-h-warning-m1" id="based" name="based">
                 <option value="order" <?php echo $based=="order"?"selected":""?> >Tanggal Order</option>
                 <option value="selesai" <?php echo $based=="selesai"?"selected":""?> >Tanggal Selesai</option>
+                <option value="bayar" <?php echo $based=="bayar"?"selected":""?> >Tanggal Bayar</option>
               </select>
             </div>
           </div>

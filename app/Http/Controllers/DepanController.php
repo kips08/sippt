@@ -2909,6 +2909,8 @@ class DepanController extends Controller
 			,
 			'tbl_uji_kalibrasi.id_pengajuan'
 			,
+			'tbl_uji_kalibrasi.file_lhu'
+			,
 			'tbl_uji_kalibrasi.nama_kontak_pengusul'
 			,
 			'tbl_uji_sample.ket_sample'

@@ -216,6 +216,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $tgl_lhu_db = DB::table('tbl_tte')->select('tgl_tte')
                                 ->where('no_order', $trasaksi->no_berita_acara)
                                 ->where('kode_sample', $trasaksi->kode_sample)
+                                ->orderBy('id', 'desc')
                                 ->first();
                 if ($tgl_lhu_db == null || $tgl_lhu_db->tgl_tte == null) {
                     $tgl_lhu = '';

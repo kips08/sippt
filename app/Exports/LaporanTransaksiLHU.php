@@ -67,9 +67,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     ,"Kode Pelanggan" //3
                     ,"Nama Perusahaan" //8
                     ,"Kode Contoh" //4
-                    ,"Tanggal Selesai LHU" //5
                     ,"Tanggal Pengajuan" //6
                     ,"Tanggal Pengujian" //7
+                    ,"Tanggal Selesai LHU" //5
                     ,"Jenis Contoh" //9
                     ,"No Order" //10
                     ,"SPM" //11
@@ -216,6 +216,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                 $tgl_lhu_db = DB::table('tbl_tte')->select('tgl_tte')
                                 ->where('no_order', $trasaksi->no_berita_acara)
                                 ->where('kode_sample', $trasaksi->kode_sample)
+                                ->where('status', 'Berhasil')
                                 ->orderBy('id', 'desc')
                                 ->first();
                 if ($tgl_lhu_db == null || $tgl_lhu_db->tgl_tte == null) {
@@ -300,9 +301,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                             $trasaksi->kode_pelanggan, //3
 							$trasaksi->nama_kontak_pengusul, //8
 							$trasaksi->kode_sample, //4
-							$tgl_lhu, //5
 							$start, //6
 							$tanggal_pengujian, //7
+							$tgl_lhu, //5
 							$trasaksi->ket_sample, //9
 							$trasaksi->no_berita_acara, //10
 							$trasaksi->spm, //11

@@ -172,8 +172,10 @@
     $kode_lab = DB::table('tbl_uji_parameter')->join('tbl_laboratorium', 'tbl_laboratorium.id_koorlab', '=', 'tbl_uji_parameter.id_koorlab')->groupBy('tbl_uji_parameter.id_koorlab')->where('tbl_uji_parameter.id_pengajuan', $no_pengajuan)->first();
     // echo $kode_lab->kode_lab;
     $kode_lhu = $kode_lhu->kode_lhu;
-    $tgl_analisis = date_format(date_create($tgl_ana->created_at), 'd F Y');
-    $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd F Y');
+    $tgl_analisis = date_format(date_create($tgl_ana->created_at),'d-m-Y');
+    $tgl_analisis = App\Http\Controllers\DataPengajuanController::tglindo($tgl_analisis);
+    $tgl_sampe = date_format(date_create($tgl_samp->created_at), 'd-m-Y');	
+    $tgl_sampe = App\Http\Controllers\DataPengajuanController::tglindo($tgl_sampe);	
     
     $kan = !empty($pengajuan->kan) ? $pengajuan->kan : '';
     
@@ -458,12 +460,12 @@
                 </tr>
                 <tr>
                     <td>
-                        <?php if($nama_kiri != null && $logos == null){ ?>
+                        <?php if($nama_kiri != null && $logos == 'kosong'){ ?>
                             <p style="font-size: 9pt; text-align: center; font-weight: bold;height: 40px;">&nbsp;</p>
                             <div style="font-size: 9pt; text-align: center; font-weight: bold;">
                                 <p>{{ $nama_kiri }}</p>
                             </div>
-                        <?php }elseif($nama_kiri == null && $logos != null){ ?>
+                        <?php }elseif($nama_kiri == null && $logos != 'kosong'){ ?>
                         <div style="text-align: center; font-size: 9pt; font-weight: bold;">
                             <img alt="" src="<?php echo public_path($logos); ?>" style="width: 80px; height: 80px;">
                         <?php }else{ ?>

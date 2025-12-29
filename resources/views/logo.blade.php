@@ -64,7 +64,7 @@
               </div>
 
               <div class="modal-body" style="padding-bottom:2px;">
-				<form role="form" id="form_users" autocomplete="off" method="post" action="{{ url('logo/store') }}" enctype="multipart/form-data">
+				<form role="form" id="form_users" autocomplete="off" method="post" action="{{ url('logos/store') }}" enctype="multipart/form-data">
 				{{ csrf_field() }}
                 <!-- text input -->
 
@@ -190,7 +190,7 @@ $(document).on('click', '.del_user', function (e) {
 
 $('.yes_del').click(function(){
 	var id = $('#del_id').val();
-	var url = "{{ URL('logo/hapus') }}";
+	var url = "{{ URL('logos/hapus') }}";
 	$.ajax({
 		data : {id_del : id, _token: "{{ csrf_token() }}",},
 		url : url,
@@ -222,7 +222,7 @@ $('.yes_save').click(function(){
 
 
 	var dt = $('#form_users').serialize();
-	var url = "{{ URL('logo/store') }}";
+	var url = "{{ URL('logos/store') }}";
 
 	$.ajax({
 		data:dt,

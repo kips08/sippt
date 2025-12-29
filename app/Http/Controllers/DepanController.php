@@ -2909,6 +2909,8 @@ class DepanController extends Controller
 			,
 			'tbl_uji_kalibrasi.id_pengajuan'
 			,
+			'tbl_uji_kalibrasi.file_lhu'
+			,
 			'tbl_uji_kalibrasi.nama_kontak_pengusul'
 			,
 			'tbl_uji_sample.ket_sample'
@@ -3339,6 +3341,28 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -3727,6 +3751,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -4301,6 +4346,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -4686,6 +4752,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -5063,6 +5150,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -5454,6 +5562,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -5839,6 +5968,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -6213,6 +6363,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -6596,6 +6767,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -6967,6 +7159,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -7348,6 +7561,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -7904,6 +8138,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -8296,6 +8551,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -8702,6 +8978,27 @@ class DepanController extends Controller
 
 				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
 			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
 		}
 
 		$pengajuanf->groupBy('rpt_uji_kalibrasi.id_pengajuan');
@@ -9098,6 +9395,27 @@ class DepanController extends Controller
 				$hasil->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$sample->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
+
+				// $hasil->where(DB::raw('YEAR(rpt_uji_kalibrasi.tanggal)'), date("Y", strtotime($tgl1)));
+			}
+			if ($based == "bayar") {
+				$pengajuanf->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pnbp->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan1->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$pelanggan2->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$order->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$hasil->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+
+				$sample->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$target->where('tbl_jns_uji_target.tahun', date("Y", strtotime($tgl1)));
 
@@ -10923,6 +11241,9 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$all->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			if ($based == "bayar") {
+				$all->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -10954,6 +11275,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$pengujian->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$pengujian->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -10988,6 +11313,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$sampling->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$sampling->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11019,6 +11348,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$kalibrasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$kalibrasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11052,6 +11385,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$sertifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$sertifikasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11083,6 +11420,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$pelatihan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$pelatihan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11116,6 +11457,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$inspeksi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$inspeksi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11147,6 +11492,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$teknologi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$teknologi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11180,6 +11529,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$konsultasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$konsultasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11211,6 +11564,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$inkubator->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$inkubator->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11244,6 +11601,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$ti->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$ti->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11275,6 +11636,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$lainnya->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$lainnya->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11308,6 +11673,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$litbangyasa->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$litbangyasa->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11339,6 +11708,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$rbpi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$rbpi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11372,6 +11745,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$rancang->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$rancang->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11403,6 +11780,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$uji_profisiensi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11436,6 +11817,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$produsen_bahan_acuan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11468,6 +11853,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$verifikasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11499,6 +11888,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$halal->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$halal->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11541,6 +11934,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$all->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$all->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11572,6 +11969,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$pengujian->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$pengujian->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11606,6 +12007,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$sampling->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$sampling->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11637,6 +12042,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$kalibrasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$kalibrasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11670,6 +12079,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$sertifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$sertifikasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11701,6 +12114,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$pelatihan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$pelatihan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11734,6 +12151,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$inspeksi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$inspeksi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11765,6 +12186,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$teknologi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$teknologi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11798,6 +12223,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$konsultasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$konsultasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11829,6 +12258,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$inkubator->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$inkubator->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11862,6 +12295,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$ti->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$ti->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11893,6 +12330,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$lainnya->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$lainnya->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11926,6 +12367,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$litbangyasa->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$litbangyasa->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -11957,6 +12402,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$rbpi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$rbpi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -11990,6 +12439,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$rancang->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$rancang->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -12021,6 +12474,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$uji_profisiensi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$uji_profisiensi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 
@@ -12054,6 +12511,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$produsen_bahan_acuan->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$produsen_bahan_acuan->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -12086,6 +12547,10 @@ class DepanController extends Controller
 			if ($based == "selesai") {
 				$verifikasi->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
+			
+			if ($based == "bayar") {
+				$verifikasi->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
 		}
 
 		if ($jenis_insert != "semuanon") {
@@ -12117,6 +12582,10 @@ class DepanController extends Controller
 			}
 			if ($based == "selesai") {
 				$halal->whereBetween('rpt_uji_kalibrasi.tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+			}
+			
+			if ($based == "bayar") {
+				$halal->whereBetween('tanggal_bayar', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 			}
 		}
 

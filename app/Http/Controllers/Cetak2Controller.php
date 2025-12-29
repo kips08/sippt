@@ -292,8 +292,12 @@ class Cetak2Controller extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1', 'tembusan_2')->where('id', $tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
-			$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
-			$logos = 'logo/' . $temp_logos->logo;
+			if($tampung_temp[10] > 0){
+				$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
+				$logos = 'logo/' . $temp_logos->logo;
+			}else{
+				$logos = 'kosong';
+			}
 
 			//dd($form);
 			//  DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1));		
@@ -432,8 +436,12 @@ class Cetak2Controller extends Controller
 			$temp_tembusan = DB::table('tbl_tembusan')->select('tembusan_1', 'tembusan_2')->where('id', $tampung_temp[8])->first();
 			$tembusan_1 = $temp_tembusan->tembusan_1;
 			$tembusan_2 = $temp_tembusan->tembusan_2;
-			$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
-			$logos = 'logo/' . $temp_logos->logo;
+			if($tampung_temp[10] > 0){
+				$temp_logos = DB::table('tbl_logo')->select('logo')->where('id', $tampung_temp[10])->first();
+				$logos = 'logo/' . $temp_logos->logo;
+			}else{
+				$logos = 'kosong';
+			}
 
 			if ($form_type == "hasil_uji" || $form_type == "hasil_uji2") {
 				$kode = str_replace("/", "_", $sample->kode_lhu);

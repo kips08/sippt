@@ -130,7 +130,34 @@
 				</div>
 
 				 <label>Nama Metode</label>
-				 <input type="text" class="form-control" id="kl_name_metode" name="kl_name_metode">
+				 <!-- <input type="text" class="form-control" id="kl_name_metode" name="kl_name_metode"> -->
+				  <select id="kl_name_metode"
+						name="kl_name_metode"
+						class="form-control select2" style="width: 100%;">
+						
+					</select>
+			
+					<script>
+						$(document).ready(function() {
+							$('#kl_name_metode').select2({
+								placeholder: "-- Pilih Metode Kalibrasi --",
+								allowClear: true,
+								ajax: {
+									url: '/metode/list',
+									dataType: 'json',
+									delay: 250,
+									data: function(params) {
+										var query = {
+											search: params.term,
+											type: 'kalibrasi',
+											satker_id: '{{ $pengajuan->id_satker }}',
+										}
+										return query;
+									}
+								}
+							});
+						});
+					</script>
                  <label>Acuan</label>
 				 <!-- <input type="text" class="form-control" id="kl_val_metode" name="kl_val_metode">	 -->
 				 <select class="form-control" id="kl_val_metode" name="kl_val_metode">
@@ -1181,7 +1208,19 @@ $('.inputcatat').click(function(){
 
 	// $('#kl_name_standart').val(dt[1]);
 	// $('#kl_val_standart').val(dt[2]);
-	$('#kl_name_metode').val(dt[3]);
+	// $('#kl_name_metode').val(dt[3]).change().trigger('change');
+	if(dt[3] == null || dt[3] == '' || dt[3] == '-')
+	{
+		var klNameMetode = '<option value="-" selected>--Pilih Metode Kalibrasi --</option>';
+	}
+	else
+	{
+		var klNameMetode = '<option value="'+dt[3]+'" selected>'+dt[3]+'</option>';
+	}
+	
+	$('#kl_name_metode').html(klNameMetode);
+	// var klValMetode
+	// $('#kl_name_metode').val(dt[3]);
 	$('#kl_val_metode').val(dt[4]);	 
 	$('#kl_pabrik').val(dt[5]);	
 	$('#kl_tipe').val(dt[6]);	

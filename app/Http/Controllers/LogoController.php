@@ -121,7 +121,7 @@ class LogoController extends Controller
 			}
 		}
 
-		return redirect('logo');	
+		return redirect('logos');	
 		// echo $save;
 	}
 

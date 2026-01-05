@@ -63,7 +63,7 @@
                   <label>Jenis Tarif</label><span class="label label-danger pull-right Jenis_Tarif_error"></span>
 				  <select id="Jenis_tarif" name="Jenis_tarif" class="form-control" style="width: 200px;">					 
 				  	<option value="">--pilih Jenis Tarif--</option> 
-				  	<option value="pnpb">pnpb</option>
+				  	<option value="pnbp">pnbp</option>
 					 <option value="blu">blu</option>
 				 </select> 				  
                  
@@ -106,7 +106,7 @@
  <div class="box-header">
 
     <div class="card-body">
-        <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Jenis Pengujian</button></a>
+        <!-- <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Jenis Pengujian</button></a> -->
     </div>
 
 </div>
@@ -152,10 +152,10 @@
 						echo '<td style="vertical-align: middle;">'.$n->nama_satker.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->jns_tarif.'</td>';
 						echo '<td align="center" style="vertical-align: middle;">
-						<a href="'.$view_sub.'" title="View Approval"><button class="btn btn-xs btn-info"><i class="fa fa-bars"></i> View Approval</button></a>
-			<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-			<a href="#" title="Delete" id="'.$n->id_pengujian.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+						<a href="'.$view_sub.'" title="View Approval"><button class="btn btn-xs btn-info"><i class="fa fa-bars"></i> View Approval</button></a></td>';
 						echo '</tr>';
+						// <a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
+						// <a href="#" title="Delete" id="'.$n->id_pengujian.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a>
 					}
 				}
 			?>

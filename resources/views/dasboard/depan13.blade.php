@@ -99,7 +99,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
           </div>
         </div>
         <div class="card-body">
-        <form method="get" id="form1" name="form1" action="{{ url('rpt13') }}">
+        <form method="get" id="form1" name="form1" action="{{ url('non-transaksi/halal') }}">
 		<?php
 		$akses = Session::get('_AKSES');
 		?>
@@ -662,7 +662,7 @@ function DeleteRpt(id){
 	  event.preventDefault();		 
 	  var id_pengajuan = "{{@$id_pengajuan}}";
 	  var kode_uji = "19";
-	  var lk = "{{ URL('rpt13') }}";
+	  var lk = "{{ URL('non-transaksi/halal') }}";
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
     

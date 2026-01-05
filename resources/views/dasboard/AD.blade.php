@@ -1683,7 +1683,7 @@ function reloadGauge(){
 	  event.preventDefault();		 
 	  var id_pengajuan = "{{@$id_pengajuan}}";
 	  var kode_uji = "01";
-	  var lk = "{{ URL('rpt1') }}";
+	  var lk = "{{ URL('non-transaksi/pengujian') }}";
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
 	  formData.append('id_pengajuan',id_pengajuan);

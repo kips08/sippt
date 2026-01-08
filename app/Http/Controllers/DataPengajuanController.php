@@ -2430,6 +2430,13 @@ class DataPengajuanController extends Controller
 		$bln_internal = $tglOrder->format('m');
 		$tgl_internal = $tglOrder->format('d');
 
+		$tanggalKalibrasi = collect($pengajuan)->pluck('created_at_kalibrasi')->map(fn($t) => date('Y-m-d', strtotime($t)))->unique();
+		$incNoOrders = DB::table('tbl_uji_kalibrasi')
+                        ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+                        ->whereIn(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), $tanggalKalibrasi)
+                        ->orderBy('id_pengajuan', 'asc')
+                        ->get()
+                        ->groupBy('created'); 
 		// Ambil data inc_no_order dari hasil query di atas
 		$incSet = $incNoOrders->get($tgl_order_str, collect());
 		$ids = $incSet->pluck('id_pengajuan')->toArray();

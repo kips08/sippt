@@ -337,7 +337,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -382,7 +383,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "01";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -429,7 +431,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '01')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_uji, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_pengujian, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 
 			if ($tes >= 1) {
 				$message = 'PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -631,7 +649,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -676,7 +695,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "03";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -722,7 +742,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '03')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_kalibrasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_kalibrasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_alat, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_kalibrasi, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_kalibrasi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_alat, 
+						'updated_at2' => $tgl
+					)
+				);
 
 			if ($tes >= 1) {
 				$message = 'KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -922,7 +958,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1002,7 +1039,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "05";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1048,7 +1086,24 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_sertifikasi, 'ket_pengujian' => $request->uraian_sertifikasi, 'uraian_pengujian' => $request->keterangan_lainya, 'jenis_sertifikasi' => $jenis_sertifikasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sertifikat, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_sertifikasi, 
+						'ket_pengujian' => $request->uraian_sertifikasi, 
+						'uraian_pengujian' => $request->keterangan_lainya, 
+						'jenis_sertifikasi' => $jenis_sertifikasi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sertifikat, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1246,7 +1301,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1290,7 +1346,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "06";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1335,7 +1392,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_pelatihan, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pelatihan, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_peserta, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_pelatihan, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_pelatihan, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_peserta, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1531,7 +1604,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1575,7 +1649,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "07";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1621,7 +1696,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inspeksi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inspeksi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_inspeksi, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_inspeksi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1818,7 +1909,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -1860,7 +1952,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "08";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1905,7 +1998,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_tekpro, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_tekpro, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_tekpro, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_tekpro, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2102,7 +2211,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2146,7 +2256,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "09";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2191,7 +2302,22 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_konsultasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_konsultasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_konsultasi, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_konsultasi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2388,7 +2514,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2432,7 +2559,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "10";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2477,7 +2605,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_inkubasi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_inkubasi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_inkubasi, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_inkubasi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2673,7 +2817,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -2717,7 +2862,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "11";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2762,7 +2908,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_uji, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_pengujian, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_uji, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_pengujian, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2958,7 +3120,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3002,7 +3165,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "12";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3047,7 +3211,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_jasalainya, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_jasalainya, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_jasalainya, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_jasalainya, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3242,7 +3422,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3286,7 +3467,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "15";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3331,7 +3513,23 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
-				->update(array('updated_by' => $user_id, 'nama_pelanggan' => $request->nama_pelanggan,'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null, 'jenis_pelanggan' => $request->jenis_pelanggan, 'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 'merek_sample' => $request->keterangan_rbpi, 'ket_pengujian' => $request->keterangan_lainya, 'uraian_pengujian' => $request->uraian_rbpi, 'total_bayar' => $request->total_bayar, 'jml_sample' => $request->jml_sample, 'updated_at2' => $tgl));
+				->update(
+					array(
+						'updated_by' => $user_id, 
+						'nama_pelanggan' => $request->nama_pelanggan,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
+						'jenis_pelanggan' => $request->jenis_pelanggan, 
+						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
+						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
+						'merek_sample' => $request->keterangan_rbpi, 
+						'ket_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->uraian_rbpi, 
+						'total_bayar' => $request->total_bayar, 
+						'jml_sample' => $request->jml_sample, 
+						'updated_at2' => $tgl
+					)
+				);
 			if ($tes >= 1) {
 				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3528,7 +3726,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3578,7 +3777,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "16";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3629,7 +3829,8 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
@@ -3847,7 +4048,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -3896,7 +4098,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "17";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3947,7 +4150,8 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
@@ -4165,7 +4369,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -4216,7 +4421,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "18";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -4486,7 +4692,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -4537,7 +4744,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "19";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -4807,7 +5015,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -4858,7 +5067,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "20";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5128,7 +5338,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -5179,7 +5390,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "21";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5449,7 +5661,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -5500,7 +5713,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "22";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5770,7 +5984,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -5821,7 +6036,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "23";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6090,7 +6306,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -6141,7 +6358,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "24";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6411,7 +6629,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -6462,7 +6681,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "25";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6732,7 +6952,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -6783,7 +7004,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "26";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -7036,7 +7258,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -7070,6 +7293,8 @@ class Api2Controller extends Controller
 			$jenis_verifikasi = 'GRK DAN NEK';
 		} elseif (strtoupper($jenis_verifikasi) == 'EKOLABEL') {
 			$jenis_verifikasi = 'EKOLABEL';
+		} elseif (strtoupper($jenis_verifikasi) == 'BAHAN BAKU BERALKOHOL') {
+			$jenis_verifikasi = 'BAHAN BAKU BERALKOHOL';
 		} else {
 			return response()->json([
 				'status' => 400,
@@ -7102,7 +7327,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -7154,9 +7380,9 @@ class Api2Controller extends Controller
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
 						'jenis_pelanggan' => $request->jenis_pelanggan,
-						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
@@ -7364,7 +7590,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -7415,7 +7642,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "28";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -7661,7 +7889,8 @@ class Api2Controller extends Controller
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-	// 		'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
+	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 	// 	];
 
 	// 	$validator = Validator::make($request->all(), $rules);
@@ -7712,7 +7941,8 @@ class Api2Controller extends Controller
 	// 		$insert->kode_uji = "29";
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
-	// 		$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -7957,7 +8187,8 @@ class Api2Controller extends Controller
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
-			'tanggal_bayar' => 'nullable|date_format:d-m-Y'
+			'tanggal_bayar' => 'required|date_format:d-m-Y',
+			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
 		];
 
 		$validator = Validator::make($request->all(), $rules);
@@ -8006,7 +8237,8 @@ class Api2Controller extends Controller
 			$insert->kode_uji = "19";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
-			$insert->tanggal_bayar = !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null;
+			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -8057,7 +8289,8 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_bayar' => !empty($request->tanggal_bayar) ? date('Y-m-d', strtotime($request->tanggal_bayar)) : null,
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),

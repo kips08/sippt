@@ -39,6 +39,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
                 <th>Tanggal Bayar</th>
+                <th>Tanggal Pengesahan</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -316,6 +317,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
               <th style="text-align:center; width:10%">Tanggal Bayar</th>
+              <th style="text-align:center; width:10%">Tanggal Pengesahan</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>             
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Ket Pengujian</th>             
@@ -354,6 +356,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->tanggal_pengesahan ? date("d-m-Y", strtotime($n->tanggal_pengesahan)) : '').'</td>';
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
@@ -703,6 +706,7 @@ function DeleteRpt(id){
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN LAINYA"] ?? ''+"</td>";

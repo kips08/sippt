@@ -86,7 +86,7 @@
           </div>
         </div>
         <div class="card-body">
-        <form method="get" id="form1" name="form1" action="{{ url('rpt3') }}">
+        <form method="get" id="form1" name="form1" action="{{ url('non-transaksi/sertifikasi') }}">
 		<?php
 		$akses = Session::get('_AKSES');
 		?>
@@ -696,7 +696,7 @@
 	  $('#upload_form05').on('submit', function(event){
 	   event.preventDefault();		 
 	  var id_pengajuan = "{{@$id_pengajuan}}";
-	  var lk = "{{ URL('rpt3') }}";
+	  var lk = "{{ URL('non-transaksi/sertifikasi') }}";
 	  var kode_uji = "05";
 	  var dt = $("#upload_form05").serialize();
 	  var formData = new FormData();

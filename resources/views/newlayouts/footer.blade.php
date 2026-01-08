@@ -23,7 +23,7 @@
 
 
           <!-- this footer is shown in mobile devices below `sm` -->
-          <footer class="d-sm-none footer-sm footer-fixed">
+          <footer class="d-sm-none footer-sm footer-fixed" style="display: none;">
             <div class="footer-inner">
               <div class="btn-group d-flex h-100 mx-0 bgc-primary-m1 px-2 py-15 shadow-lg">
                 <button class="btn btn-outline-white btn-h-outline-white btn-a-outline-white active border-0 radius-round px-4 mx-2">

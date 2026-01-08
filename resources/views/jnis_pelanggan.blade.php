@@ -81,11 +81,11 @@
 
                 </div>
 
-                 <div class="form-group">
+                 <!-- <div class="form-group" style="display:none;">
                   <label>Diskon</label><span class="label label-danger pull-right jp_error"></span>
                   <input type="text" class="form-control" name="diskon" id="diskon" value="" placeholder="Diskon" autocomplete="off" />
 
-                </div>
+                </div> -->
                 </div>
 
 				</form>
@@ -121,7 +121,7 @@
 			<th style="text-align:center; width:4%">No.</th>
 			<th style="text-align:center; width:10%">Jenis Pelanggan</th>
 			<th style="text-align:center; width:50%">Keterangan Pelanggan</th>
-			<th style="text-align:center; width:10%">Diskon</th>
+			<!-- <th style="text-align:center; width:10%;display:none">Diskon</th> -->
 
 
 			<th style="text-align:center; width:20%">Action</th>
@@ -144,7 +144,7 @@
 						echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 						echo '<td style="vertical-align: middle;">'.$n->kode_jp.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->nama_jp.'</td>';
-						echo '<td style="vertical-align: middle;">'.$n->diskon.'</td>';
+						// echo '<td style="vertical-align: middle;display:none;">'.$n->diskon.'</td>';
 						echo '<td align="center" style="vertical-align: middle;">
 
 			<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>

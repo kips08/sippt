@@ -15,18 +15,18 @@
                         </a>
                         <b class="sub-arrow"></b>
                     </li>
-                    <li class="nav-item has-treeview menu-open">
-                        <a href="{{ url('/') }}" class="nav-link dropdown-toggle">
+                    <li class="nav-item has-treeview menu-open {{ Request::is('non-transaksi/*') ? 'open' : '' }}">
+                        <a href="#" class="nav-link dropdown-toggle">
                             <i class="nav-icon fa fa-tachometer-alt"></i>
                             <span class="nav-text fadeable">
                                 <span>Dashboard</span>
                             </span>
                             <b class="caret fa fa-angle-left rt-n90"></b>
                         </a>
-                        <div class="hideable submenu collapse">
+                        <div class="hideable submenu collapse {{ Request::is('non-transaksi/*') ? 'show' : '' }}"">
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt1') ? 'active' : '' }}">
-                                    <a href="{{ url('/rpt1') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/pengujian') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/pengujian') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Pengujian</span>
                                             <span></span>
@@ -35,8 +35,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt14') ? 'active' : '' }}">
-                                    <a href="{{ url('/rpt14') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/penyelenggara-uji-profisiensi') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/penyelenggara-uji-profisiensi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Uji Profisiensi</span>
                                             <span></span>
@@ -45,8 +45,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt15') ? 'active' : '' }}">
-                                    <a href="{{ url('/rpt15') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/produsen-bahan-acuan') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/produsen-bahan-acuan') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Produsen Bahan Acuan</span>
                                             <span></span>
@@ -55,8 +55,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt2*') ? 'active' : '' }}">
-                                    <a href="{{ url('/rpt2') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/kalibrasi*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/kalibrasi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Kalibrasi</span>
                                             <span></span>
@@ -65,8 +65,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt3*') ? 'active' : '' }}">
-                                    <a href="{{ url('/rpt3') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/sertifikasi*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/sertifikasi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Sertifikasi</span>
                                         </span>
@@ -74,8 +74,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt12*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt12') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/verifikasi*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/verifikasi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Verifikasi</span>
                                         </span>
@@ -83,8 +83,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt13*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt13') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/halal*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/halal') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Halal</span>
                                         </span>
@@ -92,8 +92,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt4*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt4') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/pelatihan*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/pelatihan') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Pelatihan Teknis</span>
                                         </span>
@@ -101,8 +101,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt5*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt5') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/inspeksi-teknis*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/inspeksi-teknis') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Inspeksi Teknis</span>
                                         </span>
@@ -110,8 +110,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt6*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt6') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/teknologi-proses-dan-mesin*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/teknologi-proses-dan-mesin') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Teknologi Proses dan Mesin</span>
                                         </span>
@@ -120,8 +120,8 @@
                             </ul>
 
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt7*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt7') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/konsultansi*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/konsultansi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Konsultansi</span>
                                         </span>
@@ -129,8 +129,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt11*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt11') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/rancang-bangun*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/rancang-bangun') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Rancang Bangun</span>
                                         </span>
@@ -138,8 +138,8 @@
                                 </li>
                             </ul>
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt8*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt8') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/inkubator-bisnis*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/inkubator-bisnis') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Inkubator Bisnis</span>
                                         </span>
@@ -148,8 +148,8 @@
                             </ul>
 
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt9*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt9') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/teknologi-informasi*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/teknologi-informasi') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Teknologi Informasi (TI)</span>
                                         </span>
@@ -158,8 +158,8 @@
                             </ul>
 
                             <ul class="submenu-inner">
-                                <li class="nav-item {{ Request::is('rpt10*') ? 'active' : '' }}}">
-                                    <a href="{{ url('/rpt10') }}" class="nav-link">
+                                <li class="nav-item {{ Request::is('non-transaksi/jasa-lainnya*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/jasa-lainnya') }}" class="nav-link">
                                         <span class="nav-text">
                                             <span>Jasa Lainnya</span>
                                         </span>
@@ -187,18 +187,18 @@
                             </a>
                             <b class="sub-arrow"></b>
                         </li>
-                        <li class="nav-item has-treeview menu-open">
-                            <a href="{{ url('/') }}" class="nav-link dropdown-toggle">
+                        <li class="nav-item has-treeview menu-open {{ Request::is('non-transaksi/*') ? 'open' : '' }}">
+                            <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
                                 <span class="nav-text fadeable">
                                     <span>Dashboard</span>
                                 </span>
                                 <b class="caret fa fa-angle-left rt-n90"></b>
                             </a>
-                            <div class="hideable submenu collapse">
+                            <div class="hideable submenu collapse {{ Request::is('non-transaksi/*') ? 'show' : '' }}">
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt1') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt1') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/pengujian') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/pengujian') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Pengujian</span>
                                                 <span></span>
@@ -207,8 +207,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt14') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt14') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/penyelenggara-uji-profisiensi') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/penyelenggara-uji-profisiensi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Uji Profisiensi</span>
                                                 <span></span>
@@ -217,8 +217,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt15') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt15') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/produsen-bahan-acuan') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/produsen-bahan-acuan') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Produsen Bahan Acuan</span>
                                                 <span></span>
@@ -227,8 +227,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt2*') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt2') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/kalibrasi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/kalibrasi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Kalibrasi</span>
                                                 <span></span>
@@ -237,8 +237,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt3*') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt3') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/sertifikasi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/sertifikasi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Sertifikasi</span>
                                             </span>
@@ -246,8 +246,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt12*') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt12') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/verifikasi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/verifikasi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Verifikasi</span>
                                             </span>
@@ -255,8 +255,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt13*') ? 'active' : '' }}">
-                                        <a href="{{ url('/rpt13') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/halal*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/halal') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Halal</span>
                                             </span>
@@ -264,8 +264,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt4*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt4') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/pelatihan*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/pelatihan') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Pelatihan Teknis</span>
                                             </span>
@@ -273,8 +273,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt5*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt5') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/inspeksi-teknis*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/inspeksi-teknis') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Inspeksi Teknis</span>
                                             </span>
@@ -282,8 +282,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt6*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt6') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/teknologi-proses-dan-mesin*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/teknologi-proses-dan-mesin') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Teknologi Proses dan Mesin</span>
                                             </span>
@@ -292,8 +292,8 @@
                                 </ul>
 
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt7*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt7') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/konsultansi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/konsultansi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Konsultansi</span>
                                             </span>
@@ -301,8 +301,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt11*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt11') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/rancang-bangun*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/rancang-bangun') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Rancang Bangun</span>
                                             </span>
@@ -310,8 +310,8 @@
                                     </li>
                                 </ul>
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt8*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt8') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/inkubator-bisnis*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/inkubator-bisnis') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Inkubator Bisnis</span>
                                             </span>
@@ -320,8 +320,8 @@
                                 </ul>
 
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt9*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt9') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/teknologi-informasi*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/teknologi-informasi') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Teknologi Informasi (TI)</span>
                                             </span>
@@ -330,8 +330,8 @@
                                 </ul>
 
                                 <ul class="submenu-inner">
-                                    <li class="nav-item {{ Request::is('rpt10*') ? 'active' : '' }}}">
-                                        <a href="{{ url('/rpt10') }}" class="nav-link">
+                                    <li class="nav-item {{ Request::is('non-transaksi/jasa-lainnya*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/jasa-lainnya') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Jasa Lainnya</span>
                                             </span>
@@ -353,7 +353,7 @@
                     @endif
 
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
-                        <li class="nav-item has-treeview menu-open">
+                        <li class="nav-item has-treeview menu-open {{ Request::is('halal/*') ? 'open' : '' }}">
                             <a href="#" class="nav-link dropdown-toggle">
                                 <i class="nav-icon fa fa-cube"></i>
                                 <span class="nav-text fadeable">
@@ -362,7 +362,7 @@
                                 <b class="caret fa fa-angle-left rt-n90"></b>
                             </a>
                             <div
-                                class="hideable submenu collapse {{ Request::is('halal/login*') ? 'show' : '' }} {{ Request::is('halal/login*') ? 'show' : '' }} {{ Request::is('halal/audit*') ? 'show' : '' }} {{ Request::is('halal/laporan*') ? 'show' : '' }}  {{ Request::is('halal/invoice*') ? 'show' : '' }} {{ Request::is('halal/arsip*') ? 'show' : '' }}">
+                                class="hideable submenu collapse {{ Request::is('halal/*') ? 'show' : '' }} ">
                                 <ul class="submenu-inner">
                                     <li class="nav-item {{ Request::is('halal/login*') ? 'active' : '' }}">
                                         <a href="{{ url('/halal/login') }}" class="nav-link">
@@ -386,7 +386,7 @@
                             substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
-                        <li class="nav-item">
+                        <li class="nav-item {{ Request::is('adendum-lhu*') ? 'active' : '' }}">
                             <a href="{{ url('/adendum-lhu') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
                                 <span class="nav-text fadeable">
@@ -400,7 +400,7 @@
                     @if (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
                             substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Admin Eksekutif')
-                        <li class="nav-item">
+                        <li class="nav-item {{ Request::is('lhus*') ? 'active' : '' }}">
                             <a href="{{ url('/lhus') }}" class="nav-link">
                                 <i class="nav-icon fa fa-tachometer-alt"></i>
                                 <span class="nav-text fadeable">
@@ -432,7 +432,7 @@
                                 </a>
                                 <b class="sub-arrow"></b>
                             </li>
-                            <li class="nav-item has-treeview">
+                            <li class="nav-item has-treeview menu-open {{ Request::is('sertifikasi*') ? 'open' : '' }}">
                                 <a href="#" class="nav-link dropdown-toggle">
                                     <i class="nav-icon fa fa-cube"></i>
                                     <span class="nav-text fadeable">
@@ -441,7 +441,7 @@
                                     <b class="caret fa fa-angle-left rt-n90"></b>
                                 </a>
 
-                                <div class="submenu collapse">
+                                <div class="submenu collapse {{ Request::is('Sni*') ? 'show' : '' }} {{ Request::is('Individu*') ? 'show' : '' }} {{ Request::is('Mutu*') ? 'show' : '' }} {{ Request::is('Industri*') ? 'show' : '' }}">
                                     <ul class="submenu-inner">
                                         <li class="nav-item {{ Request::is('Sni*') ? 'active' : '' }}">
                                             <a href="{{ url('/Sni') }}" class="nav-link">
@@ -470,7 +470,7 @@
                                         </li>
                                     </ul>
                                     <ul class="submenu-inner">
-                                        <li class="nav-item {{ Request::is('Industri*') ? 'active' : '' }}}">
+                                        <li class="nav-item {{ Request::is('Industri*') ? 'active' : '' }}">
                                             <a href="{{ url('/Industri') }}" class="nav-link">
                                                 <span>Industri Hijau</span>
                                             </a>
@@ -478,7 +478,7 @@
                                     </ul>
                                 </div>
                             </li>
-                            <li class="nav-item has-treeview menu-open">
+                            <li class="nav-item has-treeview menu-open {{ Request::is('grk/*') ? 'open' : '' }} ">
                                 <a href="#" class="nav-link dropdown-toggle">
                                     <i class="nav-icon fa fa-cube"></i>
                                     <span class="nav-text fadeable">
@@ -509,7 +509,7 @@
                                     </ul>
                                 </div>
                             </li>
-                            <li class="nav-item has-treeview menu-open">
+                            <li class="nav-item has-treeview menu-open {{ Request::is('IDV*') || Request::is('CPT*') ? 'open' : '' }}">
                                 <a href="#" class="nav-link dropdown-toggle">
                                     <i class="nav-icon fa fa-cube"></i>
                                     <span class="nav-text fadeable">
@@ -678,7 +678,7 @@
                                     </a>
                                     <b class="sub-arrow"></b>
                                 </li>
-                                <li class="nav-item has-treeview menu-open">
+                                <li class="nav-item has-treeview menu-open {{ Request::is('Individu*') || Request::is('Produk*') || Request::is('Industri*') || Request::is('Sni*') || Request::is('Mutu*') ? 'open' : '' }}">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -718,7 +718,7 @@
                                             </li>
                                         </ul>
                                         <ul class="submenu-inner">
-                                            <li class="nav-item {{ Request::is('Industri*') ? 'active' : '' }}}">
+                                            <li class="nav-item {{ Request::is('Industri*') ? 'active' : '' }}">
                                                 <a href="{{ url('/Industri') }}" class="nav-link">
                                                     <span class="nav-text">
                                                         <span>Industri Hijau</span>
@@ -728,7 +728,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open">
+                                <li class="nav-item has-treeview menu-open {{ Request::is('grk*') ? 'open' : '' }}">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -758,7 +758,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open">
+                                <li class="nav-item has-treeview menu-open {{ Request::is('halal/*') ? 'open' : '' }}">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -799,7 +799,7 @@
                                         </ul>
                                     </div>
                                 </li>
-                                <li class="nav-item has-treeview menu-open">
+                                <li class="nav-item has-treeview menu-open {{ Request::is('IDV*') || Request::is('CPT*') ? 'open' : '' }}">
                                     <a href="#" class="nav-link dropdown-toggle">
                                         <i class="nav-icon fa fa-cube"></i>
                                         <span class="nav-text fadeable">
@@ -1894,7 +1894,7 @@
                     </div>
                 </div>
 
-                <div class="fadeable hideable w-100 bg-transparent shadow-none border-0">
+                <div class="fadeable hideable w-100 bg-transparent shadow-none border-0" style="display: none;">
                     <div id="sidebar-footer-bg"
                         class="d-flex align-items-center bgc-primary-tp2 shadow-sm mx-2 mt-2px py-2 radius-t-1 border-x-1 border-t-2 brc-white-tp2">
                         <div class="d-flex mr-auto py-1">

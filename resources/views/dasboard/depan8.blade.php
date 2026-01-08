@@ -84,7 +84,7 @@
           </div>
         </div>
         <div class="card-body">
-        <form method="get" id="form1" name="form1" action="{{ url('rpt8') }}">
+        <form method="get" id="form1" name="form1" action="{{ url('non-transaksi/inkubator-bisnis') }}">
 		<?php
 		$akses = Session::get('_AKSES');
 		?>
@@ -665,7 +665,7 @@ function reloadGauge(){
 	  $('#upload_form').on('submit', function(event){
 	   event.preventDefault();		 
 	  var id_pengajuan = "{{@$id_pengajuan}}";
-	  var lk = "{{ URL('rpt8') }}";
+	  var lk = "{{ URL('non-transaksi/inkubator-bisnis') }}";
 	  var kode_uji = "10";
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();

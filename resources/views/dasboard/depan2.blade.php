@@ -92,7 +92,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
           </div>
         </div>
         <div class="card-body">
-        <form method="get" id="form1" name="form1" action="{{ url('rpt2') }}">
+        <form method="get" id="form1" name="form1" action="{{ url('non-transaksi/kalibrasi') }}">
 		<?php
 		$akses = Session::get('_AKSES');
 		?>
@@ -675,7 +675,7 @@ function reloadGauge(){
 	  $('#upload_form').on('submit', function(event){
 	   event.preventDefault();		 
 	  var id_pengajuan = "{{@$id_pengajuan}}";
-	  var lk = "{{ URL('rpt2') }}";
+	  var lk = "{{ URL('non-transaksi/kalibrasi') }}";
 	  var kode_uji = "03";
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();

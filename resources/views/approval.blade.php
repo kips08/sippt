@@ -185,7 +185,7 @@
 
 <div class="box box-success">
 	<div class="box-header">
-		<a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Approval</button></a>
+		<!-- <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Approval</button></a> -->
 
 	</div>
 	<div class="card-body">
@@ -213,7 +213,7 @@
 						<th style="text-align:center; width:5%">Upload</th>
 						<th style="text-align:center; width:5%">Bayar</th>
 						<th style="text-align:center; width:5%">BA</th>
-						<th style="text-align:center; width:15%">Action</th>
+						<!-- <th style="text-align:center; width:15%">Action</th> -->
 					</tr>
 				</thead>
 				<tbody>
@@ -247,10 +247,10 @@
 						</td>';
 
 
-							echo '<td align="center" style="vertical-align: middle;">
+			// 				echo '<td align="center" style="vertical-align: middle;">
 
-			<a href="#" title="Edit" id="' . $info . '" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-			<a href="#" title="Delete" id="' . $n->id_approval . '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+			// <a href="#" title="Edit" id="' . $info . '" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
+			// <a href="#" title="Delete" id="' . $n->id_approval . '" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
 							echo '</tr>';
 						}
 					}

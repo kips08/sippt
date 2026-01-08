@@ -2424,6 +2424,27 @@ class DataPengajuanController extends Controller
 			}
 		}
 
+		// --- Nomor Internal ---
+		$tglOrder = \Carbon\Carbon::parse($pengajuan->created_at_kalibrasi);
+		$tgl_order_str = $tglOrder->format('Y-m-d');
+		$bln_internal = $tglOrder->format('m');
+		$tgl_internal = $tglOrder->format('d');
+
+		// Ambil data inc_no_order dari hasil query di atas
+		$incSet = $incNoOrders->get($tgl_order_str, collect());
+		$ids = $incSet->pluck('id_pengajuan')->toArray();
+		$index = array_search($pengajuan->id_pengajuan, $ids);
+
+		$inc = str_pad(($index !== false ? $index + 1 : 0), 4, '0', STR_PAD_LEFT);
+
+		// Nomor internal final
+		$nomor_final_internal = '';
+		if (!empty($pengajuan->no_berita_acara)) {
+			$tanpa_increment_ba = substr($pengajuan->no_berita_acara, 0, 14);
+			$tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
+			$nomor_final_internal = "IN{$tanpa_huruf_depan}{$bln_internal}{$tgl_internal}{$inc}";
+		}
+		// ----------------------
 
 		$nextApprovalActivity = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan, aktivitas'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','=', $urutan + 1]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
 		if ($status > 1) {
@@ -2460,7 +2481,23 @@ class DataPengajuanController extends Controller
 
 									// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
-									$toNotif = " no " . $pengajuan->no_berita_acara;
+									if(substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+										substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator'){
+										$toNotif = " no " . $nomor_final_internal;
+									}else if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+                                			substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+											substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
+											substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                			substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){
+										$toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+									}else{
+										$toNotif = " no " . $pengajuan->no_berita_acara;
+									}
 									if($pengajuan->no_berita_acara == null){
 										$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 									}
@@ -2511,8 +2548,23 @@ class DataPengajuanController extends Controller
 							}
 
 							// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-							
-							$toNotif = " no " . $pengajuan->no_berita_acara;
+							if(substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+								substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator'){
+								$toNotif = " no " . $nomor_final_internal;
+							}else if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+									substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+									substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
+									substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+									substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){
+								$toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+							}else{
+								$toNotif = " no " . $pengajuan->no_berita_acara;
+							}
 							if($pengajuan->no_berita_acara == null){
 								$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 							}
@@ -2563,7 +2615,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if(substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator'){
+									$toNotif = " no " . $nomor_final_internal;
+								}else if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){
+									$toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+								}else{
+									$toNotif = " no " . $pengajuan->no_berita_acara;
+								}
 								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}
@@ -2613,7 +2681,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if(substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator'){
+									$toNotif = " no " . $nomor_final_internal;
+								}else if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){
+									$toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+								}else{
+									$toNotif = " no " . $pengajuan->no_berita_acara;
+								}
 								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}
@@ -2655,7 +2739,23 @@ class DataPengajuanController extends Controller
 									$inbox = DB::table('tbl_inbox')->insert($data_inbox);
 								}
 								// $inbox = DB::table('tbl_inbox')->insert($data_inbox);
-								$toNotif = " no " . $pengajuan->no_berita_acara;
+								if(substr(Session::get('_LEVEL_NAME'), 0, 8) == 'Penyelia' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 30) == 'Manajer/Pengelola Laboratorium' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor' || 
+									substr(Session::get('_LEVEL_NAME'), 0, 21) == 'Verifikator/Validator'){
+									$toNotif = " no " . $nomor_final_internal;
+								}else if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+										substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI'){
+									$toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+								}else{
+									$toNotif = " no " . $pengajuan->no_berita_acara;
+								}
 								if($pengajuan->no_berita_acara == null){
 									$toNotif = " " . $pengajuan->nama_kontak_pengusul;
 								}

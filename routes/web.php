@@ -434,35 +434,35 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/certs', 'DepanController@index')->name('certs');
 	Route::get('/nasional', 'DepanController@depan_admin')->name('nasional');
 	//pengujian
-	Route::get('/rpt1', 'DepanController@depan1')->name('rpt1');
+	Route::get('/non-transaksi/pengujian', 'DepanController@depan1')->name('non-transaksi.pengujian');
 	//kalibrasi
-	Route::get('/rpt2', 'DepanController@depan2')->name('rpt2');
+	Route::get('/non-transaksi/kalibrasi', 'DepanController@depan2')->name('non-transaksi.kalibrasi');
 	//sertifikasi
-	Route::get('/rpt3', 'DepanController@depan3')->name('rpt3');
+	Route::get('/non-transaksi/sertifikasi', 'DepanController@depan3')->name('non-transaksi.sertifikasi');
 	//pelatihan
-	Route::get('/rpt4', 'DepanController@depan4')->name('rpt4');
+	Route::get('/non-transaksi/pelatihan', 'DepanController@depan4')->name('non-transaksi.pelatihan');
 	//inspeksi teknis
-	Route::get('/rpt5', 'DepanController@depan5')->name('rpt5');
+	Route::get('/non-transaksi/inspeksi-teknis', 'DepanController@depan5')->name('non-transaksi.inspeksi-teknis');
 	//teknologi proses dan mesin
-	Route::get('/rpt6', 'DepanController@depan6')->name('rpt6');
+	Route::get('/non-transaksi/teknologi-proses-dan-mesin', 'DepanController@depan6')->name('non-transaksi.teknologi-proses-dan-mesin');
 	//konsultansi
-	Route::get('/rpt7', 'DepanController@depan7')->name('rpt7');
+	Route::get('/non-transaksi/konsultansi', 'DepanController@depan7')->name('non-transaksi.konsultansi');
 	//inkubator bisnis
-	Route::get('/rpt8', 'DepanController@depan8')->name('rpt8');
+	Route::get('/non-transaksi/inkubator-bisnis', 'DepanController@depan8')->name('non-transaksi.inkubator-bisnis');
 	//teknologi informasi
-	Route::get('/rpt9', 'DepanController@depan9')->name('rpt9');
+	Route::get('/non-transaksi/teknologi-informasi', 'DepanController@depan9')->name('non-transaksi.teknologi-informasi');
 	//jasa lainnya
-	Route::get('/rpt10', 'DepanController@depan10')->name('rpt10');
+	Route::get('/non-transaksi/jasa-lainnya', 'DepanController@depan10')->name('non-transaksi.jasa-lainnya');
 	//rancang bangun
-	Route::get('/rpt11', 'DepanController@depan11')->name('rpt11');
+	Route::get('/non-transaksi/rancang-bangun', 'DepanController@depan11')->name('non-transaksi.rancang-bangun');
 	//verifikasi
-	Route::get('/rpt12', 'DepanController@depan12')->name('rpt12');
+	Route::get('/non-transaksi/verifikasi', 'DepanController@depan12')->name('non-transaksi.verifikasi');
 	//halal
-	Route::get('/rpt13', 'DepanController@depan13')->name('rpt13');
+	Route::get('/non-transaksi/halal', 'DepanController@depan13')->name('non-transaksi.halal');
 	//Penyelenggara Uji Profisiensi
-	Route::get('/rpt14', 'DepanController@depan14')->name('rpt14');
+	Route::get('/non-transaksi/penyelenggara-uji-profisiensi', 'DepanController@depan14')->name('non-transaksi.penyelenggara-uji-profisiensi');
 	//Produsen Bahan Acuan
-	Route::get('/rpt15', 'DepanController@depan15')->name('rpt15');
+	Route::get('/non-transaksi/produsen-bahan-acuan', 'DepanController@depan15')->name('non-transaksi.produsen-bahan-acuan');
 
 	//Route::get('/penerimaan', 'PenerimaanController@index')->name('penerimaan');
 	Route::get('/users', 'UsersController@index')->name('user');

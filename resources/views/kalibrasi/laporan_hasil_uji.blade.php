@@ -221,7 +221,7 @@
 
                 <div align="center">
                     <p class="text-title">
-                        <span class="text-id" style="text-decoration: underline;">SERTIFIKAT KALIBRASI /</span>
+                        <span class="text-id" style="text-decoration: underline;">SERTIFIKAT KALIBRASI</span>
                         <br><span style="font-size: 8pt;" class="text-en">CALIBRATION CERTIFICATE</span>
                         <!-- <br><span style="font-size: 8pt;" class="text-en">$lhuno</span> -->
                     </p>

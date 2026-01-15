@@ -206,6 +206,7 @@ class CetakController extends Controller
 		$date_now = date('Y-m-d H:i:s');
 		//dd('asli');
 	    $pengajuan  = DB::table('tbl_uji_sample')
+		->select('tbl_uji_sample.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample.id_pengajuan')
 		->where('tbl_uji_sample.id_sample', $id)
 		->first();
@@ -488,10 +489,23 @@ class CetakController extends Controller
 				if($sample->kode_lhu != null){
 					if($tampung_temp[0] == 't1'){
 						if($sample->jml_print_elektro == 0){
-							//salinan elektronik
+							//asli elektronik
 							DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan,'tgl_cetak_lhu' => $date_now));
 							DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu'=>'TTE'));
-	
+							$data_tte = [
+								'tgl_order' => $pengajuan->tgl_order,
+								'no_order' => $pengajuan->no_berita_acara,
+								'kode_sample' => $sample->kode_sample,
+								'kode_lhu' => $sample->kode_lhu,
+								'nama_bahan' => $sample->nama_bahan,
+								'ket_sample' => $sample->ket_sample,
+								'status' => 'Berhasil',
+								'deskripsi' => 'TTE LHU dibuat',
+								'alamat' => '-',
+								'id_satker' => $sample->sample_satker,
+								'created_by' => $user_id
+							];
+							$save_tte = DB::table('tbl_tte')->insert($data_tte);
 							//simpan
 							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'lampiran' => $lampiran,'kop_lampiran' => $kop_lampiran,'jml_param' => $jml_param]);
 							$pdf_simpan->setPaper('A4');
@@ -684,6 +698,7 @@ class CetakController extends Controller
 		
 		//dd('SALINAN');	   
 	    $pengajuan  = DB::table('tbl_uji_sample_adendum')
+		->select('tbl_uji_sample_adendum.*','tbl_uji_kalibrasi.*','tbl_uji_kalibrasi.created_at as tgl_order')
 		->Join('tbl_uji_kalibrasi', 'tbl_uji_kalibrasi.id_pengajuan', 'tbl_uji_sample_adendum.id_pengajuan')
 		->where('tbl_uji_sample_adendum.id_sample_adendum', $id)
 		->first();
@@ -968,7 +983,20 @@ class CetakController extends Controller
 							//salinan elektronik
 							DB::table('tbl_uji_sample_adendum')->where('id_sample_adendum', $id)->update(array('jml_print_elektro'=>1,'lhu_original'=>$filename, 'lhu_tte_user_kiri' => $user_kiri,'lhu_tte_user_kanan' => $user_kanan));
 							DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu_adendum'=>'TTE'));
-
+							$data_tte = [
+								'tgl_order' => $pengajuan->tgl_order,
+								'no_order' => $pengajuan->no_berita_acara,
+								'kode_sample' => $sample->kode_sample,
+								'kode_lhu' => $sample->kode_lhu,
+								'nama_bahan' => $sample->nama_bahan,
+								'ket_sample' => $sample->ket_sample,
+								'status' => 'Berhasil',
+								'deskripsi' => 'TTE LHU dibuat',
+								'alamat' => '-',
+								'id_satker' => $sample->sample_satker,
+								'created_by' => $user_id
+							];
+							$save_tte = DB::table('tbl_tte')->insert($data_tte);
 							//simpan
 							$pdf_simpan = PDF::loadview($form, ['pengajuan'=>$pengajuan, 'param'=>$parameter, 'biaya'=>$biaya,'datasatker'=>$datasatker, 'pelanggan'=>$pelanggan,'dinas'=>$dinas,'total_bayar'=>$total_bayar,'sample'=>$sample,'kop' => $kop,'footer'=>$footer,'footnote' => $footnote,'jabatan_kiri'=>$jabatan_kiri,'jabatan_inggris_kiri'=>$jabatan_inggris_kiri,'nama_kiri'=>$nama_kiri,'jabatan_kanan' => $jabatan_kanan,'jabatan_inggris_kanan' => $jabatan_inggris_kanan,'nama_kanan' => $nama_kanan,'watermark' => $watermark,'judul' => $judul,'sub_judul' => $sub_judul,'tembusan_1' => $tembusan_1,'tembusan_2' => $tembusan_2,'kop_lampiran' => $kop_lampiran,'jml_param' => $jml_param]);
 							$pdf_simpan->setPaper('A4');

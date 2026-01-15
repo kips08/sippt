@@ -1075,6 +1075,7 @@
                                         </button>
                                     </td>
 
+                                    {{-- modal spk --}}
                                     <div class="modal fade" id="unduh-spk-modal" data-backdrop="static"
                                         data-keyboard="false" tabindex="-1" aria-labelledby="unduh-spk-label"
                                         aria-hidden="true">
@@ -1090,14 +1091,39 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <div class="form-group">
-                                                        <div class="form-line">
-                                                            <select name="footnote_id"
-                                                                class="form-control select2 footnote" id="footnote-spk">
-                                                                <option value="0" selected>
-                                                                    -Pilih Footnote-
-                                                                </option>
-                                                            </select>
-                                                        </div>
+                                                        <label><br>Pilih Footnote</label><span
+                                                            class="label label-danger pull-right sample_uji_error"></span>
+                                                        <select name="footnote_id"
+                                                            class="form-control select2 footnote" id="footnote-spk">
+                                                            <option value="0" selected>
+                                                                -Pilih Footnote-
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label><br>Pilih TTD Kiri</label><span
+                                                            class="label label-danger pull-right sample_uji_error"></span>
+                                                        <select name="ttd_kiri" id="ttd_kiri-spk" class="form-control">
+                                                            <option value="0" selected>Kosong</option>
+                                                            <option value="-1">titik-titik</option>
+                                                            @if (!empty($ttd))
+                                                                @foreach ($ttd as $data)
+                                                                    <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                                                @endforeach
+                                                            @endif
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label><br>Pilih TTD Kanan</label><span
+                                                            class="label label-danger pull-right sample_uji_error"></span>
+                                                        <select name="ttd_kanan" id="ttd_kanan-spk" class="form-control">
+                                                            <option value="-1">titik-titik</option>
+                                                            @if (!empty($ttd))
+                                                                @foreach ($ttd as $data)
+                                                                    <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                                                                @endforeach
+                                                            @endif
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
@@ -2057,7 +2083,9 @@
                 var id_pengajuan = "{{ @$id_pengajuan }}";
                 var form = '';
                 var footnote_id = $('#footnote-spk').val();
-                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var ttd_kiri_id = $('#ttd_kiri-spk').val();
+                var ttd_kanan_id = $('#ttd_kanan-spk').val();
+                var url = `{{ URL('form/ik') }}/${id_pengajuan}?footnoteId=${footnote_id}&ttdKiriId=${ttd_kiri_id}&ttdKananId=${ttd_kanan_id}`;
                 window.open(url, '_blank');
             });
 

@@ -265,8 +265,9 @@ $(document).ready(function(){
 
     //set select 2
     $(".select2").select2();
-$('.edit_user').click(function(){
-	//alert('demo');
+$(document).on('click', '.edit_user', function (e) {
+	e.preventDefault();
+	e.stopPropagation();
 	$('.username_error').text('');
 	$('.fullname_error').text('');
 

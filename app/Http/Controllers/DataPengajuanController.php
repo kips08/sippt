@@ -2425,31 +2425,43 @@ class DataPengajuanController extends Controller
 		}
 
 		// --- Nomor Internal ---
-		$tglOrder = \Carbon\Carbon::parse($pengajuan->created_at_kalibrasi);
-		$tgl_order_str = $tglOrder->format('Y-m-d');
-		$bln_internal = $tglOrder->format('m');
-		$tgl_internal = $tglOrder->format('d');
+		$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));	 
+		$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));  
+		$tgl = date("d",strtotime($pengajuan->created_at_kalibrasi));  
+		$increment = substr($pengajuan->no_berita_acara,14);		   
+		$nomor_internal = "IN".$nomor.$tgl_order.$increment;
+				$nomor4 = $nomor3.''.$digit4;
 
-		$tanggalKalibrasi = collect($pengajuan)->pluck('created_at_kalibrasi')->map(fn($t) => date('Y-m-d', strtotime($t)))->unique();
-		$incNoOrders = DB::table('tbl_uji_kalibrasi')
-                        ->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
-                        ->whereIn(DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"), $tanggalKalibrasi)
-                        ->orderBy('id_pengajuan', 'asc')
-                        ->get()
-                        ->groupBy('created'); 
-		// Ambil data inc_no_order dari hasil query di atas
-		$incSet = $incNoOrders->get($tgl_order_str, collect());
-		$ids = $incSet->pluck('id_pengajuan')->toArray();
+				$kode_ba = DB::table('tbl_uji_kalibrasi')
+				->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+				->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")                        
+				->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+				->orderBy("id_pengajuan", "asc")
+				->get();
+				
+		$ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
 		$index = array_search($pengajuan->id_pengajuan, $ids);
 
-		$inc = str_pad(($index !== false ? $index + 1 : 0), 4, '0', STR_PAD_LEFT);
+		$kode_ba_parse = $index + 1;
+		$pjg = strlen($kode_ba_parse);
+
+		if ($pjg == 1) {
+		$inc = "000" . $kode_ba_parse;
+		} else if ($pjg == 2) {
+		$inc = "00" . $kode_ba_parse;
+		} else if ($pjg == 3) {
+		$inc = "0" . $kode_ba_parse;
+		} else {
+		$inc = $kode_ba_parse;
+		}
+
+		$tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);		   
+		$tanpa_huruf_depan = substr($tanpa_increment_ba,2);		   	
 
 		// Nomor internal final
 		$nomor_final_internal = '';
 		if (!empty($pengajuan->no_berita_acara)) {
-			$tanpa_increment_ba = substr($pengajuan->no_berita_acara, 0, 14);
-			$tanpa_huruf_depan = substr($tanpa_increment_ba, 2);
-			$nomor_final_internal = "IN{$tanpa_huruf_depan}{$bln_internal}{$tgl_internal}{$inc}";
+			$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;	
 		}
 		// ----------------------
 

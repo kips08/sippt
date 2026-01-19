@@ -402,7 +402,7 @@ class DataPengajuan3Controller extends Controller
 									->join('tbl_level', 'tbl_inbox.role', '=', 'tbl_level.id')
 									->where('id_pengajuan', $id_pengajuan)
 									->whereRaw('substr(tbl_level.nama_level,1,8) = "Penyelia"')
-									->where('tbl_inbox.urutan','<',$pengajuan->next_urutan)
+									->where('tbl_inbox.urutan','<',(int)$pengajuan->next_urutan)
 									->orderBy('tbl_inbox.urutan','desc')
 									->get();
 					$prev_approver_penyelia = DB::table('tbl_approval')

@@ -3664,80 +3664,39 @@ class DataPengajuanController extends Controller
 		return redirect()->back()->with('status', 'Data Berhasil');
 	}
 	
-	public function gensample2(Request $request){
-		$id_pengajuan = !empty($request->id_pengajuan) ? (int)$request->id_pengajuan : 0;
-		$tgl_terima = date("Y-m-d");
-		$sample = DB::table('tbl_uji_sample')->join('tbl_layanan', 'tbl_layanan.id_layanan','=', 'tbl_uji_sample.id_paket')->where('id_pengajuan', $id_pengajuan)->get();
-		$update = '';
-		if ($sample->isNotEmpty()) {
-			foreach ($sample as $value) {
-			$id_sample = $value->id_sample;
-			Log::info($id_sample);
-			$date = date("Ymd");
-			$data = array();
-			$data = array(
-				'id_pengajuan'		=> $id_pengajuan,
-				'kode_sample'		=> "KODE/".$date.'/'.$id_sample
-			);
-			$data += array('tgl_terima'=>$tgl_terima,'updated_at' => date('Y-m-d H:i:s'),'created_by' => Auth::user()->id);
-			$update = DB::table('tbl_uji_sample')->where('id_pengajuan',$id_pengajuan)->update($data);
-			}
-		}
-
-		//$save = DB::table('tbl_uji_sample')->insert($data);
-		echo $update;
-	}
 	public function gensample(Request $request){
 		$id_sample 	= !empty($request->id_sample)? $request->id_sample:0;
 		$kode_lab 	= !empty($request->kode_lab)? $request->kode_lab:0;
 		$tgl_terima = date("Y-m-d");
+		$tahun_dua_digit = substr(date("Y"), -2); // Get last 2 digits of current year
 		$id_satker = Session::get('_KODESATKER');
+		
+		// Query to get the latest sample with the same kode_lab and tahun (year)
 		$kode_sample = DB::table('tbl_uji_sample')
-		->selectRaw("MAX(substr(kode_sample,LENGTH('".$kode_lab."') + 2)) as kode_sample")
+		->selectRaw("MAX(CAST(RIGHT(kode_sample, 6) AS UNSIGNED)) as kode_sample")
 		->whereNotNull('kode_sample')
-		->whereRaw("substr(kode_sample,2,LENGTH('".$kode_lab."')) = '".$kode_lab."' ")
+		->whereRaw("kode_sample LIKE CONCAT('S', '".$kode_lab."', '".$tahun_dua_digit."', '%')")
 		->where('sample_satker',  $id_satker)
 		->first();		
-		// dd($kode_sample);		
+		
 		$kode_sample = $kode_sample->kode_sample;
-		if($kode_sample == '')
+		if($kode_sample == '' || $kode_sample == null)
 		{
 			$kode_sample = 0;	
-		}else
-		{
-			$kode_sample = $kode_sample;	
-		}			
+		}
 		
-		$kode_sampe = $kode_sample +1;
+		$kode_sampe = $kode_sample + 1;
 		$pjg = strlen($kode_sampe);
 		
-		if($pjg == 1)
-		{
-			$kode_sampe2 = "00000".$kode_sampe;
-		}else if($pjg == 2)
-		{
-			$kode_sampe2 = "0000".$kode_sampe;
-		}else if($pjg == 3)
-		{
-			$kode_sampe2 = "000".$kode_sampe;
-		}else if($pjg == 4)
-		{
-			$kode_sampe2 = "00".$kode_sampe;
-		}else if($pjg == 5)
-		{
-			$kode_sampe2 = "0".$kode_sampe;
-		}
-		else
-		{
-			$kode_sampe2 =  $kode_sampe;
-		}
-		$nomor_sample = "S".$kode_lab.''.$kode_sampe2;
-		// dd($nomor_sample);
+		// Pad with zeros to 6 digits
+		$kode_sampe2 = str_pad($kode_sampe, 6, "0", STR_PAD_LEFT);
+		
+		$nomor_sample = "S".$kode_lab.$tahun_dua_digit.$kode_sampe2;
+		
 		$cek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as jml'))
 		->where('kode_sample', $nomor_sample)
-		// ->where('sample_satker', $id_satker)
 		->first();
-		//dd($nomor_sample);
+		
 		if($cek->jml == 0){
 		$update = DB::table('tbl_uji_sample')
 		->where('id_sample', $id_sample)
@@ -3754,58 +3713,40 @@ class DataPengajuanController extends Controller
 				->leftjoin('tbl_laboratorium', 'tbl_laboratorium.id_lab','=', 'tbl_uji_sample.id_lab')
 				->groupBy('tbl_uji_sample.id_sample')
 				->where('tbl_uji_sample.id_pengajuan', $id_pengajuan)
+				->whereNull('tbl_uji_sample.kode_sample')
 				->get();
 		foreach ($sample as $data) {
 			$id_sample 	= !empty($data->id_sample)? $data->id_sample:0;
 			$kode_lab 	= !empty($data->kode_lab)? $data->kode_lab:0;
 			$tgl_terima = date("Y-m-d");
+			$tahun_dua_digit = substr(date("Y"), -2); // Get last 2 digits of current year
 			$id_satker = Session::get('_KODESATKER');
+			
+			// Query to get the latest sample with the same kode_lab and tahun (year)
 			$kode_sample = DB::table('tbl_uji_sample')
-						->selectRaw("MAX(substr(kode_sample,LENGTH('".$kode_lab."') + 2)) as kode_sample")
+						->selectRaw("MAX(CAST(RIGHT(kode_sample, 6) AS UNSIGNED)) as kode_sample")
 						->whereNotNull('kode_sample')
-						->whereRaw("substr(kode_sample,2,LENGTH('".$kode_lab."')) = '".$kode_lab."' ")
+						->whereRaw("kode_sample LIKE CONCAT('S', '".$kode_lab."', '".$tahun_dua_digit."', '%')")
 						->first();					
 			$kode_sample = $kode_sample->kode_sample;
 
-			if($kode_sample == '')
+			if($kode_sample == '' || $kode_sample == null)
 			{
 				$kode_sample = 0;	
-			}else
-			{
-				$kode_sample = $kode_sample;	
-			}			
-			// dd($kode_sample);
-			$kode_sampe = $kode_sample +1;
+			}
+			
+			$kode_sampe = $kode_sample + 1;
 			$pjg = strlen($kode_sampe);
 			
-			if($pjg == 1)
-			{
-				$kode_sampe2 = "00000".$kode_sampe;
-			}else if($pjg == 2)
-			{
-				$kode_sampe2 = "0000".$kode_sampe;
-			}else if($pjg == 3)
-			{
-				$kode_sampe2 = "000".$kode_sampe;
-			}else if($pjg == 4)
-			{
-				$kode_sampe2 = "00".$kode_sampe;
-			}else if($pjg == 5)
-			{
-				$kode_sampe2 = "0".$kode_sampe;
-			}
-			else
-			{
-				$kode_sampe2 =  $kode_sampe;
-			}
+			// Pad with zeros to 6 digits
+			$kode_sampe2 = str_pad($kode_sampe, 6, "0", STR_PAD_LEFT);
 
-			$nomor_sample = "S".$kode_lab.''.$kode_sampe2;
-			//dd($nomor_sample);
+			$nomor_sample = "S".$kode_lab.$tahun_dua_digit.$kode_sampe2;
+			
 			$cek = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as jml'))
 			->where('kode_sample', $nomor_sample)
-			// ->where('sample_satker', $id_satker)
 			->first();
-			//dd($nomor_sample);
+			
 			if($cek->jml == 0){
 				$update = DB::table('tbl_uji_sample')
 				->where('id_sample', $id_sample)

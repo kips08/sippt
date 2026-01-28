@@ -240,7 +240,7 @@ $survey = !empty($oto->survey) ? $oto->survey   : 0;
 								foreach($next_approver as $key => $n){
 									$val = ''.
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-									if($next_urutan >= 3 &&  $next_urutan <= 6){
+									if((int)$pengajuan->next_urutan >= 3 &&  (int)$pengajuan->next_urutan <= 6){
 										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" '.$hidden.' checked disabled><label for="appr'.$n->id_approval.'">'.$n->name.'</label><br>';
 									}else{
 										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" '.$hidden.'><label for="appr'.$n->id_approval.'">'.$n->name.'</label><br>';

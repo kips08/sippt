@@ -63,7 +63,8 @@ class RegistrasiPelangganController extends Controller
                 'nik' => 'unique:tbl_pelanggan',
                 'password' => 'confirmed|min:5',
                 'capcha' => 'required',
-                'file_ktp' => 'required|mimes:jpeg,png,jpg,pdf|max:1000'
+                'file_ktp' => 'required|mimes:jpeg,png,jpg,pdf',
+                'kode_pelanggan' => 'nullable|string|max:255'
                 //'g-recaptcha-response' => 'required|captcha'
             ]);
         } else {
@@ -81,7 +82,8 @@ class RegistrasiPelangganController extends Controller
                 'nik' => 'unique:tbl_pelanggan',
                 'password' => 'confirmed|min:5',
                 'capcha' => 'required',
-                'file_ktp' => 'mimes:jpeg,png,jpg,pdf|max:1000'
+                'file_ktp' => 'mimes:jpeg,png,jpg,pdf',
+                'kode_pelanggan' => 'nullable|string|max:255'
                 //'g-recaptcha-response' => 'required|captcha'
             ]);
 
@@ -93,7 +95,8 @@ class RegistrasiPelangganController extends Controller
             ]);
         }
 
-        $cek_email = DB::table('tbl_pelanggan')->whereNull('deleted_at')->where('emails', '=', $request->get('emails'))->first();
+        $email = $request->get('emails');
+        $cek_email = DB::table('tbl_pelanggan')->whereNull('deleted_at')->where('emails', '=', $email)->first();
         if ($cek_email) {
             return redirect('/pelanggan/register')->with('error', 'Email sudah digunakan');
         }
@@ -106,7 +109,8 @@ class RegistrasiPelangganController extends Controller
 
             //cek pelanggan
             $exist = ' ';
-            $cek = DB::table('tbl_pelanggan')->where('deleted_at', '=', null)->where('kode_pelanggan', '=', $request->get('kode_pelanggan'))->first();
+            $kodePelanggan = $request->get('kode_pelanggan');
+            $cek = DB::table('tbl_pelanggan')->where('deleted_at', '=', null)->where('kode_pelanggan', '=', $kodePelanggan)->first();
 
 
             //$kode_pg = DB::table('tbl_pelanggan')->where('id_provinsi',  $request->get('provinsi'))->whereNotNull('kode_pelanggan')->where('kabupaten',  $request->get('kabupaten'))->latest()->first();

@@ -1069,12 +1069,21 @@
                                                                                     $replace2 = ['#;', '#;', '#;', '#;'];
                                                                                     $keterangan = str_replace($search2, $replace2, $h->catatan_analis);
                                                                                     $info2 = $h->id_tr . 'Þ' . $keterangan;
+                                                                                    if ($h->jenis_param == 0) {
+                                                                                        $jenis = '<button type="button" class="btn btn-primary pull-left">Parameter Uji </i></button>';
+                                                                                    } elseif ($h->jenis_param == 1) {
+                                                                                        $jenis = '<button type="button" class="btn btn-success pull-left">Alat </i></button>';
+                                                                                    } elseif ($h->jenis_param == 2) {
+                                                                                        $jenis = '<button type="button" class="btn btn-warning pull-left">Orang </i></button>';
+                                                                                    } else {
+                                                                                        $jenis = '<button type="button" class="btn btn-info pull-left">Parameter Pendukung</i></button>';
+                                                                                    }
                                                                                     echo '<tr>';
                                                                                     echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="idx[]" id="idx[]" value="' . $h->id_tr . '"></td>';
                                                                                     echo '<td align="center" style="vertical-align: middle;">' . $i . '.</td>';
                                                                                     echo '<td style="vertical-align: middle;">';
                                                                             
-                                                                                    echo '' . $param . '<br>' . $h->kode_sample . '';
+                                                                                    echo '' . $param . '<br>' . $h->kode_sample . '<br>' . $jenis . '';
                                                                                     if ($h->akreditasi == 0) {
                                                                                         echo '<br><button type="button" id="' . $h->id_tr . '" class="btn btn-danger btn_akreditasi_analis">' . $sts . '</button>';
                                                                                     } else {
@@ -1212,9 +1221,18 @@
                                                                             } else {
                                                                                 $param = $param2[8] . '->' . $param2[9];
                                                                             }
+                                                                            if ($h->jenis_param == 0) {
+                                                                                $jenis = '<button type="button" class="btn btn-primary pull-left">Parameter Uji </i></button>';
+                                                                            } elseif ($h->jenis_param == 1) {
+                                                                                $jenis = '<button type="button" class="btn btn-success pull-left">Alat </i></button>';
+                                                                            } elseif ($h->jenis_param == 2) {
+                                                                                $jenis = '<button type="button" class="btn btn-warning pull-left">Orang </i></button>';
+                                                                            } else {
+                                                                                $jenis = '<button type="button" class="btn btn-info pull-left">Parameter Pendukung</i></button>';
+                                                                            }
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                            echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '</div></td>';
+                                                                            echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '<br>' . $jenis . '</div></td>';
                                                                             echo '<td style="vertical-align: middle;">';
                                                                     
                                                                             echo '' . $param . '';
@@ -1439,9 +1457,18 @@
                                                                             } else {
                                                                                 $param = $param2[8] . '->' . $param2[9];
                                                                             }
+                                                                            if ($h->jenis_param == 0) {
+                                                                                $jenis = '<button type="button" class="btn btn-primary pull-left">Parameter Uji </i></button>';
+                                                                            } elseif ($h->jenis_param == 1) {
+                                                                                $jenis = '<button type="button" class="btn btn-success pull-left">Alat </i></button>';
+                                                                            } elseif ($h->jenis_param == 2) {
+                                                                                $jenis = '<button type="button" class="btn btn-warning pull-left">Orang </i></button>';
+                                                                            } else {
+                                                                                $jenis = '<button type="button" class="btn btn-info pull-left">Parameter Pendukung</i></button>';
+                                                                            }
                                                                             echo '<tr>';
                                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                                                            echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '</div></td>';
+                                                                            echo '<td style="vertical-align: middle;"><div style="word-wrap: break-word; width: 90px;">' . $h->kode_sample . '<br>' . $jenis . '</div></td>';
                                                                             echo '<td style="vertical-align: middle;">';
                                                                     
                                                                             echo '' . $param . '';

@@ -930,6 +930,7 @@ class DataPengajuanController extends Controller
 					'tbl_jadwalkomite.satuan as stn',
 					'tbl_jadwalkomite.id_tr as id_tr',
 					'tbl_uji_parameter.id as id_param',
+					'tbl_uji_parameter.jenis as jenis_param',
 					'tbl_uji_parameter.kriteria_uji as kriteria_uji',
 					'tbl_uji_sample.*'
 				];

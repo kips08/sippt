@@ -82,7 +82,7 @@ class MigrasiController extends Controller
 						$tgl_pengujian  = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
 						$tgl_selesai    = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
 						$tgl_bayar      = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
-						$tgl_pengesahan = $this->transformDate($row["TANGGAL PENGESAHAN"] ?? null, $baris, 'TANGGAL PENGESAHAN');
+						$tgl_pengesahan = $this->transformDate($row["TANGGAL PENGESAHAN"] ?? $row["TANGGAL BAYAR"], $baris, 'TANGGAL PENGESAHAN');
 						
 						$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
 						//return $vendor;

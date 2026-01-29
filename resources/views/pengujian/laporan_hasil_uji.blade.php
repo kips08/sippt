@@ -223,14 +223,18 @@
 					$pendukung_first = $pendukung->slice(0, max(0, $jumlah_pendukung - 5));
 				}
 
-				// SET groups
-				$groups = [
+				// SET groups untuk halaman normal
+				$groups_normal = [
 					'normal' => [
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => $jumlah_param_total
-					],
+					]
+				];
+
+				// SET groups untuk halaman pendukung
+				$groups_pendukung = [
 					'pendukung' => [
 						'data' => $pendukung,
 						'title' => 'PARAMETER PENDUKUNG',
@@ -239,14 +243,18 @@
 					]
 				];
 
-				// LAST PAGE
-				$groups_last = [
+				// LAST PAGE untuk halaman normal
+				$groups_normal_last = [
 					'normal' => [
 						'data' => collect([]), // normal tidak punya last
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => $jumlah_param_total
-					],
+					]
+				];
+
+				// LAST PAGE untuk halaman pendukung
+				$groups_pendukung_last = [
 					'pendukung' => [
 						'data' => collect([]), // 'data' => $pendukung->take(-5),
 						'title' => 'PARAMETER PENDUKUNG',
@@ -257,13 +265,18 @@
 
 			} else {
 
-				$groups = [
+				// SET groups untuk halaman normal (tidak ada pendukung)
+				$groups_normal = [
 					'normal' => [
 						'data' => $normal,
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => $jumlah_param_total
-					],
+					]
+				];
+
+				// SET groups untuk halaman pendukung (kosong)
+				$groups_pendukung = [
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
@@ -271,13 +284,19 @@
 						'max_page' => $jumlah_param_total
 					]
 				];
-				$groups_last = [
+
+				// LAST PAGE untuk halaman normal
+				$groups_normal_last = [
 					'normal' => [
 						'data' => collect([]), // 'data' => $normal->take(-5),
 						'title' => 'PARAMETER UJI',
 						'title_en' => 'Parameter',
 						'max_page' => $jumlah_param_total
-					],
+					]
+				];
+
+				// LAST PAGE untuk halaman pendukung (kosong)
+				$groups_pendukung_last = [
 					'pendukung' => [
 						'data' => collect([]),
 						'title' => 'PARAMETER PENDUKUNG',
@@ -290,12 +309,15 @@
 			$startNumber = 1;
 			$pageCurrent = 2;
 		@endphp
+
+
         <!-- Wrap the content of your PDF inside a main tag -->
         <main>
 			<div style='page-break-after: always;'>
 				@if($watermark != 'kosong')
 					<img src="<?php echo public_path($watermark); ?>" alt="" style="width:500px;position:absolute;opacity:0.5;display: block;left: 15%;top: 45%;z-index: -2;">
 				@endif
+				
 			
 				<?php  //if (@getimagesize(asset($kop))) {  ?>
 						<img alt="" src="<?php echo public_path($kop); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
@@ -455,7 +477,7 @@
 				</div>
 			</div>
 
-			@foreach($groups as $key => $grp)
+			@foreach($groups_normal as $key => $grp)
 				@php
 					$items = $grp['data'];
 
@@ -469,7 +491,7 @@
 				@endphp
 
 				@foreach($chunks as $page_index => $chunk)
-					<div style="page-break-after: {{ ($page_index+1 == $total_pages) ? 'never' : 'always' }}">
+					<div style="page-break-after: {{ ($page_index + 1 == $total_pages && count($groups_pendukung['pendukung']['data']) == 0) ? 'never' : 'always' }}">
 
 						{{-- Kop & Watermark --}}
 						@if($watermark != 'kosong')
@@ -656,7 +678,7 @@
 				@endforeach
 			@endforeach
 			
-			@foreach($groups_last as $key => $grp)
+			@foreach($groups_normal_last as $key => $grp)
 				@php
 					$items = $grp['data'];
 
@@ -670,7 +692,7 @@
 				@endphp
 
 				@foreach($chunks as $page_index => $chunk)
-					<div style="page-break-before: {{ ($jumlah_param + $jumlah_pendukung <= 5) ? 'never' : 'always' }}">
+					<div>
 
 						{{-- Kop & Watermark --}}
 						@if($watermark != 'kosong')
@@ -752,7 +774,199 @@
 							</table>
 						</div>
 
-						@if($jumlah_pendukung == 0 || $key === 'pendukung')
+						<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td colspan="2">
+										<br>
+										<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+											<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+											
+											@if($titik != '-')
+											@if($titik2 != '-')
+													<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+												@else
+													<?php $titik = $titik; ?>
+												@endif
+												<br>{{$titik}},&nbsp;
+											
+											@endif
+											
+
+											
+											@if($cekakre > 0)												
+												<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+											@endif
+											
+											
+											@if($ceksubkon > 0)												
+												<sup> c) </sup>Tersubkon<br>
+											@endif
+											
+											<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
+											<br>{{ $kl_name_metode }}
+											<br>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td>	
+										<?php if($jabatan_kiri != null){ ?>
+											<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+										<?php } ?>
+									</td>
+									<td>
+										<div style="text-align: center; font-size: 10pt; font-weight: bold;">SALINAN<br><i>Copy</i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+									</td>
+								</tr>
+								<tr>
+									<td>	
+										<?php if($nama_kiri != null){ ?>
+											
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+											<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+										<?php } ?>
+									</td>
+									<td>	  
+										
+											<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+										<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+									</td>
+								</tr>   
+								<tr>
+									<td colspan="2">
+										<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+										@if($tembusan_1 != '' && $tembusan_2 != '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_1 }}<br>
+											{{ $tembusan_2 }}<br>
+										@elseif($tembusan_1 != '' && $tembusan_2 == '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_1 }}<br>
+										@eleif($tembusan_1 == '' && $tembusan_2 != '')
+										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+											{{ $tembusan_2 }}<br>
+										@else
+										@endif                 
+										
+										</div>
+									</td>
+								</tr>   
+							</table>
+							<div style="position: fixed;bottom: 0px;width: 100%;">
+								<div style="position: relative;width: 100%;">
+									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+									<br>
+									<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+									
+									<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+								</div>
+							</div>
+						</table>
+
+					</div>
+					@php 
+						$pageCurrent++;
+					@endphp
+				@endforeach
+			@endforeach
+
+			<!-- Halaman Parameter Pendukung -->
+			@foreach($groups_pendukung as $key => $grp)
+				@php
+					$items = $grp['data'];
+
+					// pastikan kita punya Collection (jika $items sudah Collection, ini tidak merubah isi)
+					$itemsCollection = collect($items);
+
+					// chunk sebagai Collection of Collections
+					$chunks = $itemsCollection->chunk($grp['max_page']);
+
+					$total_pages = $chunks->count();
+				@endphp
+
+				@foreach($chunks as $page_index => $chunk)
+					<div style="page-break-after: {{ ($page_index + 1 == $total_pages) ? 'never' : 'always' }}">
+
+						{{-- Kop & Watermark --}}
+						@if($watermark != 'kosong')
+							<img src="{{ public_path($watermark) }}" style="width:500px;position:absolute;opacity:0.5;left: 15%;top: 45%;z-index:-2;">
+						@endif
+						@if($kop_lampiran != 'kosong')
+							<img src="{{ public_path($kop_lampiran) }}" style="width:100%;height:150px;">
+						@endif
+
+						<br>
+						<br>
+						
+						<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+							<tr>
+								<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+								<td width="2%" class="info-text">:</td>
+								<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+								<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+								<td width="2%" class="info-text">:</td>
+								<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+									<td class="info-text ">
+										<div style='font-size: 10pt; font-weight: normal;'>
+											{{ $lhuno }}
+										</div>
+										<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+									</td>
+								<?php }else{ ?>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+								<?php } ?>
+							</tr>
+							<tr>
+								<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+								<td width="2%" class="info-text"></td>
+								<td class="info-text"></td>
+
+								<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+								<td width="2%" class="info-text">:</td>
+								<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+							</tr>
+							<tr>
+								<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+								<td width="2%" class="info-text"></td>
+								<td class="info-text"></td>
+
+								<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+								<td width="2%" class="info-text">:</td>
+								<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $pageCurrent }} dari {{ $total_page }}</div></td>
+							</tr>
+						</table>
+						{{-- Table --}}
+						<div class="margin-left-25 margin-right-25">
+							<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+								<tr>
+									<th width="5%">NO</th>
+									<th width="40%">{{ $grp['title'] }}<br><span class="text-en">{{ $grp['title_en'] }}</span></th>
+									<th width="5%">SATUAN<br><span class="text-en">Unit</span></th>
+									<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>
+									<th width="15%">HASIL UJI<br><span class="text-en">Result</span></th>
+									<th width="20%">METODE UJI<br><span class="text-en">Method</span></th>
+								</tr>
+
+								@foreach($chunk as $i => $item)
+									@php
+										$map = mappingParam($item,$search,$replace,$pengajuan);
+									@endphp
+									@if($map['keterangan'] != '-')
+									<tr style='font-size: 7.5pt; font-weight: normal;'>
+										<td><div style='font-size: 7.5pt; font-weight: normal;'>{{ $startNumber++ }}</div></td>
+										<td style="text-align:left"><div style='font-size: 7.5pt; font-weight: normal;'>{!! $map['keterangan'] !!}</div></td>
+										<td><div style='font-size: 7.5pt; font-weight: normal;'>{{ $map['satuan'] }}</div></td>
+										<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($map['standart']) !!}</div></td>
+										<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($map['hasil']) !!}</div></td>
+										<td style="text-align:left"><div style='font-size: 7.5pt; font-weight: normal;'>{{ $map['metode'] }}</div></td>
+									</tr>
+									@endif
+								@endforeach
+							</table>
+						</div>
+
+						@if($pageCurrent == $total_page)
 							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
 								<tr>
 									<td colspan="2">
@@ -825,7 +1039,7 @@
 										<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
 											{{ $tembusan_2 }}<br>
 										@else
-										@endif                 
+										@endif                  
 										
 										</div>
 									</td>
@@ -840,6 +1054,16 @@
 									<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
 								</div>
 							</div>
+						@else
+							<div style="position: fixed;bottom: 0px;width: 100%;">
+								<div style="position: relative;width: 100%;">
+									<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+									<br>
+									
+										<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+									
+								</div>
+							</div>
 						@endif
 
 					</div>
@@ -849,10 +1073,214 @@
 				@endforeach
 			@endforeach
 
+			@foreach($groups_pendukung_last as $key => $grp)
+				@php
+					$items = $grp['data'];
+
+					// pastikan kita punya Collection (jika $items sudah Collection, ini tidak merubah isi)
+					$itemsCollection = collect($items);
+
+					// chunk sebagai Collection of Collections
+					$chunks = $itemsCollection->chunk($grp['max_page']);
+
+					$total_pages = $chunks->count();
+				@endphp
+
+				@if($items->count() > 0)
+					@foreach($chunks as $page_index => $chunk)
+						<div style="page-break-after: never;">
+
+							{{-- Kop & Watermark --}}
+							@if($watermark != 'kosong')
+								<img src="{{ public_path($watermark) }}" style="width:500px;position:absolute;opacity:0.5;left: 15%;top: 45%;z-index:-2;">
+							@endif
+							@if($kop_lampiran != 'kosong')
+								<img src="{{ public_path($kop_lampiran) }}" style="width:100%;height:150px;">
+							@endif
+
+							<br>
+							<br>
+							
+							<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td width="20%" class="info-text info-text-right ">Nomor  Seri<br><span class="text-en">Serial Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text"><div style='font-size: 10pt; font-weight: normal;'>{{ $noseri }}</div></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor /<br><span class="text-en">Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<?php if($pengajuan->catatan_adendum_2 != null && $pengajuan->catatan_adendum_2 != ''){ ?>
+										<td class="info-text ">
+											<div style='font-size: 10pt; font-weight: normal;'>
+												{{ $lhuno }}
+											</div>
+											<span class="text-en"><?php echo $pengajuan->catatan_adendum_2; ?></span>
+										</td>
+									<?php }else{ ?>
+										<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $lhuno }}</div></td>
+									<?php } ?>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Nomor Tanda Terima Contoh /<br><span class="text-en">Received Order  Number</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $no_berita_acara }}</div></td>
+								</tr>
+								<tr>
+									<td width="20%" class="info-text info-text-right "><br><span class="text-en"></span></td>
+									<td width="2%" class="info-text"></td>
+									<td class="info-text"></td>
+
+									<td width="20%" class="info-text info-text-right">Halaman/<br><span class="text-en">Page (s)</span></td>
+									<td width="2%" class="info-text">:</td>
+									<td class="info-text "><div style='font-size: 10pt; font-weight: normal;'>{{ $pageCurrent }} dari {{ $total_page }}</div></td>
+								</tr>
+							</table>
+							{{-- Table --}}
+							<div class="margin-left-25 margin-right-25">
+								<table style="width:100%;text-align: center;" width="100%" cellpadding="0" cellspacing="0" class="table-content-2">
+									<tr>
+										<th width="5%">NO</th>
+										<th width="40%">{{ $grp['title'] }}<br><span class="text-en">{{ $grp['title_en'] }}</span></th>
+										<th width="5%">SATUAN<br><span class="text-en">Unit</span></th>
+										<th width="15%">PERSYARATAN / BAKU MUTU <span class="text-en">Requirements / Quality Standards</span></th>
+										<th width="15%">HASIL UJI<br><span class="text-en">Result</span></th>
+										<th width="20%">METODE UJI<br><span class="text-en">Method</span></th>
+									</tr>
+
+									@foreach($chunk as $i => $item)
+										@php
+											$map = mappingParam($item,$search,$replace,$pengajuan);
+										@endphp
+										@if($map['keterangan'] != '-')
+										<tr style='font-size: 7.5pt; font-weight: normal;'>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{{ $startNumber++ }}</div></td>
+											<td style="text-align:left"><div style='font-size: 7.5pt; font-weight: normal;'>{!! $map['keterangan'] !!}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{{ $map['satuan'] }}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($map['standart']) !!}</div></td>
+											<td><div style='font-size: 7.5pt; font-weight: normal;'>{!! nl2br($map['hasil']) !!}</div></td>
+											<td style="text-align:left"><div style='font-size: 7.5pt; font-weight: normal;'>{{ $map['metode'] }}</div></td>
+										</tr>
+										@endif
+									@endforeach
+								</table>
+							</div>
+
+							@if($pageCurrent == $total_page)
+								<table style="width:100%;font-size: 7pt;" width="100%" cellpadding="0" cellspacing="0">
+									<tr>
+										<td colspan="2">
+											<br>
+											<div style="text-align:justify;padding-left:12px; font-size: 7.5pt; font-weight: normal;width:700px;">
+												<b>Keterangan</b> / <span class="text-en">Description</span>  : <br>{{ $kodesample }} : {{ $ket_sample2 }}<br><?php echo $ket_standart; ?><br>
+												
+												@if($titik != '-')
+												@if($titik2 != '-')
+														<?php $titik = 'LAT: '.$titik.' LOT: '.$titik2; ?>
+													@else
+														<?php $titik = $titik; ?>
+													@endif
+													<br>{{$titik}},&nbsp;
+												
+												@endif
+												
+
+												
+												@if($cekakre > 0)												
+													<sup> a) </sup>Tidak Terakreditasi, &nbsp;
+												@endif
+												
+												
+												@if($ceksubkon > 0)												
+													<sup> c) </sup>Tersubkon<br>
+												@endif
+												
+												<br><b>Acuan</b> / <span class="text-en">Standard</span> : {{ $acuan }}
+												<br>{{ $kl_name_metode }}
+												<br>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td>	
+											<?php if($jabatan_kiri != null){ ?>
+												<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kiri}}  <br><i>{{$jabatan_inggris_kiri}}<br>{{$singkatan}}  </i></div>
+											<?php } ?>
+										</td>
+										<td>
+											<div style="text-align: center; font-size: 10pt; font-weight: bold;"><br><i></i><br>{{$jabatan_kanan}}  <br><i>{{$jabatan_inggris_kanan}}<br>{{$singkatan}}  </i></div>
+										</td>
+									</tr>
+									<tr>
+										<td>	
+											<?php if($nama_kiri != null){ ?>
+												
+												<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+												<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kiri}}</p></div>
+											<?php } ?>
+										</td>
+										<td>	  
+											
+												<p style="font-size: 10pt; text-align: center; font-weight: bold;"><img height="70" width="70" src="data:image/png;base64,{{ DNS2D::getBarcodePNG($url,'QRCODE') }}" alt="barcode" /></p>
+											<div style="font-size: 10pt; text-align: center; font-weight: bold;"><p >{{$nama_kanan}}</p></div>
+										</td>
+									</tr>   
+									<tr>
+										<td colspan="2">
+											<div style="text-align:left;padding-left:20px; font-size: 9pt; font-weight:normal;">
+											@if($tembusan_1 != '' && $tembusan_2 != '')
+											<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+												{{ $tembusan_1 }}<br>
+												{{ $tembusan_2 }}<br>
+											@elseif($tembusan_1 != '' && $tembusan_2 == '')
+											<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+												{{ $tembusan_1 }}<br>
+											@eleif($tembusan_1 == '' && $tembusan_2 != '')
+											<b>Tembusan</b> / <span class="text-en">Copy To</span> :<br>
+												{{ $tembusan_2 }}<br>
+											@else
+											@endif                  
+											
+											</div>
+										</td>
+									</tr>   
+								</table>
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										<!-- <hr style="margin-top: -20px;height: 3px;"> -->
+										
+										<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: 80px;">											
+									</div>
+								</div>
+							@else
+								<div style="position: fixed;bottom: 0px;width: 100%;">
+									<div style="position: relative;width: 100%;">
+										<label style="font-size: 7pt;float: right;margin-right: 25px;">{{ $footnote }}</label>
+										<br>
+										
+											<img alt="" src="<?php echo public_path($footer); ?>" style="width: 100%; height: height: 80px;">	
+										
+									</div>
+								</div>
+							@endif
+
+						</div>
+						@php 
+							$pageCurrent++;
+						@endphp
+					@endforeach
+				@endif
+			@endforeach
+
 			<!-- lampiran -->
 				@if($lampiran != null && count($lampiran) > 0 && $lampiran)
 					<div style='page-break-before: always;'>
-					@if($kop_lampiran != 'kosong')
+					@if($kop_lampiran != 'kosong')	
 					<img alt="" src="<?php echo public_path($kop_lampiran); ?>" style="width: 100%; height: 150px; margin-right: 70px; background-color: white;">
 					@endif
 						<center>

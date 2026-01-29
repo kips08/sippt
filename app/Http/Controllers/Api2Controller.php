@@ -301,7 +301,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -320,7 +320,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -338,9 +338,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -358,7 +364,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 			return response()->json([
 				'status' => 400,
@@ -384,7 +390,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -398,7 +404,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -415,7 +421,7 @@ class Api2Controller extends Controller
 					'module' => 'PENGUJIAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -435,7 +441,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -461,7 +467,7 @@ class Api2Controller extends Controller
 					'module' => 'PENGUJIAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -479,7 +485,7 @@ class Api2Controller extends Controller
 					'module' => 'PENGUJIAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -512,7 +518,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -531,7 +537,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENGUJIAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -563,7 +569,7 @@ class Api2Controller extends Controller
 					'module' => 'PENGUJIAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -581,7 +587,7 @@ class Api2Controller extends Controller
 					'module' => 'PENGUJIAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -613,7 +619,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -632,7 +638,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -650,9 +656,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -670,7 +682,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 			return response()->json([
 				'status' => 400,
@@ -696,7 +708,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -710,7 +722,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -727,7 +739,7 @@ class Api2Controller extends Controller
 					'module' => 'KALIBRASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -746,7 +758,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -772,7 +784,7 @@ class Api2Controller extends Controller
 					'module' => 'KALIBRASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -790,7 +802,7 @@ class Api2Controller extends Controller
 					'module' => 'KALIBRASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -822,7 +834,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -841,7 +853,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KALIBRASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -872,7 +884,7 @@ class Api2Controller extends Controller
 					'module' => 'KALIBRASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -890,7 +902,7 @@ class Api2Controller extends Controller
 					'module' => 'KALIBRASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -922,7 +934,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -941,7 +953,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -959,9 +971,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -980,7 +998,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1040,7 +1058,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1054,7 +1072,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -1071,7 +1089,7 @@ class Api2Controller extends Controller
 					'module' => 'SERTIFIKASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1090,7 +1108,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -1116,7 +1134,7 @@ class Api2Controller extends Controller
 					'module' => 'SERTIFIKASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1134,7 +1152,7 @@ class Api2Controller extends Controller
 					'module' => 'SERTIFIKASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1166,7 +1184,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1185,7 +1203,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'SERTIFIKASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1215,7 +1233,7 @@ class Api2Controller extends Controller
 					'module' => 'SERTIFIKASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1233,7 +1251,7 @@ class Api2Controller extends Controller
 					'module' => 'SERTIFIKASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1265,7 +1283,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1284,7 +1302,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1302,9 +1320,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -1322,7 +1346,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1347,7 +1371,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1360,7 +1384,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -1377,7 +1401,7 @@ class Api2Controller extends Controller
 					'module' => 'PELATIHAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1396,7 +1420,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -1421,7 +1445,7 @@ class Api2Controller extends Controller
 					'module' => 'PELATIHAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1439,7 +1463,7 @@ class Api2Controller extends Controller
 					'module' => 'PELATIHAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1470,7 +1494,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1489,7 +1513,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PELATIHAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1519,7 +1543,7 @@ class Api2Controller extends Controller
 					'module' => 'PELATIHAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1537,7 +1561,7 @@ class Api2Controller extends Controller
 					'module' => 'PELATIHAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1568,7 +1592,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1587,7 +1611,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1605,9 +1629,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -1625,7 +1655,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1650,7 +1680,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1664,7 +1694,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -1681,7 +1711,7 @@ class Api2Controller extends Controller
 					'module' => 'INSPEKSI TEKNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1700,7 +1730,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -1725,7 +1755,7 @@ class Api2Controller extends Controller
 					'module' => 'INSPEKSI TEKNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1743,7 +1773,7 @@ class Api2Controller extends Controller
 					'module' => 'INSPEKSI TEKNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1774,7 +1804,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1793,7 +1823,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INSPEKSI TEKNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1823,7 +1853,7 @@ class Api2Controller extends Controller
 					'module' => 'INSPEKSI TEKNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -1841,7 +1871,7 @@ class Api2Controller extends Controller
 					'module' => 'INSPEKSI TEKNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -1873,7 +1903,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1892,7 +1922,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -1910,9 +1940,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 			// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -1928,7 +1964,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -1953,7 +1989,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1966,7 +2002,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -1983,7 +2019,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2002,7 +2038,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -2027,7 +2063,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2045,7 +2081,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2077,7 +2113,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2096,7 +2132,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2126,7 +2162,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2144,7 +2180,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI PROSES & MESIN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2176,7 +2212,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2195,7 +2231,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2212,9 +2248,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -2232,7 +2274,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2257,7 +2299,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2270,7 +2312,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -2287,7 +2329,7 @@ class Api2Controller extends Controller
 					'module' => 'KONSULTANSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2306,7 +2348,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
@@ -2330,7 +2372,7 @@ class Api2Controller extends Controller
 					'module' => 'KONSULTANSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2348,7 +2390,7 @@ class Api2Controller extends Controller
 					'module' => 'KONSULTANSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2380,7 +2422,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2399,7 +2441,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'KONSULTANSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2429,7 +2471,7 @@ class Api2Controller extends Controller
 					'module' => 'KONSULTANSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2447,7 +2489,7 @@ class Api2Controller extends Controller
 					'module' => 'KONSULTANSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2478,7 +2520,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2497,7 +2539,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2515,9 +2557,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -2535,7 +2583,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2560,7 +2608,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2573,7 +2621,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -2590,7 +2638,7 @@ class Api2Controller extends Controller
 					'module' => 'INKUBATOR BISNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2609,7 +2657,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -2634,7 +2682,7 @@ class Api2Controller extends Controller
 					'module' => 'INKUBATOR BISNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2652,7 +2700,7 @@ class Api2Controller extends Controller
 					'module' => 'INKUBATOR BISNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2683,7 +2731,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2702,7 +2750,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'INKUBATOR BISNIS'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2732,7 +2780,7 @@ class Api2Controller extends Controller
 					'module' => 'INKUBATOR BISNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2750,7 +2798,7 @@ class Api2Controller extends Controller
 					'module' => 'INKUBATOR BISNIS'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2781,7 +2829,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2800,7 +2848,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -2818,9 +2866,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -2838,7 +2892,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -2863,7 +2917,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2876,7 +2930,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -2893,7 +2947,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2912,7 +2966,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -2937,7 +2991,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -2955,7 +3009,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -2986,7 +3040,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3005,7 +3059,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3035,7 +3089,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3053,7 +3107,7 @@ class Api2Controller extends Controller
 					'module' => 'TEKNOLOGI INFORMASI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3084,7 +3138,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3103,7 +3157,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3121,9 +3175,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -3141,7 +3201,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3166,7 +3226,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3179,7 +3239,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -3196,7 +3256,7 @@ class Api2Controller extends Controller
 					'module' => 'JASA LAINNYA'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3215,7 +3275,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -3240,7 +3300,7 @@ class Api2Controller extends Controller
 					'module' => 'JASA LAINNYA'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3258,7 +3318,7 @@ class Api2Controller extends Controller
 					'module' => 'JASA LAINNYA'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3289,7 +3349,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3308,7 +3368,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'JASA LAINNYA'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3338,7 +3398,7 @@ class Api2Controller extends Controller
 					'module' => 'JASA LAINNYA'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3356,7 +3416,7 @@ class Api2Controller extends Controller
 					'module' => 'JASA LAINNYA'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3387,7 +3447,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3406,7 +3466,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3423,9 +3483,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -3443,7 +3509,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3468,7 +3534,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3481,7 +3547,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -3498,7 +3564,7 @@ class Api2Controller extends Controller
 					'module' => 'RANCANG BANGUN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3517,7 +3583,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id, 
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)), 
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
@@ -3542,7 +3608,7 @@ class Api2Controller extends Controller
 					'module' => 'RANCANG BANGUN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3560,7 +3626,7 @@ class Api2Controller extends Controller
 					'module' => 'RANCANG BANGUN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3591,7 +3657,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3610,7 +3676,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'RANCANG BANGUN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3640,7 +3706,7 @@ class Api2Controller extends Controller
 					'module' => 'RANCANG BANGUN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3658,7 +3724,7 @@ class Api2Controller extends Controller
 					'module' => 'RANCANG BANGUN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3690,7 +3756,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3709,7 +3775,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3727,9 +3793,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -3747,7 +3819,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -3778,7 +3850,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3792,7 +3864,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -3809,7 +3881,7 @@ class Api2Controller extends Controller
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3829,7 +3901,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
@@ -3855,7 +3927,7 @@ class Api2Controller extends Controller
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3873,7 +3945,7 @@ class Api2Controller extends Controller
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -3905,7 +3977,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3924,7 +3996,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -3961,7 +4033,7 @@ class Api2Controller extends Controller
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -3979,7 +4051,7 @@ class Api2Controller extends Controller
 					'module' => 'PENYELENGGARA UJI PROFISIENSI'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4012,7 +4084,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -4031,7 +4103,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -4049,9 +4121,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -4068,7 +4146,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -4099,7 +4177,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -4113,7 +4191,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -4130,7 +4208,7 @@ class Api2Controller extends Controller
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4150,7 +4228,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
@@ -4176,7 +4254,7 @@ class Api2Controller extends Controller
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -4194,7 +4272,7 @@ class Api2Controller extends Controller
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4226,7 +4304,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -4245,7 +4323,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -4282,7 +4360,7 @@ class Api2Controller extends Controller
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -4300,7 +4378,7 @@ class Api2Controller extends Controller
 					'module' => 'PRODUSEN BAHAN ACUAN'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4333,7 +4411,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4352,7 +4430,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4370,10 +4448,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -4390,7 +4474,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -4422,7 +4506,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -4436,7 +4520,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -4453,7 +4537,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4499,7 +4583,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -4517,7 +4601,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4549,7 +4633,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4568,7 +4652,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4605,7 +4689,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -4623,7 +4707,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4656,7 +4740,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4675,7 +4759,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4693,10 +4777,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -4712,7 +4802,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 	// 		return response()->json([
 	// 			'status' => 400,
@@ -4745,7 +4835,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -4759,7 +4849,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -4776,7 +4866,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4822,7 +4912,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -4840,7 +4930,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4872,7 +4962,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4891,7 +4981,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4928,7 +5018,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -4946,7 +5036,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -4979,7 +5069,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -4998,7 +5088,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5016,10 +5106,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -5035,7 +5131,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 	// 		return response()->json([
 	// 			'status' => 400,
@@ -5068,7 +5164,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5082,7 +5178,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -5099,7 +5195,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5145,7 +5241,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5163,7 +5259,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5195,7 +5291,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5214,7 +5310,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5251,7 +5347,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5269,7 +5365,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5302,7 +5398,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5321,7 +5417,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5339,10 +5435,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -5359,7 +5461,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -5391,7 +5493,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5405,7 +5507,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -5422,7 +5524,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5468,7 +5570,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5486,7 +5588,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5518,7 +5620,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5537,7 +5639,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5574,7 +5676,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5592,7 +5694,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5625,7 +5727,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5644,7 +5746,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5662,10 +5764,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -5682,7 +5790,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -5714,7 +5822,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -5728,7 +5836,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -5745,7 +5853,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5791,7 +5899,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5809,7 +5917,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5841,7 +5949,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5860,7 +5968,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5897,7 +6005,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -5915,7 +6023,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -5948,7 +6056,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5967,7 +6075,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -5985,10 +6093,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -6004,7 +6118,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 	// 		return response()->json([
 	// 			'status' => 400,
@@ -6037,7 +6151,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6051,7 +6165,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -6068,7 +6182,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6114,7 +6228,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6132,7 +6246,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6164,7 +6278,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6183,7 +6297,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6220,7 +6334,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6238,7 +6352,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6270,7 +6384,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6289,7 +6403,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6307,10 +6421,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -6326,7 +6446,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 
 	// 		return response()->json([
 	// 			'status' => 400,
@@ -6359,7 +6479,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6373,7 +6493,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -6390,7 +6510,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6436,7 +6556,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6454,7 +6574,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6486,7 +6606,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6505,7 +6625,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6542,7 +6662,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6560,7 +6680,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6593,7 +6713,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6612,7 +6732,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6630,10 +6750,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -6650,7 +6776,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -6682,7 +6808,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -6696,7 +6822,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -6713,7 +6839,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6759,7 +6885,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6777,7 +6903,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6809,7 +6935,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6828,7 +6954,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6865,7 +6991,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di ubah',
@@ -6883,7 +7009,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'Verifikasi'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -6916,7 +7042,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6935,7 +7061,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -6953,10 +7079,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -6973,7 +7105,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -7005,7 +7137,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -7019,7 +7151,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'PELATIHAN'
 	// 			]);
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			return response([
 	// 				'status' => true,
 	// 				'message' => 'Data berhasil di tambah',
@@ -7036,7 +7168,7 @@ class Api2Controller extends Controller
 	// 				'module' => 'PELATIHAN'
 	// 			]);
 	// 			// event(new \App\Events\NotificationMessage($message, $user_id));
-	// 			(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 	// 			// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 	// 			// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 	// 			// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -7124,7 +7256,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7143,7 +7275,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7222,7 +7354,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7241,7 +7373,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7259,9 +7391,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -7279,7 +7417,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -7328,7 +7466,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -7342,7 +7480,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -7359,7 +7497,7 @@ class Api2Controller extends Controller
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -7382,7 +7520,7 @@ class Api2Controller extends Controller
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
@@ -7406,7 +7544,7 @@ class Api2Controller extends Controller
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -7424,7 +7562,7 @@ class Api2Controller extends Controller
 					'module' => 'Verifikasi'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -7456,7 +7594,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7475,7 +7613,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'Verifikasi'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -7554,7 +7692,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7573,7 +7711,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7591,10 +7729,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -7611,7 +7755,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -7643,7 +7787,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -7755,7 +7899,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7774,7 +7918,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7853,7 +7997,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7872,7 +8016,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -7890,10 +8034,16 @@ class Api2Controller extends Controller
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
 	// 	];
 
-	// 	$validator = Validator::make($request->all(), $rules);
+	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+		// 	$tanggal_pengesahan = $request->tanggal_bayar;
+		// }else{
+		// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
+		// }
+		// $validator = Validator::make($request->all(), $rules);
 	// 	if ($validator->fails()) {
 
 	// 		// Mail::send('mail.validator_api', ['salah' => $validator->errors()->first()] , function($pesan) use($user){
@@ -7910,7 +8060,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 	// 		return response()->json([
 	// 			'status' => 400,
 	// 			'message' => $validator->errors()->first()
@@ -7942,7 +8092,7 @@ class Api2Controller extends Controller
 	// 		$insert->st = "1";
 	// 		$insert->created_by = $user_id;
 	// 		$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+	// 		$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 	// 		$insert->save();
 
 	// 		if ($insert->exists) {
@@ -8054,7 +8204,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -8073,7 +8223,7 @@ class Api2Controller extends Controller
 	// 				'category' => 'API',
 	// 				'module' => 'Verifikasi'
 	// 			]);
-	// 		(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 	// 		return response()->json([
 	// 			'status' => 404,
@@ -8152,7 +8302,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -8171,7 +8321,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -8188,9 +8338,15 @@ class Api2Controller extends Controller
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'required|date_format:d-m-Y'
+			'tanggal_pengesahan' => 'date_format:d-m-Y'
 		];
 
+		$tanggal_pengesahan = $request->tanggal_pengesahan;
+		if ($tanggal_pengesahan == '' || $tanggal_pengesahan == null) {
+			$tanggal_pengesahan = $request->tanggal_bayar;
+		}else{
+			$tanggal_pengesahan = $request->tanggal_pengesahan;
+		}
 		$validator = Validator::make($request->all(), $rules);
 		if ($validator->fails()) {
 
@@ -8207,7 +8363,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
+			// (new NatsService())->publish('notifications.'. $user_id, 'Error No Order: ' . $request->no_order . ' '. $validator->errors()->first());
 			return response()->json([
 				'status' => 400,
 				'message' => $validator->errors()->first()
@@ -8238,7 +8394,7 @@ class Api2Controller extends Controller
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
-			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($request->tanggal_pengesahan));
+			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
 			$insert->save();
 
 			if ($insert->exists) {
@@ -8252,7 +8408,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di tambah',
@@ -8269,7 +8425,7 @@ class Api2Controller extends Controller
 					'module' => 'HALAL'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -8289,7 +8445,7 @@ class Api2Controller extends Controller
 					array(
 						'updated_by' => $user_id,
 						'nama_pelanggan' => $request->nama_pelanggan,
-						'tanggal_pengesahan' => date('Y-m-d', strtotime($request->tanggal_pengesahan)),
+						'tanggal_pengesahan' => date('Y-m-d', strtotime($tanggal_pengesahan)),
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'jenis_pelanggan' => $request->jenis_pelanggan,
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
@@ -8314,7 +8470,7 @@ class Api2Controller extends Controller
 					'module' => 'HALAL'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -8332,7 +8488,7 @@ class Api2Controller extends Controller
 					'module' => 'HALAL'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');
@@ -8364,7 +8520,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'Satker Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -8383,7 +8539,7 @@ class Api2Controller extends Controller
 					'category' => 'API',
 					'module' => 'HALAL'
 				]);
-			(new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
+			// (new NatsService())->publish('notifications.'. $user_id, 'User Tidak Ditemukan');
 
 			return response()->json([
 				'status' => 404,
@@ -8420,7 +8576,7 @@ class Api2Controller extends Controller
 					'module' => 'HALAL'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				return response([
 					'status' => true,
 					'message' => 'Data berhasil di ubah',
@@ -8438,7 +8594,7 @@ class Api2Controller extends Controller
 					'module' => 'HALAL'
 				]);
 				// event(new \App\Events\NotificationMessage($message, $user_id));
-				(new NatsService())->publish('notifications.'. $user_id, $message);
+				// (new NatsService())->publish('notifications.'. $user_id, $message);
 				// Mail::send('mail.data', ['content' => $content] , function($pesan) use($user){
 				// 	$pesan->to($user->email,$user->email)->subject('API SIPPT');
 				// 	$pesan->from(env('MAIL_USERNAME','SIPPT-BSKJI'),'SIPPT-BSKJI');

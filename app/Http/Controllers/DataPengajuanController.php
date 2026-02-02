@@ -881,12 +881,13 @@ class DataPengajuanController extends Controller
 				$jenis_aju 		= !empty($pengajuan->kode_uji)? $pengajuan->kode_uji : 0;
 				$type_bayar 		= !empty($pengajuan->type_bayar)? $pengajuan->type_bayar : '';
 				$list_bayar = DB::table('tbl_type_bayar')->where('kode',01)->where('deleted_at', null)->get();
-				$select = array('tbl_uji_parameter.*','users.name','tbl_uji_sample.*');
+				$select = array('tbl_uji_parameter.*','users.name','tbl_uji_sample.*','tbl_laboratorium.nama_lab');
 
 				$parameter_uji = DB::table('tbl_uji_parameter')->select($select)
 				->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample','=',
 				'tbl_uji_parameter.id_sample')
 				->LeftJoin('users', 'tbl_uji_parameter.id_analis', '=', 'users.id')
+				->LeftJoin('tbl_laboratorium', 'tbl_uji_sample.id_lab', '=', 'tbl_laboratorium.id_lab')
 				->whereNull('tbl_uji_parameter.deleted_at')
 				->where('tbl_uji_parameter.id_pengajuan', $id_pengajuan)
 				->orderBy('tbl_uji_parameter.kriteria_uji')

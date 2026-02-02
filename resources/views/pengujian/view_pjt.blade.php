@@ -597,6 +597,7 @@ $jmlkode_lhu = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as 
 						<th style="text-align:center; width:20%">Ket. Sample</th>
 						<th style="text-align:center; width:25%">Parameter Uji </th>
 						<th style="text-align:center; width:20%">Catatan CS</th>
+						<th style="text-align:center; width:20%">Laboratorium</th>
                         <th style="text-align:center; width:20%">Tarif Parameter Uji</th>
                        <th style="text-align:center; width:10%">Sub Total</th>
 					</tr>
@@ -640,6 +641,7 @@ $jmlkode_lhu = DB::table('tbl_uji_sample')->select(DB::raw('count(id_sample) as 
 									echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->kriteria_uji.'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->catatan_cs.'</td>';
+									echo '<td style="vertical-align: middle;">'.$n->nama_lab.'</td>';
 									echo '<td style="vertical-align: middle;">Rp.'.number_format($n->tarif_kriteria_uji,0,',','.').'</td>';
 
 									$total = $n->tarif_kriteria_uji;

@@ -106,14 +106,14 @@
                                     placeholder="Singkatan" autocomplete="off" />
                             </div>
 
-                            <div class="form-group">
+                            <div class="form-group" style="display:none;">
                                 <label>Negara *</label><span class="label label-danger pull-right nama_satker_error">
                                 </span>
                                 <select name="negara" id="negara" class="form-control area " data-dependent="provinsi">
-                                    <option value="" disabled selected>Pilih Negara</option>
+                                    <option value="" disabled>Pilih Negara</option>
                                     @if (!empty($negara))
                                         @foreach ($negara as $n)
-                                            <option value="{{ $n->ID }}">{{ $n->nama_negara }}</option>
+                                            <option value="{{ $n->ID }}" @if($n->ID == 62) selected @endif>{{ $n->nama_negara }}</option>
                                         @endforeach
                                     @endif
                                 </select>
@@ -123,7 +123,7 @@
                                 </span>
                                 <select name="provinsi" id="provinsi" class="form-control area "
                                     data-dependent="kabupaten">
-                                    <option value="" disabled selected>Pilih Provinsi</option>
+                                    <option value="" disabled selected>Memuat Provinsi...</option>
                                 </select>
                             </div>
 
@@ -270,6 +270,29 @@
             return true;
         }
         $(document).ready(function() {
+            // Auto-select Indonesia and load provinces
+            $('#negara').val(62);
+            $("#g_provinsi").show();
+            $("#g_kabupaten").show();
+            
+            // Load provinces automatically
+            var _token = $('input[name="_token"]').val();
+            $.ajax({
+                url: "{{ route('area') }}",
+                method: "POST",
+                data: {
+                    select: 'negara',
+                    value: 62,
+                    dependent: 'provinsi',
+                    _token: _token
+                },
+                success: function(result) {
+                    if (!isJsonObject(result)) {
+                        $('#provinsi').html(result);
+                    }
+                }
+            });
+            
             $('.area').change(function() {
                 //alert('demo');
                 if ($(this).val() != '') {
@@ -409,6 +432,29 @@
             $('.kan_error').text('');
             $('#id_satker').val('');
             $('#form_users').find("input[type=text], select").val("");
+            
+            // Set Indonesia as default and load provinces
+            $('#negara').val(62);
+            $("#g_provinsi").show();
+            $("#g_kabupaten").show();
+            
+            var _token = $('input[name="_token"]').val();
+            $.ajax({
+                url: "{{ route('area') }}",
+                method: "POST",
+                data: {
+                    select: 'negara',
+                    value: 62,
+                    dependent: 'provinsi',
+                    _token: _token
+                },
+                success: function(result) {
+                    if (!isJsonObject(result)) {
+                        $('#provinsi').html(result);
+                    }
+                }
+            });
+            
             $('#frm_user').modal({
                 backdrop: 'static',
                 keyboard: false
@@ -439,63 +485,47 @@
             $('#survey').val(dt[9]);
             $('#keuangan').val(dt[10]);
 
-            $('#negara').val(dt[6]).change();
+            // Always show province and city fields
+            $("#g_provinsi").show();
+            $("#g_kabupaten").show();
+            
+            $('#negara').val(dt[6]);
+            
+            // Always load provinces for Indonesia (62)
             $.ajax({
                 url: "{{ route('area') }}",
                 method: "POST",
                 data: {
                     select: 'negara',
-                    value: dt[6],
+                    value: 62,
                     dependent: 'provinsi',
                     _token: _token
                 },
                 success: function(result) {
-                    if (isJsonObject(result)) {
-                        var koord = JSON.parse(result);
-                        $('#lat').val(koord.lat);
-                        $('#lot').val(koord.long);
-                    } else {
+                    if (!isJsonObject(result)) {
                         $('#provinsi').html(result);
-                        setTimeout(
-                            function() {
-                                $('#provinsi').val(dt[7]).change();
-                            }, 1000);
+                        $('#provinsi').val(dt[7]);
+                        
+                        // Load kabupaten
+                        $.ajax({
+                            url: "{{ route('area') }}",
+                            method: "POST",
+                            data: {
+                                select: 'provinsi',
+                                value: dt[7],
+                                dependent: 'kabupaten',
+                                _token: _token
+                            },
+                            success: function(result2) {
+                                if (!isJsonObject(result2)) {
+                                    $('#kabupaten').html(result2);
+                                    $('#kabupaten').val(dt[8]);
+                                }
+                            }
+                        });
                     }
-                },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
                 }
             });
-            $.ajax({
-                url: "{{ route('area') }}",
-                method: "POST",
-                data: {
-                    select: 'provinsi',
-                    value: dt[7],
-                    dependent: 'kabupaten',
-                    _token: _token
-                },
-                success: function(result) {
-                    if (isJsonObject(result)) {
-                        var koord = JSON.parse(result);
-                        $('#lat').val(koord.lat);
-                        $('#lot').val(koord.long);
-                    } else {
-                        $('#kabupaten').html(result);
-                        setTimeout(
-                            function() {
-                                $('#kabupaten').val(dt[8]).change();
-                            }, 3000);
-                    }
-                },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.log(XMLHttpRequest);
-                }
-            });
-
-
-
-            // alert(dt[5]);
 
             $('#frm_user').modal({
                 backdrop: 'static',

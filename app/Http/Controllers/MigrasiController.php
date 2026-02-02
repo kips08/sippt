@@ -78,9 +78,11 @@ class MigrasiController extends Controller
 
 					try {
 						$satker = Session::get('_KODESATKER');
-						$tgl_pengujian = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
-						$tgl_selesai   = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
-						$tgl_bayar     = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
+						
+						$tgl_pengujian  = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
+						$tgl_selesai    = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
+						$tgl_bayar      = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
+						$tgl_pengesahan = $this->transformDate($row["TANGGAL PENGESAHAN"] ?? null, $baris, 'TANGGAL PENGESAHAN');
 						
 						$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
 						//return $vendor;
@@ -88,7 +90,7 @@ class MigrasiController extends Controller
 						if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
 							// if(count($row) == 9){
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 													'no_berita_acara'=>$row["No order"],
@@ -104,6 +106,7 @@ class MigrasiController extends Controller
 													'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -114,6 +117,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												);       
@@ -129,6 +133,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -150,6 +155,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d',strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at'=> date('Y-m-d H:i:s')
 											));	
 												
@@ -160,6 +166,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -175,6 +182,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Format Tidak Sesuai"
 												];
 											}
@@ -191,6 +199,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -208,13 +217,14 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
 						} elseif($kode_uji == "03"){
 							// if(count($row) == 10){  
 								if($row["No order"] !== null){
-									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) ){
+									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -231,6 +241,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -241,6 +252,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -256,6 +268,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}  
@@ -278,6 +291,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -288,6 +302,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -303,6 +318,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -319,6 +335,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -336,6 +353,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -343,7 +361,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "05"){
 							// if(count($row) == 11){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -361,6 +379,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -371,6 +390,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -386,6 +406,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -409,6 +430,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -419,6 +441,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -434,6 +457,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -450,6 +474,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -467,6 +492,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -474,7 +500,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "06"){ 
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -491,6 +517,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);   
@@ -501,6 +528,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -516,6 +544,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}    
@@ -538,6 +567,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -548,6 +578,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -563,6 +594,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -579,6 +611,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -596,6 +629,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -603,7 +637,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "11"){ 
 							// if(count($row) == 9){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -619,6 +653,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);      
@@ -629,6 +664,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -644,6 +680,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											} 
@@ -665,6 +702,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -675,6 +713,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -690,6 +729,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -706,6 +746,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -723,6 +764,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// "TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -730,7 +772,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "18"){
 							// if(count($row) == 11){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -748,6 +790,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -758,6 +801,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -773,6 +817,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -796,6 +841,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											
@@ -806,6 +852,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -821,6 +868,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -837,6 +885,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -854,6 +903,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -861,7 +911,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "19"){
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -878,6 +928,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -888,6 +939,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												);   
@@ -903,6 +955,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -924,6 +977,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -933,6 +987,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												);   
@@ -948,6 +1003,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -964,6 +1020,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -981,6 +1038,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// "TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
@@ -989,7 +1047,7 @@ class MigrasiController extends Controller
 						} elseif ($kode_uji == "12" || $kode_uji == "15") {
 							// if(count($row) == 9){
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 													'no_berita_acara'=>$row["No order"],
@@ -1005,6 +1063,7 @@ class MigrasiController extends Controller
 													'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -1016,6 +1075,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												); 
@@ -1031,6 +1091,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1052,6 +1113,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){
@@ -1061,6 +1123,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												); 
@@ -1076,6 +1139,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1093,6 +1157,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -1110,13 +1175,14 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// 		"TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
 						}else {
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"])){									
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["TANGGAL PENGESAHAN"])){									
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -1133,6 +1199,7 @@ class MigrasiController extends Controller
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);       
@@ -1143,6 +1210,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Tambah"
 													]
 												);   
@@ -1158,6 +1226,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1180,6 +1249,7 @@ class MigrasiController extends Controller
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1189,6 +1259,7 @@ class MigrasiController extends Controller
 														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
 														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
 														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
 														"data" => "Ubah"
 													]
 												);  
@@ -1204,6 +1275,7 @@ class MigrasiController extends Controller
 													"TANGGAL" => '',
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1220,6 +1292,7 @@ class MigrasiController extends Controller
 											"TANGGAL" => '',
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -1237,6 +1310,7 @@ class MigrasiController extends Controller
 							// 		"TANGGAL" => '',
 							// 		"TANGGAL SELESAI" => '',
 							// 		"TANGGAL BAYAR" => '',
+							// "TANGGAL PENGESAHAN" => '',
 							// 		"data" =>"Gagal"
 							// 	];
 							// }

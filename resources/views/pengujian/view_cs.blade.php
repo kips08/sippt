@@ -727,18 +727,20 @@
                                     <td style="text-align:center;">
                                         <input type="hidden" name="id_samples[]" id="id_samples"
                                             value="{{ $row->id_sample }}">
-                                        <select name="id_labs" id="id_labs" class="form-control" required>
-                                            <option value="0">-- Pilih Laboratorium --</option>
-                                            @foreach ($lab as $data)
-                                                @if ($data->id_lab == $row->id_lab)
-                                                    <option id="{{ $data->id_lab }}" value="{{ $data->id_lab }}"
-                                                        selected>{{ $data->nama_lab }}</option>
-                                                @else
-                                                    <option id="{{ $data->id_lab }}" value="{{ $data->id_lab }}">
-                                                        {{ $data->nama_lab }}</option>
-                                                @endif
-                                            @endforeach
-                                        </select>
+                                        @if($row->kode_sample == null)
+                                            <select name="id_labs" id="id_labs" class="form-control" required>
+                                                <option value="0">-- Pilih Laboratorium --</option>
+                                                @foreach ($lab as $data)
+                                                    @if ($data->id_lab == $row->id_lab)
+                                                        <option id="{{ $data->id_lab }}" value="{{ $data->id_lab }}"
+                                                            selected>{{ $data->nama_lab }}</option>
+                                                    @else
+                                                        <option id="{{ $data->id_lab }}" value="{{ $data->id_lab }}">
+                                                            {{ $data->nama_lab }}</option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        @endif
                                     </td>
                                 </tr>
                                 <?php 
@@ -1532,7 +1534,7 @@
                                             class="btn btn-primary pull-left x_sample_all"><i class="fa fa-barcode"></i>
                                             Generate Kode Sample ALL</button>
                                     @endif
-                                    @if ($next_urutan == 1)
+                                    @if ($jmlkode_samplek > 0 && $next_urutan == 1)
                                         <button type="button" class="btn btn-primary pull-left" data-toggle="modal"
                                             data-target=".bd-example-modal-lg">Tambah Laboratorium</button>
                                     @endif

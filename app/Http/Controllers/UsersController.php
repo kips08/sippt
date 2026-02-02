@@ -928,4 +928,109 @@ class UsersController extends Controller
         echo $delete;
 	}
 
+	public function logActivity(Request $request){
+		return view('log-activity');
+	}
+
+	public function getLoginLogs(Request $request)
+	{
+		// 1. Ambil Parameter DataTables
+		$draw        = $request->input('draw');
+		$start       = $request->input('start', 0);
+		$length      = $request->input('length', 10);
+		$searchValue = $request->input('search.value');
+		$fromDate    = $request->input('from_date');
+		$toDate      = $request->input('to_date');
+
+		// 2. Bangun Base Query
+		$query = DB::table('tbl_log')
+			->leftJoin('users', 'tbl_log.user_name', '=', 'users.username')
+			->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+			->where('tbl_log.activity', 'Login')
+			->select(
+				DB::raw('DATE(tbl_log.created_at) as login_date'),
+				DB::raw('MAX(tbl_log.created_at) as created_at'),
+				'users.username as user_name',
+				'users.email as user_email',
+				'users.level',
+				'tbl_level.nama_level as role_name',
+				DB::raw('COUNT(*) as total_login')
+			)
+			->groupBy(
+				DB::raw('DATE(tbl_log.created_at)'),
+				'users.username',
+				'users.email',
+				'users.level',
+				'tbl_level.nama_level'
+			);
+
+		// 3. Apply Date Filter
+		if (!empty($fromDate) && !empty($toDate)) {
+			$query->whereBetween(DB::raw('DATE(tbl_log.created_at)'), [$fromDate, $toDate]);
+		}
+
+		// 4. Terapkan Filter Pencarian (Search)
+		if (!empty($searchValue)) {
+			$query->where(function($q) use ($searchValue) {
+				$q->where('users.username', 'like', "%{$searchValue}%")
+					->orWhere('users.email', 'like', "%{$searchValue}%")
+					->orWhere('tbl_level.nama_level', 'like', "%{$searchValue}%")
+					->orWhereRaw('DATE(tbl_log.created_at) like ?', ["%{$searchValue}%"]);
+			});
+		}
+
+		// 5. Hitung total records (sebelum filter search dan date)
+		$totalQuery = DB::table('tbl_log')
+			->where('tbl_log.activity', 'Login');
+		
+		if (!empty($fromDate) && !empty($toDate)) {
+			$totalQuery->whereBetween(DB::raw('DATE(tbl_log.created_at)'), [$fromDate, $toDate]);
+		}
+		
+		$totalQuery->select(DB::raw('COUNT(DISTINCT CONCAT(DATE(tbl_log.created_at), "_", tbl_log.created_by, "_", tbl_log.role_id)) as cnt'));
+		$totalRecords = $totalQuery->first()->cnt ?? 0;
+
+		// 6. Hitung filtered records
+		$filteredQuery = DB::table('tbl_log')
+			->leftJoin('users', 'tbl_log.user_name', '=', 'users.username')
+			->leftJoin('tbl_level', 'users.level', '=', 'tbl_level.id')
+			->where('tbl_log.activity', 'Login')
+			->select(
+				DB::raw('DATE(tbl_log.created_at) as login_date'),
+				'users.level'
+			)
+			->groupBy(
+				DB::raw('DATE(tbl_log.created_at)'),
+				'users.level'
+			);
+
+		if (!empty($fromDate) && !empty($toDate)) {
+			$filteredQuery->whereBetween(DB::raw('DATE(tbl_log.created_at)'), [$fromDate, $toDate]);
+		}
+
+		if (!empty($searchValue)) {
+			$filteredQuery->where(function($q) use ($searchValue) {
+				$q->where('users.username', 'like', "%{$searchValue}%")
+					->orWhere('users.email', 'like', "%{$searchValue}%")
+					->orWhere('tbl_level.nama_level', 'like', "%{$searchValue}%")
+					->orWhereRaw('DATE(tbl_log.created_at) like ?', ["%{$searchValue}%"]);
+			});
+		}
+		$filteredRecords = $filteredQuery->count();
+
+		// 7. Ambil Data dengan Pagination - Urutkan berdasarkan created_at DESC
+		$data = $query
+			->orderBy('created_at', 'desc')
+			->offset($start)
+			->limit($length)
+			->get();
+
+		return response()->json([
+			'draw'            => intval($draw),
+			'recordsTotal'    => intval($totalRecords),
+			'recordsFiltered' => intval($filteredRecords),
+			'data'            => $data
+		]);
+	}
+
 }

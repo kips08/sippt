@@ -203,7 +203,9 @@ class LoginController extends Controller
                     'id_satker' => $idsatker,
                     'tanggal' => date("Y-m-d H:i:s"),
                     'activity' => "Login",
-                    'keterangan' => "Menggunakan Aplikasi"
+                    'keterangan' => "Menggunakan Aplikasi",
+                    'created_by' => Session::get('_ID'),
+                    'role_id' => Session::get('_ROLEID')
                 ];
                 LogModel::create($data);
                 

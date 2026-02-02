@@ -1830,6 +1830,17 @@
                                 <b class="sub-arrow"></b>
                             </li>
                         @endif
+                        @if (Session::get('_LEVEL_NAME') == 'Admin')
+                            <li class="nav-item">
+                                <a href="{{ url('user/log-activity') }}" class="nav-link">
+                                    <i class="nav-icon fa fa-tachometer-alt"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>LOG APLIKASI</span>
+                                    </span>
+                                </a>
+                                <b class="sub-arrow"></b>
+                            </li>
+                        @endif
                         <?php //}
                         ?>
 

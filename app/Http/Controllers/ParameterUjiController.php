@@ -1210,14 +1210,20 @@ class ParameterUjiController extends Controller
 
 	public function deleteParamByIdParam(Request $request)
 	{
-		//dd($request->id);
-		try {
+		// Validate input
+		if (empty($request->id)) {
+			return response()->json(["status" => "400", "pesan" => "ID parameter tidak boleh kosong"]);
+		}
 
+		DB::beginTransaction();
+		try {
 			DB::table("tbl_jadwalkomite")->where("id_param", $request->id)->delete();
 			DB::table("tbl_uji_parameter")->where("id", $request->id)->delete();
 
+			DB::commit();
 			return response()->json(["status" => "200", "pesan" => "Berhasil"]);
 		} catch (\Exception $e) {
+			DB::rollback();
 			return response()->json(["status" => "500", "pesan" => $e->getMessage()]);
 		}
 	}

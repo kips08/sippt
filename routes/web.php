@@ -1119,6 +1119,15 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get("/plg-detail/{kode}", "DashboardDetailController@OrderDetail3");
 	Route::get("/order-detail", "DashboardDetailController@OrderDetail2");
 	Route::post("/delete-data-api", "DashboardDetailController@delete_data_api");
+	
+	Route::get("/data-aplikasi", "DashboardDetailController@DataAplikasi");	
+	Route::post("/data-aplikasi-ajax", "DashboardDetailController@DataAplikasiAjax");
+	Route::post("/data-aplikasi/send-to-api", "DashboardDetailController@sendToApi");
+
+	// API for filters
+	Route::get("/api/get-satker", "DashboardDetailController@getApiSatker");
+	Route::get("/api/get-jenis-pengujian", "DashboardDetailController@getApiJenisPengujian");
+
 	//Master User Role
 	Route::get("/user-role", "UserRoleController@index");
 	Route::get("/user-role-create", "UserRoleController@create");

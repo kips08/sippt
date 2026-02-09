@@ -313,4 +313,495 @@ class DashboardDetailController extends Controller
         }
         return redirect($rpt);
     }
+
+    public function DataAplikasi()
+    {
+        return view('dasboard.data-aplikasi');
+    }
+
+    public function DataAplikasiAjax(Request $request)
+    {
+        // Get jenis from filter_jenis_isi parameter
+        $jenis = $request->filter_jenis_isi ?? 'transaksi';
+        
+        if($jenis == 'transaksi'){
+            $data = DB::table('tbl_uji_kalibrasi')->count();
+            $columns = [
+                0 => 'tbl_uji_kalibrasi.id_pengajuan',
+                1 => 'tbl_satuankerja.nama_satker',
+                2 => 'tbl_uji_kalibrasi.no_berita_acara',
+                3 => 'tbl_jns_uji.jns_pengujian',
+                4 => 'tbl_uji_kalibrasi.created_at',
+                5 => 'tbl_uji_kalibrasi.total_bayar',
+                6 => 'tbl_pelanggan.nama_pelanggan'
+            ];
+    
+            $totalData = DB::table('tbl_uji_kalibrasi')->count();
+            $totalFiltered = $totalData;
+    
+            $limit  = $request->length;
+            $start  = $request->start;
+            $order  = $columns[$request->input('order.0.column')] ?? 'tbl_uji_kalibrasi.id_pengajuan';
+            $dir    = $request->input('order.0.dir') ?? 'DESC';
+    
+            $query = DB::table('tbl_uji_kalibrasi')
+                        ->select(
+                            'tbl_uji_kalibrasi.id_satker',
+                            'tbl_satuankerja.nama_satker',
+                            'tbl_uji_kalibrasi.no_berita_acara as no_order',
+                            'tbl_jns_uji.jns_pengujian as jenis_pelayanan',
+                            DB::raw("'' as jenis_sertifikasi"),
+                            DB::raw("'' as jenis_verifikasi"),
+                            'tbl_uji_kalibrasi.created_at as tgl_order',
+                            'tbl_uji_kalibrasi.ket_pengujian as keterangan_layanan',
+                            'tbl_uji_kalibrasi.uraian_pengujian as uraian_layanan',
+                            'tbl_uji_kalibrasi.total_bayar',
+                            'tbl_uji_kalibrasi.status_dashboard',
+                            DB::raw("
+                                (
+                                    Select COUNT(id_sample) 
+                                    from tbl_uji_sample 
+                                    where tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan
+                                ) as jumlah_sample"
+                            ),
+                            DB::raw("
+                                CASE 
+                                WHEN tbl_jns_uji.jns_pengujian = 'Pengujian' THEN 'Sample'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Sampling dan Pengujian' THEN 'Sample'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Kalibrasi' THEN 'Alat'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Sertifikasi' THEN 'Sertifikat'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Pelatihan' THEN 'Orang'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Inspeksi Teknis' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Teknologi Proses dan Mesin' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Konsultasi' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Teknologi Informasi' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Jasa Lainnya' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Pelaksanaan Litbangyasa' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Alih Teknologi dan RBPI' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Inkubator Bisnis' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Rancang Bangun' THEN 'Laporan'
+                                ELSE 'Tidak Diketahui'
+                                END as satuan_uraian_layanan"
+                            ),
+                            'tbl_uji_kalibrasi.tgl_bayar as tanggal_bayar',
+                            DB::raw("'' as tanggal_pengesahan"),
+                            "tbl_pelanggan.kode_pelanggan",
+                            "tbl_pelanggan.nama_pelanggan as nama_perusahaan",
+                            DB::raw("
+                                CASE WHEN tbl_pelanggan.type = 1 THEN 'Industri'
+                                WHEN tbl_pelanggan.type = 2 THEN 'Pemerintah'
+                                WHEN tbl_pelanggan.type = 3 THEN 'WNI/Perorangan'
+                                WHEN tbl_pelanggan.type = 4 THEN 'Mahasiswa'
+                                ELSE 'Lain-lain'
+                                END as jenis_industri
+                            "),
+                            "tbl_provinsi.kode_provinsi",
+                            "tbl_provinsi.nama_provinsi",
+                            "tbl_kabupaten.kode_kabupaten",
+                            "tbl_kabupaten.nama_kabupaten"
+                        )
+                        ->LeftJoin('tbl_satuankerja', 'tbl_uji_kalibrasi.id_satker', '=', 'tbl_satuankerja.id_satker')
+                        ->LeftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
+                        ->LeftJoin('users', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
+                        ->LeftJoin('tbl_pelanggan', 'users.email', '=', 'tbl_pelanggan.emails')
+                        ->LeftJoin('tbl_provinsi', 'tbl_pelanggan.id_provinsi', '=', 'tbl_provinsi.kode_provinsi')
+                        ->LeftJoin('tbl_kabupaten', 'tbl_pelanggan.id_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
+                        // ->whereIn('tbl_uji_kalibrasi.status',[1,3,4])
+                        ->whereIn('tbl_uji_kalibrasi.status',[4])
+                        ->orderBy('tbl_uji_kalibrasi.created_at', 'ASC');
+    
+            // 🔎 FILTER SATUAN KERJA
+            if (!empty($request->filter_satker)) {
+                $query->where('tbl_uji_kalibrasi.id_satker', $request->filter_satker);
+            }
+    
+            // 🔎 FILTER JENIS PENGUJIAN
+            if (!empty($request->filter_jenis_pengujian)) {
+                $query->where('tbl_uji_kalibrasi.kode_uji', $request->filter_jenis_pengujian);
+            }
+    
+            // 🔎 FILTER TANGGAL DARI
+            if (!empty($request->filter_date_from)) {
+                $query->whereDate('tbl_uji_kalibrasi.created_at', '>=', $request->filter_date_from);
+            }
+    
+            // 🔎 FILTER TANGGAL SAMPAI
+            if (!empty($request->filter_date_to)) {
+                $query->whereDate('tbl_uji_kalibrasi.created_at', '<=', $request->filter_date_to);
+            }
+    
+            // 🔎 SEARCH
+            if (!empty($request->search['value'])) {
+                $search = $request->search['value'];
+    
+                $query->where(function ($q) use ($search) {
+                    $q->where('tbl_uji_kalibrasi.no_berita_acara', 'LIKE', "%{$search}%")
+                    ->orWhere('tbl_satuankerja.nama_satker', 'LIKE', "%{$search}%")
+                    ->orWhere('tbl_jns_uji.jns_pengujian', 'LIKE', "%{$search}%")
+                    ->orWhere('tbl_pelanggan.nama_pelanggan', 'LIKE', "%{$search}%")
+                    ->orWhere('tbl_uji_kalibrasi.uraian_pengujian', 'LIKE', "%{$search}%");
+                });
+    
+                $totalFiltered = $query->count();
+            }
+    
+            if (empty($request->search['value'])) {
+                $totalFiltered = $query->count();
+            }
+    
+            $data = $query
+                ->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+    
+            return response()->json([
+                "draw"            => intval($request->draw),
+                "recordsTotal"    => $totalData,
+                "recordsFiltered" => $totalFiltered,
+                "data"            => $data
+            ]);
+        }else if($jenis == 'api' || $jenis == 'upload'){
+            if($jenis == 'api'){
+                $kode_jenis = 1;
+            }else if($jenis == 'upload'){
+                $kode_jenis = 2;
+            }else{
+                $kode_jenis = 3;
+            }
+            $columns = [
+                0 => 'rpt_uji_kalibrasi.id_pengajuan',
+                1 => 'tbl_satuankerja.nama_satker',
+                2 => 'rpt_uji_kalibrasi.no_berita_acara',
+                3 => 'rpt_uji_kalibrasi.jns_tarif',
+                4 => 'rpt_uji_kalibrasi.created_at',
+                5 => 'rpt_uji_kalibrasi.total_bayar',
+                6 => 'rpt_uji_kalibrasi.nama_pelanggan'
+            ];
+    
+            $totalData = DB::table('rpt_uji_kalibrasi')->count();
+            $totalFiltered = $totalData;
+    
+            $limit  = $request->length;
+            $start  = $request->start;
+            $order  = $columns[$request->input('order.0.column')] ?? 'rpt_uji_kalibrasi.id_pengajuan';
+            $dir    = $request->input('order.0.dir') ?? 'DESC';
+    
+            $query = DB::table('rpt_uji_kalibrasi')
+                        ->select(
+                            'rpt_uji_kalibrasi.id_satker',
+                            'tbl_satuankerja.nama_satker',
+                            'rpt_uji_kalibrasi.no_berita_acara as no_order',
+                            DB::raw("
+                                CASE 
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Pengujian'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '02' THEN 'Sampling dan Pengujian'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '03' THEN 'Kalibrasi'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '05' THEN 'Sertifikasi'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '06' THEN 'Pelatihan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '07' THEN 'Inspeksi Teknis'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '08' THEN 'Teknologi Proses dan Mesin'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '09' THEN 'Konsultasi'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '11' THEN 'Teknologi Informasi'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '12' THEN 'Jasa Lainnya'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '13' THEN 'Pelaksanaan Litbangyasa'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '14' THEN 'Alih Teknologi dan RBPI'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '10' THEN 'Inkubator Bisnis'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '15' THEN 'Rancang Bangun'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '16' THEN 'Penyelenggara Uji Profisiensi'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '17' THEN 'Produsen Bahan Acuan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Verifikasi TKDN'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '19' THEN 'Pemeriksaan Produk Halal'
+                                    ELSE 'Tidak Diketahui'
+                                END as jenis_pelayanan
+                            "),
+                            'rpt_uji_kalibrasi.jenis_sertifikasi',
+                            DB::raw("'' as jenis_verifikasi"),
+                            'rpt_uji_kalibrasi.created_at as tgl_order',
+                            'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',
+                            'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
+                            'rpt_uji_kalibrasi.total_bayar',
+                            'rpt_uji_kalibrasi.status_dashboard',
+                            DB::raw("
+                                COALESCE(rpt_uji_kalibrasi.jml_sample, 0) as jumlah_sample"
+                            ),
+                            'rpt_uji_kalibrasi.tanggal as satuan_uraian_layanan',
+                            'rpt_uji_kalibrasi.tanggal_bayar',
+                            'rpt_uji_kalibrasi.tanggal_pengesahan',
+                            DB::raw("'' as kode_pelanggan"),
+                            'rpt_uji_kalibrasi.nama_pelanggan as nama_perusahaan',
+                            'rpt_uji_kalibrasi.jenis_pelanggan as jenis_industri',
+                            'tbl_provinsi.kode_provinsi',
+                            'tbl_provinsi.nama_provinsi',
+                            'tbl_kabupaten.kode_kabupaten',
+                            'tbl_kabupaten.nama_kabupaten'
+                        )
+                        ->LeftJoin('tbl_satuankerja', 'rpt_uji_kalibrasi.id_satker', '=', 'tbl_satuankerja.id_satker')
+                        ->LeftJoin('tbl_provinsi', 'rpt_uji_kalibrasi.kode_provinsi', '=', 'tbl_provinsi.kode_provinsi')
+                        ->LeftJoin('tbl_kabupaten', 'rpt_uji_kalibrasi.kode_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
+                        ->where('rpt_uji_kalibrasi.st',$kode_jenis)
+                        ->orderBy('rpt_uji_kalibrasi.created_at', 'ASC');
+    
+            // 🔎 FILTER SATUAN KERJA
+            if (!empty($request->filter_satker)) {
+                $query->where('rpt_uji_kalibrasi.id_satker', $request->filter_satker);
+            }
+    
+            // 🔎 FILTER JENIS PENGUJIAN
+            if (!empty($request->filter_jenis_pengujian)) {
+                $query->where('rpt_uji_kalibrasi.kode_uji', $request->filter_jenis_pengujian);
+            }
+    
+            // 🔎 FILTER TANGGAL DARI
+            if (!empty($request->filter_date_from)) {
+                $query->whereDate('rpt_uji_kalibrasi.tanggal', '>=', $request->filter_date_from);
+            }
+    
+            // 🔎 FILTER TANGGAL SAMPAI
+            if (!empty($request->filter_date_to)) {
+                $query->whereDate('rpt_uji_kalibrasi.tanggal', '<=', $request->filter_date_to);
+            }
+    
+            // 🔎 SEARCH
+            if (!empty($request->search['value'])) {
+                $search = $request->search['value'];
+    
+                $query->where(function ($q) use ($search) {
+                    $q->where('rpt_uji_kalibrasi.no_berita_acara', 'LIKE', "%{$search}%")
+                    ->orWhere('tbl_satuankerja.nama_satker', 'LIKE', "%{$search}%")
+                    ->orWhere('rpt_uji_kalibrasi.jns_tarif', 'LIKE', "%{$search}%")
+                    ->orWhere('rpt_uji_kalibrasi.nama_pelanggan', 'LIKE', "%{$search}%")
+                    ->orWhere('rpt_uji_kalibrasi.uraian_pengujian', 'LIKE', "%{$search}%");
+                });
+    
+                $totalFiltered = $query->count();
+            }
+    
+            if (empty($request->search['value'])) {
+                $totalFiltered = $query->count();
+            }
+    
+            $data = $query
+                ->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+    
+            return response()->json([
+                "draw"            => intval($request->draw),
+                "recordsTotal"    => $totalData,
+                "recordsFiltered" => $totalFiltered,
+                "data"            => $data
+            ]);
+        }else{
+            return response()->json([
+                "draw"            => intval($request->draw),
+                "recordsTotal"    => 0,
+                "recordsFiltered" => 0,
+                "data"            => []
+            ]);
+        }
+    }
+
+    public function getApiSatker()
+    {
+        $data = DB::table('tbl_satuankerja')
+            ->select('id_satker', 'nama_satker')
+            ->orderBy('nama_satker', 'ASC')
+            ->get();
+
+        return response()->json($data);
+    }
+
+    public function getApiJenisPengujian()
+    {
+        $data = DB::table('tbl_jns_uji')
+			->select('kode_uji', 'jns_pengujian')
+			->whereExists(function ($query) {
+				$query->select(DB::raw(1))
+					->from('tbl_uji_kalibrasi')
+					->whereRaw('tbl_uji_kalibrasi.kode_uji = tbl_jns_uji.kode_uji');
+				//->where('tbl_uji_kalibrasi.created_by',Auth::user()->id);
+			})
+			->groupBy('kode_uji', 'jns_pengujian')
+			->where('deleted_at', null)
+			->get();
+
+        return response()->json($data);
+    }
+
+    public function sendToApi(Request $request)
+    {
+        try {
+            $data = $request->input('data', []);
+
+            if (empty($data)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tidak ada data untuk dikirim'
+                ]);
+            }
+
+            // Transform data to match external API structure
+            $transformedData = [];
+            $noOrderList = []; // Track no_order untuk update status nanti
+            
+            foreach ($data as $row) {
+                // Store no_order untuk update status setelah sukses
+                $noOrderList[] = $row['no_order'] ?? '';
+                
+                $id_satker = $row['id_satker'] ?? 0;
+                $isFromRpt = false;
+                
+                // Detect if from rpt_uji_kalibrasi based on row data
+                if (!empty($row['id_satker'])) {
+                    // Check jika dari rpt dengan mencari di tbl_uji_kalibrasi terlebih dahulu
+                    $checkTbl = DB::table('tbl_uji_kalibrasi')
+                        ->where('no_berita_acara', $row['no_order'])
+                        ->exists();
+                    
+                    if (!$checkTbl) {
+                        // Jika tidak ada di tbl_uji_kalibrasi, berarti dari rpt
+                        $isFromRpt = true;
+                    }
+                }
+
+                // Get satker info
+                $satker = DB::table('tbl_satuankerja')
+                    ->select('id_satker', 'nama_satker')
+                    ->where('id_satker', $id_satker)
+                    ->first();
+
+                // Get full date for tanggal_order
+                $tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
+                $tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
+
+                // Get provinsi info
+                $provinsi = DB::table('tbl_provinsi')
+                    ->select('kode_provinsi as id', 'nama_provinsi')
+                    ->where('kode_provinsi', $row['kode_provinsi'] ?? null)
+                    ->first();
+                // Get kabupaten info (assuming it's kabupaten/kota)
+                $kota = DB::table('tbl_kabupaten')
+                    ->select('kode_kabupaten as id', 'nama_kabupaten as nama_kota')
+                    ->where('kode_kabupaten', $row['kode_kabupaten'] ?? null)
+                    ->first();
+
+                    
+                $transformedData[] = [
+                    'satker' => [
+                        'id' => (int)($satker->id_satker ?? 0),
+                        'nama_satker' => $satker->nama_satker ?? ''
+                    ],
+                    'no_order' => $row['no_order'] ?? '',
+                    'jenis_pelayanan' => $row['jenis_pelayanan'] ?? '',
+                    'tanggal_order' => $tanggalOrder,
+                    'keterangan_layanan' => $row['keterangan_layanan'] ?? '',
+                    'uraian_layanan' => $row['uraian_layanan'] ?? '',
+                    'total_bayar' => (int)($row['total_bayar'] ?? 0),
+                    'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
+                    'tanggal_bayar' => $tanggalBayar,
+                    'tanggal_pengesahan' => $tanggalBayar,
+                    'jenis_sertifikasi' => null,
+                    'jenis_verifikasi' => null,
+                    'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
+                    'pelanggan' => [
+                        'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
+                        'jenis_industri' => $row['jenis_industri'] ?? '',
+                        'provinsi' => [
+                            'id' => (int)($provinsi->id ?? 0),
+                            'nama_provinsi' => $provinsi->nama_provinsi ?? ''
+                        ],
+                        'kota' => [
+                            'id' => (int)($kota->id ?? 0),
+                            'nama_kota' => $kota->nama_kota ?? ''
+                        ]
+                    ],
+                    // Tambahan info untuk update status nanti
+                    '_isFromRpt' => $isFromRpt
+                ];
+            }
+
+            // Send to external API
+            $client = new \GuzzleHttp\Client();
+            
+            try {
+                $response = $client->post('https://dashboard-bskji.kemenperin.go.id/cc-bskji/api/pelayanan-publik', [
+                    'json' => $transformedData,
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
+                        'Content-Type' => 'application/json'
+                    ],
+                    'timeout' => 30
+                ]);
+
+                $responseBody = json_decode($response->getBody()->getContents(), true);
+                
+                // Update status setelah berhasil mengirim
+                if (!empty($transformedData)) {
+                    $noOrderFromTbl = [];
+                    $noOrderFromRpt = [];
+                    
+                    foreach ($transformedData as $item) {
+                        $noOrder = $item['no_order'] ?? '';
+                        if (!empty($noOrder)) {
+                            if ($item['_isFromRpt'] ?? false) {
+                                $noOrderFromRpt[] = $noOrder;
+                            } else {
+                                $noOrderFromTbl[] = $noOrder;
+                            }
+                        }
+                    }
+                    
+                    // Update status_dashboard = 1 di tbl_uji_kalibrasi
+                    if (!empty($noOrderFromTbl)) {
+                        DB::table('tbl_uji_kalibrasi')
+                            ->whereIn('no_berita_acara', $noOrderFromTbl)
+                            ->update([
+                                'status_dashboard' => 1
+                            ]);
+                    }
+                    
+                    // Update status = 1 di rpt_uji_kalibrasi
+                    if (!empty($noOrderFromRpt)) {
+                        DB::table('rpt_uji_kalibrasi')
+                            ->whereIn('no_berita_acara', $noOrderFromRpt)
+                            ->update([
+                                'status_dashboard' => 1
+                            ]);
+                    }
+                }
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data berhasil dikirim ke API eksternal',
+                    'count' => count($transformedData),
+                    'response' => $responseBody
+                ]);
+
+            } catch (\GuzzleHttp\Exception\RequestException $e) {
+                $errorMsg = $e->getMessage();
+                
+                if ($e->hasResponse()) {
+                    $errorBody = $e->getResponse()->getBody()->getContents();
+                    $errorMsg = $errorBody;
+                }
+
+                Log::error('External API Error: ' . $errorMsg);
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal mengirim ke API eksternal: ' . $errorMsg
+                ], 500);
+            }
+
+        } catch (\Exception $e) {
+            Log::error('Send to API Error: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

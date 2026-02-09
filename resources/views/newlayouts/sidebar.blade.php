@@ -1840,6 +1840,15 @@
                                 </a>
                                 <b class="sub-arrow"></b>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ url('data-aplikasi') }}" class="nav-link">
+                                    <i class="nav-icon fa fa-tachometer-alt"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>DATA APLIKASI</span>
+                                    </span>
+                                </a>
+                                <b class="sub-arrow"></b>
+                            </li>
                         @endif
                         <?php //}
                         ?>

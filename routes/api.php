@@ -17,10 +17,14 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 Route::post('login', 'Api2Controller@login');
 
-
 Route::post("/bayar","Api2Controller@post_bayar");
 
 Route::group(['middleware' => ['auth:api']], function () {
+    //kebutuhab
+    Route::get('/list_satker', 'Api2Controller@get_satker2');
+    Route::get('/list_provinsi', 'Api2Controller@get_provinsi2');
+    Route::get('/list_kota_kabupaten/{id}', 'Api2Controller@get_kabupaten2');
+
     //kondisi
     Route::get('redundan', 'Api2Controller@redundan');
     Route::get('cek_simponi_100', 'Api2Controller@cek_simponi_100');

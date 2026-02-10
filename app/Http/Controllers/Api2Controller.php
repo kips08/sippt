@@ -26,6 +26,30 @@ class Api2Controller extends Controller
 		}
 	}
 
+	public function get_satker2()
+	{
+		$all = DB::table('tbl_satuankerja')
+			->select('id_satker', 'kode_satker', 'nama_satker')
+			->get();
+		return response()->json($all, 200);
+	}
+
+	public function get_provinsi2()
+	{
+		$all = DB::table('tbl_provinsi')
+			->select('kode_provinsi ', 'nama_provinsi')
+			->get();
+		return response()->json($all, 200);
+	}
+
+	public function get_kabupaten2($id = 0)
+	{
+		$all = DB::table('tbl_kabupaten')->where('kode_provinsi', $id)
+			->select('kode_provinsi', 'kode_kabupaten', 'nama_kabupaten')
+			->get();
+		return response()->json($all, 200);
+	}
+
 	public function get_all_pengujian2($id = 0)
 	{
 		$id = base64_decode($id);
@@ -391,6 +415,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -451,6 +477,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -709,6 +737,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -768,6 +798,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_kalibrasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_alat, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1059,6 +1091,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1119,6 +1153,8 @@ class Api2Controller extends Controller
 						'jenis_sertifikasi' => $jenis_sertifikasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sertifikat, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1372,6 +1408,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -1430,6 +1468,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_pelatihan, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_peserta, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1681,6 +1721,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -1740,6 +1782,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_inspeksi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1990,6 +2034,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2048,6 +2094,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_tekpro, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2300,6 +2348,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2357,6 +2407,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_konsultasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2609,6 +2661,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2667,6 +2721,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_inkubasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2918,6 +2974,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -2976,6 +3034,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3227,6 +3287,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3285,6 +3347,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_jasalainya, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3535,6 +3599,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 			if ($insert->exists) {
 				$message = 'RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Tambahkan';
@@ -3593,6 +3659,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_rbpi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3851,6 +3919,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -3911,6 +3981,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample,
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -4178,6 +4250,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -4238,6 +4312,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample,
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -7467,6 +7543,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -7528,6 +7606,8 @@ class Api2Controller extends Controller
 						'jenis_sertifikasi' => $jenis_verifikasi,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sertifikat,
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);
@@ -8395,6 +8475,8 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_provinsi = $request->kode_provinsi;
+			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
 
 			if ($insert->exists) {
@@ -8454,6 +8536,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
+						'kode_provinsi' => $request->kode_provinsi,
+						'kode_kabupaten' => $request->kode_kabupaten,
 						'updated_at2' => $tgl
 					)
 				);

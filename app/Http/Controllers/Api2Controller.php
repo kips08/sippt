@@ -481,6 +481,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -585,7 +586,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '01')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Non Aktif PENGUJIAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -804,6 +805,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_alat, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -906,7 +908,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '03')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Non Aktif KALIBRASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -1161,6 +1163,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sertifikat, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1262,7 +1265,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '05')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif SERTIFIKASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1478,6 +1481,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_peserta, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1578,7 +1582,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '06')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif PELATIHAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -1794,6 +1798,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -1894,7 +1899,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '07')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif INSPEKSI TEKNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2108,6 +2113,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2209,7 +2215,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '08')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif TEKNOLOGI PROSES & MESIN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2423,6 +2429,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2524,7 +2531,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '09')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif KONSULTANSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -2739,6 +2746,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -2839,7 +2847,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '10')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif INKUBATOR BISNIS dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3054,6 +3062,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3154,7 +3163,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '11')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif TEKNOLOGI INFORMASI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3369,6 +3378,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3469,7 +3479,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '12')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif JASA LAINNYA dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -3683,6 +3693,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -3783,7 +3794,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '15')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 			if ($tes >= 1) {
 				$message = 'Non Aktif RANCANG BANGUN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
 				NotificationMessage::create([
@@ -4007,6 +4018,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -4115,7 +4127,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '16')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Non Aktif PENYELENGGARA UJI PROFISIENSI dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -4340,6 +4352,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sample,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -4448,7 +4461,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '17')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Non Aktif PRODUSEN BAHAN ACUAN dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -4777,7 +4790,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '18')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -5106,7 +5119,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '19')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -5435,7 +5448,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '20')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -5764,7 +5777,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '21')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -6093,7 +6106,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '22')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -6422,7 +6435,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '23')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -6750,7 +6763,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '24')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -7079,7 +7092,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '25')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Verifikasi dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';
@@ -7400,7 +7413,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '26')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Nonaktif Sertifikasi Manajemen Keamanan Pangan dengan No order ' . $request->no_order . ' Berhasil Di ubah';
@@ -7636,6 +7649,7 @@ class Api2Controller extends Controller
 						'jml_sample' => $request->jml_sertifikat,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -7744,7 +7758,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '18')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Nonaktif Verifikasi dengan No order ' . $request->no_order . ' Berhasil Di ubah';
@@ -8049,7 +8063,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '28')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Nonaktif Verifikasi GRK dengan No order ' . $request->no_order . ' Berhasil Di ubah';
@@ -8354,7 +8368,7 @@ class Api2Controller extends Controller
 	// 			->where('no_berita_acara', $request->no_order)
 	// 			->where('id_satker', $id)
 	// 			->where('kode_uji', '29')
-	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+	// 			->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 	// 		if ($tes >= 1) {
 	// 			$message = 'Nonaktif Verifikasi Ekolabel dengan No order ' . $request->no_order . ' Berhasil Di ubah';
@@ -8568,6 +8582,7 @@ class Api2Controller extends Controller
 						'total_bayar' => $request->total_bayar,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
+						'status_dashboard' => 0,
 						'updated_at2' => $tgl
 					)
 				);
@@ -8676,7 +8691,7 @@ class Api2Controller extends Controller
 				->where('no_berita_acara', $request->no_order)
 				->where('id_satker', $id)
 				->where('kode_uji', '19')
-				->update(array('updated_by' => $user_id, 'status' => 1, 'updated_at2' => $tgl));
+				->update(array('updated_by' => $user_id, 'status' => 1, 'status_dashboard' => 0, 'updated_at2' => $tgl));
 
 			if ($tes >= 1) {
 				$message = 'Non Aktif HALAL dengan No order ' . $request->no_order . ' Nama ' . $request->nama_pelanggan . ' Berhasil Di Ubah';

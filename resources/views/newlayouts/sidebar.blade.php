@@ -1139,6 +1139,22 @@
                                             </a>
                                         </li>
                                     @endif
+                                    @if (Session::get('_LEVEL_NAME') == 'Admin' || substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+                                        <li class="nav-item {{ Request::is('provinsi*') ? 'active' : '' }}">
+                                            <a href="{{ url('/provinsi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Provinsi</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item {{ Request::is('kabupaten*') ? 'active' : '' }}">
+                                            <a href="{{ url('/kabupaten') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Kabupaten</span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    @endif
 
                                     @if (Session::get('_LEVEL_NAME') == 'Admin')
                                         <!-- <li class="nav-item {{ Request::is('data-LSPro*') ? 'active' : '' }}">

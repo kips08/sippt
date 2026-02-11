@@ -90,7 +90,7 @@ class MigrasiController extends Controller
 						if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
 							// if(count($row) == 9){
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 													'no_berita_acara'=>$row["No order"],
@@ -107,6 +107,8 @@ class MigrasiController extends Controller
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+													'provinsi' => $row["PROVINSI"],
+													'kabupaten' => $row["KABKOT"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -156,6 +158,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));	
 												
@@ -224,7 +228,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "03"){
 							// if(count($row) == 10){  
 								if($row["No order"] !== null){
-									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -242,6 +246,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -292,6 +298,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -361,7 +369,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "05"){
 							// if(count($row) == 11){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  SERTIFIKAT"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS SERTIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -380,6 +388,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -431,6 +441,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -500,7 +512,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "06"){ 
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH PESERTA"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -518,6 +530,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);   
@@ -568,6 +582,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -637,7 +653,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "11"){ 
 							// if(count($row) == 9){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["NAMA PELANGGAN"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -654,6 +670,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);      
@@ -703,6 +721,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -772,7 +792,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "18"){
 							// if(count($row) == 11){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH  VERIFIKASI"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS VERIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -791,6 +811,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -842,6 +864,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											
@@ -911,7 +935,7 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "19"){
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -929,6 +953,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -978,6 +1004,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1047,7 +1075,7 @@ class MigrasiController extends Controller
 						} elseif ($kode_uji == "12" || $kode_uji == "15") {
 							// if(count($row) == 9){
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
 										if($vendor === null) {
 											$cek = Peserta::create([
 													'no_berita_acara'=>$row["No order"],
@@ -1064,6 +1092,8 @@ class MigrasiController extends Controller
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+													'provinsi' => $row["PROVINSI"],
+													'kabupaten' => $row["KABKOT"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -1114,6 +1144,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){
@@ -1182,7 +1214,7 @@ class MigrasiController extends Controller
 						}else {
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){
-									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"])){									
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){									
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -1200,6 +1232,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);       
@@ -1250,6 +1284,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'provinsi' => $row["PROVINSI"],
+												'kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										

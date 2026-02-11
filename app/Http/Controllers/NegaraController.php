@@ -79,15 +79,15 @@ class NegaraController extends Controller
 	public function provinsi($id=0){
 		$provinsi = '';
 		$negara = '';
-		if(Session::get('_AREA') > 0){
-			if($id > 0){
-				$provinsi = DB::table('tbl_provinsi')->where([['deleted_at', null],['id_negara', $id],])->get();
-				$negara = DB::table('tbl_negara')->where([['deleted_at', null],['ID', $id],])->first();
-			}
+		// if(Session::get('_AREA') > 0){
+			// if($id > 0){
+				$provinsi = DB::table('tbl_provinsi')->where([['deleted_at', null],['id_negara', 62],])->get();
+				$negara = DB::table('tbl_negara')->where([['deleted_at', null],['ID', 62],])->first();
+			// }
 			return view('provinsi',['provinsi' => $provinsi,'negara'=>$negara]);
-		}else{
-			return abort(401);
-		}
+		// }else{
+		// 	return abort(401);
+		// }
   	}
 
 	public function simpan_provinsi(Request $request){
@@ -133,18 +133,18 @@ class NegaraController extends Controller
 		$kabupaten = '';
 		$negara = '';
 
-		if(Session::get('_AREA') > 0){
-			if($id > 0){
-				$provinsi = DB::table('tbl_provinsi')->where([['deleted_at', null],['kode_provinsi', $id],])->first();
+		// if(Session::get('_AREA') > 0){
+			// if($id > 0){
+				$provinsi = DB::table('tbl_provinsi')->where([['deleted_at', null]])->first();
 				//dd($id);
 				//dd($provinsi->id_negara);
-				$negara = DB::table('tbl_negara')->where([['deleted_at', null],['ID', $provinsi->id_negara],])->first();
-				$kabupaten = DB::table('tbl_kabupaten')->where([['deleted_at', null],['id_provinsi', $id],])->get();
-			}
+				$negara = DB::table('tbl_negara')->where([['deleted_at', null]])->first();
+				$kabupaten = DB::table('tbl_kabupaten')->where([['deleted_at', null]])->get();
+			// }
 			return view('kabupaten',['provinsi' => $provinsi,'kabupaten'=>$kabupaten,'negara'=>$negara]);
-		}else{
-			return abort(401);
-		}
+		// }else{
+		// 	return abort(401);
+		// }
   	}
 
 	public function simpan_kabupaten(Request $request){

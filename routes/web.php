@@ -502,11 +502,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/negara/store', 'NegaraController@simpan');
 	Route::post('/negara/hapus', 'NegaraController@del');
 
-	Route::get('/provinsi/{id}', 'NegaraController@provinsi')->name('provinsi');
+	Route::get('/provinsi', 'NegaraController@provinsi')->name('provinsi');
 	Route::post('/provinsi/store', 'NegaraController@simpan_provinsi');
 	Route::post('/provinsi/hapus', 'NegaraController@del_provinsi');
 
-	Route::get('/kabupaten/{id}', 'NegaraController@kab')->name('kabupaten');
+	Route::get('/kabupaten', 'NegaraController@kab')->name('kabupaten');
 	Route::post('/kabupaten/store', 'NegaraController@simpan_kabupaten');
 	Route::post('/kabupaten/hapus', 'NegaraController@del_kabupaten');
 

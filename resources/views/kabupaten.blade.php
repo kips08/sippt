@@ -96,18 +96,18 @@
     <div id="id_text"><b>Welcome</b></div>
 </div>
 
-    <button class="btn btn-success add_user" style="margin-bottom: 10px;">
+    <!-- <button class="btn btn-success add_user" style="margin-bottom: 10px;">
         Add Kabupaten
-    </button>
+    </button> -->
 
 	<table id="example88" class="table table-bordered table-striped">
 		<thead><tr>
 			<th style="text-align:center; width:4%">No.</th>
 			<th style="text-align:center; width:33%">Kode Kabupaten/Kota</th>
 			<th style="text-align:center;">Kabupaten/Kota</th>
-			<th style="text-align:center;">Latitude</th>
-			<th style="text-align:center;">Longitude</th>
-			<th style="text-align:center; width:20%">Action</th>
+			<!-- <th style="text-align:center;">Latitude</th>
+			<th style="text-align:center;">Longitude</th> -->
+			<!-- <th style="text-align:center; width:20%">Action</th> -->
 		</tr>
 		</thead>
 		<tbody>
@@ -124,13 +124,13 @@
 						echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 						echo '<td style="vertical-align: middle;">'.$n->kode_kabupaten.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->nama_kabupaten.'</td>';
-						echo '<td style="vertical-align: middle;">'.$n->lat.'</td>';
-						echo '<td style="vertical-align: middle;">'.$n->long.'</td>';
+						// echo '<td style="vertical-align: middle;">'.$n->lat.'</td>';
+						// echo '<td style="vertical-align: middle;">'.$n->long.'</td>';
 
-						echo '<td align="center" style="vertical-align: middle;">
+			// 			echo '<td align="center" style="vertical-align: middle;">
 
-			<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-			<a href="#" title="Delete" id="'.$n->ID.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+			// <a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
+			// <a href="#" title="Delete" id="'.$n->ID.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
 						echo '</tr>';
 					}
 				}

@@ -363,8 +363,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -687,8 +687,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1008,8 +1008,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1363,8 +1363,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1678,8 +1678,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1995,8 +1995,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2309,8 +2309,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2624,8 +2624,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2939,8 +2939,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3254,8 +3254,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3568,8 +3568,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3884,8 +3884,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -4218,8 +4218,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -7494,8 +7494,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -8447,8 +8447,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|string',
-			'kode_kabupaten' => 'required|string'
+			'kode_provinsi' => 'integer',
+			'kode_kabupaten' => 'integer'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;

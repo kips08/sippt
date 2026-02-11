@@ -23,7 +23,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     //kebutuhab
     Route::get('/list_satker', 'Api2Controller@get_satker2');
     Route::get('/list_provinsi', 'Api2Controller@get_provinsi2');
-    Route::get('/list_kota_kabupaten/{id}', 'Api2Controller@get_kabupaten2');
+    Route::get('/list_kabupaten_kota/{id}', 'Api2Controller@get_kabupaten2');
 
     //kondisi
     Route::get('redundan', 'Api2Controller@redundan');

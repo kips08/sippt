@@ -107,8 +107,8 @@ class MigrasiController extends Controller
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-													'provinsi' => $row["PROVINSI"],
-													'kabupaten' => $row["KABKOT"],
+													'kode_provinsi' => $row["PROVINSI"],
+													'kode_kabupaten' => $row["KABKOT"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -136,6 +136,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -158,8 +160,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));	
 												
@@ -187,6 +189,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Format Tidak Sesuai"
 												];
 											}
@@ -204,6 +208,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -246,8 +252,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -275,6 +281,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}  
@@ -298,8 +306,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -327,6 +335,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -344,6 +354,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -388,8 +400,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -417,6 +429,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -441,8 +455,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -470,6 +484,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -487,6 +503,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -530,8 +548,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);   
@@ -559,6 +577,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}    
@@ -582,8 +602,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -611,6 +631,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -628,6 +650,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -670,8 +694,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);      
@@ -699,6 +723,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											} 
@@ -721,8 +747,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -750,6 +776,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -767,6 +795,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -811,8 +841,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -840,6 +870,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -864,8 +896,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											
@@ -893,6 +925,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -910,6 +944,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -953,8 +989,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -982,6 +1018,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1004,8 +1042,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1032,6 +1070,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1049,6 +1089,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -1092,8 +1134,8 @@ class MigrasiController extends Controller
 													'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 													'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-													'provinsi' => $row["PROVINSI"],
-													'kabupaten' => $row["KABKOT"],
+													'kode_provinsi' => $row["PROVINSI"],
+													'kode_kabupaten' => $row["KABKOT"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -1122,6 +1164,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1144,8 +1188,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){
@@ -1172,6 +1216,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1190,6 +1236,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}
@@ -1232,8 +1280,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);       
@@ -1261,6 +1309,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1284,8 +1334,8 @@ class MigrasiController extends Controller
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
-												'provinsi' => $row["PROVINSI"],
-												'kabupaten' => $row["KABKOT"],
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1312,6 +1362,8 @@ class MigrasiController extends Controller
 													"TANGGAL SELESAI" => '',
 													"TANGGAL BAYAR" => '',
 													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 													"data" =>"Gagal Ditambahkan"
 												];
 											}
@@ -1329,6 +1381,8 @@ class MigrasiController extends Controller
 											"TANGGAL SELESAI" => '',
 											"TANGGAL BAYAR" => '',
 											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
 											"data" =>"Format Tidak Sesuai di baris {$baris}"
 										];
 									}

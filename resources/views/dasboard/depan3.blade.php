@@ -26,7 +26,10 @@
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
                 <th>Tanggal Bayar</th>
+                
                 <th>Tanggal Pengesahan</th>
+                <th>Provinsi</th>
+                <th>Kabupaten</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -740,7 +743,10 @@
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
+            
             html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["PROVINSI"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["KABKOT"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN SERTIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["URAIAN  SERTIFIKASI"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"] ?? '' +"</td>";

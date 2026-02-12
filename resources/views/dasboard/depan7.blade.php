@@ -26,7 +26,10 @@
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
                 <th>Tanggal Bayar</th>
+                
                 <th>Tanggal Pengesahan</th>
+                <th>Provinsi</th>
+                <th>Kabupaten</th>
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
@@ -301,7 +304,10 @@
               <th style="text-align:center; width:4%">Pilih</th>
               <th style="text-align:center; width:5%">Nomor Order</th>
               <th style="text-align:center; width:5%">Nama Pelanggan/Jenis Pelanggan</th>
-              <th style="text-align:center; width:17%">Tanggal Order</th>
+              
+              <th style="text-align:center; width:10%">Provinsi</th>
+              <th style="text-align:center; width:10%">Kabupaten</th>
+			        <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
               <th style="text-align:center; width:17%">Tanggal Bayar</th>
               <th style="text-align:center; width:17%">Tanggal Pengesahan</th>
@@ -709,7 +715,10 @@
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
+            
             html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["PROVINSI"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["KABKOT"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN "]??''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN "]??''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN  LAINYA"]??''+"</td>";

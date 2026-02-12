@@ -139,7 +139,7 @@ class NegaraController extends Controller
 				//dd($id);
 				//dd($provinsi->id_negara);
 				$negara = DB::table('tbl_negara')->where([['deleted_at', null]])->first();
-				$kabupaten = DB::table('tbl_kabupaten')->where([['deleted_at', null]])->get();
+				$kabupaten = DB::table('tbl_kabupaten')->leftJoin('tbl_provinsi','tbl_kabupaten.id_provinsi','=','tbl_provinsi.kode_provinsi')->where([['tbl_kabupaten.deleted_at', null]])->get();
 			// }
 			return view('kabupaten',['provinsi' => $provinsi,'kabupaten'=>$kabupaten,'negara'=>$negara]);
 		// }else{

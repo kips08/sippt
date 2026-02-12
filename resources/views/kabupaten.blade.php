@@ -104,6 +104,7 @@
 		<thead><tr>
 			<th style="text-align:center; width:4%">No.</th>
 			<th style="text-align:center; width:33%">Kode Kabupaten/Kota</th>
+			<th style="text-align:center;">Provinsi</th>
 			<th style="text-align:center;">Kabupaten/Kota</th>
 			<!-- <th style="text-align:center;">Latitude</th>
 			<th style="text-align:center;">Longitude</th> -->
@@ -123,6 +124,7 @@
 						echo '<tr>';
 						echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 						echo '<td style="vertical-align: middle;">'.$n->kode_kabupaten.'</td>';
+						echo '<td style="vertical-align: middle;">'.$n->nama_provinsi.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->nama_kabupaten.'</td>';
 						// echo '<td style="vertical-align: middle;">'.$n->lat.'</td>';
 						// echo '<td style="vertical-align: middle;">'.$n->long.'</td>';

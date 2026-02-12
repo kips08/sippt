@@ -227,16 +227,16 @@
                                 echo '<td class="td-toggle-details pos-rel">
                                                                                                                                                			<div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
                                                                                                                                               	</td>';
-                                echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-                                echo '<td style="vertical-align: middle;">' . $n->kode_satker . '</td>';
-                                echo '<td style="vertical-align: middle;">' . $n->nama_satker . '</td>';
-                                echo '<td style="vertical-align: middle;">' . $n->singkatan . '</td>';
-                                echo '<td style="vertical-align: middle;">' . $n->alamat . '</td>';
+                                echo '<td align="center" style="vertical-align: middle; width: 5%;">' . $i++ . '.</td>';
+                                echo '<td style="vertical-align: middle; width: 10%;">' . $n->kode_satker . '</td>';
+                                echo '<td style="vertical-align: middle; width: 20%;">' . $n->nama_satker . '</td>';
+                                echo '<td style="vertical-align: middle; width: 10%;">' . $n->singkatan . '</td>';
+                                echo '<td style="vertical-align: middle; width: 20%;">' . $n->alamat . '</td>';
                         
-                                echo '<td style="vertical-align: middle;">' . $kan . '</td>';
-                                echo '<td style="vertical-align: middle;">' . $n->keuangan . '</td>';
+                                echo '<td style="vertical-align: middle; width: 10%;">' . $kan . '</td>';
+                                echo '<td style="vertical-align: middle; width: 10%;">' . $n->keuangan . '</td>';
                         
-                                echo '<td align="center" style="vertical-align: middle;">
+                                echo '<td align="center" style="vertical-align: middle; width: 10%;">
                                                                                                                         
                                                                                                                         			<a href="#" title="Edit" id="' .
                                     $info .

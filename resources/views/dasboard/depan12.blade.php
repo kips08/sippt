@@ -362,7 +362,9 @@
                             </td>';
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'"></td>';
-                echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>';         
+                echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
+                echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
+                echo '<td style="vertical-align: middle;">'. $n->nama_kabupaten . '</td>';          
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';

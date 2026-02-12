@@ -199,6 +199,7 @@
                             <th style="text-align:center; width:5%">No.</th>
                             <th style="text-align:center; width:15%">Kode Satuan Kerja</th>
                             <th style="text-align:center; width:35%">Nama Satuan Kerja</th>
+                            <th style="text-align:center; width:35%">Singkatan</th>
                             <th style="text-align:center; width:35%">Alamat</th>
                             <th style="text-align:center; width:25%">KAN</th>
                             <th style="text-align:center; width:25%">Type</th>
@@ -229,6 +230,7 @@
                                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->kode_satker . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->nama_satker . '</td>';
+                                echo '<td style="vertical-align: middle;">' . $n->singkatan . '</td>';
                                 echo '<td style="vertical-align: middle;">' . $n->alamat . '</td>';
                         
                                 echo '<td style="vertical-align: middle;">' . $kan . '</td>';

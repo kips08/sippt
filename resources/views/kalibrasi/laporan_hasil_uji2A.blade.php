@@ -274,6 +274,12 @@
                     <td width="2%" class="info-text">:</td>
                     <td class="info-text"><?php echo $sampleno; ?></td>
                 </tr>
+                    <tr>
+                        <td width="40%" class="info-text info-text-left ">Nomor Kalibrasi /<span class="text-en">Calibration
+                                Number</span></td>
+                        <td width="2%" class="info-text">:</td>
+                        <td class="info-text"><?php echo $kl_nomor; ?></td>
+                    </tr>
 
 
                 <tr>

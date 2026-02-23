@@ -241,7 +241,7 @@
 						<br>
 						<br>
 						<br>
-						<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>{{$pengajuan->ttd_kiri->nama}}</p>	
+						<p style="text-align: center; font-size: 10pt; font-weight: bold;"><br>({{$pengajuan->ttd_kiri->nama}})</p>	
 					</td>
 				@endif
 				@if($pengajuan->ttd_kanan == 'kosong')

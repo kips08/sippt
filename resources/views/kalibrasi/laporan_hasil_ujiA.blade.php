@@ -333,7 +333,7 @@
                         <td width="2%" class="info-text">:</td>
                         <td class="info-text"><?php echo $tgl_sampe; ?></td>
                     </tr>
-                    <tr>
+                    <tr style="display: none;">
                         <td width="40%" class="info-text info-text-left ">Tanggal Kalibrasi /<span
                                 class="text-en">Date of Calibration</span></td>
                         <td width="2%" class="info-text">:</td>

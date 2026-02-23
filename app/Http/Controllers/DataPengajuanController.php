@@ -2198,6 +2198,9 @@ class DataPengajuanController extends Controller
 			return redirect('DataPengajuan/view/'.$id_pengajuan);
 		}
 
+		DB::beginTransaction();
+		try {
+
 		if($status > 2){
 			if($status == 4){
 				if($current_urutan > 0 && $jml_approver == 1){
@@ -2248,6 +2251,7 @@ class DataPengajuanController extends Controller
 							$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 						}else{
 							Log::info('LHU Simpul 3');
+							$dt_updt = array('status' => !empty($next[0]->urutan)? 3:4, 'next_urutan' => !empty($next[0]->urutan)? $next[0]->urutan:0, 'jml_approver'=>$count_nextappr, 'status_by'=> Auth::user()->id);
 							$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 						}
 					}
@@ -2307,6 +2311,7 @@ class DataPengajuanController extends Controller
 							$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 						}else{
 							Log::info('LHU Simpul 3');
+							$dt_updt = array('status' => !empty($next[0]->urutan)? 3:4, 'next_urutan' => !empty($next[0]->urutan)? $next[0]->urutan:0, 'jml_approver'=>$count_nextappr, 'status_by'=> Auth::user()->id);
 							$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 						}
 					}
@@ -2806,7 +2811,19 @@ class DataPengajuanController extends Controller
 			SendWaNotification::dispatch($id_pengajuan, $pengajuan, $next, $req, $satkerNotify);
 		}
 
+		DB::commit();
 		return redirect()->action('DataPengajuanController@index');
+
+		} catch (\Exception $e) {
+			DB::rollBack();
+			Log::error('upd_status gagal: ' . $e->getMessage(), [
+				'id_pengajuan' => $id_pengajuan,
+				'status' => $status,
+				'urutan' => $urutan,
+				'trace' => $e->getTraceAsString()
+			]);
+			return redirect()->action('DataPengajuanController@index')->with('error', 'Gagal memperbarui status. Silakan coba lagi.');
+		}
 	}
 
 	public function upd_status_adendum(Request $request){

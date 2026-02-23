@@ -563,8 +563,8 @@
                                                         <tr>
                                                             <th style="text-align:center; width:4%">No.</th>
                                                             <th style="text-align:center; width:20%">Ket. Alat</th>
-                                                            <th style="text-align:center; width:20%">Parameter Kalibrasi
-                                                            </th>
+                                                            <th style="text-align:center; width:20%">Parameter Kalibrasi</th>
+                                                            <th style="text-align:center; width:20%">Catatan CS</th>
                                                             <th style="text-align:center; width:20%">Tarif</th>
                                                             <th style="text-align:center; width:10%">Sub Total</th>
                                                         </tr>
@@ -586,6 +586,7 @@
                                                                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                                 echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                                 echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br>' . $info . '</td>';
+                                                                echo '<td style="vertical-align: middle;">' . $n->catatan_cs . '</td>';
                                                                 echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
                                                         
                                                                 $total = $n->tarif_kriteria_uji;

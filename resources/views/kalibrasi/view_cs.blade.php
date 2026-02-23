@@ -1112,6 +1112,7 @@
                                                     <th style="text-align:center; width:4%">No.</th>
                                                     <th style="text-align:center; width:20%">Ket. Alat</th>
                                                     <th style="text-align:center; width:20%">Parameter Uji/Kategori</th>
+                                                    <th style="text-align:center; width:30%">Catatan CS</th>
                                                     <th style="text-align:center; width:20%">Tarif Parameter Uji</th>
                                                     <th style="text-align:center; width:10%">Sub Total</th>
                                                     <th style="text-align:center; width:10%">Action</th>
@@ -1131,21 +1132,27 @@
                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br><button type="button" id=' . $info . ' class="btn btn-primary pull-left btn_edit_param2">Parameter Uji </i></button></td>';
+                                                            echo '<td style="vertical-align: middle;">' . $n->catatan_cs . '</td>';
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
                                                 
                                                             $total = $n->tarif_kriteria_uji;
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
-                                                            if ($oto->param == 1) {
+                                                            if ($oto->param == 1 && $next_urutan < 8) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                												</td>';
-                                                            } else {
+                                                                    <button type="button" id=' .$n->id .' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            } else if($oto->param == 0 && $next_urutan < 8){
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
+                                                                    <button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            }else {
+                                                                echo '<td style="vertical-align: middle;"><button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
                                                             echo '</tr>';
                                                         } elseif ($n->jenis == 1) {
@@ -1153,22 +1160,28 @@
                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br><br><button type="button" id=' . $info . ' class="btn btn-success pull-left btn_edit_param2">Alat</i></button></td>';
+                                                            echo '<td style="vertical-align: middle;">' . $n->catatan_cs . '</td>';
                                                 
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
                                                 
                                                             $total = $n->tarif_kriteria_uji;
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
-                                                            if ($oto->param == 1) {
+                                                            if ($oto->param == 1 && $next_urutan < 8) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                												</td>';
-                                                            } else {
-                                                                echo '<td style="vertical-align: middle;">									
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
+                                                                    <button type="button" id=' .$n->id .' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            } else if($oto->param == 0 && $next_urutan < 8){
+                                                                echo '<td style="vertical-align: middle;">
+                                                                    <button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            }else {
+                                                                echo '<td style="vertical-align: middle;"><button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
                                                             echo '</tr>';
                                                         } else {
@@ -1176,23 +1189,28 @@
                                                             echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->ket_sample . '</td>';
                                                             echo '<td style="vertical-align: middle;">' . $n->kriteria_uji . '<br><button type="button" id=' . $info . ' class="btn btn-warning pull-left btn_edit_param2">Orang</i></button></td>';
+                                                            echo '<td style="vertical-align: middle;">' . $n->catatan_cs . '</td>';
                                                 
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($n->tarif_kriteria_uji, 0, ',', '.') . '</td>';
                                                 
                                                             $total = $n->tarif_kriteria_uji;
                                                             echo '<td style="vertical-align: middle;">Rp.' . number_format($total, 0, ',', '.') . '</td>';
-                                                            if ($oto->param == 1) {
+                                                            if ($oto->param == 1 && $next_urutan < 8) {
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
-                                                                                                                                                												</td>';
-                                                            } else {
+                                                                    <button type="button" id=' .$n->id .' class="btn btn-success pull-left btn_delete_param2"><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            } else if($oto->param == 0 && $next_urutan < 8){
                                                                 echo '<td style="vertical-align: middle;">
-                                                                                                                                                												<button type="button" id=' .
-                                                                    $n->id .
-                                                                    ' class="btn btn-danger pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button>
-                                                                                                                                                												</td>';
+                                                                    <button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button>
+                                                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#ModalEdit" data-id="' .$n->id .'" data-catatan_cs="' .$n->catatan_cs .'">
+                                                                    	<i class="fa fa-edit"></i>
+                                                                    </button>
+                                                                        </td>';
+                                                            }else {
+                                                                echo '<td style="vertical-align: middle;"><button type="button" id=' . $n->id . ' class="btn btn-success pull-left btn_delete_param2" disabled><i class="fa fa-trash"></i></button></td>';
                                                             }
                                                             echo '</tr>';
                                                         }
@@ -2553,6 +2571,39 @@
             <!-- /.modal-content -->
         </div>
         <!-- /.modal-content -->
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="ModalEdit" role="dialog" aria-labelledby="ModalEditLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ModalEditLabel">Catatan CS</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="form_edit" action="{{ url('parameteruji/cs') }}" method="POST">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Catatan</label>
+                            <input type="text" name="catatan_cs" id="catatan_cs" class="form-control"
+                                autocomplete="on">
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" data-toggle="modal"
+                                    data-target="#simbol" data-id="catatan_cs">Simbol</button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" name="id" id="id">
+                        <input type="hidden" name="id_uji" id="id_uji" value="{{ $pengajuan->id_pengajuan }}">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
     <!-- /.modal-dialog -->
     <form action="{{ url('/pengajuan/unduhOrderExcel') }}" method="POST" style="display : none;">

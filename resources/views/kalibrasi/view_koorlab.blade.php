@@ -567,6 +567,7 @@
                                                                         <th style="text-align:center; width:10%">Tipe</th>
                                                                         <th style="text-align:center; width:20%">Parameter
                                                                             Kalibrasi</th>
+                                                                        <th style="text-align:center; width:20%">Catatan CS</th>
                                                                         <th style="text-align:center; width:10%">Nama/Jml
                                                                             Analis</th>
                                                                         <th style="text-align:center; width:10%">Action
@@ -627,6 +628,7 @@
                                                                                 echo '<td style="vertical-align: middle;">' . $h->kl_nomor . '</td>';
                                                                                 echo '<td style="vertical-align: middle;">' . $st . '<br>' . $info . '</td>';
                                                                                 echo '<td style="vertical-align: middle;">' . $param . '</td>';
+                                                                                echo '<td style="vertical-align: middle;">' . $h->catatan_cs . '</td>';
                                                                                 echo '<td style="vertical-align: middle;">';
                                                                     
                                                                                 $info2 = '';

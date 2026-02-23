@@ -165,7 +165,7 @@
 			if($jumlah_pendukung == 0){
 				$total_page = ceil($jumlah_param / $jumlah_param_total) + 1;
 			}else{
-				$total_page = ceil(($jumlah_param + $jumlah_pendukung) / $jumlah_param_total) + 2;
+				$total_page = ceil(($jumlah_param + $jumlah_pendukung) / $jumlah_param_total) + 1;
 			}
 
 			$search = array('<', '>');

@@ -382,6 +382,7 @@ class DepanController extends Controller
 
 			// Grouping
 			$pengajuanf->groupBy('tbl_inbox.id_pengajuan', 'tbl_inbox.approval_by');
+			$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 
 			// Eksekusi dan manipulasi hasil
 			$pengajuan = $pengajuanf->get()->map(function ($item) {
@@ -626,8 +627,8 @@ class DepanController extends Controller
 			if ($jenisPengujian != "All") {
 				$pengajuanf->where('tbl_uji_kalibrasi.kode_uji', $jenisPengujian);
 			}
-			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
+			$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 			$pengajuan = $pengajuanf->get();
 
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
@@ -716,8 +717,8 @@ class DepanController extends Controller
 				$pengajuanf->where('tbl_inbox.approval_by', $listuser);
 			}
 
-			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
+			$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 			$pengajuan = $pengajuanf->get();
 
 			$select2 = array('tbl_uji_kalibrasi.*', 'tbl_uji_kalibrasi.created_at as created_at_kalibrasi', 'tbl_jns_uji.jns_pengujian');
@@ -1155,8 +1156,8 @@ class DepanController extends Controller
 			if ($listuser != "All") {
 				$pengajuanf->where('tbl_inbox.approval_by', $listuser);
 			}
-			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
+			$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 			$pengajuan = $pengajuanf->get()
 				->map(function ($item) {
 					if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {
@@ -1259,8 +1260,8 @@ class DepanController extends Controller
 			if ($listlabs != "All") {
 				$pengajuanf->whereRaw("(tbl_uji_kalibrasi.id_pengajuan in (select id_pengajuan from tbl_uji_sample where id_lab = $listlabs))");
 			}
-			$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 			$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
+			$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 			$pengajuan = $pengajuanf->get()
 				->map(function ($item) {
 					$item->waktu = null; // default null
@@ -1805,8 +1806,8 @@ class DepanController extends Controller
 				if ($listuser != "All") {
 					$pengajuanf->where('tbl_inbox.approval_by', $listuser);
 				}
-				$pengajuanf->orderBy('tbl_inbox.id', 'DESC');
 				$pengajuanf->groupBy('tbl_uji_kalibrasi.id_pengajuan');
+				$pengajuanf->orderBy('tbl_uji_kalibrasi.id_pengajuan', 'desc');
 				$pengajuan = $pengajuanf->get()
 					->map(function ($item) {
 						if ($item->jns_pengujian == 'Verifikasi TKDN' && $item->next_urutan == 11) {

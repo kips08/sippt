@@ -172,6 +172,7 @@
                   <option <?php if($kode_uji == "TKDN"){echo 'selected';} ?> value="TKDN">Verifikasi TKDN</option>
                   <option <?php if($kode_uji == "GRK DAN NEK"){echo 'selected';} ?> value="GRK DAN NEK">Validasi dan Verifikasi GRK dan NEK</option>
                   <option <?php if($kode_uji == "EKOLABEL"){echo 'selected';} ?> value="EKOLABEL">Verifikasi Ekolabel</option>                  
+                  <option <?php if($kode_uji == "ALKOHOL"){echo 'selected';} ?> value="ALKOHOL">Verifikasi Bahan Baku Beralkohol</option>                  
                 </select>
               </div>
             </div>
@@ -363,13 +364,13 @@
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'"></td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
+                echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
                 echo '<td style="vertical-align: middle;">'. $n->nama_kabupaten . '</td>';          
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_pengesahan ? date("d-m-Y", strtotime($n->tanggal_pengesahan)) : '').'</td>';
-                echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->jenis_sertifikasi. '</td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';

@@ -738,7 +738,7 @@ class DashboardDetailController extends Controller
             $client = new \GuzzleHttp\Client();
             
             try {
-                $response = $client->post('https://dashboard-bskji.kemenperin.go.id/dev-cc-bskji/api/pelayanan-publik', [
+                $response = $client->post(env('EXTERNAL_API_URL'), [
                     'json' => $transformedData,
                     'headers' => [
                         'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),

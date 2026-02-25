@@ -353,6 +353,15 @@ class DashboardDetailController extends Controller
                             DB::raw("'' as jenis_sertifikasi"),
                             DB::raw("'' as jenis_verifikasi"),
                             'tbl_uji_kalibrasi.created_at as tgl_order',
+                            DB::raw("
+                                (
+                                    Select tgl_generate_lhu
+                                    FROM tbl_uji_sample
+                                    WHERE tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan
+                                    ORDER BY id_sample DESC
+                                    LIMIT 1
+                                ) as tgl_selesai
+                            "),
                             'tbl_uji_kalibrasi.ket_pengujian as keterangan_layanan',
                             'tbl_uji_kalibrasi.uraian_pengujian as uraian_layanan',
                             'tbl_uji_kalibrasi.total_bayar',
@@ -517,7 +526,8 @@ class DashboardDetailController extends Controller
                             "),
                             'rpt_uji_kalibrasi.jenis_sertifikasi',
                             DB::raw("'' as jenis_verifikasi"),
-                            'rpt_uji_kalibrasi.created_at as tgl_order',
+                            'rpt_uji_kalibrasi.tanggal as tgl_order',
+                            'rpt_uji_kalibrasi.tgl_selesai',
                             'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',
                             'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
                             'rpt_uji_kalibrasi.total_bayar',
@@ -674,6 +684,7 @@ class DashboardDetailController extends Controller
 
                 // Get full date for tanggal_order
                 $tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
+                $tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
                 $tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
 
                 // Get provinsi info
@@ -696,8 +707,9 @@ class DashboardDetailController extends Controller
                     'no_order' => $row['no_order'] ?? '',
                     'jenis_pelayanan' => $row['jenis_pelayanan'] ?? '',
                     'tanggal_order' => $tanggalOrder,
-                    'keterangan_layanan' => $row['keterangan_layanan'] ?? '',
-                    'uraian_layanan' => $row['uraian_layanan'] ?? '',
+                    'tanggal_selesai' => $tanggalSelesai,
+                    'keterangan_layanan' => $row['keterangan_layanan'] ?? '-',
+                    'uraian_layanan' => $row['uraian_layanan'] ?? '-',
                     'total_bayar' => (int)($row['total_bayar'] ?? 0),
                     'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
                     'tanggal_bayar' => $tanggalBayar,
@@ -726,7 +738,7 @@ class DashboardDetailController extends Controller
             $client = new \GuzzleHttp\Client();
             
             try {
-                $response = $client->post('https://dashboard-bskji.kemenperin.go.id/cc-bskji/api/pelayanan-publik', [
+                $response = $client->post('https://dashboard-bskji.kemenperin.go.id/dev-cc-bskji/api/pelayanan-publik', [
                     'json' => $transformedData,
                     'headers' => [
                         'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),

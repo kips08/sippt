@@ -247,6 +247,7 @@
                             <th style="text-align:center; width:8%;">Jenis Sertifikasi</th>
                             <th style="text-align:center; width:8%;">Jenis Verifikasi</th>
                             <th style="text-align:center; width:10%;">Tgl Order</th>
+                            <th style="text-align:center; width:10%;">Tgl Selesai</th>
                             <th style="text-align:center; width:10%;">Keterangan Layanan</th>
                             <th style="text-align:center; width:10%;">Uraian Layanan</th>
                             <th style="text-align:center; width:10%;">Total Bayar</th>
@@ -419,6 +420,18 @@ $(document).ready(function(){
                 {
                     data: 'tgl_order',
                     name: 'tgl_order',
+                    render: function(data) {
+                        if (!data) return '';
+                        return new Date(data).toLocaleDateString('id-ID', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit'
+                        });
+                    }
+                },
+                {
+                    data: 'tgl_selesai',
+                    name: 'tgl_selesai',
                     render: function(data) {
                         if (!data) return '';
                         return new Date(data).toLocaleDateString('id-ID', {

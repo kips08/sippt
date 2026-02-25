@@ -364,7 +364,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -689,7 +690,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1011,7 +1013,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1367,7 +1370,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -1683,7 +1687,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2001,7 +2006,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2316,7 +2322,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2632,7 +2639,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -2948,7 +2956,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3264,7 +3273,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3579,7 +3589,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -3896,7 +3907,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -4231,7 +4243,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -7508,7 +7521,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -7548,8 +7562,8 @@ class Api2Controller extends Controller
 			$jenis_verifikasi = 'GRK DAN NEK';
 		} elseif (strtoupper($jenis_verifikasi) == 'EKOLABEL') {
 			$jenis_verifikasi = 'EKOLABEL';
-		} elseif (strtoupper($jenis_verifikasi) == 'BAHAN BAKU BERALKOHOL') {
-			$jenis_verifikasi = 'BAHAN BAKU BERALKOHOL';
+		} elseif (strtoupper($jenis_verifikasi) == 'ALKOHOL') {
+			$jenis_verifikasi = 'ALKOHOL';
 		} else {
 			return response()->json([
 				'status' => 400,
@@ -8462,7 +8476,8 @@ class Api2Controller extends Controller
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
 			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer'
+			'kode_kabupaten' => 'integer',
+			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
 		$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -10223,5 +10238,342 @@ class Api2Controller extends Controller
 		echo "  upload Total Bayar : " . $data['jasa_lainnya']['upload_bayar'] . "\n";
 		echo "  nan : " . $data['jasa_lainnya']['nan'] . "\n";
 		echo "  nan Total Bayar : " . $data['jasa_lainnya']['nan_bayar'] . "\n";
+	}
+
+	/**
+	 * sendToApi - Otomatis mengirim data hari ini ke API eksternal
+	 * Dijalankan via cronjob, mengirim per 100 data per batch
+	 * Jika ada 150 data, akan hit endpoint 2 kali (100 + 50)
+	 */
+	public function sendToApi()
+	{
+		$today = date('Y-m-d');
+		$batchSize = 100;
+		$results = [];
+		$totalSent = 0;
+		$totalFailed = 0;
+
+		try {
+			// ============================================================
+			// 1. Ambil data dari tbl_uji_kalibrasi (transaksi) hari ini
+			//    yang belum dikirim (status_dashboard = 0 atau NULL)
+			// ============================================================
+			$tblData = DB::table('tbl_uji_kalibrasi')
+				->select(
+					'tbl_uji_kalibrasi.id_satker',
+					'tbl_satuankerja.nama_satker',
+					'tbl_uji_kalibrasi.no_berita_acara as no_order',
+					'tbl_jns_uji.jns_pengujian as jenis_pelayanan',
+					'tbl_uji_kalibrasi.created_at as tgl_order',
+					DB::raw("(
+						Select tgl_generate_lhu
+						FROM tbl_uji_sample
+						WHERE tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan
+						ORDER BY id_sample DESC
+						LIMIT 1
+					) as tgl_selesai"),
+					'tbl_uji_kalibrasi.ket_pengujian as keterangan_layanan',
+					'tbl_uji_kalibrasi.uraian_pengujian as uraian_layanan',
+					'tbl_uji_kalibrasi.total_bayar',
+					DB::raw("(
+						Select COUNT(id_sample)
+						from tbl_uji_sample
+						where tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan
+					) as jumlah_sample"),
+					DB::raw("
+						CASE
+						WHEN tbl_jns_uji.jns_pengujian = 'Pengujian' THEN 'Sample'
+						WHEN tbl_jns_uji.jns_pengujian = 'Sampling dan Pengujian' THEN 'Sample'
+						WHEN tbl_jns_uji.jns_pengujian = 'Kalibrasi' THEN 'Alat'
+						WHEN tbl_jns_uji.jns_pengujian = 'Sertifikasi' THEN 'Sertifikat'
+						WHEN tbl_jns_uji.jns_pengujian = 'Pelatihan' THEN 'Orang'
+						WHEN tbl_jns_uji.jns_pengujian = 'Inspeksi Teknis' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Teknologi Proses dan Mesin' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Konsultasi' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Teknologi Informasi' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Jasa Lainnya' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Pelaksanaan Litbangyasa' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Alih Teknologi dan RBPI' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Inkubator Bisnis' THEN 'Laporan'
+						WHEN tbl_jns_uji.jns_pengujian = 'Rancang Bangun' THEN 'Laporan'
+						ELSE 'Tidak Diketahui'
+						END as satuan_uraian_layanan
+					"),
+					'tbl_uji_kalibrasi.tgl_bayar as tanggal_bayar',
+					'tbl_pelanggan.nama_pelanggan as nama_perusahaan',
+					DB::raw("
+						CASE WHEN tbl_pelanggan.type = 1 THEN 'Industri'
+						WHEN tbl_pelanggan.type = 2 THEN 'Pemerintah'
+						WHEN tbl_pelanggan.type = 3 THEN 'WNI/Perorangan'
+						WHEN tbl_pelanggan.type = 4 THEN 'Mahasiswa'
+						ELSE 'Lain-lain'
+						END as jenis_industri
+					"),
+					'tbl_provinsi.kode_provinsi',
+					'tbl_provinsi.nama_provinsi',
+					'tbl_kabupaten.kode_kabupaten',
+					'tbl_kabupaten.nama_kabupaten'
+				)
+				->LeftJoin('tbl_satuankerja', 'tbl_uji_kalibrasi.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->LeftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')
+				->LeftJoin('users', 'tbl_uji_kalibrasi.created_by', '=', 'users.id')
+				->LeftJoin('tbl_pelanggan', 'users.email', '=', 'tbl_pelanggan.emails')
+				->LeftJoin('tbl_provinsi', 'tbl_pelanggan.id_provinsi', '=', 'tbl_provinsi.kode_provinsi')
+				->LeftJoin('tbl_kabupaten', 'tbl_pelanggan.id_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
+				->whereIn('tbl_uji_kalibrasi.status', [4])
+				->where(function ($q) {
+					$q->where('tbl_uji_kalibrasi.status_dashboard', 0)
+						->orWhereNull('tbl_uji_kalibrasi.status_dashboard');
+				})
+				->whereDate('tbl_uji_kalibrasi.created_at', $today)
+				->orderBy('tbl_uji_kalibrasi.created_at', 'ASC')
+				->get();
+
+			// Tandai data dari tbl sebagai bukan rpt
+			$tblRows = [];
+			foreach ($tblData as $row) {
+				$tblRows[] = (array)$row + ['_source' => 'tbl'];
+			}
+
+			// ============================================================
+			// 2. Ambil data dari rpt_uji_kalibrasi (api/upload) hari ini
+			//    yang belum dikirim (status_dashboard = 0 atau NULL)
+			// ============================================================
+			$rptData = DB::table('rpt_uji_kalibrasi')
+				->select(
+					'rpt_uji_kalibrasi.id_satker',
+					'tbl_satuankerja.nama_satker',
+					'rpt_uji_kalibrasi.no_berita_acara as no_order',
+					DB::raw("
+						CASE
+							WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Pengujian'
+							WHEN rpt_uji_kalibrasi.kode_uji = '02' THEN 'Sampling dan Pengujian'
+							WHEN rpt_uji_kalibrasi.kode_uji = '03' THEN 'Kalibrasi'
+							WHEN rpt_uji_kalibrasi.kode_uji = '05' THEN 'Sertifikasi'
+							WHEN rpt_uji_kalibrasi.kode_uji = '06' THEN 'Pelatihan'
+							WHEN rpt_uji_kalibrasi.kode_uji = '07' THEN 'Inspeksi Teknis'
+							WHEN rpt_uji_kalibrasi.kode_uji = '08' THEN 'Teknologi Proses dan Mesin'
+							WHEN rpt_uji_kalibrasi.kode_uji = '09' THEN 'Konsultasi'
+							WHEN rpt_uji_kalibrasi.kode_uji = '11' THEN 'Teknologi Informasi'
+							WHEN rpt_uji_kalibrasi.kode_uji = '12' THEN 'Jasa Lainnya'
+							WHEN rpt_uji_kalibrasi.kode_uji = '13' THEN 'Pelaksanaan Litbangyasa'
+							WHEN rpt_uji_kalibrasi.kode_uji = '14' THEN 'Alih Teknologi dan RBPI'
+							WHEN rpt_uji_kalibrasi.kode_uji = '10' THEN 'Inkubator Bisnis'
+							WHEN rpt_uji_kalibrasi.kode_uji = '15' THEN 'Rancang Bangun'
+							WHEN rpt_uji_kalibrasi.kode_uji = '16' THEN 'Penyelenggara Uji Profisiensi'
+							WHEN rpt_uji_kalibrasi.kode_uji = '17' THEN 'Produsen Bahan Acuan'
+							WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Verifikasi TKDN'
+							WHEN rpt_uji_kalibrasi.kode_uji = '19' THEN 'Pemeriksaan Produk Halal'
+							ELSE 'Tidak Diketahui'
+						END as jenis_pelayanan
+					"),
+					'rpt_uji_kalibrasi.tanggal as tgl_order',
+					'rpt_uji_kalibrasi.tgl_selesai',
+					'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',
+					'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
+					'rpt_uji_kalibrasi.total_bayar',
+					DB::raw("COALESCE(rpt_uji_kalibrasi.jml_sample, 0) as jumlah_sample"),
+					DB::raw("'' as satuan_uraian_layanan"),
+					'rpt_uji_kalibrasi.tanggal_bayar',
+					'rpt_uji_kalibrasi.nama_pelanggan as nama_perusahaan',
+					'rpt_uji_kalibrasi.jenis_pelanggan as jenis_industri',
+					'tbl_provinsi.kode_provinsi',
+					'tbl_provinsi.nama_provinsi',
+					'tbl_kabupaten.kode_kabupaten',
+					'tbl_kabupaten.nama_kabupaten'
+				)
+				->LeftJoin('tbl_satuankerja', 'rpt_uji_kalibrasi.id_satker', '=', 'tbl_satuankerja.id_satker')
+				->LeftJoin('tbl_provinsi', 'rpt_uji_kalibrasi.kode_provinsi', '=', 'tbl_provinsi.kode_provinsi')
+				->LeftJoin('tbl_kabupaten', 'rpt_uji_kalibrasi.kode_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
+				->where(function ($q) {
+					$q->where('rpt_uji_kalibrasi.status_dashboard', 0)
+						->orWhereNull('rpt_uji_kalibrasi.status_dashboard');
+				})
+				->whereDate('rpt_uji_kalibrasi.created_at', $today)
+				->orderBy('rpt_uji_kalibrasi.created_at', 'ASC')
+				->get();
+
+			// Tandai data dari rpt
+			$rptRows = [];
+			foreach ($rptData as $row) {
+				$rptRows[] = (array)$row + ['_source' => 'rpt'];
+			}
+
+			// ============================================================
+			// 3. Gabungkan semua data
+			// ============================================================
+			$allData = array_merge($tblRows, $rptRows);
+			$totalData = count($allData);
+
+			if ($totalData === 0) {
+				return response()->json([
+					'success' => true,
+					'message' => 'Tidak ada data baru untuk dikirim hari ini (' . $today . ')',
+					'total_data' => 0,
+					'total_batch' => 0
+				]);
+			}
+
+			// ============================================================
+			// 4. Chunk per 100 dan kirim per batch
+			// ============================================================
+			$chunks = array_chunk($allData, $batchSize);
+			$totalBatch = count($chunks);
+			$client = new \GuzzleHttp\Client();
+
+			foreach ($chunks as $batchIndex => $chunk) {
+				$batchNumber = $batchIndex + 1;
+
+				// Transform data sesuai format API eksternal
+				$transformedData = [];
+				$noOrderFromTbl = [];
+				$noOrderFromRpt = [];
+
+				foreach ($chunk as $row) {
+					$id_satker = $row['id_satker'] ?? 0;
+
+					// Get satker info
+					$satker = DB::table('tbl_satuankerja')
+						->select('id_satker', 'nama_satker')
+						->where('id_satker', $id_satker)
+						->first();
+
+					// Format tanggal
+					$tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
+					$tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
+					$tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
+
+					// Get provinsi info
+					$provinsi = DB::table('tbl_provinsi')
+						->select('kode_provinsi as id', 'nama_provinsi')
+						->where('kode_provinsi', $row['kode_provinsi'] ?? null)
+						->first();
+
+					// Get kabupaten info
+					$kota = DB::table('tbl_kabupaten')
+						->select('kode_kabupaten as id', 'nama_kabupaten as nama_kota')
+						->where('kode_kabupaten', $row['kode_kabupaten'] ?? null)
+						->first();
+
+					$transformedData[] = [
+						'satker' => [
+							'id' => (int)($satker->id_satker ?? 0),
+							'nama_satker' => $satker->nama_satker ?? ''
+						],
+						'no_order' => $row['no_order'] ?? '',
+						'jenis_pelayanan' => $row['jenis_pelayanan'] ?? '',
+						'tanggal_order' => $tanggalOrder,
+						'tanggal_selesai' => $tanggalSelesai,
+						'keterangan_layanan' => $row['keterangan_layanan'] ?? '-',
+						'uraian_layanan' => $row['uraian_layanan'] ?? '-',
+						'total_bayar' => (int)($row['total_bayar'] ?? 0),
+						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
+						'tanggal_bayar' => $tanggalBayar,
+						'tanggal_pengesahan' => $tanggalBayar,
+						'jenis_sertifikasi' => null,
+						'jenis_verifikasi' => null,
+						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
+						'pelanggan' => [
+							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
+							'jenis_industri' => $row['jenis_industri'] ?? '',
+							'provinsi' => [
+								'id' => (int)($provinsi->id ?? 0),
+								'nama_provinsi' => $provinsi->nama_provinsi ?? ''
+							],
+							'kota' => [
+								'id' => (int)($kota->id ?? 0),
+								'nama_kota' => $kota->nama_kota ?? ''
+							]
+						]
+					];
+
+					// Kelompokkan no_order berdasarkan sumber untuk update status
+					$noOrder = $row['no_order'] ?? '';
+					if (!empty($noOrder)) {
+						if ($row['_source'] === 'rpt') {
+							$noOrderFromRpt[] = $noOrder;
+						} else {
+							$noOrderFromTbl[] = $noOrder;
+						}
+					}
+				}
+
+				// Kirim batch ke API eksternal
+				try {
+					$response = $client->post(env('EXTERNAL_API_URL'), [
+						'json' => $transformedData,
+						'headers' => [
+							'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
+							'Content-Type' => 'application/json'
+						],
+						'timeout' => 60
+					]);
+
+					$responseBody = json_decode($response->getBody()->getContents(), true);
+
+					// Update status_dashboard = 1 setelah berhasil
+					if (!empty($noOrderFromTbl)) {
+						DB::table('tbl_uji_kalibrasi')
+							->whereIn('no_berita_acara', $noOrderFromTbl)
+							->update(['status_dashboard' => 1]);
+					}
+
+					if (!empty($noOrderFromRpt)) {
+						DB::table('rpt_uji_kalibrasi')
+							->whereIn('no_berita_acara', $noOrderFromRpt)
+							->update(['status_dashboard' => 1]);
+					}
+
+					$totalSent += count($transformedData);
+
+					$results[] = [
+						'batch' => $batchNumber,
+						'count' => count($transformedData),
+						'status' => 'success',
+						'response' => $responseBody
+					];
+
+					\Log::info("sendToApi Batch {$batchNumber}/{$totalBatch}: Berhasil mengirim " . count($transformedData) . " data");
+
+				} catch (\GuzzleHttp\Exception\RequestException $e) {
+					$errorMsg = $e->getMessage();
+					if ($e->hasResponse()) {
+						$errorMsg = $e->getResponse()->getBody()->getContents();
+					}
+
+					$totalFailed += count($transformedData);
+
+					$results[] = [
+						'batch' => $batchNumber,
+						'count' => count($transformedData),
+						'status' => 'failed',
+						'error' => $errorMsg
+					];
+
+					\Log::error("sendToApi Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg);
+				}
+			}
+
+			return response()->json([
+				'success' => $totalFailed === 0,
+				'message' => "Proses selesai. Total data: {$totalData}, Berhasil: {$totalSent}, Gagal: {$totalFailed}",
+				'date' => $today,
+				'total_data' => $totalData,
+				'total_batch' => $totalBatch,
+				'batch_size' => $batchSize,
+				'total_sent' => $totalSent,
+				'total_failed' => $totalFailed,
+				'details' => $results
+			]);
+
+		} catch (\Exception $e) {
+			\Log::error('sendToApi Error: ' . $e->getMessage() . ' at line ' . $e->getLine());
+
+			return response()->json([
+				'success' => false,
+				'message' => 'Error: ' . $e->getMessage(),
+				'date' => $today
+			], 500);
+		}
 	}
 }

@@ -10325,8 +10325,8 @@ class Api2Controller extends Controller
 					$q->where('tbl_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('tbl_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('tbl_uji_kalibrasi.created_at', $today)
-				->orderBy('tbl_uji_kalibrasi.created_at', 'ASC')
+				->whereDate('tbl_uji_kalibrasi.updated_at', $today)
+				->orderBy('tbl_uji_kalibrasi.updated_at', 'ASC')
 				->get();
 
 			// Tandai data dari tbl sebagai bukan rpt
@@ -10368,7 +10368,7 @@ class Api2Controller extends Controller
 						END as jenis_pelayanan
 					"),
 					'rpt_uji_kalibrasi.tanggal as tgl_order',
-					'rpt_uji_kalibrasi.tgl_selesai',
+					'rpt_uji_kalibrasi.tanggal_selesai as tgl_selesai',
 					'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',
 					'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
 					'rpt_uji_kalibrasi.total_bayar',
@@ -10389,8 +10389,8 @@ class Api2Controller extends Controller
 					$q->where('rpt_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('rpt_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('rpt_uji_kalibrasi.created_at', $today)
-				->orderBy('rpt_uji_kalibrasi.created_at', 'ASC')
+				->whereDate('rpt_uji_kalibrasi.updated_at2', $today)
+				->orderBy('rpt_uji_kalibrasi.updated_at2', 'ASC')
 				->get();
 
 			// Tandai data dari rpt

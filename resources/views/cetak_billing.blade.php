@@ -122,7 +122,7 @@ $website 			        = !empty($pengajuan->website)? $pengajuan->website: '';
 $alamat_company_pengusul 	= !empty($pengajuan->alamat_company_biaya)? $pengajuan->alamat_company_biaya: '';
 $merek_sample 	= !empty($pengajuan->merek_sample)? $pengajuan->merek_sample: '';
 $no_order 	= !empty($pengajuan->no_berita_acara)? $pengajuan->no_berita_acara: 0;
-$nobilling 	= !empty($pengajuan->no_billing)? $pengajuan->no_billing: 0;
+$nobilling 	= !empty($no_billing->kode_billing)? $no_billing->kode_billing: 0;
 $tbl_bill = date_format(date_create($no_billing->tgl_jam_billing),'d-m-Y h:i:s');
 $tbl_exp = date_format(date_create($no_billing->tgl_jam_expired_billing),'d-m-Y h:i:s');
 if (is_null($tglbayar->tgl_bayar)){
@@ -133,15 +133,22 @@ $tbl_bayar = date_format(date_create($tglbayar->tgl_bayar),'d-m-Y h:i:s');
 
 //dd($tbl_bayar);
 
-$bayar_bayar = DB::table('tbl_bayar')->where('no_billing',$pengajuan->no_billing)->first();
-$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : $bayar_bayar->NTPN;
-$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : $bayar_bayar->NTB;
-$bank_persepsi = !empty($pengajuan->bank_persepsi) ? $pengajuan->bank_persepsi : '';
-$channel_pembayaran = !empty($pengajuan->channel_pembayaran) ? $pengajuan->channel_pembayaran : '';
+$bayar_bayar = DB::table('tbl_bayar')->where('no_billing',$no_billing->kode_billing)->first();
+if(!empty($bayar_bayar)){
+	$ntpn = !empty($pengajuan->ntpn) ? $pengajuan->ntpn : $tglbayar->NTPN;
+	$ntb = !empty($pengajuan->ntb) ? $pengajuan->ntb : $tglbayar->NTB;
+	$bank_persepsi = !empty($pengajuan->bank_persepsi) ? $pengajuan->bank_persepsi : '';
+	$channel_pembayaran = !empty($pengajuan->channel_pembayaran) ? $pengajuan->channel_pembayaran : '';
+}else{
+	$ntpn = '';
+	$ntb = '';
+	$bank_persepsi = '';
+	$channel_pembayaran = '';
+}
 //dd($tbl_bayar);
 $total_tagihan 	= 'Rp '.number_format($total_bayar,0,',','.');
 $terbilang = App\Http\Controllers\DataPengajuanController::terbilang($total_bayar);
-if($pengajuan->lunas == 1){
+if($pengajuan->lunas == 1 && !empty($bayar_bayar)){
 $status = "Lunas";
 }else
 {

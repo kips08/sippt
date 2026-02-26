@@ -363,8 +363,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -689,8 +689,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1012,8 +1012,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1369,8 +1369,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1686,8 +1686,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2005,8 +2005,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2321,8 +2321,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2638,8 +2638,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2955,8 +2955,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3272,8 +3272,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3588,8 +3588,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3906,8 +3906,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -4242,8 +4242,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -7520,8 +7520,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -8475,8 +8475,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'integer',
-			'kode_kabupaten' => 'integer',
+			'kode_provinsi' => 'required|integer',
+			'kode_kabupaten' => 'required|integer',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -10320,7 +10320,8 @@ class Api2Controller extends Controller
 				->LeftJoin('tbl_pelanggan', 'users.email', '=', 'tbl_pelanggan.emails')
 				->LeftJoin('tbl_provinsi', 'tbl_pelanggan.id_provinsi', '=', 'tbl_provinsi.kode_provinsi')
 				->LeftJoin('tbl_kabupaten', 'tbl_pelanggan.id_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
-				->whereIn('tbl_uji_kalibrasi.status', [4])
+				// ->whereIn('tbl_uji_kalibrasi.status', [4])
+				->where('tbl_uji_kalibrasi.lunas', 1)
 				->where(function ($q) {
 					$q->where('tbl_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('tbl_uji_kalibrasi.status_dashboard');

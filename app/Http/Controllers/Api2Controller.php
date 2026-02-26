@@ -10375,7 +10375,29 @@ class Api2Controller extends Controller
 					'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
 					'rpt_uji_kalibrasi.total_bayar',
 					DB::raw("COALESCE(rpt_uji_kalibrasi.jml_sample, 0) as jumlah_sample"),
-					DB::raw("'' as satuan_uraian_layanan"),
+					DB::raw("
+						CASE
+						WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Sample'
+						WHEN rpt_uji_kalibrasi.kode_uji = '02' THEN 'Sample'
+						WHEN rpt_uji_kalibrasi.kode_uji = '03' THEN 'Alat'
+						WHEN rpt_uji_kalibrasi.kode_uji = '05' THEN 'Sertifikat'
+						WHEN rpt_uji_kalibrasi.kode_uji = '06' THEN 'Orang'
+						WHEN rpt_uji_kalibrasi.kode_uji = '07' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '08' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '09' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '11' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '12' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '13' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '14' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '10' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '15' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '16' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '17' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Laporan'
+						WHEN rpt_uji_kalibrasi.kode_uji = '19' THEN 'Laporan'
+						ELSE 'Tidak Diketahui'
+						END as satuan_uraian_layanan
+					"),
 					'rpt_uji_kalibrasi.tanggal_bayar',
 					'rpt_uji_kalibrasi.nama_pelanggan as nama_perusahaan',
 					'rpt_uji_kalibrasi.jenis_pelanggan as jenis_industri',
@@ -10528,14 +10550,18 @@ class Api2Controller extends Controller
 
 					$totalFailed += count($transformedData);
 
+					// Kumpulkan no_order yang gagal
+					$failedNoOrders = array_merge($noOrderFromTbl, $noOrderFromRpt);
+
 					$results[] = [
 						'batch' => $batchNumber,
 						'count' => count($transformedData),
 						'status' => 'failed',
-						'error' => $errorMsg
+						'error' => $errorMsg,
+						'failed_no_orders' => $failedNoOrders
 					];
 
-					\Log::error("sendToApi Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg);
+					\Log::error("sendToApi Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg . " | No Order: " . implode(', ', $failedNoOrders));
 				}
 			}
 

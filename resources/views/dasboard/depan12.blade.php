@@ -324,11 +324,12 @@
               <th style="text-align:center; width:4%">No.</th>
               <th style="text-align:center; width:4%">Pilih</th>
               <th style="text-align:center; width:10%">Nomor Order</th>
+              <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th>
 			        <th style="text-align:center; width:12%">Tanggal Order</th>
               <th style="text-align:center; width:12%">Tanggal Selesai</th>
               <th style="text-align:center; width:10%">Tanggal Bayar</th>
               <th style="text-align:center; width:10%">Tanggal Pengesahan</th>
-              <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th><th style="text-align:center; width:10%">Jenis Verifikasi</th>            
+              <th style="text-align:center; width:10%">Jenis Verifikasi</th>            
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Verifikasi</th>
               <th style="text-align:center; width:17%">Uraian Verifikasi</th>

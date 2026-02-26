@@ -2105,7 +2105,7 @@ class DepanController extends Controller
 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -2173,7 +2173,7 @@ class DepanController extends Controller
 					// dd($idsatker);				 
 					$pengajuanf = DB::table('rpt_uji_kalibrasi')
 						->select($select)
-						->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+						->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker");
@@ -2215,7 +2215,7 @@ class DepanController extends Controller
 				} else {
 					$pengajuanf = DB::table('rpt_uji_kalibrasi')
 						->select($select)
-						->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+						->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3108,7 +3108,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3175,7 +3175,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3226,7 +3226,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3534,7 +3534,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3595,7 +3595,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3647,7 +3647,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -3964,7 +3964,7 @@ class DepanController extends Controller
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4080,7 +4080,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4193,7 +4193,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4545,7 +4545,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4604,7 +4604,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4656,7 +4656,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -4956,7 +4956,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5016,7 +5016,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5067,7 +5067,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5364,7 +5364,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5425,7 +5425,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5478,7 +5478,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5777,7 +5777,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5836,7 +5836,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -5889,7 +5889,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6179,7 +6179,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6238,7 +6238,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6295,7 +6295,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6586,7 +6586,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6647,7 +6647,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6701,7 +6701,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -6991,7 +6991,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7051,7 +7051,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7104,7 +7104,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7394,7 +7394,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7456,7 +7456,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7511,7 +7511,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7813,7 +7813,7 @@ class DepanController extends Controller
 			//$join = 'tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'rpt_uji_kalibrasi.id_satker';
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -7927,7 +7927,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8039,7 +8039,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8395,7 +8395,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8462,7 +8462,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8513,7 +8513,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8823,7 +8823,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8890,7 +8890,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -8941,7 +8941,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -9251,7 +9251,7 @@ class DepanController extends Controller
 
 			$pengajuanf = DB::table('rpt_uji_kalibrasi')
 				->select($select)
-				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+				->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -9318,7 +9318,7 @@ class DepanController extends Controller
 				// dd($idsatker);				 
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")
@@ -9369,7 +9369,7 @@ class DepanController extends Controller
 			} else {
 				$pengajuanf = DB::table('rpt_uji_kalibrasi')
 					->select($select)
-					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
+					->selectRaw("(select name from users where users.id = case when rpt_uji_kalibrasi.updated_by > 0 then rpt_uji_kalibrasi.updated_by else rpt_uji_kalibrasi.created_by end) as name, rpt_uji_kalibrasi.updated_at2 as tgl_upload_ext, tbl_provinsi.nama_provinsi, tbl_kabupaten.nama_kabupaten")
 				->leftjoin("tbl_provinsi", "tbl_provinsi.kode_provinsi", "rpt_uji_kalibrasi.kode_provinsi")
 				->leftjoin("tbl_kabupaten", "tbl_kabupaten.kode_kabupaten", "rpt_uji_kalibrasi.kode_kabupaten")
 				->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi.id_satker")

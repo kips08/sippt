@@ -330,11 +330,12 @@
               <th style="text-align:center; width:4%">No.</th>
               <th style="text-align:center; width:4%">Pilih</th>
               <th style="text-align:center; width:10%">Nomor Order</th>
+              <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th>
 			        <th style="text-align:center; width:12%">Tanggal Order</th>
               <th style="text-align:center; width:12%">Tanggal Selesai</th>
               <th style="text-align:center; width:12%">Tanggal Bayar</th>
               <th style="text-align:center; width:12%">Tanggal Pengesahan</th>
-              <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th><th style="text-align:center; width:10%">Jenis Sertifikasi</th>            
+              <th style="text-align:center; width:10%">Jenis Sertifikasi</th>            
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Sertifikasi</th>
               <th style="text-align:center; width:17%">Uraian Sertifikasi</th>

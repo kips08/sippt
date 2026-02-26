@@ -309,15 +309,14 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                         
               <th style="text-align:center; width:4%">No.</th>
               <th style="text-align:center; width:4%">Pilih</th>
-              <th style="text-align:center; width:5%">Nomor Order</th>              
-              
+              <th style="text-align:center; width:5%">Nomor Order</th>   
+			        <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>
               <th style="text-align:center; width:10%">Provinsi</th>
               <th style="text-align:center; width:10%">Kabupaten</th>
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
               <th style="text-align:center; width:17%">Tanggal Bayar</th>
               <th style="text-align:center; width:17%">Tanggal Pengesahan</th>
-			        <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Keterangan Kalibrasi</th>
               <th style="text-align:center; width:10%">Uraian</th>

@@ -2434,7 +2434,7 @@ class DataPengajuanController extends Controller
 			// --- Nomor Internal ---
 			$tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));	 
 			$bln = date("m",strtotime($pengajuan->created_at_kalibrasi));  
-			$tgl = date("d",strtotime($pengajuan->created_at_kalibrasi));  
+			$tgl_no_internal = date("d",strtotime($pengajuan->created_at_kalibrasi));  
 			$increment = substr($pengajuan->no_berita_acara,14);	
 			  
 			$kode_ba = DB::table('tbl_uji_kalibrasi')
@@ -2466,7 +2466,7 @@ class DataPengajuanController extends Controller
 			// Nomor internal final
 			$nomor_final_internal = '';
 			if (!empty($pengajuan->no_berita_acara)) {
-				$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl.$inc;	
+				$nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl_no_internal.$inc;	
 			}
 			// ----------------------
 

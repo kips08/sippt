@@ -10247,6 +10247,7 @@ class Api2Controller extends Controller
 	 */
 	public function sendToApi()
 	{
+		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
 		$batchSize = 100;
 		$results = [];
@@ -10431,35 +10432,17 @@ class Api2Controller extends Controller
 				$noOrderFromRpt = [];
 
 				foreach ($chunk as $row) {
-					$id_satker = $row['id_satker'] ?? 0;
-
-					// Get satker info
-					$satker = DB::table('tbl_satuankerja')
-						->select('id_satker', 'nama_satker')
-						->where('id_satker', $id_satker)
-						->first();
-
 					// Format tanggal
 					$tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
 					$tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
 					$tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
 
-					// Get provinsi info
-					$provinsi = DB::table('tbl_provinsi')
-						->select('kode_provinsi as id', 'nama_provinsi')
-						->where('kode_provinsi', $row['kode_provinsi'] ?? null)
-						->first();
-
-					// Get kabupaten info
-					$kota = DB::table('tbl_kabupaten')
-						->select('kode_kabupaten as id', 'nama_kabupaten as nama_kota')
-						->where('kode_kabupaten', $row['kode_kabupaten'] ?? null)
-						->first();
-
+					// Data satker, provinsi, kabupaten sudah tersedia dari JOIN awal
+					// Tidak perlu query ulang per row (menghindari N+1 query problem)
 					$transformedData[] = [
 						'satker' => [
-							'id' => (int)($satker->id_satker ?? 0),
-							'nama_satker' => $satker->nama_satker ?? ''
+							'id' => (int)($row['id_satker'] ?? 0),
+							'nama_satker' => $row['nama_satker'] ?? ''
 						],
 						'no_order' => $row['no_order'] ?? '',
 						'jenis_pelayanan' => $row['jenis_pelayanan'] ?? '',
@@ -10478,12 +10461,12 @@ class Api2Controller extends Controller
 							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
 							'jenis_industri' => $row['jenis_industri'] ?? '',
 							'provinsi' => [
-								'id' => (int)($provinsi->id ?? 0),
-								'nama_provinsi' => $provinsi->nama_provinsi ?? ''
+								'id' => (int)($row['kode_provinsi'] ?? 0),
+								'nama_provinsi' => $row['nama_provinsi'] ?? ''
 							],
 							'kota' => [
-								'id' => (int)($kota->id ?? 0),
-								'nama_kota' => $kota->nama_kota ?? ''
+								'id' => (int)($row['kode_kabupaten'] ?? 0),
+								'nama_kota' => $row['nama_kabupaten'] ?? ''
 							]
 						]
 					];
@@ -10507,7 +10490,8 @@ class Api2Controller extends Controller
 							'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
 							'Content-Type' => 'application/json'
 						],
-						'timeout' => 60
+						'connect_timeout' => 30,
+						'timeout' => 120
 					]);
 
 					$responseBody = json_decode($response->getBody()->getContents(), true);

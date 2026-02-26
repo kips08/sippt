@@ -527,7 +527,7 @@ class DashboardDetailController extends Controller
                             'rpt_uji_kalibrasi.jenis_sertifikasi',
                             DB::raw("'' as jenis_verifikasi"),
                             'rpt_uji_kalibrasi.tanggal as tgl_order',
-                            'rpt_uji_kalibrasi.tgl_selesai',
+                            'rpt_uji_kalibrasi.tanggal_selesai as tgl_selesai',
                             'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',
                             'rpt_uji_kalibrasi.uraian_pengujian as uraian_layanan',
                             'rpt_uji_kalibrasi.total_bayar',

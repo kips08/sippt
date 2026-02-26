@@ -2258,7 +2258,7 @@ class DataPengajuanController extends Controller
 		
 					}else{
 								//harusnya ke sini terakhir
-						$dt_updt = array('status' => 4, 'next_urutan' => 0, 'next_role' => 0);
+						$dt_updt = array('status' => 4, 'next_urutan' => 0, 'next_role' => 0, 'status_dashboard' => 0);
 						$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
 					}
 				}else{

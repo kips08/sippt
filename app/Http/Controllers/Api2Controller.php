@@ -10249,7 +10249,7 @@ class Api2Controller extends Controller
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
-		$batchSize = 100;
+		$batchSize = 10;
 		$results = [];
 		$totalSent = 0;
 		$totalFailed = 0;

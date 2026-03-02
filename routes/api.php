@@ -171,8 +171,10 @@ Route::group(['middleware' => ['auth:api']], function () {
 
 });
 
-// Cronjob: kirim data hari ini ke API dashboard BSKJI (per 100 data per batch)
-Route::get("/send-to-dashboard", "Api2Controller@sendToApi");
+// Cronjob: kirim data tbl_uji_kalibrasi (transaksi) ke API dashboard BSKJI
+Route::get("/send-to-dashboard-transaksi", "Api2Controller@sendToApiTbl");
+// Cronjob: kirim data rpt_uji_kalibrasi (api/upload) ke API dashboard BSKJI
+Route::get("/send-to-dashboard-non-transaksi", "Api2Controller@sendToApiRpt");
 
 
 //Route::post("/import_tarif","ImportDataTarifController@importDataTarif");

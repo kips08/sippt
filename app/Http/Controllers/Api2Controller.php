@@ -1069,6 +1069,8 @@ class Api2Controller extends Controller
 			$jenis_sertifikasi = 'SISTEM MANAJEMEN LINGKUNGAN';
 		} elseif (strtoupper($jenis_sertifikasi) == 'SISTEM MANAJEMEN KEAMANAN PANGAN') {
 			$jenis_sertifikasi = 'SISTEM MANAJEMEN KEAMANAN PANGAN';
+		} elseif (strtoupper($jenis_sertifikasi) == 'LAINNYA') {
+			$jenis_sertifikasi = 'LAINNYA';
 		} else {
 			return response()->json([
 				'status' => 400,
@@ -7564,6 +7566,8 @@ class Api2Controller extends Controller
 			$jenis_verifikasi = 'EKOLABEL';
 		} elseif (strtoupper($jenis_verifikasi) == 'ALKOHOL') {
 			$jenis_verifikasi = 'ALKOHOL';
+		} elseif (strtoupper($jenis_verifikasi) == 'LAINNYA') {
+			$jenis_verifikasi = 'LAINNYA';
 		} else {
 			return response()->json([
 				'status' => 400,
@@ -10240,12 +10244,37 @@ class Api2Controller extends Controller
 		echo "  nan Total Bayar : " . $data['jasa_lainnya']['nan_bayar'] . "\n";
 	}
 
+	public function fix()
+	{
+
+		DB::table('tbl_inbox as t1')
+		->join('tbl_inbox as t2', function ($join) {
+			$join->on('t1.id_pengajuan', '=', 't2.id_pengajuan')
+				->whereRaw('t1.urutan = t2.urutan + 1');
+		})
+		->where('t1.created_at', '0000-00-00')
+		->update([
+			't1.created_at' => DB::raw('t2.updated_at')
+		]);
+
+		$data = DB::table('tbl_inbox')
+			->selectRaw("count(id)")
+			// ->select('id', 'id_pengajuan', 'urutan', 'created_at', 'updated_at')
+			->where('created_at', '=', '0000-00-00')
+			// ->where('id_pengajuan',  2970)
+			// ->orderBy('id', 'desc')
+			->get();
+
+		return response()->json([
+			'data' => $data,
+		]);
+	}
+
 	/**
-	 * sendToApi - Otomatis mengirim data hari ini ke API eksternal
-	 * Dijalankan via cronjob, mengirim per 100 data per batch
-	 * Jika ada 150 data, akan hit endpoint 2 kali (100 + 50)
+	 * sendToApiTbl - Mengirim data dari tbl_uji_kalibrasi (transaksi) ke API eksternal
+	 * Dijalankan via cronjob, mengirim per batch
 	 */
-	public function sendToApi()
+	public function sendToApiTbl()
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
@@ -10331,14 +10360,171 @@ class Api2Controller extends Controller
 				->orderBy('tbl_uji_kalibrasi.updated_at', 'ASC')
 				->get();
 
-			// Tandai data dari tbl sebagai bukan rpt
-			$tblRows = [];
+			$allData = [];
 			foreach ($tblData as $row) {
-				$tblRows[] = (array)$row + ['_source' => 'tbl'];
+				$allData[] = (array)$row;
+			}
+
+			$totalData = count($allData);
+
+			if ($totalData === 0) {
+				return response()->json([
+					'success' => true,
+					'message' => 'Tidak ada data baru dari tbl_uji_kalibrasi untuk dikirim hari ini (' . $today . ')',
+					'total_data' => 0,
+					'total_batch' => 0
+				]);
 			}
 
 			// ============================================================
-			// 2. Ambil data dari rpt_uji_kalibrasi (api/upload) hari ini
+			// 2. Chunk per batch dan kirim
+			// ============================================================
+			$chunks = array_chunk($allData, $batchSize);
+			$totalBatch = count($chunks);
+			$client = new \GuzzleHttp\Client();
+
+			foreach ($chunks as $batchIndex => $chunk) {
+				$batchNumber = $batchIndex + 1;
+
+				// Transform data sesuai format API eksternal
+				$transformedData = [];
+				$noOrders = [];
+
+				foreach ($chunk as $row) {
+					// Format tanggal
+					$tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
+					$tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
+					$tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
+
+					$transformedData[] = [
+						'satker' => [
+							'id' => (int)($row['id_satker'] ?? 0),
+							'nama_satker' => $row['nama_satker'] ?? ''
+						],
+						'no_order' => $row['no_order'] ?? '',
+						'jenis_pelayanan' => $row['jenis_pelayanan'] ?? '',
+						'tanggal_order' => $tanggalOrder,
+						'tanggal_selesai' => $tanggalSelesai,
+						'keterangan_layanan' => $row['keterangan_layanan'] ?? '-',
+						'uraian_layanan' => $row['uraian_layanan'] ?? '-',
+						'total_bayar' => (int)($row['total_bayar'] ?? 0),
+						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
+						'tanggal_bayar' => $tanggalBayar,
+						'tanggal_pengesahan' => $tanggalBayar,
+						'jenis_sertifikasi' => null,
+						'jenis_verifikasi' => null,
+						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
+						'pelanggan' => [
+							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
+							'jenis_industri' => $row['jenis_industri'] ?? '',
+							'provinsi' => [
+								'id' => (int)($row['kode_provinsi'] ?? 0),
+								'nama_provinsi' => $row['nama_provinsi'] ?? ''
+							],
+							'kota' => [
+								'id' => (int)($row['kode_kabupaten'] ?? 0),
+								'nama_kota' => $row['nama_kabupaten'] ?? ''
+							]
+						]
+					];
+
+					$noOrder = $row['no_order'] ?? '';
+					if (!empty($noOrder)) {
+						$noOrders[] = $noOrder;
+					}
+				}
+
+				// Kirim batch ke API eksternal
+				try {
+					$response = $client->post(env('EXTERNAL_API_URL'), [
+						'json' => $transformedData,
+						'headers' => [
+							'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
+							'Content-Type' => 'application/json'
+						],
+						'connect_timeout' => 30,
+						'timeout' => 120
+					]);
+
+					$responseBody = json_decode($response->getBody()->getContents(), true);
+
+					// Update status_dashboard = 1 setelah berhasil
+					if (!empty($noOrders)) {
+						DB::table('tbl_uji_kalibrasi')
+							->whereIn('no_berita_acara', $noOrders)
+							->update(['status_dashboard' => 1]);
+					}
+
+					$totalSent += count($transformedData);
+
+					$results[] = [
+						'batch' => $batchNumber,
+						'count' => count($transformedData),
+						'status' => 'success',
+						'response' => $responseBody
+					];
+
+					\Log::info("sendToApiTbl Batch {$batchNumber}/{$totalBatch}: Berhasil mengirim " . count($transformedData) . " data");
+
+				} catch (\GuzzleHttp\Exception\RequestException $e) {
+					$errorMsg = $e->getMessage();
+					if ($e->hasResponse()) {
+						$errorMsg = $e->getResponse()->getBody()->getContents();
+					}
+
+					$totalFailed += count($transformedData);
+
+					$results[] = [
+						'batch' => $batchNumber,
+						'count' => count($transformedData),
+						'status' => 'failed',
+						'error' => $errorMsg,
+						'failed_no_orders' => $noOrders
+					];
+
+					\Log::error("sendToApiTbl Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg . " | No Order: " . implode(', ', $noOrders));
+				}
+			}
+
+			return response()->json([
+				'success' => $totalFailed === 0,
+				'message' => "Proses tbl_uji_kalibrasi selesai. Total data: {$totalData}, Berhasil: {$totalSent}, Gagal: {$totalFailed}",
+				'date' => $today,
+				'total_data' => $totalData,
+				'total_batch' => $totalBatch,
+				'batch_size' => $batchSize,
+				'total_sent' => $totalSent,
+				'total_failed' => $totalFailed,
+				'details' => $results
+			]);
+
+		} catch (\Exception $e) {
+			\Log::error('sendToApiTbl Error: ' . $e->getMessage() . ' at line ' . $e->getLine());
+
+			return response()->json([
+				'success' => false,
+				'message' => 'Error: ' . $e->getMessage(),
+				'date' => $today
+			], 500);
+		}
+	}
+
+	/**
+	 * sendToApiRpt - Mengirim data dari rpt_uji_kalibrasi (api/upload) ke API eksternal
+	 * Dijalankan via cronjob, mengirim per batch
+	 */
+	public function sendToApiRpt()
+	{
+		ini_set('max_execution_time', 0);
+		$today = date('Y-m-d');
+		$batchSize = 1;
+		$results = [];
+		$totalSent = 0;
+		$totalFailed = 0;
+
+		try {
+			// ============================================================
+			// 1. Ambil data dari rpt_uji_kalibrasi (api/upload) hari ini
 			//    yang belum dikirim (status_dashboard = 0 atau NULL)
 			// ============================================================
 			$rptData = DB::table('rpt_uji_kalibrasi')
@@ -10417,29 +10603,24 @@ class Api2Controller extends Controller
 				->orderBy('rpt_uji_kalibrasi.updated_at2', 'ASC')
 				->get();
 
-			// Tandai data dari rpt
-			$rptRows = [];
+			$allData = [];
 			foreach ($rptData as $row) {
-				$rptRows[] = (array)$row + ['_source' => 'rpt'];
+				$allData[] = (array)$row;
 			}
 
-			// ============================================================
-			// 3. Gabungkan semua data
-			// ============================================================
-			$allData = array_merge($tblRows, $rptRows);
 			$totalData = count($allData);
 
 			if ($totalData === 0) {
 				return response()->json([
 					'success' => true,
-					'message' => 'Tidak ada data baru untuk dikirim hari ini (' . $today . ')',
+					'message' => 'Tidak ada data baru dari rpt_uji_kalibrasi untuk dikirim hari ini (' . $today . ')',
 					'total_data' => 0,
 					'total_batch' => 0
 				]);
 			}
 
 			// ============================================================
-			// 4. Chunk per 100 dan kirim per batch
+			// 2. Chunk per batch dan kirim
 			// ============================================================
 			$chunks = array_chunk($allData, $batchSize);
 			$totalBatch = count($chunks);
@@ -10450,8 +10631,7 @@ class Api2Controller extends Controller
 
 				// Transform data sesuai format API eksternal
 				$transformedData = [];
-				$noOrderFromTbl = [];
-				$noOrderFromRpt = [];
+				$noOrders = [];
 
 				foreach ($chunk as $row) {
 					// Format tanggal
@@ -10459,8 +10639,6 @@ class Api2Controller extends Controller
 					$tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
 					$tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
 
-					// Data satker, provinsi, kabupaten sudah tersedia dari JOIN awal
-					// Tidak perlu query ulang per row (menghindari N+1 query problem)
 					$transformedData[] = [
 						'satker' => [
 							'id' => (int)($row['id_satker'] ?? 0),
@@ -10493,14 +10671,9 @@ class Api2Controller extends Controller
 						]
 					];
 
-					// Kelompokkan no_order berdasarkan sumber untuk update status
 					$noOrder = $row['no_order'] ?? '';
 					if (!empty($noOrder)) {
-						if ($row['_source'] === 'rpt') {
-							$noOrderFromRpt[] = $noOrder;
-						} else {
-							$noOrderFromTbl[] = $noOrder;
-						}
+						$noOrders[] = $noOrder;
 					}
 				}
 
@@ -10519,15 +10692,9 @@ class Api2Controller extends Controller
 					$responseBody = json_decode($response->getBody()->getContents(), true);
 
 					// Update status_dashboard = 1 setelah berhasil
-					if (!empty($noOrderFromTbl)) {
-						DB::table('tbl_uji_kalibrasi')
-							->whereIn('no_berita_acara', $noOrderFromTbl)
-							->update(['status_dashboard' => 1]);
-					}
-
-					if (!empty($noOrderFromRpt)) {
+					if (!empty($noOrders)) {
 						DB::table('rpt_uji_kalibrasi')
-							->whereIn('no_berita_acara', $noOrderFromRpt)
+							->whereIn('no_berita_acara', $noOrders)
 							->update(['status_dashboard' => 1]);
 					}
 
@@ -10540,7 +10707,7 @@ class Api2Controller extends Controller
 						'response' => $responseBody
 					];
 
-					\Log::info("sendToApi Batch {$batchNumber}/{$totalBatch}: Berhasil mengirim " . count($transformedData) . " data");
+					\Log::info("sendToApiRpt Batch {$batchNumber}/{$totalBatch}: Berhasil mengirim " . count($transformedData) . " data");
 
 				} catch (\GuzzleHttp\Exception\RequestException $e) {
 					$errorMsg = $e->getMessage();
@@ -10550,24 +10717,21 @@ class Api2Controller extends Controller
 
 					$totalFailed += count($transformedData);
 
-					// Kumpulkan no_order yang gagal
-					$failedNoOrders = array_merge($noOrderFromTbl, $noOrderFromRpt);
-
 					$results[] = [
 						'batch' => $batchNumber,
 						'count' => count($transformedData),
 						'status' => 'failed',
 						'error' => $errorMsg,
-						'failed_no_orders' => $failedNoOrders
+						'failed_no_orders' => $noOrders
 					];
 
-					\Log::error("sendToApi Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg . " | No Order: " . implode(', ', $failedNoOrders));
+					\Log::error("sendToApiRpt Batch {$batchNumber}/{$totalBatch}: Gagal - " . $errorMsg . " | No Order: " . implode(', ', $noOrders));
 				}
 			}
 
 			return response()->json([
 				'success' => $totalFailed === 0,
-				'message' => "Proses selesai. Total data: {$totalData}, Berhasil: {$totalSent}, Gagal: {$totalFailed}",
+				'message' => "Proses rpt_uji_kalibrasi selesai. Total data: {$totalData}, Berhasil: {$totalSent}, Gagal: {$totalFailed}",
 				'date' => $today,
 				'total_data' => $totalData,
 				'total_batch' => $totalBatch,
@@ -10578,7 +10742,7 @@ class Api2Controller extends Controller
 			]);
 
 		} catch (\Exception $e) {
-			\Log::error('sendToApi Error: ' . $e->getMessage() . ' at line ' . $e->getLine());
+			\Log::error('sendToApiRpt Error: ' . $e->getMessage() . ' at line ' . $e->getLine());
 
 			return response()->json([
 				'success' => false,

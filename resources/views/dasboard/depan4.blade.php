@@ -302,7 +302,8 @@
               <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>				
                         
               <th style="text-align:center; width:4%">No.</th>
-              <th style="text-align:center; width:4%">Pilih</th>
+              <th style="text-align:center; width:4%">Pilih</th>   
+              <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:10%">Nomor Order</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelatihan</th>      
               <th style="text-align:center; width:10%">Provinsi</th>
@@ -310,8 +311,7 @@
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
               <th style="text-align:center; width:17%">Tanggal Bayar</th>
-              <th style="text-align:center; width:17%">Tanggal Pengesahan</th>       
-              <th style="text-align:center; width:17%">Satker</th>
+              <th style="text-align:center; width:17%">Tanggal Pengesahan</th>    
               <th style="text-align:center; width:17%">Keterangan Pelatihan</th>
               <th style="text-align:center; width:17%">Uraian Pelatihan</th>		
               <th style="text-align:center; width:17%">Keterangan Lainnya</th>			
@@ -345,6 +345,7 @@
                             </td>';
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'"></td>';
+                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
@@ -353,7 +354,6 @@
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_pengesahan ? date("d-m-Y", strtotime($n->tanggal_pengesahan)) : '').'</td>';
-                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
                 echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.$n->ket_pengujian . '</td>'; 

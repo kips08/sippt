@@ -179,6 +179,7 @@
                   <option <?php if($kode_uji == "SISTEM K3"){echo 'selected';} ?> value="SISTEM K3">Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja</option>
                   <option <?php if($kode_uji == "SISTEM MANAJEMEN LINGKUNGAN"){echo 'selected';} ?> value="SISTEM MANAJEMEN LINGKUNGAN">Sertifikasi Sistem Manajemen Lingkungan</option>
                   <option <?php if($kode_uji == "SISTEM MANAJEMEN KEAMANAN PANGAN"){echo 'selected';} ?> value="SISTEM MANAJEMEN KEAMANAN PANGAN">Sertifikasi Sistem Manajemen Keamanan Pangan</option>
+                  <option <?php if($kode_uji == "LAINNYA"){echo 'selected';} ?> value="LAINNYA">Sertifikasi Lainnya</option>
                 </select>
               </div>
             </div>
@@ -329,14 +330,16 @@
                         
               <th style="text-align:center; width:4%">No.</th>
               <th style="text-align:center; width:4%">Pilih</th>
+              <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:10%">Nomor Order</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis Pelanggan</th>
+              <th style="text-align:center; width:10%">Provinsi</th>
+              <th style="text-align:center; width:10%">Kabupaten</th>
 			        <th style="text-align:center; width:12%">Tanggal Order</th>
               <th style="text-align:center; width:12%">Tanggal Selesai</th>
               <th style="text-align:center; width:12%">Tanggal Bayar</th>
               <th style="text-align:center; width:12%">Tanggal Pengesahan</th>
-              <th style="text-align:center; width:10%">Jenis Sertifikasi</th>            
-              <th style="text-align:center; width:17%">Satker</th>
+              <th style="text-align:center; width:10%">Jenis Sertifikasi</th>      
               <th style="text-align:center; width:17%">Keterangan Sertifikasi</th>
               <th style="text-align:center; width:17%">Uraian Sertifikasi</th>
 			        <th style="text-align:center; width:17%">Keterangan Lainya</th>  				
@@ -370,6 +373,7 @@
                             </td>';
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'"></td>';
+                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
@@ -379,7 +383,6 @@
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_pengesahan ? date("d-m-Y", strtotime($n->tanggal_pengesahan)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">' . $n->jenis_sertifikasi. '</td>';
-                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
                 echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.$n->ket_pengujian . '</td>'; 

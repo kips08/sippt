@@ -86,7 +86,6 @@ class MigrasiController extends Controller
 						
 						$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
 						//return $vendor;
-
 						if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
 							// if(count($row) == 9){
 								if($row["No order"] !== null){

@@ -46,7 +46,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 <th>Keterangan</th>
                 <th>Uraian</th>
                 <th>Keterangan Lainnya</th>
-                <th>Jumlah</th>
+                <!-- <th>Jumlah</th> -->
                 <th>Total Bayar</th>
                 <th>Status</th>
               </tr>
@@ -316,6 +316,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>						
               <th style="text-align:center; width:4%">No.</th>	
               <th style="text-align:center; width:4%">Pilih</th>
+              <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:10%">Nomor Order</th>
               <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>     
               <th style="text-align:center; width:10%">Provinsi</th>
@@ -324,7 +325,6 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <th style="text-align:center; width:17%">Tanggal Selesai</th>
               <th style="text-align:center; width:10%">Tanggal Bayar</th>
               <th style="text-align:center; width:10%">Tanggal Pengesahan</th>        
-              <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:17%">Ket Pengujian</th>             
 			        <th style="text-align:center; width:17%">Uraian</th>
 			        <th style="text-align:center; width:17%">Ket Lainya</th>
@@ -357,6 +357,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                             </td>';
                 echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
                 echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id_pengajuan.'" ></td>';
+                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
 				        echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
@@ -365,7 +366,6 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal_selesai)).'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_bayar ? date("d-m-Y", strtotime($n->tanggal_bayar)) : '').'</td>';
                 echo '<td style="vertical-align: middle;">'. ($n->tanggal_pengesahan ? date("d-m-Y", strtotime($n->tanggal_pengesahan)) : '').'</td>';
-                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->merek_sample . '</td>';
 				        echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian . '</td>';
                 echo '<td style="vertical-align: middle;">'.$n->ket_pengujian . '</td>';	
@@ -720,7 +720,7 @@ function DeleteRpt(id){
             html += "<td>"+data.pesan[i]["KETERANGAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["URAIAN PENGUJIAN"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN LAINYA"] ?? ''+"</td>";
-            html += "<td>"+data.pesan[i]["JUMLAH SAMPLE"] ?? ''+"</td>";
+            // html += "<td>"+data.pesan[i]["JUMLAH SAMPLE"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["TOTAL BAYAR"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["data"] ?? ''+"</td>";
             html += "</tr>";

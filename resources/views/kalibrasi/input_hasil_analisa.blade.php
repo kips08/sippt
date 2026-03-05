@@ -102,7 +102,7 @@
 						<select class="form-control" id="kl_name_standart_1" name="kl_name_standart[]">
 							<option value="">-pilih nama alat-</option>
 							@foreach($nama_alat as $row1)
-								<option value="{{ $row1->nama_alat }}">{{ $row1->nama_alat }}</option>
+								<option value="{{ $row1->nama_alat }}">{{ $row1->nama }}</option>
 							@endforeach
 						</select>
 						<span class="input-group-btn">
@@ -119,7 +119,7 @@
 						<select class="form-control" id="kl_val_standart_1" name="kl_val_standart[]">
 							<option value="">-pilih Ketertelusuran-</option>
 							@foreach($ketelusuran as $row2)
-								<option value="{{ $row2->ketelusuran }}">{{ $row2->ketelusuran }}</option>
+								<option value="{{ $row2->ketelusuran }}">{{ $row2->nama }}</option>
 							@endforeach
 						</select>
 						<span class="input-group-btn">
@@ -163,7 +163,7 @@
 				 <select class="form-control" id="kl_val_metode" name="kl_val_metode">
 					<option value="">-pilih acuan-</option>
 					@foreach($acuan as $row3)
-					<option value="{{ $row3->acuan }}">{{ $row3->acuan }}</option>
+					<option value="{{ $row3->acuan }}">{{ $row3->nama }}</option>
 					@endforeach
 				  </select>
                  

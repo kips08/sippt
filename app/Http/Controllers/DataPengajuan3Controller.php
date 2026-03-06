@@ -329,7 +329,7 @@ class DataPengajuan3Controller extends Controller
 		$judul = DB::table('tbl_judul')->where('tbl_judul.id_satker', $pengajuan->id_satker)->get();
 		$simbol = DB::table('tbl_simbol')->get();
 		$tembusan = DB::table('tbl_tembusan')->where('tbl_tembusan.id_satker', $pengajuan->id_satker)->get();
-		$acuan = DB::table('tbl_acuan')->where('tbl_acuan.id_satker', $pengajuan->id_satker)->get();
+		$acuan = DB::table('tbl_acuan')->where('type','kalibrasi')->where('tbl_acuan.id_satker', $pengajuan->id_satker)->get();
 		$ketelusuran = DB::table('tbl_ketelusuran')->where('tbl_ketelusuran.id_satker', $pengajuan->id_satker)->get();
 		$nama_alat = DB::table('tbl_nama_alat')->where('tbl_nama_alat.id_satker', $pengajuan->id_satker)->get();
 		$logos = DB::table('tbl_logo')->where('tbl_logo.id_satker', $pengajuan->id_satker)->get();

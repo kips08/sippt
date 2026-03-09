@@ -16,9 +16,9 @@
             <td style="vertical-align: middle;"><input type="checkbox" class="indi_chk" id="parameter" name="parameter[]" value="{{$item->id}}Þ{{$item->uraian}}Þ{{$item->harga_tarif}}Þ{{$item->TRF}}"></td>
             <td style="vertical-align: middle;">{{$item->uraian}}</td>
             <td style="vertical-align: middle;">{{$item->satuan}}<br>SIPPT :{{$item->TRF2}}</td>
-			<td style="vertical-align: middle;">Kode:{{$item->TRF}}<br>Parameter :{{$item->TURAIAN}}<br>Harga : Rp. {{ number_format($item->JMLTARIF, 0,",",".") }} </td>
+			<td style="vertical-align: middle;">Kode:{{$item->TRF}}<br>Parameter :{{$item->TURAIAN}}<br>Harga : Rp{{ number_format($item->JMLTARIF, 0,",",".") }} </td>
 			<td style="vertical-align: middle;">{{$item->jns_tarif}}</td>
-            <td style="text-align: right;">Rp. {{ number_format($item->harga_tarif, 0,",",".") }}</td>
+            <td style="text-align: right;">Rp{{ number_format($item->harga_tarif, 0,",",".") }}</td>
         </tr>
         @endforeach
     </tbody>

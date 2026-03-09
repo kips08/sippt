@@ -98,7 +98,7 @@
                                 <td>{{$tariff->KDTARIF}}</td>                 
 								<td>Parameter :{{$tariff->TURAIAN}}</td>
                                 <td>
-                                 Harga : Rp. {{ number_format($tariff->JMLTARIF, 0,",",".") }}                           
+                                 Harga : Rp{{ number_format($tariff->JMLTARIF, 0,",",".") }}                           
                                 </td>
                             </tr>
                             <?php $x++; ?>

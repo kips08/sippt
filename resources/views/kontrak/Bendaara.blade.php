@@ -171,7 +171,7 @@ function getJml1(){
 			var rp = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0
 }).format(parseInt(pnbp || 0));
-			$("#totalbox1").text("Rp. "+rp);
+			$("#totalbox1").text("Rp"+rp);
         }
     });
 }
@@ -193,7 +193,7 @@ function getJml2(){
 			var rp = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0
 }).format(parseInt(pnbp || 0));
-			$("#totalbox2").text("Rp. "+rp);
+			$("#totalbox2").text("Rp"+rp);
         }
     });
 }
@@ -215,7 +215,7 @@ function getJml3(){
 			var rp = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0
 }).format(parseInt(pnbp || 0));
-			$("#totalbox3").text("Rp. "+rp);
+			$("#totalbox3").text("Rp"+rp);
         }
     });
 }

@@ -414,7 +414,7 @@
                         echo '<td width="20%">';
                         echo '<ol>';
                         foreach ($param as $p) {
-                            $harga = 'Rp. ' . number_format($p->tarif_kriteria_uji, 0, ',', '.') . '';
+                            $harga = 'Rp' . number_format($p->tarif_kriteria_uji, 0, ',', '.') . '';
                             echo '<li>' . $harga . '</li>';
                             echo '<br>';
                         }
@@ -427,7 +427,7 @@
                             '</td><td width="20%"></td>
                     	</tr>';
                         // echo '<tr>
-                    	// <td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp. ' .
+                    	// <td width="2%" style="padding-left: 10px;">c.</td><td width="20%" colspan="2">Sub Biaya Pengujian</td><td width="40%"></td><td width="20%"><div class="uang"> Rp' .
                         //     number_format($sub_bayar, 0, ',', '.') .
                         //     '</div></td>
                     	// </tr>';
@@ -451,14 +451,14 @@
                     // 	</tr>';
                     // echo '<tr>
                     // <td width="20%" colspan="4">Total Biaya Pengujian</td>
-                    // <td width="20%"><div class="uang">Rp. '.number_format($total_bayar,0,',','.').'</div></td>
+                    // <td width="20%"><div class="uang">Rp'.number_format($total_bayar,0,',','.').'</div></td>
                     // </tr>';
                     // echo '<tr>
-                    // <td width="20%" colspan="4">Biaya Sertifikat</td><td width="20%"><div class="uang">Rp. '.number_format($bsert,0,',','.').'</div></td>
+                    // <td width="20%" colspan="4">Biaya Sertifikat</td><td width="20%"><div class="uang">Rp'.number_format($bsert,0,',','.').'</div></td>
                     // </tr>';
                     echo '<tr>
                     	<td width="20%" colspan="4">Total Biaya Keseluruhan</td>
-                    	<td width="20%"><div class="uang">Rp. ' .
+                    	<td width="20%"><div class="uang">Rp' .
                         number_format($total, 0, ',', '.') .
                         '</b></td>
                     	</tr>';

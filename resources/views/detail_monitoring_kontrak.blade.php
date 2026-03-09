@@ -238,9 +238,9 @@
                                     <td>{{$or["order"]->no_berita_acara}}</td>
                                     <td>{{$or["order"]->nama_kontak_pengusul}}</td>
                                     <td>
-                                        {{-- Rp. {{ number_format($or["total_bayar"],0,',','.') }} --}}
+                                        {{-- Rp{{ number_format($or["total_bayar"],0,',','.') }} --}}
                                         {{-- <br> --}}
-                                        Rp. {{ number_format($or["order"]->total_bayar,0,',','.') }}
+                                        Rp{{ number_format($or["order"]->total_bayar,0,',','.') }}
                                     </td>
                                     <td>
                                         @if ($or["bayar_kontrak"]->status == "0")
@@ -271,7 +271,7 @@
                                     @foreach ($order as $or)
                                         <?php $totalBayar = $totalBayar + $or["order"]->total_bayar ; ?>
                                     @endforeach
-                                    Rp. {{ number_format($totalBayar,0,',','.') }}
+                                    Rp{{ number_format($totalBayar,0,',','.') }}
                                 </td>
                             </tr>
                         </tbody>
@@ -314,7 +314,7 @@
                                             </a>
                                         </td>
                                         <td>
-                                            Rp. {{ number_format($item["nominal"],0,',','.') }}
+                                            Rp{{ number_format($item["nominal"],0,',','.') }}
                                         </td>
                                         <td>
 
@@ -333,11 +333,11 @@
                             @endforeach
                             <tr>
                                 <td colspan="5"><b>Total</b></td>
-                                <td colspan="2">Rp. {{ number_format($totalKontrak,0,',','.') }}</td>
+                                <td colspan="2">Rp{{ number_format($totalKontrak,0,',','.') }}</td>
                             </tr>
                             <tr>
                                 <td colspan="5"><b>Terbayar</b></td>
-                                <td colspan="2">Rp. {{ number_format($totalKontrakTerbayar,0,',','.') }}</td>
+                                <td colspan="2">Rp{{ number_format($totalKontrakTerbayar,0,',','.') }}</td>
                             </tr>
                         </tbody>
                     </table>

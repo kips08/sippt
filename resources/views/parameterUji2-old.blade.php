@@ -180,7 +180,7 @@ $jml_param = $cekpram->count;
 									echo '<td style="vertical-align: middle;">'.$n->uraian .'</td>';
 									echo '<td style="vertical-align: middle;">'.$n->satuan.'</td>';
 
-									echo '<td><div style="text-align: right;">Rp. '.number_format($n->harga_tarif,0,',','.').'</div></td>';
+									echo '<td><div style="text-align: right;">Rp'.number_format($n->harga_tarif,0,',','.').'</div></td>';
 									echo '</tr>';
 								}
 							}

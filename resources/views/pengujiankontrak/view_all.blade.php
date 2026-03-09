@@ -80,7 +80,7 @@
 						echo '<td style="vertical-align: middle;">'.$n->created_at.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->uraian_pengujian.'</td>';
 						echo '<td align="center" style="vertical-align: middle;">
-							Rp. '.number_format($total_bayar,0,',','.').'</td>';
+							Rp'.number_format($total_bayar,0,',','.').'</td>';
 						echo '<td align="center" style="vertical-align: middle;">
 							VIEW</td>';					
 						echo '</tr>';

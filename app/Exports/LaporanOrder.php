@@ -78,12 +78,12 @@ class LaporanOrder implements FromArray,WithCustomStartCell,ShouldAutoSize,WithT
                         //jika parameter yang pertama
                         if($y == 0){
 							// $row[$x] = ["","Parameter Uji",$parameter->kriteria_uji];
-                            $row[$x] = ["","Parameter Uji",$parameter->kriteria_uji,"Rp. ".number_format($parameter->tarif_kriteria_uji,0,',','.')];
+                            $row[$x] = ["","Parameter Uji",$parameter->kriteria_uji,"Rp".number_format($parameter->tarif_kriteria_uji,0,',','.')];
 
                         //jika parameter yang kedua dsb
                         }else{
 							// $row[$x] = ["","",$parameter->kriteria_uji];
-                            $row[$x] = ["","",$parameter->kriteria_uji,"Rp. ".number_format($parameter->tarif_kriteria_uji,0,',','.')];
+                            $row[$x] = ["","",$parameter->kriteria_uji,"Rp".number_format($parameter->tarif_kriteria_uji,0,',','.')];
                         }
                         $x++;
                         $y++;
@@ -111,7 +111,7 @@ class LaporanOrder implements FromArray,WithCustomStartCell,ShouldAutoSize,WithT
 	        $sub_bayar = $sub_bayar->jml * $sample->qty;
 
             //Sub Biaya Pengujian
-            $row[$x] = ["","Sub Biaya Pengujian","","Rp. ".number_format($sub_bayar,0,',','.')];
+            $row[$x] = ["","Sub Biaya Pengujian","","Rp".number_format($sub_bayar,0,',','.')];
             $this->boldSubBiayaPengujian[$boldSubBiayaPengujianIndex] = $x + 3 ; 
             $boldSubBiayaPengujianIndex++;
 
@@ -127,20 +127,20 @@ class LaporanOrder implements FromArray,WithCustomStartCell,ShouldAutoSize,WithT
 
         $totalsampling = ((int)$this->kalibrasi->jml_hari *(int)$this->kalibrasi->qty_ppc * 530000);
 
-        $row[$x] = ["Total Biaya Pengujian","","","Rp. ".number_format($total_bayar,0,',','.')];
+        $row[$x] = ["Total Biaya Pengujian","","","Rp".number_format($total_bayar,0,',','.')];
         $this->posTBP = $x + 3;
         $x++;
 
-        $row[$x] = ["Biaya Sampling","",$this->kalibrasi->qty_ppc." x ".$this->kalibrasi->jml_hari." OH","Rp. ".number_format($totalsampling,0,',','.')];
+        $row[$x] = ["Biaya Sampling","",$this->kalibrasi->qty_ppc." x ".$this->kalibrasi->jml_hari." OH","Rp".number_format($totalsampling,0,',','.')];
         $this->posBS = $x + 3;
         $x++;
 
-        $row[$x] = ["Biaya Sertifikat","","","Rp. ".number_format($this->kalibrasi->bsert,0,',','.')];
+        $row[$x] = ["Biaya Sertifikat","","","Rp".number_format($this->kalibrasi->bsert,0,',','.')];
         $this->posTBsert = $x +3;
         $x++;
 
         $total = $total_bayar + $totalsampling + $this->kalibrasi->bsert;
-        $row[$x] = ["Total Biaya Keseluruhan","","","Rp. ".number_format($total,0,',','.')];
+        $row[$x] = ["Total Biaya Keseluruhan","","","Rp".number_format($total,0,',','.')];
         $this->posTot = $x + 3;
         $x++;
 

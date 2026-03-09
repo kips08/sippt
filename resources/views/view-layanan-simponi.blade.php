@@ -14,7 +14,7 @@
             <td style="vertical-align: middle;"><input type="checkbox" class="indi_chk" id="parameter" name="parameter[]" value="{{$item->id}}Þ{{$item->ALIAS}}Þ{{$item->tarif}}Þ{{$item->kdtarif}}Þ{{$item->kode_peraturan}}"></td>
             <td style="vertical-align: middle;">{{$item->ALIAS}}</td>
             <td style="vertical-align: middle;">{{$item->satuan}}</td>
-            <td style="text-align: right;">Rp. {{ number_format($item->tarif, 0,",",".") }}</td>
+            <td style="text-align: right;">Rp{{ number_format($item->tarif, 0,",",".") }}</td>
         </tr>
         @endforeach
     </tbody>

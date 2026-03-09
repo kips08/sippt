@@ -322,7 +322,7 @@
                 {
                     data: 'tarif',
                     render: function (data) {
-                        return 'Rp. ' + new Intl.NumberFormat('id-ID', {
+                        return 'Rp' + new Intl.NumberFormat('id-ID', {
                             maximumFractionDigits: 0
                         }).format(data || 0);
                     }

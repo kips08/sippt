@@ -126,7 +126,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         $sheet[] = ["", "", "", "", "", ""];
 
         $headers = [
-            "No", "Nomor Order", "Nomor Internal", "Nama Laporan", "Alamat Laporan", "Nama Akun", 
+            "No", "Nomor Order", "Nomor Internal", "Nomor Kalibrasi", "Nama Laporan", "Alamat Laporan", "Nama Akun", 
             "No Hp", "Email", "Alamat",
             "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
             "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
@@ -182,6 +182,8 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $tglMasuk = $tglMasuk ? Carbon::parse($tglMasuk)->format('d-m-Y H:i:s') : '';
             $tglSelesai = $tglSelesai ? Carbon::parse($tglSelesai)->format('d-m-Y H:i:s') : '';
 
+            $nomor_kalibrasi = $trx->kl_nomor ?? '-';
+
             $status = match ($trx->status) {
                 0 => 'Draft',
                 4 => 'Sudah Selesai',
@@ -194,7 +196,7 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $nomor_internal = $this->getNomorInternal($trx); 
 
             $sheet[] = [
-                $nomer++, $trx->no_berita_acara, $nomor_internal, $trx->company_laporan, $trx->alamat_company_laporan, 
+                $nomer++, $trx->no_berita_acara, $nomor_internal, $nomor_kalibrasi, $trx->company_laporan, $trx->alamat_company_laporan, 
                 $trx->nama_kontak_pengusul,
                 $trx->hp_pengusul, $trx->email_pengusul, $trx->alamat_kontak_pengusul,
                 $trx->nama_bayar, $trx->tipe, $trx->jns_pengujian, $trx->acuan, $trx->merek_sample,

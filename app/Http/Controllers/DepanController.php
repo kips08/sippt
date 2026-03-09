@@ -774,6 +774,7 @@ class DepanController extends Controller
 							'us.latlot2 as lot',
 							'us.keterangan',
 							'us.nama_bahan as jenis_sample',
+							'us.kl_nomor',
 							DB::raw("GROUP_CONCAT(DISTINCT us.kode_sample ORDER BY us.kode_sample SEPARATOR ', ') as kode_sample"),
 							DB::raw("GROUP_CONCAT(DISTINCT us.ket_sample ORDER BY us.ket_sample SEPARATOR ', ') as ket_sample"),
 							'lab.nama_lab',

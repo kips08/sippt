@@ -3318,9 +3318,9 @@ class Api2Controller extends Controller
 			$insert->id_satker = $id;
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_jasalainya;
-			$insert->ket_pengujian = $request->keterangan_lainya;
-			$insert->uraian_pengujian = $request->uraian_jasalainya;
+			$insert->merek_sample = $request->keterangan_jasalainnya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
+			$insert->uraian_pengujian = $request->uraian_jasalainnya;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
 			$insert->kode_uji = "12";
@@ -3383,9 +3383,9 @@ class Api2Controller extends Controller
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
-						'merek_sample' => $request->keterangan_jasalainya, 
-						'ket_pengujian' => $request->keterangan_lainya, 
-						'uraian_pengujian' => $request->uraian_jasalainya, 
+						'merek_sample' => $request->keterangan_jasalainnya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
+						'uraian_pengujian' => $request->uraian_jasalainnya, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,

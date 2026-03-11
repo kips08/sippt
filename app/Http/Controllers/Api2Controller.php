@@ -3635,7 +3635,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_rbpi;
-			//	$insert->ket_pengujian = $request->keterangan_lainnya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_rbpi;
 			$insert->total_bayar = $request->total_bayar;
 			//$insert->jml_sample = $request->jml_sample;

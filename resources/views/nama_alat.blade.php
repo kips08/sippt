@@ -71,8 +71,8 @@
 				<div class="row">
 
                <div class="form-group" style="width: 100%;">
-                  <label>Nama</label><span class="label label-danger pull-right nama_error"></span>
-                  <input type="text" class="form-control" name="nama" id="nama" value="" placeholder="Nama" autocomplete="off" />
+                  <label>Judul</label><span class="label label-danger pull-right nama_error"></span>
+                  <input type="text" class="form-control" name="nama" id="nama" value="" placeholder="Judul" autocomplete="off" />
                 </div>
 
                 <div class="form-group">
@@ -88,8 +88,8 @@
 		        </div>
 
 				<div class="form-group" style="width: 100%;">
-					<label>Nama alat</label><span class="label label-danger pull-right nama_alat_error"></span>
-					<input type="text" class="form-control" name="nama_alat" id="nama_alat" value="" placeholder="Nama alat" autocomplete="off" />
+					<label>Isi Nama alat</label><span class="label label-danger pull-right nama_alat_error"></span>
+					<input type="text" class="form-control" name="nama_alat" id="nama_alat" value="" placeholder="Isi Nama alat" autocomplete="off" />
 				</div>
 
                 </div>
@@ -126,9 +126,9 @@
 			<tr>			
 			<th class="td-toggle-details border-0 bgc-white shadow-sm"></th>                 
 			<th style="text-align:center; width:5%">No.</th>
-			<th style="text-align:center; width:20%">Nama</th>
+			<th style="text-align:center; width:20%">Judul</th>
 			<th style="text-align:center; width:15%">Satuan Kerja</th>
-			<th style="text-align:center; width:15%">Nama alat</th>
+			<th style="text-align:center; width:15%">Isi Nama alat</th>
 			<th style="text-align:center; width:15%">Action</th>
 		</tr>
 		</thead>

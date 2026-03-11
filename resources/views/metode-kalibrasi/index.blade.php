@@ -93,13 +93,13 @@
                         <div class="modal-body">
                             <form method="PUT" id="metode-edit-form">
                                 <div class="form-group">
-                                    <label for="nama">Nama</label>
+                                    <label for="nama">Judul</label>
                                     <input type="text" class="form-control" id="edit-nama" name="nama">
                                     <span id="edit-nama-error"></span>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="metode">Metode</label>
+                                    <label for="metode">Isi Metode</label>
                                     <input type="text" class="form-control" id="edit-metode" name="metode">
                                     <span id="edit-metode-error"></span>
                                 </div>
@@ -124,9 +124,9 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center; width:17%">No</th>
-                                    <th style="text-align:center; width:17%">Nama</th>
+                                    <th style="text-align:center; width:17%">Judul</th>
                                     <th style="text-align:center; width:17%">Satuan Kerja</th>
-                                    <th style="text-align:center; width:17%">Metode</th>
+                                    <th style="text-align:center; width:17%">Isi Metode</th>
                                     <th style="text-align:center; width:17%">Action</th>
                                 </tr>
                             </thead>

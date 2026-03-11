@@ -76,9 +76,9 @@
                         <div class="row">
 
                             <div class="form-group" style="width: 100%;">
-                                <label>Nama</label><span class="label label-danger pull-right nama_error"></span>
+                                <label>Judul</label><span class="label label-danger pull-right nama_error"></span>
                                 <input type="text" class="form-control" name="nama" id="nama" value=""
-                                    placeholder="Nama" autocomplete="off" />
+                                    placeholder="Judul" autocomplete="off" />
                             </div>
 
                             <div class="form-group">
@@ -96,9 +96,9 @@
                             </div>
 
                             <div class="form-group" style="width: 100%;">
-                                <label>Acuan</label><span class="label label-danger pull-right acuan_error"></span>
+                                <label>Isi Acuan</label><span class="label label-danger pull-right acuan_error"></span>
                                 <input type="text" class="form-control" name="acuan" id="acuan" value=""
-                                    placeholder="Acuan" autocomplete="off" />
+                                    placeholder="Isi Acuan" autocomplete="off" />
                             </div>
 
                             <div class="form-group" style="width: 100%;">
@@ -186,9 +186,9 @@
                         <tr>
                             <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>
                             <th style="text-align:center; width:5%">No.</th>
-                            <th style="text-align:center; width:20%">Nama</th>
+                            <th style="text-align:center; width:20%">Judul</th>
                             <th style="text-align:center; width:15%">Satuan Kerja</th>
-                            <th style="text-align:center; width:15%">Acuan</th>
+                            <th style="text-align:center; width:15%">Isi Acuan</th>
                             <th style="text-align:center; width:15%">Type</th>
                             <th style="text-align:center; width:15%">No Dokumen</th>
                             <th style="text-align:center; width:5%">Edisi</th>

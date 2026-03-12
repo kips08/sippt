@@ -416,7 +416,8 @@ class DashboardDetailController extends Controller
                         ->LeftJoin('tbl_provinsi', 'tbl_pelanggan.id_provinsi', '=', 'tbl_provinsi.kode_provinsi')
                         ->LeftJoin('tbl_kabupaten', 'tbl_pelanggan.id_kabupaten', '=', 'tbl_kabupaten.kode_kabupaten')
                         // ->whereIn('tbl_uji_kalibrasi.status',[1,3,4])
-                        ->whereIn('tbl_uji_kalibrasi.status',[4])
+                        // ->whereIn('tbl_uji_kalibrasi.status',[4])
+                        ->whereIn('tbl_uji_kalibrasi.lunas',[1])
                         ->orderBy('tbl_uji_kalibrasi.created_at', 'ASC');
     
             // 🔎 FILTER SATUAN KERJA

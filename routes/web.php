@@ -562,6 +562,7 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::post('/acuan/store', 'AcuanController@simpan');
 	Route::post('/acuan/hapus', 'AcuanController@del');
 	Route::get('/acuan/list', 'AcuanController@getList');
+	Route::get('/acuan/list-dokumen', 'AcuanController@getListDokumen');
 
 	Route::get('/ketelusuran', 'KetelusuranController@index')->name('ketelusuran');
 	Route::post('/ketelusuran/store', 'KetelusuranController@simpan');

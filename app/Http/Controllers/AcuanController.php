@@ -168,4 +168,29 @@ class AcuanController extends Controller
 
         return response()->json(['results' => $datas]);
     }
+
+	public function getListDokumen(Request $request)
+    {
+
+        $paramms = $request->all();
+        $perPage = $paramms['length'] ?? 10;
+        $page = isset($paramms['start']) ? ($paramms['start'] / $perPage) + 1 : 1;
+        $searchs = $paramms['search'] ?? null;
+        $idsatker = Session::get('_KODESATKER');
+        $data = DB::table('tbl_acuan')
+			->select('nama', 'no_dokumen as id', DB::raw("CONCAT(nama, ' | ', no_dokumen) as text"))
+            ->where('id_satker', $request->satker_id)
+			->where('type', $request->type);
+
+        if ($request->has('search')) {
+            $data->where(function ($query) use ($searchs) {
+                $query->where('nama', 'like', '%'.$searchs.'%')
+                    ->orWhere('acuan', 'like', '%'.$searchs.'%');
+            });
+        }
+
+        $datas = $data->limit(100)->get();
+
+        return response()->json(['results' => $datas]);
+    }
 }

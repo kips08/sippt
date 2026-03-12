@@ -371,7 +371,7 @@
                                                                                         placeholder: "-- Pilih Metode Kalibrasi --",
                                                                                         allowClear: true,
                                                                                         ajax: {
-                                                                                            url: '/metode/list',
+                                                                                            url: '/acuan/list-dokumen',
                                                                                             dataType: 'json',
                                                                                             delay: 250,
                                                                                             data: function(params) {

@@ -36,6 +36,7 @@ class VerifController extends Controller
 
 		// $api_url = "http://10.1.0.254/api/sign/verify";
 		$api_url = config('app.tte_verif_url'); //env('TTE_VERIF_URL');
+		dd($api_url);
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);

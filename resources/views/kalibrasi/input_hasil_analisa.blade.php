@@ -101,8 +101,8 @@
 					<div class="input-group" id="input-group-1">
 						<select class="form-control" id="kl_name_standart_1" name="kl_name_standart[]">
 							<option value="">-pilih nama alat-</option>
-							@foreach($nama_alat as $row1)
-								<option value="{{ $row1->nama_alat }}">{{ $row1->nama }} | {{ $row1->nama_alat }}</option>
+							@foreach($ketelusuran as $row1)
+								<option value="{{ $row1->nama }}">{{ $row1->nama }} | {{ $row1->ketelusuran }}</option>
 							@endforeach
 						</select>
 						<span class="input-group-btn">
@@ -129,41 +129,19 @@
 					<div id="ketelusuran-container"></div>
 				</div>
 
-				 <label>Nama Metode</label>
-				 <!-- <input type="text" class="form-control" id="kl_name_metode" name="kl_name_metode"> -->
-				  <select id="kl_name_metode"
-						name="kl_name_metode"
-						class="form-control select2" style="width: 100%;">
-						
-					</select>
-			
-					<script>
-						$(document).ready(function() {
-							$('#kl_name_metode').select2({
-								placeholder: "-- Pilih Metode Kalibrasi --",
-								allowClear: true,
-								ajax: {
-									url: '/metode/list',
-									dataType: 'json',
-									delay: 250,
-									data: function(params) {
-										var query = {
-											search: params.term,
-											type: 'kalibrasi',
-											satker_id: '{{ $pengajuan->id_satker }}',
-										}
-										return query;
-									}
-								}
-							});
-						});
-					</script>
+				 <label>Nama Metode</label>			
+					<select class="form-control" id="kl_name_metode" name="kl_name_metode">
+					<option value="">-pilih Metode Kalibrasi-</option>
+					@foreach($acuan as $row3)
+					<option value="{{ $row3->no_dokumen }}">{{ $row3->nama }} | {{ $row3->no_dokumen }}</option>
+					@endforeach
+				  </select>
                  <label>Acuan</label>
 				 <!-- <input type="text" class="form-control" id="kl_val_metode" name="kl_val_metode">	 -->
 				 <select class="form-control" id="kl_val_metode" name="kl_val_metode">
 					<option value="">-pilih acuan-</option>
-					@foreach($acuan as $row3)
-					<option value="{{ $row3->acuan }}">{{ $row3->nama }} | {{ $row3->acuan }}</option>
+					@foreach($acuan as $row4)
+					<option value="{{ $row4->acuan }}">{{ $row4->nama }} | {{ $row4->acuan }}</option>
 					@endforeach
 				  </select>
                  
@@ -1209,18 +1187,18 @@ $('.inputcatat').click(function(){
 	// $('#kl_name_standart').val(dt[1]);
 	// $('#kl_val_standart').val(dt[2]);
 	// $('#kl_name_metode').val(dt[3]).change().trigger('change');
-	if(dt[3] == null || dt[3] == '' || dt[3] == '-')
-	{
-		var klNameMetode = '<option value="-" selected>--Pilih Metode Kalibrasi --</option>';
-	}
-	else
-	{
-		var klNameMetode = '<option value="'+dt[3]+'" selected>'+dt[3]+'</option>';
-	}
+	// if(dt[3] == null || dt[3] == '' || dt[3] == '-')
+	// {
+	// 	var klNameMetode = '<option value="-" selected>--Pilih Metode Kalibrasi --</option>';
+	// }
+	// else
+	// {
+	// 	var klNameMetode = '<option value="'+dt[3]+'" selected>'+dt[3]+'</option>';
+	// }
 	
-	$('#kl_name_metode').html(klNameMetode);
+	// $('#kl_name_metode').html(klNameMetode);
 	// var klValMetode
-	// $('#kl_name_metode').val(dt[3]);
+	$('#kl_name_metode').val(dt[3]);
 	$('#kl_val_metode').val(dt[4]);	 
 	$('#kl_pabrik').val(dt[5]);	
 	$('#kl_tipe').val(dt[6]);	

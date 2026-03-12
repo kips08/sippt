@@ -36,7 +36,6 @@ class VerifController extends Controller
 
 		// $api_url = "http://10.1.0.254/api/sign/verify";
 		$api_url = config('app.tte_verif_url'); //env('TTE_VERIF_URL');
-		dd($api_url);
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);
@@ -108,7 +107,8 @@ class VerifController extends Controller
 		
 		$result = array();
 
-		$api_url = "http://10.1.0.254/api/sign/verify";
+		// $api_url = "http://10.1.0.254/api/sign/verify";
+		$api_url = config('app.tte_verif_url'); //env('TTE_VERIF_URL');
 		
 		$file_name = basename($file);
 		$file_data = file_get_contents($file);
@@ -155,9 +155,11 @@ class VerifController extends Controller
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_POSTFIELDS, $post_body);
 
+		$tte_akun = config('app.tte_akun');//env('TTE_AKUN');
+		$tte_cre = config('app.tte_cre');//env('TTE_CRE');
 		curl_setopt($curl, CURLOPT_HTTPHEADER, array(
 			"Content-Type: multipart/form-data; boundary=$boundary",
-			"Authorization: Basic " . base64_encode("BSKJI:3842a?#$")
+			"Authorization: Basic " . base64_encode("$tte_akun:$tte_cre")
 		));
 
 		$response = curl_exec($curl); 

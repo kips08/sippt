@@ -187,6 +187,7 @@ return [
     'tte_akun' => env("TTE_AKUN"),
     'tte_cre' => env("TTE_CRE"),
     'tte_url' => env("TTE_URL"),
+    'tte_verif_url' => env("TTE_VERIF_URL"),
     'cek_tte_url' => env("CEK_TTE_URL"),
 
     'simponi_user' => env("SIMPONI_USER"),

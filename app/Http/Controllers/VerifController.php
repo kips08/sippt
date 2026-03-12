@@ -92,7 +92,6 @@ class VerifController extends Controller
 		$response = curl_exec($curl); 
 		
 		$verif = json_decode($response,true);
-		dd($response);
 
 		return view('verif',['data' => $verif,"name" => $sample->lhu_tte,'status' => '200']);
 

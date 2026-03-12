@@ -10278,6 +10278,8 @@ class Api2Controller extends Controller
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
+		$yesterday = date('Y-m-d', strtotime('-1 day'));
+		$tomorrow = date('Y-m-d', strtotime('+1 day'));
 		$batchSize = 10;
 		$results = [];
 		$totalSent = 0;
@@ -10356,7 +10358,8 @@ class Api2Controller extends Controller
 					$q->where('tbl_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('tbl_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('tbl_uji_kalibrasi.updated_at', $today)
+				->whereDate('tbl_uji_kalibrasi.updated_at', '>=', $yesterday)
+				->whereDate('tbl_uji_kalibrasi.updated_at', '<=', $tomorrow)
 				->orderBy('tbl_uji_kalibrasi.updated_at', 'ASC')
 				->get();
 
@@ -10517,6 +10520,8 @@ class Api2Controller extends Controller
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
+		$yesterday = date('Y-m-d', strtotime('-1 day'));
+		$tomorrow = date('Y-m-d', strtotime('+1 day'));
 		$batchSize = 10;
 		$results = [];
 		$totalSent = 0;
@@ -10599,7 +10604,8 @@ class Api2Controller extends Controller
 					$q->where('rpt_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('rpt_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('rpt_uji_kalibrasi.updated_at2', $today)
+				->whereDate('rpt_uji_kalibrasi.updated_at2', '>=', $yesterday)
+				->whereDate('rpt_uji_kalibrasi.updated_at2', '<=', $tomorrow)
 				->orderBy('rpt_uji_kalibrasi.updated_at2', 'ASC')
 				->get();
 

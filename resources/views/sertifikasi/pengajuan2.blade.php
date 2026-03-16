@@ -104,7 +104,7 @@
 
     <div class="px-2 py-2 mb-12">
     <div id="step-1">
-				  
+
 	<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8">
     {{ csrf_field() }}
     <div class="card" style="margin-left: 10px; margin-right: 10px;">
@@ -131,27 +131,27 @@
                             <tr style="vertical-align: middle;">
                                 <td width="35%" align="right" class="form-control-label"><label>Kode Pelanggan</label></td>
                                 <td width="2%" class="form-control-label"><label>:</label></td>
-                                <td>                               
+                                <td>
                                 <input type="hidden" name="kode_pelanggan" id="kode_pelanggan" class="form-control" value="{{ Session::get('_KDPEL') }}" disabled>
-                                {{ $pelanggan->kode_pelanggan }}  
+                                {{ $pelanggan->kode_pelanggan }}
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>  
+                                <td>
                                 <input type="hidden" name="kontak" id="kontak" class="form-control" value="{{ $pelanggan->nama_pelanggan }}"  required="">
-                                {{ $pelanggan->nama_pelanggan }}                            
+                                {{ $pelanggan->nama_pelanggan }}
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>    
+                                <td>
                                 {{ $pelanggan->alamat }}
-                                <input type="hidden" name="al_kontak" id="al_kontak" value="{{ $pelanggan->alamat }}" class="form-control" placeholder="Enter your address" required="">                            
+                                <input type="hidden" name="al_kontak" id="al_kontak" value="{{ $pelanggan->alamat }}" class="form-control" placeholder="Enter your address" required="">
                                 </td>
                             </tr>
                         @else
@@ -210,16 +210,16 @@
                             <tr style="vertical-align:middle;">
                                 <td width="35%" align="right" class="form-control-label"><label>No Telepon / HP (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>  
+                                <td>
                                 {{ $pelanggan->hp }}
-                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value="{{ $pelanggan->hp }}"  required="">							
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value="{{ $pelanggan->hp }}"  required="">
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Email (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>                              
+                                <td>
                                     <input type="hidden" name="email" id="email" class="form-control" value="{{ $pelanggan->emails }}" required="">
                                     {{ $pelanggan->emails }}
                                 </td>
@@ -247,7 +247,7 @@
                                     <div class="form-group">
                                         <div class="form-line">
                                             <label id="l4"></label>
-                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value=""  required="">	
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value=""  required="">
                                         </div>
                                     </div>
                                 </td>
@@ -343,18 +343,26 @@
                             </td>
                         </tr>
                         <tr style="vertical-align: middle;">
-                            <td width="30%" align="right" class="form-control-label"><label>Baristand Tempat Sertifikasi</label></td>
+                            <td width="30%" align="right" class="form-control-label"><label>Balai Tempat Sertifikasi</label></td>
                             <td width="2%" class="form-control-label"><label>:</label></td>
                             <td>
                                 <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 satker_err"></span>
                                 <div class="form-group" >
                                     <div class="form-line" >
                                         <select name="satker" id="satker" class="form-control layanan select2" data-dependent="jns_uji" style="width: 70%;">
-                                            <option value="0" selected> - Pilih Baristand -</option>
-                                            @if(!empty($satker))
-                                                @foreach ($satker as $s)
-                                                    <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
-                                                @endforeach
+                                            @if( substr($level, 0, 16) == 'Customer Service' )
+                                                @if(!empty($satker))
+                                                    @foreach ($satker as $s)
+                                                        <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
+                                                    @endforeach
+                                                @endif
+                                            @else
+                                                <option value="0" selected> - Pilih Balai -</option>
+                                                @if(!empty($satker))
+                                                    @foreach ($satker as $s)
+                                                        <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
+                                                    @endforeach
+                                                @endif
                                             @endif
                                         </select>
 
@@ -380,7 +388,7 @@
                             <td width="30%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td style="padding-top: 0px;">
-							    <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 type_bayar_error"></span>						
+							    <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 type_bayar_error"></span>
                                <br>
                                 <div class="form-group">
                                     <div class="form-line">
@@ -442,7 +450,7 @@
                             <span class="label label-danger pull-right merk_error"></span>
                             <td width="30%" align="right" class="form-control-label"><label>Acuan Peraturan</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
-                            <td>						   
+                            <td>
                                 <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 merek_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
@@ -454,7 +462,7 @@
                         <input type="hidden" name="nama_barang" id="nama_barang" class="form-control" placeholder="Sample" required>
 
 
-                        <tr style="vertical-align:middle;">                            
+                        <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Ruang Lingkup yang di ajukan</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td>
@@ -484,7 +492,7 @@
             </div>
         </div>
     </div>
-	
+
    <div class="card" style="margin-left: 10px; margin-right: 10px;">
         <div class="card-body">
             <div class="row">
@@ -509,13 +517,13 @@
 										   <option value="sma" selected>SMA</option>
 										   <option value="d3" selected>D3</option>
 										   <option value="s1" selected>S1</option>
-										   <option value="s2" selected>S2</option>                                         
+										   <option value="s2" selected>S2</option>
                                         </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
 						 <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Nama Universitas/Sekolah</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -527,11 +535,11 @@
                                     </div>
                                 </div>
                             </td>
-                        </tr>			
-						
+                        </tr>
+
                     </table>
                 </div>
-				
+
 				<div class="col-lg-12 col-sm-12">
                     <table class="table table-borderless">
                         <tr style="vertical-align:middle;">
@@ -539,43 +547,43 @@
                              </td>
                         </tr>
 						 <tr style="vertical-align:middle;">
-                           <td>                      
-                                <div class="form-group">                                
-                             
-								<label>Judul Kursus/Pelatihan</label>							   
-                                    
+                           <td>
+                                <div class="form-group">
+
+								<label>Judul Kursus/Pelatihan</label>
+
                                 </div>
                             </td>
-							<td>                             
-								<div class="form-group">                              
-                             
-								<label>Tanggal</label>							   
-                                    
+							<td>
+								<div class="form-group">
+
+								<label>Tanggal</label>
+
                                 </div>
                            </td>
 						   <td>
-                           <div class="form-group">                         
-						    <label>Durasi Kursus</label>                                  
+                           <div class="form-group">
+						    <label>Durasi Kursus</label>
                              </div>
                             </td>
-								
+
 							<td>
-                              <div class="form-group">                         
-						    <label>Ijazah/ Sertifikat</label>                                  
+                              <div class="form-group">
+						    <label>Ijazah/ Sertifikat</label>
                              </div>
                             </td>
-							
+
 							<td>
-                            <div class="form-group">                         
-						    <label>Penyelenggara</label>                                  
-                             </div>                                
-                            </td>
-							<td>
-                            <div class="form-group">                         
-						    <label>Tempat</label>                                  
+                            <div class="form-group">
+						    <label>Penyelenggara</label>
                              </div>
                             </td>
-                        </tr>					
+							<td>
+                            <div class="form-group">
+						    <label>Tempat</label>
+                             </div>
+                            </td>
+                        </tr>
 
                         <tr style="vertical-align:middle;">
                            <td>
@@ -583,7 +591,7 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="nama_pelatihan1" id="nama_pelatihan1" class="form-control" placeholder="Judul Kursus/Pelatihan" required>
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -591,7 +599,7 @@
                                 <span class="label label-danger pull-right tanggal1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="tanggal1" id="tanggal1" class="form-control" placeholder="Tanggal" required autocomplete="off">									   
+                                        <input type="text" name="tanggal1" id="tanggal1" class="form-control" placeholder="Tanggal" required autocomplete="off">
                                     </div>
                                 </div>
                             </td>
@@ -603,34 +611,34 @@
                                            <option value="1" selected>1</option>
 										   <option value="2" selected>2</option>
 										   <option value="3" selected>3</option>
-										   <option value="5" selected>4</option>           
+										   <option value="5" selected>4</option>
 										   <option value="6" selected>6</option>
 										   <option value="7" selected>7</option>
 										   <option value="8" selected>8</option>
-										   <option value="9" selected>9</option>                                          
+										   <option value="9" selected>9</option>
                                         </select>
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right ijazah1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                        <select name="ijazah1" id="ijazah1" class="form-control" style="width: 100%;">
                                            <option value="0" selected>Tidak</option>
-                                           <option value="1" selected>Ada Ijazah</option>                                        
+                                           <option value="1" selected>Ada Ijazah</option>
                                         </select>
-									   
+
                                     </div>
                                 </div>
                             </td>
-							
+
 							<td>
                                 <span class="label label-danger pull-right penyelenggara1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="penyelenggara1" id="penyelenggara1" class="form-control" placeholder="Penyelenggara" required>
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -639,19 +647,19 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="tempat1" id="tempat1" class="form-control" placeholder="Tempat" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
-                        </tr>		
-						
+                        </tr>
+
 						  <tr style="vertical-align:middle;">
                            <td>
                                 <span class="label label-danger pull-right nama_pelatihan2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="nama_pelatihan2" id="nama_pelatihan2" class="form-control" placeholder="Judul Kursus/Pelatihan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -659,7 +667,7 @@
                                 <span class="label label-danger pull-right tanggal2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="tanggal2" id="tanggal2" class="form-control" placeholder="Tanggal" required="" autocomplete="off">									   
+                                        <input type="text" name="tanggal2" id="tanggal2" class="form-control" placeholder="Tanggal" required="" autocomplete="off">
                                     </div>
                                 </div>
                             </td>
@@ -671,33 +679,33 @@
                                            <option value="1" selected>1</option>
 										   <option value="2" selected>2</option>
 										   <option value="3" selected>3</option>
-										   <option value="5" selected>4</option>           
+										   <option value="5" selected>4</option>
 										   <option value="6" selected>6</option>
 										   <option value="7" selected>7</option>
 										   <option value="8" selected>8</option>
-										   <option value="9" selected>9</option>                                          
+										   <option value="9" selected>9</option>
                                         </select>
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right ijazah2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                        <select name="ijazah2" id="ijazah2" class="form-control" style="width: 100%;">
                                            <option value="0" selected>Tidak</option>
-                                           <option value="1" selected>Ada Ijazah</option>                                        
+                                           <option value="1" selected>Ada Ijazah</option>
                                         </select>
-									   
+
                                     </div>
                                 </div>
-                            </td>							
+                            </td>
 							<td>
                                 <span class="label label-danger pull-right penyelenggara2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="penyelenggara2" id="penyelenggara2" class="form-control" placeholder="Penyelenggara" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -706,19 +714,19 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="tempat2" id="tempat2" class="form-control" placeholder="Tempat" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
-                        </tr>	
-						
+                        </tr>
+
 						  <tr style="vertical-align:middle;">
                            <td>
                                 <span class="label label-danger pull-right nama_pelatihan3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="nama_pelatihan3" id="nama_pelatihan1" class="form-control" placeholder="Judul Kursus/Pelatihan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -726,7 +734,7 @@
                                 <span class="label label-danger pull-right tanggal3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="tanggal3" id="tanggal3" class="form-control" placeholder="Tanggal" required="" autocomplete="off">									   
+                                        <input type="text" name="tanggal3" id="tanggal3" class="form-control" placeholder="Tanggal" required="" autocomplete="off">
                                     </div>
                                 </div>
                             </td>
@@ -738,34 +746,34 @@
                                            <option value="1" selected>1</option>
 										   <option value="2" selected>2</option>
 										   <option value="3" selected>3</option>
-										   <option value="5" selected>4</option>           
+										   <option value="5" selected>4</option>
 										   <option value="6" selected>6</option>
 										   <option value="7" selected>7</option>
 										   <option value="8" selected>8</option>
-										   <option value="9" selected>9</option>                                          
+										   <option value="9" selected>9</option>
                                         </select>
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right ijazah3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                        <select name="ijazah3" id="ijazah3" class="form-control" style="width: 100%;">
                                            <option value="0" selected>Tidak</option>
-                                           <option value="1" selected>Ada Ijazah</option>                                        
+                                           <option value="1" selected>Ada Ijazah</option>
                                         </select>
-									   
+
                                     </div>
                                 </div>
                             </td>
-							
+
 							<td>
                                 <span class="label label-danger pull-right penyelenggara3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="penyelenggara3" id="penyelenggara3" class="form-control" placeholder="Penyelenggara" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -774,15 +782,15 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="tempat3" id="tempat3" class="form-control" placeholder="Tempat" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
-                        </tr>	
-						
+                        </tr>
+
                     </table>
                 </div>
-				
+
 				<div class="col-lg-12 col-sm-12">
                     <table class="table table-borderless">
                      <tr style="vertical-align:middle;">
@@ -790,47 +798,47 @@
                              </td>
                         </tr>
 						 <tr style="vertical-align:middle;">
-                           <td>                      
-                                <div class="form-group">                                
-                             
-								<label>Nama perusahaan/instansi 
-                               </label>							   
-                                    
+                           <td>
+                                <div class="form-group">
+
+								<label>Nama perusahaan/instansi
+                               </label>
+
                                 </div>
                             </td>
 							<td>
-                            <div class="form-group">                         
-						    <label>Divisi</label>                                  
+                            <div class="form-group">
+						    <label>Divisi</label>
                              </div>
                             </td>
-							<td>                             
-								<div class="form-group">                              
-                             
-								<label>Posisi</label>							   
-                                    
+							<td>
+								<div class="form-group">
+
+								<label>Posisi</label>
+
                                 </div>
                            </td>
 						   <td>
-                           <div class="form-group">                         
-						    <label>Mulai</label>                                  
+                           <div class="form-group">
+						    <label>Mulai</label>
                              </div>
-                            </td>
-								
-							<td>
-                              <div class="form-group">                         
-						    <label>Berakhir</label>                                  
-                             </div>
-                            </td>
-							
-							<td>
-                            <div class="form-group">                         
-						    <label>Keterangan(Tanggung jawab yang berkaitan dengan mutu)
-                           </label>                                  
-                             </div>                                
                             </td>
 
-                        </tr>		
-						
+							<td>
+                              <div class="form-group">
+						    <label>Berakhir</label>
+                             </div>
+                            </td>
+
+							<td>
+                            <div class="form-group">
+						    <label>Keterangan(Tanggung jawab yang berkaitan dengan mutu)
+                           </label>
+                             </div>
+                            </td>
+
+                        </tr>
+
 
                         <tr style="vertical-align:middle;">
                            <td>
@@ -838,7 +846,7 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="perusahaan1" id="perusahaan1" class="form-control" placeholder="Nama Perusahaan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -846,33 +854,33 @@
                                 <span class="label label-danger pull-right divisi1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="divisi1" id="divisi1" class="form-control" placeholder="Divisi" required="">									   
+                                        <input type="text" name="divisi1" id="divisi1" class="form-control" placeholder="Divisi" required="">
                                     </div>
                                 </div>
                             </td>
 						   <td>
                                 <span class="label label-danger pull-right posisi1_error"></span>
                                 <div class="form-group">
-                                  <input type="text" name="posisi1" id="posisi1" class="form-control" placeholder="Posisi" required="">      
+                                  <input type="text" name="posisi1" id="posisi1" class="form-control" placeholder="Posisi" required="">
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right mulai1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                       <input type="text" name="mulai1" id="mulai1" class="form-control" placeholder="Mulai" required="" autocomplete="off">   
-									   
+                                       <input type="text" name="mulai1" id="mulai1" class="form-control" placeholder="Mulai" required="" autocomplete="off">
+
                                     </div>
                                 </div>
                             </td>
-							
+
 							<td>
                                 <span class="label label-danger pull-right berakhir1_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="berakhir1" id="berakhir1" class="form-control" placeholder="Berakhir" required="" autocomplete="off">   
-									   
+                                        <input type="text" name="berakhir1" id="berakhir1" class="form-control" placeholder="Berakhir" required="" autocomplete="off">
+
                                     </div>
                                 </div>
                             </td>
@@ -881,21 +889,21 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="keterangan1" id="keterangan1" class="form-control" placeholder="Keterangan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
-                        </tr>	
-						
-						
-						
+                        </tr>
+
+
+
 						 <tr style="vertical-align:middle;">
                            <td>
                                 <span class="label label-danger pull-right perusahaan2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="perusahaan2" id="perusahaan2" class="form-control" placeholder="Nama Perusahaan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -903,33 +911,33 @@
                                 <span class="label label-danger pull-right divisi2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="divisi2" id="divisi2" class="form-control" placeholder="Divisi" required="">									   
+                                        <input type="text" name="divisi2" id="divisi2" class="form-control" placeholder="Divisi" required="">
                                     </div>
                                 </div>
                             </td>
 						   <td>
                                 <span class="label label-danger pull-right posisi2_error"></span>
                                 <div class="form-group">
-                                  <input type="text" name="posisi2" id="posisi2" class="form-control" placeholder="Posisi" required="">      
+                                  <input type="text" name="posisi2" id="posisi2" class="form-control" placeholder="Posisi" required="">
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right mulai2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                       <input type="text" name="mulai2" id="mulai2" class="form-control" placeholder="Mulai" required="" autocomplete="off">   
-									   
+                                       <input type="text" name="mulai2" id="mulai2" class="form-control" placeholder="Mulai" required="" autocomplete="off">
+
                                     </div>
                                 </div>
                             </td>
-							
+
 							<td>
                                 <span class="label label-danger pull-right berakhir2_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="berakhir2" id="berakhir2" class="form-control" placeholder="Berakhir" required="" autocomplete="off">   
-									   
+                                        <input type="text" name="berakhir2" id="berakhir2" class="form-control" placeholder="Berakhir" required="" autocomplete="off">
+
                                     </div>
                                 </div>
                             </td>
@@ -938,19 +946,19 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="keterangan2" id="keterangan2" class="form-control" placeholder="keterangan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
-                        </tr>					
-						
+                        </tr>
+
 						  <tr style="vertical-align:middle;">
                            <td>
                                 <span class="label label-danger pull-right perusahaan3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="perusahaan3" id="perusahaan3" class="form-control" placeholder="Nama Perusahaan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
@@ -958,33 +966,33 @@
                                 <span class="label label-danger pull-right divisi3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="divisi3" id="divisi3" class="form-control" placeholder="Divisi" required="">									   
+                                        <input type="text" name="divisi3" id="divisi3" class="form-control" placeholder="Divisi" required="">
                                     </div>
                                 </div>
                             </td>
 						   <td>
                                 <span class="label label-danger pull-right posisi3_error"></span>
                                 <div class="form-group">
-                                  <input type="text" name="posisi3" id="posisi3" class="form-control" placeholder="Posisi" required="" autocomplete="off">      
+                                  <input type="text" name="posisi3" id="posisi3" class="form-control" placeholder="Posisi" required="" autocomplete="off">
                                 </div>
                             </td>
-								
+
 							<td>
                                 <span class="label label-danger pull-right mulai3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                       <input type="text" name="mulai3" id="mulai3" class="form-control" placeholder="Mulai" required="" autocomplete="off">   
-									   
+                                       <input type="text" name="mulai3" id="mulai3" class="form-control" placeholder="Mulai" required="" autocomplete="off">
+
                                     </div>
                                 </div>
                             </td>
-							
+
 							<td>
                                 <span class="label label-danger pull-right berakhir3_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input type="text" name="berakhir3" id="berakhir3" class="form-control" placeholder="Berakhir" required="">   
-									   
+                                        <input type="text" name="berakhir3" id="berakhir3" class="form-control" placeholder="Berakhir" required="">
+
                                     </div>
                                 </div>
                             </td>
@@ -993,14 +1001,14 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                         <input type="text" name="keterangan3" id="keterangan3" class="form-control" placeholder="Keterangan" required="">
-									   
+
                                     </div>
                                 </div>
                             </td>
                         </tr>
                     </table>
-					
-					
+
+
 					<table class="table table-borderless">
                         <tr style="vertical-align:middle;">
                             <td colspan="3" align="left" class="form-control-label" style="background-color:lightblue;"><label>PEKERJAAN SAAT INI</label>&nbsp;
@@ -1015,12 +1023,12 @@
                                 <span class="label label-danger pull-right posisi_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <input name="posisi" id="posisi"  class="form-control" placeholder="Posisi Saat Ini" required="">                                         
+                                        <input name="posisi" id="posisi"  class="form-control" placeholder="Posisi Saat Ini" required="">
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
 						 <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Uraian Pekerjaan</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -1032,8 +1040,8 @@
                                     </div>
                                 </div>
                             </td>
-                        </tr>			
-						
+                        </tr>
+
                     </table>
                 </div>
 
@@ -1041,8 +1049,8 @@
         </div>
     </div>
 
-	
-	
+
+
     <div class="card" style="margin-left: 10px; margin-right: 10px;">
         <div class="card-body">
             <div class="row">
@@ -1131,7 +1139,7 @@
                             <td>
                                 <span class="label label-danger pull-right tos1_error"></span>
                                 <span id="error_tos1" class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 error_tos1"></span>
-								
+
                                 <div class="form-group">
                                     <div class="form-line" style="display: inline;">
                                         <input type="checkbox" name="tos1" id="tos1" value="1">
@@ -1180,10 +1188,10 @@
                             </td>
                         </tr>
                     </table>
-                </div> 
+                </div>
 			</div>
         </div>
-		
+
     </div>
         <input type="hidden" name="tarif_baru" value="ya">
 	</form>
@@ -1214,11 +1222,11 @@
                       </div>
                     </div><!-- /#smartwizard-1 -->
 
-                  </div><!-- /.card-body -->				  
-				  
+                  </div><!-- /.card-body -->
+
                 </div><!-- .card -->
-				
-				
+
+
 <!-- <script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
 <script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
 <script src="{{ asset('assets/moment-with-locales.js') }}"></script> -->
@@ -1236,7 +1244,7 @@
         if (e.persisted)
             disableBack();
     }
-    
+
     $('#dtpelanggan').select2();
     $('.dtpelanggan').change(function(){
         //var idpelanggan	= $(this).attr('dtpelanggan');
@@ -1264,7 +1272,7 @@
     });
 
  $('#satker').select2();
- $('#jns_uji').select2();	 
+ $('#jns_uji').select2();
  var sisa = $('input[name="sisa2"]:checked').val();
  $('#sisa').val(sisa);
 
@@ -1274,7 +1282,7 @@
  });
 //merek_error
  //$('#sample').selectpicker();
- 
+
 var date_now = '<?php echo date('d/m/Y');?>';
 $('#tgl_pengujian').val(date_now);
 
@@ -1353,7 +1361,7 @@ $('#berakhir1').datetimepicker({
 	format:'d-m-Y',
 	lang:'en',
 	// minDate: date_now
-});	 
+});
 $('#berakhir2').datetimepicker({
 	dayOfWeekStart : 1,
 	changeYear: false,
@@ -1362,7 +1370,7 @@ $('#berakhir2').datetimepicker({
 	format:'d-m-Y',
 	lang:'en',
 	// minDate: date_now
-});	
+});
 $('#berakhir3').datetimepicker({
 	dayOfWeekStart : 1,
 	changeYear: false,
@@ -1371,8 +1379,8 @@ $('#berakhir3').datetimepicker({
 	format:'d-m-Y',
 	lang:'en',
 	// minDate: date_now
-});	  
-	 
+});
+
  var stepCount = $('#smartwizard-1').find('li > a').length
   var left = (100 / (stepCount * 2))
   $('#smartwizard-1').find('.wizard-progressbar').css( {left: left+'%', right: left+'%'} )
@@ -1398,7 +1406,7 @@ $('#berakhir3').datetimepicker({
       $('<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px"><i class="fa fa-arrow-left mr-15"></i> Sebelumnya </button>'),
 
      $('<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>')
-     .on('click', function(){			  
+     .on('click', function(){
 		var email = $('#email').val();
 		var jns_uji = $('#jns_uji').val();
 		var satker = $('#satker').val();
@@ -1409,12 +1417,12 @@ $('#berakhir3').datetimepicker({
 		var name_sekolah = $('#name_sekolah').val();
 		var posisi = $('#posisi').val();
 		var uraian = $('#uraian').val();
-		
+
 		var nama_pelatihan1 = $('#nama_pelatihan1').val();
 		var tanggal1 = $('#tanggal1').val();
 		var penyelenggara1 = $('#penyelenggara1').val();
 		var tempat1 = $('#tempat1').val();
-		
+
 		var perusahaan1 = $('#perusahaan1').val();
 		var divisi1 = $('#divisi1').val();
 		var posisi1 = $('#posisi1').val();
@@ -1424,13 +1432,13 @@ $('#berakhir3').datetimepicker({
 		$('.perusahaan1_error').text('');
 		$('.divisi1_error').text('');
 		$('.posisi1_error').text('');
-		$('.mulai1_error').text('');		
+		$('.mulai1_error').text('');
 		$('.berakhir1_error').text('');
-		$('.keterangan1_error').text('');		
+		$('.keterangan1_error').text('');
 		$('.nama_pelatihan1_error').text('');
 		$('.tanggal1_error').text('');
 		$('.penyelenggara1_error').text('');
-		$('.tempat1_error').text('');		
+		$('.tempat1_error').text('');
 		$('.email_error').text('');
 		$('.jns_uji_error').text('');
 		$('.keterangan_error').text('');
@@ -1438,8 +1446,8 @@ $('#berakhir3').datetimepicker({
 		$('.jns_uji_error').text('');
 		$('.merek_error').text('');
 		$('.name_sekolah_error').text('');
-		$('.posisi_error').text('');	
-	
+		$('.posisi_error').text('');
+
     	if(perusahaan1 == '') {
 		$('.perusahaan1_error').text('harus diisi');
 			return false;
@@ -1460,13 +1468,13 @@ $('#berakhir3').datetimepicker({
 			$('.keterangan1_error').text('Harus diisi');
 			return false;
 		}
-		
+
 
         if (type_bayar == null) {
             $('.type_bayar_error').text('harus diisi');
             return false;
         }
-		
+
 		if(merek_sample == '') {
 			$('.nama_pelatihan1_error').text('harus diisi');
 			return false;
@@ -1487,7 +1495,7 @@ $('#berakhir3').datetimepicker({
 			$('.email_error').text('Email harus diisi');
 			return false;
 		}
-		
+
 	   if(merek_sample == '') {
 			$('.merek_error').text('harus diisi');
 			return false;
@@ -1526,7 +1534,7 @@ $('#berakhir3').datetimepicker({
 			$('.jns_uji_error').text('Jenis Pengujian harus dipilih');
 			return false;
 		}
-		
+
 		if(jenjang <= 0 || jenjang == '') {
 			$('.jenjang_error').text('jenjang harus dipilih');
 			return false;
@@ -1559,9 +1567,9 @@ $('#berakhir3').datetimepicker({
 		//alert(dt);
 		var url = "{{ URL('Sertifikasi/store3') }}";
 		$('#frm_cat').attr('action', url);
-		$('#frm_cat').submit();	
-	
-          }),		  
+		$('#frm_cat').submit();
+
+          }),
 
           $('<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>')
           .on('click', function(){
@@ -1582,10 +1590,10 @@ $('#berakhir3').datetimepicker({
     // hide/show card toolbar buttons
     // if we are not in the first step, previous button should be enabled, otherwise disabled
     if (stepNumber > 0) {
-      $('#wizard-1-prev').removeAttr('disabled')  
+      $('#wizard-1-prev').removeAttr('disabled')
     }
     else {
-      $('#wizard-1-prev').attr('disabled', '')     
+      $('#wizard-1-prev').attr('disabled', '')
     }
 
     // if we are in the last step, next button should be hidden, and finish button shown instead
@@ -1631,9 +1639,9 @@ $("#ck1").on('click', function() {
         });
 // hitung total tarif layanan
 function simpan(){
-	
 
-}	
+
+}
 function calculateTarif(){
 	// var data = $('.selectpicker').selectpicker('val');
 	var data = $('#layanan_l3').val();
@@ -1696,6 +1704,10 @@ $('.layanan').change(function(){
 	}
 });
 
+// ketika user dengan role Customer Service, satker nya autoselect satker dirinya sendiri
+if( "{{ $level }}".substring(0,16) === "Customer Service" ){
+    $(".layanan").val("{{ Session('_KODESATKER') }}").trigger("change");
+}
 
 });
 
@@ -1710,7 +1722,7 @@ $(".jns_pembayaran").on("change",function(){
     }else if($(this).val() == "07"){
 	    $("#kontrak").val("0");
         $("#grup_kontrak").show();
-	}	
+	}
 	else{
         $("#kontrak").val("0");
         $("#grup_kontrak").hide();

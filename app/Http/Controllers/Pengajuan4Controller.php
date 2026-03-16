@@ -90,6 +90,7 @@ class Pengajuan4Controller extends Controller
 		$level = Session::get('_LEVEL_NAME');
 		$role_id = Session::get('_ROLEID');
 		$akses = Session::get('_AKSES');
+        $kode_satker_user = Session::get("_KODESATKER");
 
 		$jns_uji = DB::table('tbl_jns_uji')->where('deleted_at', null)->get();
 		$jns_sert = DB::table('tbl_jns_sertifikasi')->get();
@@ -131,6 +132,14 @@ class Pengajuan4Controller extends Controller
 			->where('tbl_pelanggan.deleted_at', null)
 			->where('users.deleted_at', null)
 			->get();
+
+            //hanya satker cs itu sendiri
+            if( substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ){
+                $satker = DB::table('tbl_satuankerja')
+                            ->where("id_satker", $kode_satker_user)
+                            ->whereNull('deleted_at')->get();
+            }
+
 			return view('sertifikasi/pengajuan2',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}else
 		{

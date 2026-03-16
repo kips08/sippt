@@ -60,7 +60,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 				<div class='alert alert-warning alert-dismissable mb-3 p-1'>
                     <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai</small>
                 </div>
-				<button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>
+				<button class="btn btn-success" id="tbh_keterangan" style="margin-bottom: 10px;"><i class="fa fa-plus"></i></button>
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" name="id_prm" id="id_prm">

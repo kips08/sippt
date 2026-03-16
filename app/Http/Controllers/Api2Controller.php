@@ -10295,6 +10295,7 @@ class Api2Controller extends Controller
 					'tbl_uji_kalibrasi.id_satker',
 					'tbl_satuankerja.nama_satker',
 					'tbl_uji_kalibrasi.no_berita_acara as no_order',
+					'tbl_uji_kalibrasi.ket_jns_pengujian',
 					'tbl_jns_uji.jns_pengujian as jenis_pelayanan',
 					'tbl_uji_kalibrasi.created_at as tgl_order',
 					DB::raw("(
@@ -10414,8 +10415,8 @@ class Api2Controller extends Controller
 						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
 						'tanggal_bayar' => $tanggalBayar,
 						'tanggal_pengesahan' => $tanggalBayar,
-						'jenis_sertifikasi' => null,
-						'jenis_verifikasi' => null,
+						'jenis_sertifikasi' => $row['jenis_pelayanan'] == 'Sertifikasi' ? $row['ket_jns_pengujian'] : null,
+						'jenis_verifikasi' => $row['jenis_pelayanan'] != 'Sertifikasi' ? $row['ket_jns_pengujian'] : null,
 						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
 						'pelanggan' => [
 							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
@@ -10537,6 +10538,7 @@ class Api2Controller extends Controller
 					'rpt_uji_kalibrasi.id_satker',
 					'tbl_satuankerja.nama_satker',
 					'rpt_uji_kalibrasi.no_berita_acara as no_order',
+					'rpt_uji_kalibrasi.jenis_sertifikasi',
 					DB::raw("
 						CASE
 							WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Pengujian'
@@ -10660,8 +10662,8 @@ class Api2Controller extends Controller
 						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
 						'tanggal_bayar' => $tanggalBayar,
 						'tanggal_pengesahan' => $tanggalBayar,
-						'jenis_sertifikasi' => null,
-						'jenis_verifikasi' => null,
+						'jenis_sertifikasi' => $row['jenis_pelayanan'] == 'Sertifikasi' ? $row['jenis_sertifikasi'] : null,
+						'jenis_verifikasi' => $row['jenis_pelayanan'] != 'Sertifikasi' ? $row['jenis_sertifikasi'] : null,
 						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
 						'pelanggan' => [
 							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',

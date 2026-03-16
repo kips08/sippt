@@ -38,9 +38,9 @@ class Pengajuan4Controller extends Controller
 		$jns_sert = DB::table('tbl_jns_sertifikasi')->get();
 		$type = DB::table('tbl_jenis_pelanggan')->where('deleted_at', null)->get();
 		$type_bayar = DB::table('tbl_type_bayar')->where('kode',05)->where('deleted_at', null)->get();
-		
-		
-		
+
+
+
         //dd('demo');
 		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 		{
@@ -62,10 +62,10 @@ class Pengajuan4Controller extends Controller
 			->join("users","users.id","=","tbl_kontrak.kd_lg")
 			->join("tbl_pelanggan","tbl_pelanggan.emails","=","users.email")
 			->get();
-			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();        	
+			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
 			return view('sertifikasi/pengajuan3',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
-			
+
 			$idsatker = Session::get('_KODESATKER');
 			$satker = DB::table('tbl_satuankerja')->where('id_satker', $idsatker)->whereNull('deleted_at')->get();
 			$pelanggan = DB::table('tbl_pelanggan')
@@ -118,8 +118,8 @@ class Pengajuan4Controller extends Controller
 		->get();
 
 		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
-		{   
-			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();        	
+		{
+			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
 			return view('sertifikasi/pengajuan2',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 			$pelanggan = DB::table('tbl_pelanggan')
@@ -173,7 +173,7 @@ class Pengajuan4Controller extends Controller
 
 		if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Pelanggan')
 		{
-			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();        	
+			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
 			return view('sertifikasi/pengajuan',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan') {
 			$pelanggan = DB::table('tbl_pelanggan')
@@ -198,6 +198,7 @@ class Pengajuan4Controller extends Controller
 		$level = Session::get('_LEVEL_NAME');
 		$role_id = Session::get('_ROLEID');
 		$akses = Session::get('_AKSES');
+        $kode_satker_user = Session::get("_KODESATKER");
 
 		$jns_uji = DB::table('tbl_jns_uji')->where('deleted_at', null)->get();
 		$jns_sert = DB::table('tbl_jns_sertifikasi')->get();
@@ -206,7 +207,7 @@ class Pengajuan4Controller extends Controller
 		$type_bayar = DB::table('tbl_type_bayar')->where('kode',05)->where('deleted_at', null)->get();
         //dd('demo');
 
-		
+
 		//$kontrak = Kontrak::all();
 		$user = Auth::user();
 		$tanggalSekarang = date("Y-m-d h:i:s");
@@ -229,8 +230,8 @@ class Pengajuan4Controller extends Controller
 		{
 
             // $pelanggan = DB::table("tbl_pelanggan")->where("emails",$user->email)->get();
-	
-			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();        	
+
+			$pelanggan = DB::table('tbl_pelanggan')->where('deleted_at', null)->where('emails', Auth::user()->email)->first();
 			return view('sertifikasi/pengajuan4',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak,'akses'=>$akses]);
 		}elseif (substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
 		{
@@ -243,7 +244,13 @@ class Pengajuan4Controller extends Controller
 			->where('tbl_pelanggan.deleted_at', null)
 			->where('users.deleted_at', null)
 			->get();
-			
+
+            //hanya satker cs itu sendiri
+            if( substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' ){
+                $satker = DB::table('tbl_satuankerja')
+                            ->where("id_satker", $kode_satker_user)
+                            ->whereNull('deleted_at')->get();
+            }
 
 			return view('sertifikasi/pengajuan4',['jns_uji' => $jns_uji, 'type' => $type,'type_bayar' => $type_bayar,'jns_sert'=>$jns_sert,'satker' => $satker, 'pelanggan' => $pelanggan , 'kontrak' => $kontrak,'akses'=>$akses]);
 		}else
@@ -287,11 +294,11 @@ class Pengajuan4Controller extends Controller
 		$tos1 = !empty($request->tos1) ? 1 : 0;
 		$bahasa = !empty($request->bahasa) ? (int)$request->bahasa : '';
 		$sisa = !empty($request->sisa) ? (int)$request->sisa : '';
-		$tos2 = !empty($request->tos2) ? 1 : 0;		
+		$tos2 = !empty($request->tos2) ? 1 : 0;
 		$jns_uji = !empty($request->jns_uji) ? $request->jns_uji : '';
 		$val 	= explode('Þ', $jns_uji);
 		$jns_uji = $val[0];
-		$kode_uji = $val[1];		
+		$kode_uji = $val[1];
 		$kode_satker = !empty($request->satker) ? $request->satker : '';
 		$type_bayar = !empty($request->type_bayar) ? $request->type_bayar : 0;
 		//Input::get('result');
@@ -302,10 +309,10 @@ class Pengajuan4Controller extends Controller
         $ket_jns_pengujian = !empty($request->ket_jns_pengujian) ? $request->ket_jns_pengujian : '';
 
 		$tarif_baru = !empty($request->tarif_baru) ? $request->tarif_baru : '';
-		
+
 		$uploadedFile = !empty($request->file('userfile')) ? $request->file('userfile') : '';
 		$keteranganfile = !empty($request->keteranganfile) ? $request->keteranganfile : '';
-		
+
 		$save = '';
 		$data = array();
 		$this->validate($request, [
@@ -369,7 +376,7 @@ class Pengajuan4Controller extends Controller
 
 		$save = 0;
 		$save = DB::table('tbl_uji_kalibrasi')->insertGetId($data);
-		//untuk organisasi audit		
+		//untuk organisasi audit
 		$data_audit= array();
 		if($save > 0){
 			$data_audit = array(
@@ -379,13 +386,13 @@ class Pengajuan4Controller extends Controller
 			'jam_operational'=>$request->jam_operational);
 			DB::table('tbl_st_audit')->insert($data_audit);
 		}
-	
+
 		$data_tambahan = array();
 		if($save > 0){
 			$data_tambahan = array('id_tr'=>$save,'text1' => $request->info1,'text2' => $request->info2,'text3'=>$request->info3,'text4'=>$request->info4,'text5'=>$request->info5,'text6'=>$request->info6,'text7'=>$request->info7);
 			DB::table('tbl_st_informasi')->insert($data_tambahan);
 		}
-				
+
 		$penghitung = 0;
 		$data_file = array();
 		// $destinationPath = 'public/sert';
@@ -422,9 +429,9 @@ class Pengajuan4Controller extends Controller
 		}
 		return redirect()->action('Sample3Controller@chooseParam', ['id'=>$save]);
 
-	}	
+	}
 	public function simpan3(Request $request){
-        //untuk pelatihan  
+        //untuk pelatihan
 	    $akses = Session::get('_AKSES');
 		if(substr(Session::get('_LEVEL_NAME'), 0, 16) == 'Customer Service' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'CS Pelatihan')
 		{
@@ -458,11 +465,11 @@ class Pengajuan4Controller extends Controller
 		$tos1 = !empty($request->tos1) ? 1 : 0;
 		$bahasa = !empty($request->bahasa) ? (int)$request->bahasa : '';
 		$sisa = !empty($request->sisa) ? (int)$request->sisa : '';
-		$tos2 = !empty($request->tos2) ? 1 : 0;		
+		$tos2 = !empty($request->tos2) ? 1 : 0;
 		$jns_uji = !empty($request->jns_uji) ? $request->jns_uji : '';
 		$val 	= explode('Þ', $jns_uji);
 		$jns_uji = $val[0];
-		$kode_uji = $val[1];		
+		$kode_uji = $val[1];
 		$kode_satker = !empty($request->satker) ? $request->satker : '';
 		$type_bayar = !empty($request->type_bayar) ? $request->type_bayar : 0;
 		//Input::get('result');
@@ -492,7 +499,7 @@ class Pengajuan4Controller extends Controller
 		$next_role = !empty($approval->role_id) ? (int)$approval->role_id : 0;
 		$pelanggan = DB::table('tbl_pelanggan')->where('emails', $email)->first();
 		$id_kontak = !empty($pelanggan->id_pelanggan)? $pelanggan->id_pelanggan:0;
-       
+
 		$data = array(
 			'id_kontak_pengusul'		=> $id_kontak,
 			'nama_kontak_pengusul'		=> $kontak,
@@ -549,113 +556,113 @@ class Pengajuan4Controller extends Controller
 				DB::table('tbl_file_ujikalibrasi')->insert($data_file);
 			}
 		}
-		
+
 		//$save = 0;
 		//$save = DB::table('tbl_uji_kalibrasi')->insertGetId($data);
-		//untuk pendidikan		
+		//untuk pendidikan
 		$data_audit= array();
 		if($save > 0){
 			$data_audit = array(
 			'id_tr'=>$save,
 			'jenjang' => $request->jenjang,
-			'nama' => $request->name_sekolah);			
+			'nama' => $request->name_sekolah);
 			DB::table('tbl_st_pendidikan')->insert($data_audit);
 		}
-		
-	   //untuk akademis	
-	    $data_akademis= array();		
-		if($save > 0){			
+
+	   //untuk akademis
+	    $data_akademis= array();
+		if($save > 0){
 			$data_akademis = array(
 			'id_tr'=>$save,
 			'judul' => !empty($request->nama_pelatihan1) ? $request->nama_pelatihan1 : '-',
 			'tanggal' => !empty($request->tanggal1) ? date('Y-m-d', strtotime($request->tanggal1)):'',
 			'durasi' => !empty($request->durasi1) ? $request->durasi1 :'',
 			'ijazah' => !empty($request->ijazah1) ?	$request->ijazah1 :'-',
-			'penyelengara' => !empty($request->penyelenggara1) ? $request->penyelenggara1:'-',	
+			'penyelengara' => !empty($request->penyelenggara1) ? $request->penyelenggara1:'-',
 			'tempat' => !empty($request->tempat1) ? $request->tempat1:'-'
-			);					
-			DB::table('tbl_st_akademis')->insert($data_akademis);			
+			);
+			DB::table('tbl_st_akademis')->insert($data_akademis);
 		}
-		
-		$data_akademis2= array();		
-		if($save > 0){			
+
+		$data_akademis2= array();
+		if($save > 0){
 			$data_akademis2 = array(
 			'id_tr'=>$save,
 			'judul' => !empty($request->nama_pelatihan2) ? $request->nama_pelatihan2 : '-',
 			'tanggal' => !empty($request->tanggal2) ? date('Y-m-d', strtotime($request->tanggal2)):'',
 			'durasi' => !empty($request->durasi2) ? $request->durasi2 :'',
 			'ijazah' => !empty($request->ijazah2) ?	$request->ijazah2 :'-',
-			'penyelengara' => !empty($request->penyelenggara2) ? $request->penyelenggara2:'-',	
-			'tempat' => !empty($request->tempat2) ? $request->tempat2:'-'			
-			);					
-			DB::table('tbl_st_akademis')->insert($data_akademis2);			
+			'penyelengara' => !empty($request->penyelenggara2) ? $request->penyelenggara2:'-',
+			'tempat' => !empty($request->tempat2) ? $request->tempat2:'-'
+			);
+			DB::table('tbl_st_akademis')->insert($data_akademis2);
 		}
-		
-		$data_akademis3= array();		
-		if($save > 0){			
+
+		$data_akademis3= array();
+		if($save > 0){
 			$data_akademis3 = array(
 			'id_tr'=>$save,
 			'judul' => !empty($request->nama_pelatihan3) ? $request->nama_pelatihan3 : '-',
 			'tanggal' => !empty($request->tanggal3) ? date('Y-m-d', strtotime($request->tanggal3)):'',
 			'durasi' => !empty($request->durasi3) ? $request->durasi3 :'',
 			'ijazah' => !empty($request->ijazah3) ?	$request->ijazah3 :'-',
-			'penyelengara' => !empty($request->penyelenggara3) ? $request->penyelenggara3:'-',	
+			'penyelengara' => !empty($request->penyelenggara3) ? $request->penyelenggara3:'-',
 			'tempat' => !empty($request->tempat3) ? $request->tempat3:'-'
-			);					
-			DB::table('tbl_st_akademis')->insert($data_akademis3);			
+			);
+			DB::table('tbl_st_akademis')->insert($data_akademis3);
 		}
-				
+
 	    $data_pengalaman= array();
-		if($save > 0){			
+		if($save > 0){
 			$data_pengalaman = array(
 			'id_tr'=>$save,
 			'perusahaan' => !empty($request->perusahaan1) ? $request->perusahaan1 : '',
 			'divisi' => !empty($request->divisi1) ? $request->divisi1 : '',
 			'posisi' => !empty($request->posisi1) ? $request->posisi1 : '',
 			'mulai' => !empty(date('Y-m-d', strtotime($request->mulai1))) ? date('Y-m-d', strtotime($request->mulai1)) : '',
-			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir1))) ? date('Y-m-d', strtotime($request->berakhir1)) :'',		
-			'keterangan' => !empty($request->keterangan1) ? $request->keterangan1:''			
-			);					
-			DB::table('tbl_st_pengalaman')->insert($data_pengalaman);			
+			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir1))) ? date('Y-m-d', strtotime($request->berakhir1)) :'',
+			'keterangan' => !empty($request->keterangan1) ? $request->keterangan1:''
+			);
+			DB::table('tbl_st_pengalaman')->insert($data_pengalaman);
 		}
-		
+
 	   $data_pengalaman2= array();
-		if($save > 0){			
+		if($save > 0){
 			$data_pengalaman2 = array(
 			'id_tr'=>$save,
 			'perusahaan' => !empty($request->perusahaan2) ? $request->perusahaan2 : '',
 			'divisi' => !empty($request->divisi2) ? $request->divisi2 : '',
 			'posisi' => !empty($request->posisi2) ? $request->posisi2 : '',
 			'mulai' => !empty(date('Y-m-d', strtotime($request->mulai2))) ? date('Y-m-d', strtotime($request->mulai2)) : '',
-			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir2))) ? date('Y-m-d', strtotime($request->berakhir2)) :'',		
-			'keterangan' => !empty($request->keterangan2) ? $request->keterangan2:''			
-			);					
-			DB::table('tbl_st_pengalaman')->insert($data_pengalaman2);			
+			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir2))) ? date('Y-m-d', strtotime($request->berakhir2)) :'',
+			'keterangan' => !empty($request->keterangan2) ? $request->keterangan2:''
+			);
+			DB::table('tbl_st_pengalaman')->insert($data_pengalaman2);
 		}
-		
+
 		$data_pengalaman3= array();
-		if($save > 0){			
+		if($save > 0){
 			$data_pengalaman3 = array(
 			'id_tr'=>$save,
 			'perusahaan' => !empty($request->perusahaan3) ? $request->perusahaan3 : '',
 			'divisi' => !empty($request->divisi3) ? $request->divisi3 : '',
 			'posisi' => !empty($request->posisi3) ? $request->posisi3 : '',
 			'mulai' => !empty(date('Y-m-d', strtotime($request->mulai3))) ? date('Y-m-d', strtotime($request->mulai3)) : '',
-			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir3))) ? date('Y-m-d', strtotime($request->berakhir3)) :'',		
-			'keterangan' => !empty($request->keterangan3) ? $request->keterangan3:''			
-			);					
-			DB::table('tbl_st_pengalaman')->insert($data_pengalaman3);			
+			'berakhir' => !empty(date('Y-m-d', strtotime($request->berakhir3))) ? date('Y-m-d', strtotime($request->berakhir3)) :'',
+			'keterangan' => !empty($request->keterangan3) ? $request->keterangan3:''
+			);
+			DB::table('tbl_st_pengalaman')->insert($data_pengalaman3);
 		}
-		
+
 		$data_saat_ini= array();
 		if($save > 0){
 			$data_saat_ini = array(
 			'id_tr'=>$save,
 			'posisi' => $request->posisi,
-			'uraian' => $request->uraian);			
+			'uraian' => $request->uraian);
 			DB::table('tbl_st_pekerjaan')->insert($data_saat_ini);
-		}	
-		
+		}
+
 
 		$data_history = array();
 		if($save > 0){
@@ -677,5 +684,5 @@ class Pengajuan4Controller extends Controller
 		return redirect()->action('Sample3Controller@chooseParam', ['id'=>$save]);
 
 	}
-	
+
 }

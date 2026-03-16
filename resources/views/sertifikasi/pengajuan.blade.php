@@ -103,7 +103,7 @@
 
     <div class="px-2 py-2 mb-12">
     <div id="step-1">
-				  
+
 	<form name="frm_cat" id="frm_cat" method="post" class="form-horizontal" enctype="multipart/form-data" accept-charset="utf-8">
     {{ csrf_field() }}
     <div class="card" style="margin-left: 10px; margin-right: 10px;">
@@ -128,27 +128,27 @@
                             <tr style="vertical-align: middle;">
                                 <td width="35%" align="right" class="form-control-label"><label>Kode Pelanggan</label></td>
                                 <td width="2%" class="form-control-label"><label>:</label></td>
-                                <td>                               
+                                <td>
                                 <input type="hidden" name="kode_pelanggan" id="kode_pelanggan" class="form-control" value="{{ Session::get('_KDPEL') }}" disabled>
-                                {{ $pelanggan->kode_pelanggan }}  
+                                {{ $pelanggan->kode_pelanggan }}
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Nama Kontak (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>  
+                                <td>
                                 <input type="hidden" name="kontak" id="kontak" class="form-control" value="{{ $pelanggan->nama_pelanggan }}"  required="">
-                                {{ $pelanggan->nama_pelanggan }}                            
+                                {{ $pelanggan->nama_pelanggan }}
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Alamat Kontak (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>    
+                                <td>
                                 {{ $pelanggan->alamat }}
-                                <input type="hidden" name="al_kontak" id="al_kontak" value="{{ $pelanggan->alamat }}" class="form-control" placeholder="Enter your address" required="">                            
+                                <input type="hidden" name="al_kontak" id="al_kontak" value="{{ $pelanggan->alamat }}" class="form-control" placeholder="Enter your address" required="">
                                 </td>
                             </tr>
                         @else
@@ -206,16 +206,16 @@
                             <tr style="vertical-align:middle;">
                                 <td width="35%" align="right" class="form-control-label"><label>No Telepon / HP (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>  
+                                <td>
                                 {{ $pelanggan->hp }}
-                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value="{{ $pelanggan->hp }}"  required="">							
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value="{{ $pelanggan->hp }}"  required="">
                                 </td>
                             </tr>
 
                             <tr style="vertical-align:middle;">
                                 <td width="30%" align="right" class="form-control-label"><label>Email (*)</label> </td>
                                 <td width="2%" class="form-control-label"><label> :</label></td>
-                                <td>                              
+                                <td>
                                     <input type="hidden" name="email" id="email" class="form-control" value="{{ $pelanggan->emails }}" required="">
                                     {{ $pelanggan->emails }}
                                 </td>
@@ -243,7 +243,7 @@
                                     <div class="form-group">
                                         <div class="form-line">
                                             <label id="l4"></label>
-                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value=""  required="">	
+                                <input type="hidden" name="tel_kontak" id="tel_kontak" class="form-control" value=""  required="">
                                         </div>
                                     </div>
                                 </td>
@@ -338,21 +338,31 @@
                                 </div>
                             </td>
                         </tr>
-						
+
 						<tr style="vertical-align: middle;">
-                            <td width="30%" align="right" class="form-control-label"><label>Baristand Tempat Sertifikasi</label></td>
+                            <td width="30%" align="right" class="form-control-label"><label>Balai Tempat Sertifikasi</label></td>
                             <td width="2%" class="form-control-label"><label>:</label></td>
                             <td>
                                 <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 satker_err"></span>
                                 <div class="form-group" >
                                     <div class="form-line" >
                                         <select name="satker" id="satker" class="form-control layanan select2" data-dependent="jns_uji" style="width: 70%;">
-                                            <option value="0" selected>-Pilih Baristand-</option>
-                                            @if(!empty($satker))
-                                                @foreach ($satker as $s)
-                                                    <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
-                                                @endforeach
+
+                                            @if( substr($level, 0, 16) == 'Customer Service' )
+                                                @if(!empty($satker))
+                                                    @foreach ($satker as $s)
+                                                        <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
+                                                    @endforeach
+                                                @endif
+                                            @else
+                                                <option value="0" selected>-Pilih Balai-</option>
+                                                @if(!empty($satker))
+                                                    @foreach ($satker as $s)
+                                                        <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>
+                                                    @endforeach
+                                                @endif
                                             @endif
+
                                         </select>
                                     </div>
                                 </div>
@@ -376,7 +386,7 @@
                             <td width="30%" align="right" class="form-control-label"><label>Jenis Pembayaran</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td style="padding-top: 0px;">
-							    <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 type_bayar_error"></span>						
+							    <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 type_bayar_error"></span>
                                <br>
                                 <div class="form-group">
                                     <div class="form-line">
@@ -439,7 +449,7 @@
                             <span class="label label-danger pull-right merk_error"></span>
                             <td width="30%" align="right" class="form-control-label"><label>Acuan Peraturan</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
-                            <td>						   
+                            <td>
                                 <span class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 merek_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
@@ -451,7 +461,7 @@
                         <input type="hidden" name="nama_barang" id="nama_barang" class="form-control" placeholder="Sample" required>
 
 
-                        <tr style="vertical-align:middle;">                            
+                        <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Ruang Lingkup yang di ajukan</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
                             <td>
@@ -481,7 +491,7 @@
             </div>
         </div>
     </div>
-	
+
 	    <div class="card" style="margin-left: 10px; margin-right: 10px;">
         <div class="card-body">
             <div class="row">
@@ -526,19 +536,19 @@
                                 <div class="form-group">
                                     <div class="form-line">
                                     <input type="number" name="jml_personel" id="jml_personel" class="form-control" placeholder="Personel" min="1" value="1">
-                                        <!-- <select id="jml_personel" name="jml_personel" class="form-control" >                 
+                                        <!-- <select id="jml_personel" name="jml_personel" class="form-control" >
                                           <option value="1-50">1-50 personel</option>
-								          <option value="50-100">50-100 personel</option>  
-										  <option value="100-200">100-200 personel</option> 
- 										  <option value="200-300">200-300 personel</option> 
+								          <option value="50-100">50-100 personel</option>
+										  <option value="100-200">100-200 personel</option>
+ 										  <option value="200-300">200-300 personel</option>
 										  <option value="300-400">300-400 personel</option>
 										  <option value="400-500">400-500 personel</option>
-										  <option value="500 lebih">Lebih dari 500 personel</option>										  
+										  <option value="500 lebih">Lebih dari 500 personel</option>
                                      </select> -->
                                     </div>
                                 </div>
                             </td>
-                        </tr>						
+                        </tr>
 						<tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Operational</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -546,16 +556,16 @@
                                 <span class="label label-danger pull-right jam_operational_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                       <select id="jam_operational" name="jam_operational" class="form-control" >                 
+                                       <select id="jam_operational" name="jam_operational" class="form-control" >
                                           <option value="1 shift">1 Shift </option>
 										  <option value="2 shift">2 Shift </option>
-                                          <option value="3 shift">3 Shift </option>											
+                                          <option value="3 shift">3 Shift </option>
                                      </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
                     </table>
 
                 </div>
@@ -572,14 +582,14 @@
                                 <span class="label label-danger pull-right laporan_nama_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-									 <select id="info1" name="info1" class="form-control" >                 
+									 <select id="info1" name="info1" class="form-control" >
                                           <option value="ya">ya</option>
-								          <option value="tidak">tidak</option>          
+								          <option value="tidak">tidak</option>
                                      </select>
                                     </div>
                                 </div>
                             </td>
-                        </tr>						
+                        </tr>
                         <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Apakah ada proses yang dikerjakan pihak kedua/ketiga (proses dikerjakan di luar organisasi/outsource/subkontrak)?</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -587,9 +597,9 @@
                                 <span class="label label-danger pull-right laporan_alamat_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select id="info2" name="info2" class="form-control" >                 
+                                        <select id="info2" name="info2" class="form-control" >
                                           <option value="ya">ya</option>
-								          <option value="tidak">tidak</option>          
+								          <option value="tidak">tidak</option>
                                      </select>
                                     </div>
                                 </div>
@@ -602,15 +612,15 @@
                                 <span class="label label-danger pull-right laporan_alamat_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select id="info3" name="info3" class="form-control" >                 
+                                        <select id="info3" name="info3" class="form-control" >
                                           <option value="ya">ya</option>
-								          <option value="tidak">tidak</option>          
+								          <option value="tidak">tidak</option>
                                      </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
 						 <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Apakah set up sistem manajemen menggunakan konsultan?</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -618,15 +628,15 @@
                                 <span class="label label-danger pull-right laporan_alamat_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select id="info4" name="info4" class="form-control" >                 
+                                        <select id="info4" name="info4" class="form-control" >
                                           <option value="ya">ya</option>
-								          <option value="tidak">tidak</option>          
+								          <option value="tidak">tidak</option>
                                      </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
 						  <tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Apakah organisasi pernah mendapatkan sertifikasi terkait produk/jasa/sistem manajemen yang lain?</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -634,15 +644,15 @@
                                 <span class="label label-danger pull-right laporan_alamat_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select id="info5" name="info5" class="form-control" >                 
+                                        <select id="info5" name="info5" class="form-control" >
                                           <option value="ya">ya</option>
-								          <option value="tidak">tidak</option>          
+								          <option value="tidak">tidak</option>
                                        </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						
+
 						<tr style="vertical-align:middle;">
                             <td width="30%" align="right" class="form-control-label"><label>Mohon tuliskan peraturan perundangan atau peraturan lainnya yang terkait dengan lingkup yang akan disertifikasi.</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -663,11 +673,11 @@
                                 <span class="label label-danger pull-right laporan_alamat_error"></span>
                                 <div class="form-group">
                                     <div class="form-line">
-                                        <select id="info7" name="info7" class="form-control" >                 
+                                        <select id="info7" name="info7" class="form-control" >
                                           <option value="1">1 Tahun</option>
-								          <option value="2">2 Tahun</option>  
-										  <option value="3">3 Tahun</option> 
- 										  <option value="4">4 Tahun</option> 
+								          <option value="2">2 Tahun</option>
+										  <option value="3">3 Tahun</option>
+ 										  <option value="4">4 Tahun</option>
 										  <option value="5">5 Tahun</option>
 										  <option value="6">6 Tahun</option>
 										  <option value="7">7 Tahun</option>
@@ -675,13 +685,13 @@
 										  <option value="9">9 Tahun</option>
 										  <option value="10">10 Tahun</option>
 										  <option value="10 lebih">Lebih 10 Tahun</option>
-										  
+
                                      </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						 			
+
 							<tr style="vertical-align:middle;display:none;">
                             <td width="30%" align="right" class="form-control-label"><label>Dokumen (maksimal 5MB)</label> </td>
                             <td width="2%" class="form-control-label"><label> :</label></td>
@@ -691,21 +701,21 @@
                                     <div class="form-line">
 										<input type="file" class="form-control" name="userfile[]" accept=".pdf, .doc, .docx" >
                                         <br>
-                                        <input type="text" class="form-control" name="keteranganfile[]" placeholder="Keterangan File"  >	
+                                        <input type="text" class="form-control" name="keteranganfile[]" placeholder="Keterangan File"  >
                                     </div>
                                 </div>
                             </td>
                         </tr>
-						 			
-						
-						
+
+
+
                     </table>
                 </div>
             </div>
         </div>
     </div>
-	
-	
+
+
     <div class="card" style="margin-left: 10px; margin-right: 10px;">
         <div class="card-body">
             <div class="row">
@@ -794,7 +804,7 @@
                             <td>
                                 <span class="label label-danger pull-right tos1_error"></span>
                                 <span id="error_tos1" class="form-text d-inline-block text-danger text-95 text-600 ml-sm-2 error_tos1"></span>
-								
+
                                 <div class="form-group">
                                     <div class="form-line" style="display: inline;">
                                         <input type="checkbox" name="tos1" id="tos1" value="1">
@@ -843,10 +853,10 @@
                             </td>
                         </tr>
                     </table>
-                </div> 
+                </div>
 			</div>
         </div>
-		
+
     </div>
 	<input type="hidden" name="tarif_baru" value="ya">
 	</form>
@@ -877,11 +887,11 @@
                       </div>
                     </div><!-- /#smartwizard-1 -->
 
-                  </div><!-- /.card-body -->				  
-				  
+                  </div><!-- /.card-body -->
+
                 </div><!-- .card -->
-				
-				
+
+
 <!-- <script src="{{ asset('assets/jquery-1.9.1.js') }}"></script>
 <script src="{{ asset('assets/1.10.3-jquery-ui.js') }}"></script>
 <script src="{{ asset('assets/moment-with-locales.js') }}"></script> -->
@@ -899,7 +909,7 @@
         if (e.persisted)
             disableBack();
     }
-    
+
 $('#dtpelanggan').select2();
 $('.dtpelanggan').change(function(){
     //var idpelanggan	= $(this).attr('dtpelanggan');
@@ -927,7 +937,7 @@ $('.dtpelanggan').change(function(){
 });
 
  $('#satker').select2();
- $('#jns_uji').select2();	 
+ $('#jns_uji').select2();
  var sisa = $('input[name="sisa2"]:checked').val();
  $('#sisa').val(sisa);
 
@@ -937,7 +947,7 @@ $('.dtpelanggan').change(function(){
  });
 //merek_error
  //$('#sample').selectpicker();
- 
+
 var date_now = '<?php echo date('d/m/Y');?>';
 $('#tgl_pengujian').val(date_now);
 
@@ -952,7 +962,7 @@ $('#tgl_pengujian').datetimepicker({
 	lang:'en',
 	minDate: date_now
 });
-	 
+
  var stepCount = $('#smartwizard-1').find('li > a').length
   var left = (100 / (stepCount * 2))
   $('#smartwizard-1').find('.wizard-progressbar').css( {left: left+'%', right: left+'%'} )
@@ -978,7 +988,7 @@ $('#tgl_pengujian').datetimepicker({
       $('<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px"><i class="fa fa-arrow-left mr-15"></i> Sebelumnya </button>'),
 
      $('<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>')
-     .on('click', function(){			  
+     .on('click', function(){
 		var email = $('#email').val();
 		var jns_uji = $('#jns_uji').val();
 		var satker = $('#satker').val();
@@ -987,34 +997,34 @@ $('#tgl_pengujian').datetimepicker({
 		var type_bayar = $('#type_bayar').val();
 		var jml_personel = $('#jml_personel').val();
 		var jam_operational = $('#jam_operational').val();
-		
-		var info1 = $('#info1').val();		
+
+		var info1 = $('#info1').val();
 		var info2 = $('#info2').val();
-		var info3 = $('#info3').val();		
+		var info3 = $('#info3').val();
 		var info4 = $('#info4').val();
-		var info5 = $('#info5').val();		
+		var info5 = $('#info5').val();
 		var info6 = $('#info6').val();
-		var info7 = $('#info7').val();	
-		
+		var info7 = $('#info7').val();
+
 		$('.email_error').text('');
 		$('.jns_uji_error').text('');
 		$('.keterangan_error').text('');
 		$('.satker_err').text('');
 		$('.jns_uji_error').text('');
 		$('.merek_error').text('');
-		
-		
+
+
 
         if (type_bayar == null) {
             $('.type_bayar_error').text('harus diisi');
             return false;
         }
-	
+
     	if(email <= 0 || email == '') {
 			$('.email_error').text('Email harus diisi');
 			return false;
 		}
-		
+
 	   if(merek_sample == '') {
 			$('.merek_error').text('harus diisi');
 			return false;
@@ -1039,8 +1049,8 @@ $('#tgl_pengujian').datetimepicker({
 		}
 		if(info1 == '' || info2 == '' || info3 == '' || info4 == '' || info5 == '' || info6 == '' || info7 == '') {
 		    alert('Data Belum Lengkap');
-           return false;		
-		}	
+           return false;
+		}
 
 		var PerubahanPadaPelaporanData = document.getElementById("tos1").checked;
 		var PernyataanPemohon = document.getElementById("tos2").checked;
@@ -1069,9 +1079,9 @@ $('#tgl_pengujian').datetimepicker({
 		//alert(dt);
 		var url = "{{ URL('Sertifikasi/store') }}";
 		$('#frm_cat').attr('action', url);
-		$('#frm_cat').submit();	
-	
-          }),		  
+		$('#frm_cat').submit();
+
+          }),
 
           $('<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>')
           .on('click', function(){
@@ -1092,10 +1102,10 @@ $('#tgl_pengujian').datetimepicker({
     // hide/show card toolbar buttons
     // if we are not in the first step, previous button should be enabled, otherwise disabled
     if (stepNumber > 0) {
-      $('#wizard-1-prev').removeAttr('disabled')  
+      $('#wizard-1-prev').removeAttr('disabled')
     }
     else {
-      $('#wizard-1-prev').attr('disabled', '')     
+      $('#wizard-1-prev').attr('disabled', '')
     }
 
     // if we are in the last step, next button should be hidden, and finish button shown instead
@@ -1140,7 +1150,7 @@ function validateEmail(email) {
                 $("#alamat_biaya").val(null);
             }
         });
-		
+
 	   $("#ck3").on('click', function() {
 		   //alert('dev');
             var nama = $("#kontak").val();
@@ -1157,9 +1167,9 @@ function validateEmail(email) {
         });
 // hitung total tarif layanan
 function simpan(){
-	
 
-}	
+
+}
 function calculateTarif(){
 	// var data = $('.selectpicker').selectpicker('val');
 	var data = $('#layanan_l3').val();
@@ -1221,6 +1231,12 @@ $('.layanan').change(function(){
 
 	}
 });
+
+// ketika user dengan role Customer Service, satker nya autoselect satker dirinya sendiri
+if( "{{ $level }}".substring(0,16) === "Customer Service" ){
+    $(".layanan").val("{{ Session('_KODESATKER') }}").trigger("change");
+}
+
 });
 //hide kolom kontrak
 $("#grup_kontrak").hide();
@@ -1233,7 +1249,7 @@ $(".jns_pembayaran").on("change",function(){
     }else if($(this).val() == "07"){
 	    $("#kontrak").val("0");
         $("#grup_kontrak").show();
-	}	
+	}
 	else{
         $("#kontrak").val("0");
         $("#grup_kontrak").hide();
@@ -1243,4 +1259,3 @@ $(".jns_pembayaran").on("change",function(){
 @endsection
 
 
-            

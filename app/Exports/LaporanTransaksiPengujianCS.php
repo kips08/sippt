@@ -126,15 +126,46 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         $sheet[] = ["", "", "", "", "", ""];
 
         $headers = [
-            "No", "Nomor Order", "Nomor Internal", "Nomor Kalibrasi", "Nama Laporan", "Alamat Laporan", "Nama Akun", 
-            "No Hp", "Email", "Alamat",
-            "Jenis Pembayaran", "Jenis Pelanggan", "Jenis Pengajuan", "Acuan Peraturan", "Merek Contoh",
-            "Penerima Contoh", "Lokasi", "Lat", "Lot", "Ket. Lainnya", "Jenis Sample", "Kode Contoh",
-            "Keterangan Sample", "Nama Labolatorium", "No Sertifikat", "Tanggal Masuk", "Tanggal Bayar",
-            "Tanggal Sample", "Tanggal Pengujian", "Tanggal Keluar", "Tanggal Cetak Tanda Terima", "Parameter",
-            "Keterangan Parameter", "Jumlah Parameter", "Tarif", 
-            // "Diskon", 
-            "SPM", "Status Terakhir", "Keterangan Uji"
+            "No", //1
+            "Nomor Order", //2
+            "Nomor Internal", //3
+            "Nomor Kalibrasi", //4
+            "Nama Laporan", //5
+            "Alamat Laporan", //6
+            "Nama Akun", //7            
+            "No Hp", //8
+            "Email", //9
+            "Alamat", //10
+            "Jenis Pembayaran", //11
+            "Jenis Pelanggan", //12
+            "Jenis Pengajuan", //13
+            "Acuan Peraturan", //14
+            "Merek Contoh", //15
+            "Penerima Contoh", //16
+            "Lokasi", //17
+            "Lat", //18
+            "Lot", //19
+            "Ket. Lainnya", //20
+            "Jenis Sample", //21
+            "Kode Contoh", //22
+            "Keterangan Sample", //23
+            "Nama Labolatorium", //24
+            "No Sertifikat", //25
+            "Tanggal Masuk", //26
+            "Tanggal Bayar", //27
+            "Tanggal Sample", //28
+            "Tanggal Pengujian", //29
+            "Tanggal Keluar", //30
+            "Tanggal Cetak LHU", //31
+            // "Tanggal Cetak Tanda Terima", //31
+            "Parameter", //32
+            "Keterangan Parameter", //33
+            "Jumlah Parameter", //34
+            "Tarif", //35
+            // "Diskon", //36
+            "SPM", //37
+            "Status Terakhir", //38
+            "Keterangan Uji" //39
         ];
 
         $sheet[] = $headers;
@@ -196,17 +227,46 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
             $nomor_internal = $this->getNomorInternal($trx); 
 
             $sheet[] = [
-                $nomer++, $trx->no_berita_acara, $nomor_internal, $nomor_kalibrasi, $trx->company_laporan, $trx->alamat_company_laporan, 
-                $trx->nama_kontak_pengusul,
-                $trx->hp_pengusul, $trx->email_pengusul, $trx->alamat_kontak_pengusul,
-                $trx->nama_bayar, $trx->tipe, $trx->jns_pengujian, $trx->acuan, $trx->merek_sample,
-                $trx->penerima_contoh, $trx->lokasi, $trx->lat, $trx->lot, $trx->keterangan,
-                $trx->jenis_sample, $kode_sample, $ket_sample, $trx->nama_lab, $sertifikat,
-                $createdAt, $tglBayar, $tglSample, $tglMasuk, $tglSelesai, $tglTtd,
-                $param, $catatanParam, count($parameters),
-                $total_tarif, 
-                // $total_diskon . ' %',
-                $trx->spm, $status, $trx->uraian_pengujian
+                $nomer++, //1
+                $trx->no_berita_acara, //2
+                $nomor_internal, //3
+                $nomor_kalibrasi, //4
+                $trx->company_laporan, //5
+                $trx->alamat_company_laporan, //6
+                $trx->nama_kontak_pengusul, //7
+                $trx->hp_pengusul, //8
+                $trx->email_pengusul, //9
+                $trx->alamat_kontak_pengusul, //10
+                $trx->nama_bayar, //11
+                $trx->tipe, //12
+                $trx->jns_pengujian, //13
+                $trx->acuan, //14
+                $trx->merek_sample, //15
+                $trx->penerima_contoh, //16
+                $trx->lokasi, //17
+                $trx->lat, //18
+                $trx->lot, //19
+                $trx->keterangan, //20
+                $trx->jenis_sample, //21
+                $kode_sample, //22
+                $ket_sample, //23
+                $trx->nama_lab, //24
+                $sertifikat, //25
+                $createdAt, //26
+                $tglBayar, //27
+                $tglSample, //28
+                $tglMasuk, //29
+                $tglSelesai, //30
+                $trx->tgl_cetak_lhu, //31
+                // $tglTtd, //31
+                $param, //32
+                $catatanParam, //33
+                count($parameters), //34
+                $total_tarif, //35
+                // $total_diskon . ' %', //36
+                $trx->spm, //37
+                $status, //38
+                $trx->uraian_pengujian //39
             ];
 
             $x++;
@@ -255,11 +315,11 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
         return [
             AfterSheet::class => function (AfterSheet $event) {
                 $sheet = $event->sheet->getDelegate();
-                $sheet->getStyle("B1:AK1")
+                $sheet->getStyle("B1:AM1")
                     ->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 
                 // **TAMBAHAN: Style untuk baris Total**
-                $totalRowRange = "AF" . ($this->rowAkhir) . ":AG" . ($this->rowAkhir);
+                $totalRowRange = "B" . ($this->rowAkhir) . ":AJ" . ($this->rowAkhir);
                 $sheet->getStyle($totalRowRange)->applyFromArray([
                     'font' => ['bold' => true],
                     'fill' => [
@@ -273,8 +333,8 @@ class LaporanTransaksiPengujianCS implements FromArray, WithCustomStartCell,
 
     public function styles(Worksheet $sheet)
     {
-        $sheet->mergeCells("B1:AK1");
-        $sheet->getStyle('B7:AK' . $this->rowAkhir)->applyFromArray([
+        $sheet->mergeCells("B1:AM1");
+        $sheet->getStyle('B7:AM' . $this->rowAkhir)->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,

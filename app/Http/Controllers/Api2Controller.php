@@ -363,8 +363,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -689,8 +689,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1012,8 +1012,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1371,8 +1371,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1688,8 +1688,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2007,8 +2007,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2323,8 +2323,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2640,8 +2640,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2957,8 +2957,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3274,8 +3274,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3590,8 +3590,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3908,8 +3908,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -4244,8 +4244,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -7522,8 +7522,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -8479,8 +8479,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 

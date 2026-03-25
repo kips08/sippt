@@ -81,9 +81,9 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post("/ti/non_aktif/{id}","Api2Controller@post_nonaktif_ti2");
 
     //12
-    Route::get("/lainya/{id}","Api2Controller@get_all_lainya2");
-    Route::post("/lainya/insert/{id}","Api2Controller@post_jasalainya2");
-    Route::post("/lainya/non_aktif/{id}","Api2Controller@post_nonaktif_jasalainya2");
+    Route::get("/lainnya/{id}","Api2Controller@get_all_lainnya2");
+    Route::post("/lainnya/insert/{id}","Api2Controller@post_jasalainnya2");
+    Route::post("/lainnya/non_aktif/{id}","Api2Controller@post_nonaktif_jasalainnya2");
 
     //13 -> litbangyasa
 

@@ -55,7 +55,7 @@ class Api2Controller extends Controller
 		$id = base64_decode($id);
 		//dd($id); 
 		$all = ApiModel::where("kode_uji", "=", "01")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -64,7 +64,7 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "03")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -73,7 +73,7 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "05")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'jenis_pelanggan AS jenis_pelanggan', 'nama_pelanggan AS nama_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'jenis_pelanggan AS jenis_pelanggan', 'nama_pelanggan AS nama_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -82,7 +82,7 @@ class Api2Controller extends Controller
 	{
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "06")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -92,7 +92,7 @@ class Api2Controller extends Controller
 		//dd('01'); 
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "07")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -102,7 +102,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "08")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -112,7 +112,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "09")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -122,7 +122,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "10")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -132,17 +132,17 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "15")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
 
-	public function get_all_lainya2($id)
+	public function get_all_lainnya2($id)
 	{
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "12")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -152,7 +152,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "11")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -162,7 +162,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "16")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -172,7 +172,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "17")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -182,7 +182,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "18")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -192,7 +192,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "19")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -202,7 +202,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "20")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -212,7 +212,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "21")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -222,7 +222,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "22")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -232,7 +232,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "23")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -242,7 +242,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "24")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -252,7 +252,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "25")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -262,7 +262,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "26")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -272,7 +272,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "18")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -282,7 +282,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "28")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -292,7 +292,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "29")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -302,7 +302,7 @@ class Api2Controller extends Controller
 		//dd('01');
 		$id = base64_decode($id);
 		$all = ApiModel::where("kode_uji", "=", "19")->where("id_satker", "=", $id)
-			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
+			->select('no_berita_acara AS no_order', 'nama_pelanggan AS nama_pelanggan', 'jenis_pelanggan AS jenis_pelanggan', 'id_satker AS id_satker', 'tanggal AS tanggal_order', 'tanggal_selesai AS tanggal_selesai', 'merek_sample AS keterangan_uji', 'ket_pengujian AS keterangan_lainnya', 'uraian_pengujian AS uraian_pengujian', 'total_bayar AS total_bayar', 'jml_sample AS jml_sample')
 			->get();
 		return response()->json($all, 200);
 	}
@@ -363,8 +363,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -409,7 +409,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_uji;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_pengujian;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -476,7 +476,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_uji, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -689,8 +689,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -735,7 +735,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_kalibrasi;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_kalibrasi;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_alat;
@@ -801,7 +801,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_kalibrasi, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_kalibrasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_alat, 
@@ -1012,8 +1012,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1096,7 +1096,7 @@ class Api2Controller extends Controller
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_sertifikasi;
 			$insert->ket_pengujian = $request->uraian_sertifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
+			$insert->uraian_pengujian = $request->keterangan_lainnya;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sertifikat;
 			$insert->kode_uji = "05";
@@ -1162,7 +1162,7 @@ class Api2Controller extends Controller
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_sertifikasi, 
 						'ket_pengujian' => $request->uraian_sertifikasi, 
-						'uraian_pengujian' => $request->keterangan_lainya, 
+						'uraian_pengujian' => $request->keterangan_lainnya, 
 						'jenis_sertifikasi' => $jenis_sertifikasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sertifikat, 
@@ -1371,8 +1371,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1416,7 +1416,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_pelatihan;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_pelatihan;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_peserta;
@@ -1481,7 +1481,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_pelatihan, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pelatihan, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_peserta, 
@@ -1688,8 +1688,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -1733,7 +1733,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_inspeksi;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_inspeksi;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -1799,7 +1799,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_inspeksi, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_inspeksi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -2007,8 +2007,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2050,7 +2050,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_tekpro;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_tekpro;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -2115,7 +2115,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_tekpro, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_tekpro, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -2323,8 +2323,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2368,7 +2368,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_konsultasi;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_konsultasi;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = 1;
@@ -2432,7 +2432,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_konsultasi, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_konsultasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -2640,8 +2640,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -2685,7 +2685,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_inkubasi;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_inkubasi;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -2750,7 +2750,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_inkubasi, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_inkubasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -2957,8 +2957,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3002,7 +3002,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_ti;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_ti;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -3067,7 +3067,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_uji, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -3218,7 +3218,7 @@ class Api2Controller extends Controller
 		}
 	}
 
-	public function post_jasalainya2($id = 0, Request $request)
+	public function post_jasalainnya2($id = 0, Request $request)
 	{
 		$id = base64_decode($id);
 		$tgl = date('Y-m-d H:i:s');
@@ -3267,15 +3267,15 @@ class Api2Controller extends Controller
 		$rules = [
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
-			'keterangan_jasalainya' => 'required',
+			'keterangan_jasalainnya' => 'required',
 			'jml_sample' => 'required|integer|min:0',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3318,9 +3318,9 @@ class Api2Controller extends Controller
 			$insert->id_satker = $id;
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
-			$insert->merek_sample = $request->keterangan_jasalainya;
-			$insert->ket_pengujian = $request->keterangan_lainya;
-			$insert->uraian_pengujian = $request->uraian_jasalainya;
+			$insert->merek_sample = $request->keterangan_jasalainnya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
+			$insert->uraian_pengujian = $request->uraian_jasalainnya;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
 			$insert->kode_uji = "12";
@@ -3383,9 +3383,9 @@ class Api2Controller extends Controller
 						'jenis_pelanggan' => $request->jenis_pelanggan, 
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
-						'merek_sample' => $request->keterangan_jasalainya, 
-						'ket_pengujian' => $request->keterangan_lainya, 
-						'uraian_pengujian' => $request->uraian_jasalainya, 
+						'merek_sample' => $request->keterangan_jasalainnya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
+						'uraian_pengujian' => $request->uraian_jasalainnya, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
 						'kode_provinsi' => $request->kode_provinsi,
@@ -3437,7 +3437,7 @@ class Api2Controller extends Controller
 		}
 	}
 
-	public function post_nonaktif_jasalainya2($id = 0, Request $request)
+	public function post_nonaktif_jasalainnya2($id = 0, Request $request)
 	{
 		$id = base64_decode($id);
 		$tgl = date('Y-m-d H:i:s');
@@ -3590,8 +3590,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3635,7 +3635,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_rbpi;
-			//	$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_rbpi;
 			$insert->total_bayar = $request->total_bayar;
 			//$insert->jml_sample = $request->jml_sample;
@@ -3700,7 +3700,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)), 
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)), 
 						'merek_sample' => $request->keterangan_rbpi, 
-						'ket_pengujian' => $request->keterangan_lainya, 
+						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_rbpi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample, 
@@ -3908,8 +3908,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -3959,7 +3959,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_uji;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -4026,7 +4026,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 						'merek_sample' => $request->keterangan_uji,
-						'ket_pengujian' => $request->keterangan_lainya,
+						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample,
@@ -4244,8 +4244,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -4294,7 +4294,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_uji;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sample;
@@ -4361,7 +4361,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 						'merek_sample' => $request->keterangan_uji,
-						'ket_pengujian' => $request->keterangan_lainya,
+						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample,
@@ -4629,7 +4629,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "18";
@@ -4693,7 +4693,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -4958,7 +4958,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "19";
@@ -5022,7 +5022,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -5287,7 +5287,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "20";
@@ -5351,7 +5351,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -5616,7 +5616,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "21";
@@ -5680,7 +5680,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -5945,7 +5945,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "22";
@@ -6009,7 +6009,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -6274,7 +6274,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "23";
@@ -6338,7 +6338,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -6602,7 +6602,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "24";
@@ -6666,7 +6666,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -6931,7 +6931,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "25";
@@ -6995,7 +6995,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -7260,7 +7260,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_sertifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_sertifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "26";
@@ -7324,7 +7324,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_sertifikasi,
 	// 					'ket_pengujian' => $request->uraian_sertifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_sertifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -7522,8 +7522,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -7594,7 +7594,7 @@ class Api2Controller extends Controller
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_verifikasi;
 			$insert->ket_pengujian = $request->uraian_verifikasi;
-			$insert->uraian_pengujian = $request->keterangan_lainya;
+			$insert->uraian_pengujian = $request->keterangan_lainnya;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = $request->jml_sertifikat;
 			$insert->kode_uji = "18";
@@ -7661,7 +7661,7 @@ class Api2Controller extends Controller
 						'tanggal_bayar' => date('Y-m-d', strtotime($request->tanggal_bayar)),
 						'merek_sample' => $request->keterangan_verifikasi,
 						'ket_pengujian' => $request->uraian_verifikasi,
-						'uraian_pengujian' => $request->keterangan_lainya,
+						'uraian_pengujian' => $request->keterangan_lainnya,
 						'jenis_sertifikasi' => $jenis_verifikasi,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sertifikat,
@@ -7920,7 +7920,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_verifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_verifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "28";
@@ -7977,7 +7977,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_verifikasi,
 	// 					'ket_pengujian' => $request->uraian_verifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_verifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -8225,7 +8225,7 @@ class Api2Controller extends Controller
 	// 		$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 	// 		$insert->merek_sample = $request->keterangan_verifikasi;
 	// 		$insert->ket_pengujian = $request->uraian_verifikasi;
-	// 		$insert->uraian_pengujian = $request->keterangan_lainya;
+	// 		$insert->uraian_pengujian = $request->keterangan_lainnya;
 	// 		$insert->total_bayar = $request->total_bayar;
 	// 		$insert->jml_sample = $request->jml_sertifikat;
 	// 		$insert->kode_uji = "29";
@@ -8282,7 +8282,7 @@ class Api2Controller extends Controller
 	// 					'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 	// 					'merek_sample' => $request->keterangan_verifikasi,
 	// 					'ket_pengujian' => $request->uraian_verifikasi,
-	// 					'uraian_pengujian' => $request->keterangan_lainya,
+	// 					'uraian_pengujian' => $request->keterangan_lainnya,
 	// 					'jenis_sertifikasi' => $request->jenis_verifikasi,
 	// 					'total_bayar' => $request->total_bayar,
 	// 					'jml_sample' => $request->jml_sertifikat,
@@ -8479,8 +8479,8 @@ class Api2Controller extends Controller
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
 			'tanggal_pengesahan' => 'date_format:d-m-Y',
-			'kode_provinsi' => 'required|integer',
-			'kode_kabupaten' => 'required|integer',
+			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
+			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
 		];
 
@@ -8529,7 +8529,7 @@ class Api2Controller extends Controller
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
 			$insert->merek_sample = $request->keterangan_uji;
-			$insert->ket_pengujian = $request->keterangan_lainya;
+			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
 			$insert->jml_sample = 0;
@@ -8596,7 +8596,7 @@ class Api2Controller extends Controller
 						'tanggal' => date('Y-m-d', strtotime($request->tanggal_order)),
 						'tanggal_selesai' => date('Y-m-d', strtotime($request->tanggal_selesai)),
 						'merek_sample' => $request->keterangan_uji,
-						'ket_pengujian' => $request->keterangan_lainya,
+						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'kode_provinsi' => $request->kode_provinsi,
@@ -10278,6 +10278,8 @@ class Api2Controller extends Controller
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
+		$yesterday = date('Y-m-d', strtotime('-1 day'));
+		$tomorrow = date('Y-m-d', strtotime('+1 day'));
 		$batchSize = 10;
 		$results = [];
 		$totalSent = 0;
@@ -10293,6 +10295,7 @@ class Api2Controller extends Controller
 					'tbl_uji_kalibrasi.id_satker',
 					'tbl_satuankerja.nama_satker',
 					'tbl_uji_kalibrasi.no_berita_acara as no_order',
+					'tbl_uji_kalibrasi.ket_jns_pengujian',
 					'tbl_jns_uji.jns_pengujian as jenis_pelayanan',
 					'tbl_uji_kalibrasi.created_at as tgl_order',
 					DB::raw("(
@@ -10356,7 +10359,8 @@ class Api2Controller extends Controller
 					$q->where('tbl_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('tbl_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('tbl_uji_kalibrasi.updated_at', $today)
+				->whereDate('tbl_uji_kalibrasi.updated_at', '>=', $yesterday)
+				->whereDate('tbl_uji_kalibrasi.updated_at', '<=', $tomorrow)
 				->orderBy('tbl_uji_kalibrasi.updated_at', 'ASC')
 				->get();
 
@@ -10411,8 +10415,8 @@ class Api2Controller extends Controller
 						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
 						'tanggal_bayar' => $tanggalBayar,
 						'tanggal_pengesahan' => $tanggalBayar,
-						'jenis_sertifikasi' => null,
-						'jenis_verifikasi' => null,
+						'jenis_sertifikasi' => $row['jenis_pelayanan'] == 'Sertifikasi' ? $row['ket_jns_pengujian'] : null,
+						'jenis_verifikasi' => $row['jenis_pelayanan'] != 'Sertifikasi' ? $row['ket_jns_pengujian'] : null,
 						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
 						'pelanggan' => [
 							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',
@@ -10517,6 +10521,8 @@ class Api2Controller extends Controller
 	{
 		ini_set('max_execution_time', 0);
 		$today = date('Y-m-d');
+		$yesterday = date('Y-m-d', strtotime('-1 day'));
+		$tomorrow = date('Y-m-d', strtotime('+1 day'));
 		$batchSize = 10;
 		$results = [];
 		$totalSent = 0;
@@ -10532,6 +10538,7 @@ class Api2Controller extends Controller
 					'rpt_uji_kalibrasi.id_satker',
 					'tbl_satuankerja.nama_satker',
 					'rpt_uji_kalibrasi.no_berita_acara as no_order',
+					'rpt_uji_kalibrasi.jenis_sertifikasi',
 					DB::raw("
 						CASE
 							WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Pengujian'
@@ -10599,7 +10606,8 @@ class Api2Controller extends Controller
 					$q->where('rpt_uji_kalibrasi.status_dashboard', 0)
 						->orWhereNull('rpt_uji_kalibrasi.status_dashboard');
 				})
-				->whereDate('rpt_uji_kalibrasi.updated_at2', $today)
+				->whereDate('rpt_uji_kalibrasi.updated_at2', '>=', $yesterday)
+				->whereDate('rpt_uji_kalibrasi.updated_at2', '<=', $tomorrow)
 				->orderBy('rpt_uji_kalibrasi.updated_at2', 'ASC')
 				->get();
 
@@ -10654,8 +10662,8 @@ class Api2Controller extends Controller
 						'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
 						'tanggal_bayar' => $tanggalBayar,
 						'tanggal_pengesahan' => $tanggalBayar,
-						'jenis_sertifikasi' => null,
-						'jenis_verifikasi' => null,
+						'jenis_sertifikasi' => $row['jenis_pelayanan'] == 'Sertifikasi' ? $row['jenis_sertifikasi'] : null,
+						'jenis_verifikasi' => $row['jenis_pelayanan'] != 'Sertifikasi' ? $row['jenis_sertifikasi'] : null,
 						'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
 						'pelanggan' => [
 							'nama_pelanggan' => $row['nama_perusahaan'] ?? '',

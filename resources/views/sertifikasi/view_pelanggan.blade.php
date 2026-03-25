@@ -194,13 +194,14 @@ $survey = !empty($oto->survey) ? $oto->survey   : 0;
 					<div class="row">
 						<div class="form-control-label">
 							<?php
+                            // echo $oto->aktivitas;
 							$hidden = '';
 							$checked = '';
 							if ($next_approver->count() > 1) {
 								foreach($next_approver as $key => $n){
 									$val = ''.
 									$val = $n->id.'Þ'.$n->id_jns_uji.'Þ'.$n->urutan.'Þ'.$n->role_id.'Þ'.$n->id_satker;
-									if((int)$pengajuan->next_urutan >= 3 &&  (int)$pengajuan->next_urutan <= 6){
+									if( ((int)$pengajuan->next_urutan >= 3 &&  (int)$pengajuan->next_urutan <= 6) || (int)$pengajuan->next_urutan == 8 ){
 										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" '.$hidden.' checked disabled><label for="appr'.$n->id_approval.'">'.$n->name.'</label><br>';
 									}else{
 										echo '<input type="checkbox" name="approver[]" value="'.$val.'"'.'id="appr'.$n->id_approval.'" '.$hidden.'><label for="appr'.$n->id_approval.'">'.$n->name.'</label><br>';
@@ -370,12 +371,12 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
                 <td width="25%" align="right" class="form-control-label"><label>Jadwal</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
-					<button type="button" class="btn btn-danger tambahjdw" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa fa-money"></i> Jadwal</button> 
+					<button type="button" class="btn btn-danger tambahjdw" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa fa-money"></i> Jadwal</button>
 					<b><?php echo $tgl_mulai; ?> s/d <?php echo $tgl_berakhir; ?></b>
 				</td>
             </tr>
 			@endif
-			
+
 			</table>
 			</td>
 		</tr>
@@ -515,10 +516,10 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 
 								$param2 = explode('|', $p->kriteria_uji);
 							}
-							
+
 						   	$jml = count($param2);
 							if($jml == 2){
-								$param = $param2[0].'->'.$param2[1];	
+								$param = $param2[0].'->'.$param2[1];
 							}elseif($jml == 3){
 								$param = $param2[1].'->'.$param2[2];
 							}elseif($jml == 4){
@@ -539,7 +540,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 
 							$info .= '<li>'.$param.'</li>';
 						}
-						
+
 						echo $info;
 					?>
 				</ol>
@@ -631,7 +632,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
                         </table>
                     </div>
                 </div>
-				
+
 										<div class="row">
 										<div class="col-md-12">
 											<table id="example88" class="table table-bordered">
@@ -670,9 +671,9 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 					<thead>
 						<tr>
 							<th style="text-align:center; width:4%">No.</th>
-							<th style="text-align:center; width:80%">Dokumen</th>		
-							<th style="text-align:center; width:80%">Nama Dokumen</th>										
-							<th style="text-align:center; width:80%">Keterangan</th>										
+							<th style="text-align:center; width:80%">Dokumen</th>
+							<th style="text-align:center; width:80%">Nama Dokumen</th>
+							<th style="text-align:center; width:80%">Keterangan</th>
 							<th>Action</th>
 						</tr>
 					</thead>
@@ -701,15 +702,15 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 
 								}
 								echo '<a href="'.$download.'" class="btn btn-success pull-left dlamp" target="_blank" ><i class="fa fa-download fa-lg"> </i></a>
-								</td>';							
+								</td>';
 								}
-								echo '</tr>';												
+								echo '</tr>';
 							}
-						
-				
+
+
 
 						?>
-		
+
 				</tbody>
 			</table>
 			</td>
@@ -780,7 +781,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
             <input class="btn btn-primary btn-xs" type="submit" id="tbn_unduh_order">
     </form>
 
-			  
+
  <div class="card-body">
 
  	<table  class="table table-reponsive">
@@ -825,11 +826,11 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 						<button type="button" class="btn btn-danger pull-left" id="bayar" style="margin-left:10px;" disabled>TERIMA BAYAR</button>
 						@endif
 					@else
-				   <button type="button" class="btn btn-danger pull-left" style="margin-left:10px;" id="status" disabled>BELUM BAYAR</button>			     
-				  @endif 
+				   <button type="button" class="btn btn-danger pull-left" style="margin-left:10px;" id="status" disabled>BELUM BAYAR</button>
+				  @endif
 				   @else
 				   <button type="button" class="btn btn-success pull-left" id="status" style="margin-left:10px;" disabled>PEMBAYARAN LUNAS</button>
-				 @endif   
+				 @endif
 	   @endif
 
 		</td>
@@ -849,18 +850,18 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 		echo "-";
 		}else
         {
-		
+
 		if($file_billing){
 			$download = '';
 			$download = URL('BA/'.$file_billing);
-			$link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$file_billing.' </a>' ;	
-			echo "File :" .$link;	 
+			$link = '<a href="'.$download.'" target="_blank" ><i class="icon-download-alt"> </i> '.$file_billing.' </a>' ;
+			echo "File :" .$link;
 		}else
 		{
 			$billing2 = URL('billing/'.$id_pengajuan.'/'.$no_billing);
-			$link2 = '<a href="'.$billing2.'" target="_blank" ><i class="icon-download-alt"> </i> '.$no_billing.' </a>' ;		
+			$link2 = '<a href="'.$billing2.'" target="_blank" ><i class="icon-download-alt"> </i> '.$no_billing.' </a>' ;
 			echo "File :" .$link2;
-		} 
+		}
 		}
 	    ?>
 
@@ -942,13 +943,13 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
               <div class="modal-header">
 			  <h4 class="modal-title"><strong>Upload </strong><strong id="judul-modal"></strong></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>               
+                  <span aria-hidden="true">×</span></button>
               </div>
 
 		   <div class="modal-body">
 		         <div class="row">
                 	<div class="col-md-12">
-					  <form method="post" id="upload_form_dok" enctype="multipart/form-data">					  
+					  <form method="post" id="upload_form_dok" enctype="multipart/form-data">
 						<div class="alert alert-danger print-error-msg" style="display:none">
 						  <ul></ul>
 						</div>
@@ -964,8 +965,8 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 								</div>
 							@endif
 						  <div class="form-group">
-						 
-						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
+
+						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
 						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
@@ -979,7 +980,7 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
                       </form>
 					  </div>
             </div>
-	
+
 		     </div>
               <div class="modal-footer">
 
@@ -995,13 +996,13 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
             <div class="modal-content">
               <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>               
+                  <span aria-hidden="true">×</span></button>
               </div>
 
 		   <div class="modal-body">
 		         <div class="row">
                 	<div class="col-md-12">
-					  <form method="post" id="upload_form" enctype="multipart/form-data">					  
+					  <form method="post" id="upload_form" enctype="multipart/form-data">
 						<div class="alert alert-danger print-error-msg" style="display:none">
 						  <ul></ul>
 						</div>
@@ -1021,25 +1022,25 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 						  <input type="text" name="ntpn" id="ntpn" class="form-control" required>
 						  </div>
 						  <div class="form-group">
-						 
+
 						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">
 						  <label>File Bayar : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
-						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">						  
+						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg">
 						  </div>
 
-						  <div class="form-group">
+						  {{-- <div class="form-group">
 							  <input type="radio" name="ebayar" id="ebayar" value="simponi" checked="checked"><label for="">Simponi</label>&nbsp;&nbsp;&nbsp;
 							  <input type="radio" name="ebayar" id="ebayar" value="manual"><label for="">Manual</label>
-						  </div>
+						  </div> --}}
 
 						<div class="form-group">
 						  <button class="btn btn-success upload-image" type="submit">Upload</button>
 						</div>
                       </form>
-					  
+
 					  </div>
             </div>
-	
+
 		     </div>
               <div class="modal-footer">
 
@@ -1059,8 +1060,13 @@ var url = "{{ URL('isisurvey') }}/3/"+id_pengajuan;
 window.location.href = url;
 });
 	$(document).ready(function() {
-		var date_now = '<?php echo date('d/m/Y'); ?>';
+		// var date_now = '<?php echo date('d/m/Y'); ?>';
 		//$('#tgl_mulai').val(date_now);
+        var date_now = new Date();
+        date_now.setDate(date_now.getDate() + 1);
+
+        var min_tgl_berakhir = new Date();
+        min_tgl_berakhir.setDate(min_tgl_berakhir.getDate() + 1);
 
 		$('#tgl_mulai').datetimepicker({
 			dayOfWeekStart: 1,
@@ -1069,8 +1075,25 @@ window.location.href = url;
 			scrollInput: false,
 			//format:'y-m-d',
 			lang: 'en',
-			minDate: date_now
+			minDate: date_now,
 		});
+
+        $("#tgl_mulai").change(() => {
+            let _tgl_mulai = $('#tgl_mulai').val();
+            // _tgl_mulai = _tgl_mulai.replace("/","-");
+
+            var _min_tgl_berakhir = new Date( _tgl_mulai );
+            $('#tgl_berakhir').val("")
+            // console.log(_min_tgl_berakhir);
+
+            _min_tgl_berakhir.setDate(_min_tgl_berakhir.getDate() + 1);
+            // console.log(_min_tgl_berakhir);
+
+            // $('#tgl_berakhir').datetimepicker('setOptions', {
+            $('#tgl_berakhir').datetimepicker( {
+                minDate: _min_tgl_berakhir
+            });
+        });
 
 		$('#tgl_berakhir').datetimepicker({
 			dayOfWeekStart: 1,
@@ -1079,7 +1102,7 @@ window.location.href = url;
 			scrollInput: false,
 			//format:'d-m-Y',
 			lang: 'en',
-			minDate: date_now
+			minDate: min_tgl_berakhir
 		});
 	});
 $("#unduh_order_excel").click(function(){
@@ -1114,11 +1137,11 @@ $('.tbh_jdw').click(function(e) {
     if(tgl_mulai == '' || tgl_mulai == null || endDay < startDay){
         $("#err_text").html('<b>Jadwal Berangkat,</b> Harap di isi dengan benar.');
         $("#danger-alert").show();
-		
+
 	}else if(tgl_berakhir == '' || tgl_berakhir == null || endDay < startDay) {
         $("#err_text").html('<b>Jadwal Pulang,</b> Harap di isi dengan benar.');
         $("#danger-alert").show();
-		
+
     } else {
     	$("#tbh_jdw").attr("disabled", true);
     	$.ajax({
@@ -1150,7 +1173,7 @@ $('.tbh_jdw').click(function(e) {
     		}
     	})
     }
-})		
+})
 
 $('#bayar').click(function(){
 	$('#confirm_bayar').modal({
@@ -1191,17 +1214,17 @@ $('#upload2').click(function(){
 		backdrop: 'static',
 		keyboard: false
 	});
-	$('#upload_bayar').modal('show');	
+	$('#upload_bayar').modal('show');
 	 $('#upload_form').on('submit', function(event){
-	   event.preventDefault();	
-	   $('.upload-image').text('Loading...');	 
+	   event.preventDefault();
+	   $('.upload-image').text('Loading...');
 	  var id_pengajuan = "{{@$id_pengajuan}}";
 	  var lk = "{{ URL('DataPengajuan4/view') }}/"+ id_pengajuan;
-	  // var file = $('#gambar2').val();	 
+	  // var file = $('#gambar2').val();
 	  // if(file == '')
 	  // {
 	  // alert('File Tidak Boleh Kosong');
-	  // return false  
+	  // return false
 	  // }
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
@@ -1218,7 +1241,7 @@ $('#upload2').click(function(){
 	   success:function(data)
 	   {
 	    // window.location = lk;
-		$('#upload_bayar').modal('hide');	
+		$('#upload_bayar').modal('hide');
 		$("#id_text").html(data.message);
 		$("#success-alert").fadeTo(2000, 500).slideUp(500, function(){
 			$("#success-alert").alert('close');
@@ -1304,7 +1327,7 @@ $('.btn_appr').click(function(){
 			$('.next_approver_error').text('');
 			$("#confirm_appr").modal('show');
 			//alert(file_lhu);
-		}	
+		}
 	}
 });
 
@@ -1394,30 +1417,30 @@ $('.inputlamp').click(function(){
 		$('#upload_dok').modal({
 			backdrop: 'static',
 			keyboard: false
-		});	
-		$('#upload_dok').modal('show');	
+		});
+		$('#upload_dok').modal('show');
 		var dokumen = $(this).get(0).id;
 		$('#dokumen').val(dokumen);
 		$('#judul-modal').text(dokumen);
 
     });
-	
+
 	$('#upload_form_dok').on('submit', function(event){
 		event.preventDefault();
-		var doket = $('#doket').val();		 
+		var doket = $('#doket').val();
 		var id_pengajuan = "{{@$id_pengajuan}}";
 		var lk = "{{ URL('DataPengajuan4/view') }}/"+ id_pengajuan;
 		var file = $('#gambar2').val();
 		if(doket == '')
 		{
 		alert('Isi keterangan');
-		return false  
-		}	  
+		return false
+		}
 		if(file == '')
 		{
 		alert('File Tidak Boleh Kosong');
-		return false  
-		}	  
+		return false
+		}
 		var dt = $("#upload_form_dok").serialize();
 		var formData = new FormData();
 		formData.append('id_pengajuan',id_pengajuan);
@@ -1436,7 +1459,7 @@ $('.inputlamp').click(function(){
 		}
 		})
 	});
-	
+
 
 		$('.btn_del_dokumen').click(function() {
 			$('#confirm_del').modal({
@@ -1445,9 +1468,9 @@ $('.inputlamp').click(function(){
 			});
 			$('#confirm_del').modal('show');
 			var id = $(this).get(0).id;
-			
+
 			$('.yes_del').click(function() {
-				
+
 				var url = "{{ URL('dokumen/deleteById') }}";
 
 				$.ajax({

@@ -60,7 +60,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
 				<div class='alert alert-warning alert-dismissable mb-3 p-1'>
                     <small><b>Perhatian</b>, Team audit, harus terdiri dari lead auditor, auditor dan tim penilai</small>
                 </div>
-				<button class="btn btn-success" id="tbh_keterangan"><i class="fa fa-plus"></i></button>
+				<button class="btn btn-success" id="tbh_keterangan" style="margin-bottom: 10px;"><i class="fa fa-plus"></i></button>
 			</div>
 			<div class="modal-footer">
 				<input type="hidden" name="id_prm" id="id_prm">
@@ -398,34 +398,34 @@ $tgl_berakhir_rapat = !empty($jdwl_rpt->tgl_berakhir) ? date('d-m-Y', strtotime(
 $cek_ngaudit = DB::table('tbl_uji_parameter')
 				->select('id')
 				->where('id_pengajuan', $id_pengajuan)
-				->whereRaw("(case when 
-				(select users.id  
+				->whereRaw("(case when
+				(select users.id
 					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id 
-					join tbl_level on tbl_level.id = users.`level`  
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id 
+					join users on users.id = tbl_jadwalkomite.user_id
+					join tbl_level on tbl_level.id = users.`level`
+					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
 					and SUBSTRING(nama_level,1,12) = 'Lead Auditor' limit 1) is not null
-				then 1 
+				then 1
 				else 0 end +
-				
-				case when 
-				(select users.id  
+
+				case when
+				(select users.id
 					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id 
-					join tbl_level on tbl_level.id = users.`level`  
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id 
+					join users on users.id = tbl_jadwalkomite.user_id
+					join tbl_level on tbl_level.id = users.`level`
+					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
 					and SUBSTRING(nama_level,1,7) = 'Auditor' limit 1) is not null
-				then 1 
+				then 1
 				else 0 end +
-				
-				case when 
-				(select users.id  
+
+				case when
+				(select users.id
 					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id 
-					join tbl_level on tbl_level.id = users.`level`  
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id 
+					join users on users.id = tbl_jadwalkomite.user_id
+					join tbl_level on tbl_level.id = users.`level`
+					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
 					and SUBSTRING(nama_level,1,11) = 'Tim Penilai' limit 1) is not null
-				then 1 
+				then 1
 				else 0 end ) = 2")->first();
 
 ?>
@@ -554,24 +554,24 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													<label style="color:#3A3838; font-weight:500;"><?php echo $jns_pengujian; ?>/<?php echo $pengajuan->ket_jns_pengujian;?></label>
 												</td>
 											</tr>
-											
+
 								   <tr style="vertical-align:middle;">
 										<td width="25%" align="right" class="form-control-label"><label>Jadwal</label> </td>
 										<td width="2%" class="form-control-label"><label> :</label></td>
 										<td class="form-control-label">
 											<b><?php echo $tgl_mulai; ?> s/d <?php echo $tgl_berakhir; ?></b>
 										</td>
-									</tr>		
+									</tr>
 			@if($next_urutan == 25)
             <tr style="vertical-align:middle;">
                 <td width="25%" align="right" class="form-control-label"><label>Jadwal Rapat</label> </td>
                 <td width="2%" class="form-control-label"><label> :</label></td>
                 <td class="form-control-label">
-					<button type="button" class="btn btn-danger tambahjdwrpt" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa fa-money"></i> Jadwal</button> 
+					<button type="button" class="btn btn-danger tambahjdwrpt" style="margin-left:10px; margin-bottom: 3px; width: 200px;"><i class="fa fa-money"></i> Jadwal</button>
 					<b><?php echo $tgl_mulai_rapat; ?> s/d <?php echo $tgl_berakhir_rapat; ?></b>
 				</td>
             </tr>
-			@endif			     
+			@endif
 															<tr style="vertical-align:middle;">
 												<td colspan="3" align="right" class="form-control-label">
 													@if($oto->analis == 1)
@@ -583,7 +583,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Produk</th>
 																		<th style="text-align:center; width:15%">Parameter</th>
-																		<th style="text-align:center; width:10%">Team Audit</th>	
+																		<th style="text-align:center; width:10%">Team Audit</th>
 																	</tr>
 																</thead>
 																<tbody>
@@ -603,7 +603,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
 																			echo '</tr>';
 																		}
 																	}
@@ -614,16 +614,16 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 															</table>
 														</div>
 													</p>
-													
+
 																										                                                <p class="card-text">
 														<div class="table-responsive">
-															<table id="example88" class="table table-bordered table-striped">															
+															<table id="example88" class="table table-bordered table-striped">
 																<thead>
 																	<tr>
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Parameter</th>
 																		<th style="text-align:center; width:15%">Nama Team</th>
-																		<th style="text-align:center; width:10%">Action</th>	
+																		<th style="text-align:center; width:10%">Action</th>
 																	</tr>
 																</thead>
 																<tbody>
@@ -635,7 +635,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
 																			echo '<td style="vertical-align: middle;"><b>' . $h->name . '</b> - '. $h->nama_level .' </td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';
 																			echo '</tr>';
 																		}
 																	}
@@ -645,9 +645,9 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																</tbody>
 															</table>
 														</div>
-													</p>									
-													@else				       
-														
+													</p>
+													@else
+
 													<p class="card-text">
 														<div class="table-responsive">
 															<table id="example88" class="table table-bordered table-striped">
@@ -656,7 +656,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Produk</th>
 																		<th style="text-align:center; width:15%">Parameter</th>
-																		<th style="text-align:center; width:10%">Team Audit</th>	
+																		<th style="text-align:center; width:10%">Team Audit</th>
 																	</tr>
 																</thead>
 																<tbody>
@@ -676,7 +676,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
 																			echo '</tr>';
 																		}
 																	}
@@ -685,7 +685,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																</tbody>
 															</table>
 														</div>
-													</p>													
+													</p>
 																										                                                                  <p class="card-text">
 														<div class="table-responsive">
 															<table id="example88" class="table table-bordered table-striped">											<thead>
@@ -693,7 +693,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Parameter</th>
 																		<th style="text-align:center; width:15%">Nama Team</th>
-																		<th style="text-align:center; width:10%">Action</th>	
+																		<th style="text-align:center; width:10%">Action</th>
 																	</tr>
 																</thead>
 																<tbody>
@@ -705,7 +705,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis disabled"><i class="fa fa-trash"></i> Delete</button></td>';	
+																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis disabled"><i class="fa fa-trash"></i> Delete</button></td>';
 																			echo '</tr>';
 																		}
 																	}
@@ -715,9 +715,9 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																</tbody>
 															</table>
 														</div>
-													</p>	
+													</p>
 													@endif
-													
+
 				@if($oto->huji == 1)
 				 <p class="card-text" >
                 <table id="example88" class="table table-bordered table-striped" style="display: none;">
@@ -739,9 +739,9 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 										if($h->hasil_analisa){
 											echo '<tr>';
-											echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';																			
+											echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 											echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-											echo '<td style="vertical-align: middle;">' . $h->name . '</td>';				
+											echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
 											echo '<td style="vertical-align: right;">' . $h->hasil_analisa . '</td>';
 											echo '<td style="vertical-align: right;">';
 											echo '<input type="hidden" id="ya_id" value="">';
@@ -750,8 +750,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 											echo '
 											<button type="button" id="' . $info3 . '" class="btn btn-danger no_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-trash-o"></i> Tolak</button>
 											<button type="button" id="' . $info3 . '" class="btn btn-success ya_app" style="width : 95px; margin-top: 5px;"><i class="fa fa-check"></i> Terima</button>	</td>';
-											} 
-																					
+											}
+
 											else {
 											if ($h->st == 2 || $h->st == 4) {
 											$stat = "Approve";
@@ -765,7 +765,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 											echo '</tr>';
 										}
 									}
-																
+
 								}
 
 
@@ -786,9 +786,9 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 									<thead>
 										<tr>
 											<th style="text-align:center; width:4%">No.</th>
-											<th style="text-align:center; width:80%">Nama Dokumen</th>		
-											<th style="text-align:center; width:80%">Nama Dokumen</th>										
-											<th style="text-align:center; width:80%">Keterangan</th>										
+											<th style="text-align:center; width:80%">Nama Dokumen</th>
+											<th style="text-align:center; width:80%">Nama Dokumen</th>
+											<th style="text-align:center; width:80%">Keterangan</th>
 											<th>Action</th>
 										</tr>
 									</thead>
@@ -813,22 +813,22 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													echo '<button type="button" id="' . $n->id . '" class="btn btn-danger btn_del_dokumen"><i class="fa fa-trash"></i></button>';
 												}
 												echo '<a href="'.$download.'" class="btn btn-success pull-left dlamp" target="_blank" ><i class="fa fa-download fa-lg"> </i></a>
-												</td>';							
+												</td>';
 												}
-												echo '</tr>';												
+												echo '</tr>';
 											}
-										
-								
+
+
 
 										?>
-							
+
 									</tbody>
 								</table>
-								
+
 												</td>
 											</tr>
-											
-											
+
+
 
 										</table><!--table-->
 									</td>
@@ -1016,13 +1016,13 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
               <div class="modal-header">
 			  <h4 class="modal-title"><strong>Upload </strong><strong id="judul-modal"></strong></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">×</span></button>               
+                  <span aria-hidden="true">×</span></button>
               </div>
 
 		   <div class="modal-body">
 		         <div class="row">
                 	<div class="col-md-12">
-					  <form method="post" id="upload_form" enctype="multipart/form-data">					  
+					  <form method="post" id="upload_form" enctype="multipart/form-data">
 						<div class="alert alert-danger print-error-msg" style="display:none">
 						  <ul></ul>
 						</div>
@@ -1038,8 +1038,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 								</div>
 							@endif
 						  <div class="form-group">
-						 
-						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">						   
+
+						  <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">
 						   <label>File : (Max : 2 mb) (*Format File : jpeg,png,pdf,jpg,gif,svg)</label>
 						  <input type="file" name="gambar" id="gambar" class="form-control" accept=".pdf, .png, .jpg, .jpeg, .gif, .svg" required>
 						  <label>Keterangan</label>
@@ -1053,7 +1053,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
                       </form>
 					  </div>
             </div>
-	
+
 		     </div>
               <div class="modal-footer">
 
@@ -1116,7 +1116,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 	$(document).ready(function() {
 		var keterang = '<div class="form-group"><select name="id_analis[]" id="id_analis" class="form-control select2" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
-		
+
 		<?php if(!empty($analis)){ ?>
 			<?php foreach($analis as $analisas){ ?>
 				keterang += '<option value="<?= $analisas->id ?>"><?= $analisas->name ?> - <?= $analisas->nama_level ?></option>';
@@ -1125,12 +1125,32 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 
 			keterang +='</select>	</div>  <div class="form-group"></div> <hr>';
 		$('#tbh_keterangan').click(function(){
+
+            var id_compnent_item_analis = Date.now() + Math.random().toString(16).slice(2);
+
+            var keterang_ = '<div id="'+id_compnent_item_analis+'"> <div class="form-group row"> <div class="col-10"> <select name="id_analis[]" id="id_analis" class="form-control select2" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
+
+            <?php if(!empty($analis)){ ?>
+                <?php foreach($analis as $analisas){ ?>
+                    keterang_ += '<option value="<?= $analisas->id ?>"><?= $analisas->name ?> - <?= $analisas->nama_level ?></option>';
+                <?php } ?>
+            <?php } ?>
+
+			keterang_ +='</select></div> <div class="col-2"><button class="btn btn-danger btn-del-item-analis btn-sm" value="'+id_compnent_item_analis+'"><i class="fa fa-minus"></i></button></div>	</div>  <div class="form-group"></div> <hr></div>';
+
 			const para = document.createElement("div");
-			html = keterang.trim(); // Never return a space text node as a result
-			para.innerHTML = html;	
+			html = keterang_.trim(); // Never return a space text node as a result
+			para.innerHTML = html;
 			document.getElementById("div_keterangan").appendChild(para);
 			$('.select2').select2();
 		});
+
+         //Gunakan event delegation jika tombol berasal dari: AJAX, datatable, append()
+        $(document).on("click", ".btn-del-item-analis", function(){
+            // console.log("id component : "+ $(this).val() );
+            let id_compnent_item_analis_ = $(this).val();
+            $("#"+id_compnent_item_analis_).remove();
+        });
 
 		var date_now = '<?php echo date('d/m/Y'); ?>';
 		//$('#tgl_mulai').val(date_now);
@@ -1154,6 +1174,13 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			lang: 'en',
 			minDate: date_now
 		});
+
+        var tanggal_saat_ini = new Date();
+        tanggal_saat_ini.setDate(tanggal_saat_ini.getDate() + 1);
+
+        var min_tgl_berakhir = new Date();
+        min_tgl_berakhir.setDate(min_tgl_berakhir.getDate() + 1);
+
 		$('#tgl_mulai_rapat').datetimepicker({
 			dayOfWeekStart: 1,
 			changeYear: false,
@@ -1161,8 +1188,23 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			scrollInput: false,
 			//format:'y-m-d',
 			lang: 'en',
-			minDate: date_now
+			// minDate: date_now
+            minDate: tanggal_saat_ini
 		});
+
+         $("#tgl_mulai_rapat").change(() => {
+            let _tgl_mulai_rapat = $('#tgl_mulai_rapat').val();
+
+            var _min_tgl_berakhir = new Date( _tgl_mulai_rapat );
+            $('#tgl_berakhir').val("")
+
+            _min_tgl_berakhir.setDate(_min_tgl_berakhir.getDate() + 1);
+
+            // $('#tgl_berakhir').datetimepicker('setOptions', {
+            $('#tgl_berakhir_rapat').datetimepicker( {
+                minDate: _min_tgl_berakhir
+            });
+        });
 
 		$('#tgl_berakhir_rapat').datetimepicker({
 			dayOfWeekStart: 1,
@@ -1171,7 +1213,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			scrollInput: false,
 			//format:'d-m-Y',
 			lang: 'en',
-			minDate: date_now
+			// minDate: date_now
+            minDate: min_tgl_berakhir
 		});
        	$('.tambahjdw').click(function() {
 			$('#modaljdw').modal({
@@ -1240,7 +1283,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
     				}
     			})
             }
-		})	
+		})
 	   	$('.tbh_jdw_rpt').click(function() {
 			//alert('demo');
 			var id = <?php echo $id_pengajuan; ?>;
@@ -1292,35 +1335,35 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
         			}
         		})
             }
-		})	
-			
+		})
+
 $('.inputlamp').click(function(){
 	//alert('01');
 	$('#upload_dok').modal({
 		backdrop: 'static',
 		keyboard: false
-	});	
-     $('#upload_dok').modal('show');	
+	});
+     $('#upload_dok').modal('show');
 		var dokumen = $(this).get(0).id;
 		$('#dokumen').val(dokumen);
 		$('#judul-modal').text(dokumen);
     });
 	 $('#upload_form').on('submit', function(event){
 	   event.preventDefault();
-	  var doket = $('#doket').val();		 
+	  var doket = $('#doket').val();
 	  var id_pengajuan = "{{@$id_pengajuan}}";
 	  var lk = "{{ URL('DataPengajuan4/view') }}/"+ id_pengajuan;
 	  var file = $('#gambar2').val();
 	  if(doket == '')
 	  {
 	  alert('Isi keterangan');
-	  return false  
-	  }	  
+	  return false
+	  }
 	  if(file == '')
 	  {
 	  alert('File Tidak Boleh Kosong');
-	  return false  
-	  }	  
+	  return false
+	  }
 	  var dt = $("#upload_form").serialize();
 	  var formData = new FormData();
 	  formData.append('id_pengajuan',id_pengajuan);
@@ -1339,7 +1382,7 @@ $('.inputlamp').click(function(){
 	   }
 	  })
 	 });
-	
+
 		$('.btn_analis').click(function() {
 			var id_analis2 = 0;
 			$('#modalana').modal({
@@ -1349,16 +1392,16 @@ $('.inputlamp').click(function(){
 			$('#modalana').modal('show');
 			var val = $(this).get(0).id;
 			var dt = val.split('Þ');
-			$('#id_prm').val(dt[0]);	
+			$('#id_prm').val(dt[0]);
 
 		});
 
 		$('.tbh_analis').click(function() {
-			
+
 			var url = "{{ URL('pengajuan4/updateanalis') }}";
 			var id_pengajuan = "{{@$id_pengajuan}}";
 			var id_analis2 = document.getElementsByName('id_analis[]');
-			var id_prm = $('#id_prm').val();	
+			var id_prm = $('#id_prm').val();
 
             var tampungs = "";
             for (var i = 0; i < id_analis2.length; i++) {
@@ -1514,7 +1557,7 @@ $('.inputlamp').click(function(){
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = <?php echo $file_lhu; ?>;
 			var cek_ngaudit = <?php echo isset($cek_ngaudit->id)? $cek_ngaudit->id : 0; ?>;
-			
+
 			if (cek_ngaudit != 0) {
 				alert('1 Param 1 Lead Auditor, 1 Auditor, 1 Tim Penilai');
 				return false;
@@ -1544,7 +1587,7 @@ $('.inputlamp').click(function(){
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = <?php echo $file_lhu; ?>;
 			var cek_ngaudit = <?php echo isset($cek_ngaudit->id)? $cek_ngaudit->id : 0; ?>;
-			
+
 			if (cek_ngaudit != 0) {
 				alert('1 Param 1 Lead Auditor, 1 Auditor, 1 Tim Penilai');
 				return false;
@@ -1566,7 +1609,7 @@ $('.inputlamp').click(function(){
 			var urutan = <?php echo $next_urutan; ?>;
 			var file_lhu = <?php echo $file_lhu; ?>;
 			var cek_ngaudit = <?php echo isset($cek_ngaudit->id)? $cek_ngaudit->id : 0; ?>;
-			
+
 			if (cek_ngaudit != 0) {
 				alert('1 Param 1 Lead Auditor, 1 Auditor, 1 Tim Penilai');
 				return false;
@@ -1584,7 +1627,7 @@ $('.inputlamp').click(function(){
 			//$("#yes_app").attr("disabled", true);
 
 		});
-		
+
 		$('.yes_app').click(function() {
 			var id = <?php echo $id_pengajuan; ?>;
 			var nilai = 3;
@@ -1692,7 +1735,7 @@ $('.inputlamp').click(function(){
 				}
 			});
 		});
-		
+
 		$('.yes_app_skip').click(function() {
 			var id = <?php echo $id_pengajuan; ?>;
 			var nilai = 4;
@@ -1771,9 +1814,9 @@ $('.inputlamp').click(function(){
 			});
 			$('#confirm_del').modal('show');
 			var id = $(this).get(0).id;
-			
+
 			$('.yes_del').click(function() {
-				
+
 				var url = "{{ URL('analis/deleteParamByIdParam') }}";
 
 				$.ajax({
@@ -1800,7 +1843,7 @@ $('.inputlamp').click(function(){
 			});
 
 		});
-	
+
     });
 
 	$('.btn_del_dokumen').click(function() {
@@ -1810,9 +1853,9 @@ $('.inputlamp').click(function(){
 			});
 			$('#confirm_del').modal('show');
 			var id = $(this).get(0).id;
-			
+
 			$('.yes_del').click(function() {
-				
+
 				var url = "{{ URL('dokumen/deleteById') }}";
 
 				$.ajax({

@@ -338,7 +338,7 @@ $(document).ready(function(){
             success: function(data) {
                 var $select = $('#filter_jenis_pengujian');
                 $select.empty();
-                $select.append('<option value="">-- Pilih Jenis Pengujian --</option>');
+                $select.append('<option value="">-- Pilih Jenis Uji --</option>');
                 $.each(data, function(index, item) {
                     $select.append('<option value="' + item.kode_uji + '">' + item.jns_pengujian + '</option>');
                 });

@@ -628,12 +628,12 @@ class DashboardDetailController extends Controller
     {
         $data = DB::table('tbl_jns_uji')
 			->select('kode_uji', 'jns_pengujian')
-			->whereExists(function ($query) {
-				$query->select(DB::raw(1))
-					->from('tbl_uji_kalibrasi')
-					->whereRaw('tbl_uji_kalibrasi.kode_uji = tbl_jns_uji.kode_uji');
-				//->where('tbl_uji_kalibrasi.created_by',Auth::user()->id);
-			})
+			// ->whereExists(function ($query) {
+			// 	$query->select(DB::raw(1))
+			// 		->from('tbl_uji_kalibrasi')
+			// 		->whereRaw('tbl_uji_kalibrasi.kode_uji = tbl_jns_uji.kode_uji');
+			// 	//->where('tbl_uji_kalibrasi.created_by',Auth::user()->id);
+			// })
 			->groupBy('kode_uji', 'jns_pengujian')
 			->where('deleted_at', null)
 			->get();

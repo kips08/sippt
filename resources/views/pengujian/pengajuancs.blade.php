@@ -231,7 +231,7 @@
                                                 <div class="form-line">
                                                     <select name="satker" id="satker" class="form-control layanan"
                                                         data-dependent="jns_uji">
-                                                        <option value="0" selected>-Pilih Baristand-</option>
+                                                        <option value="0" selected>-Pilih Balai-</option>
                                                         @if (!empty($satker))
                                                             @foreach ($satker as $s)
                                                                 <option value="{{ $s->id_satker }}">{{ $s->nama_satker }}

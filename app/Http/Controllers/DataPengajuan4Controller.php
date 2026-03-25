@@ -12,6 +12,9 @@ use Mail;
 use App\Exports\LaporanOrder;
 use Maatwebsite\Excel\Facades\Excel;
 use Carbon\Carbon;
+use App\Models\NotificationMessage;
+use App\Http\Service\NatsService;
+use App\Jobs\SendWaNotification;
 
 class DataPengajuan4Controller extends Controller
 {
@@ -771,10 +774,12 @@ class DataPengajuan4Controller extends Controller
 
 		$current_urutan = $urutan;
 		//next
-		$next = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $urutan]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->get();
+		$next = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan,aktivitas'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','>', $urutan]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->get();
 		$select = array('tbl_uji_kalibrasi.*','tbl_jns_uji.jns_pengujian');
-		$pengajuan = DB::table('tbl_uji_kalibrasi')->select($select)->where('id_pengajuan', $id_pengajuan)->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')->first();
-		$id_user 	= $pengajuan->id_kontak_pengusul;
+		$pengajuan = DB::table('tbl_uji_kalibrasi')->select($select)->selectRaw("tbl_uji_kalibrasi.created_at as created_at_kalibrasi")->where('id_pengajuan', $id_pengajuan)->leftJoin('tbl_jns_uji', 'tbl_uji_kalibrasi.id_jenis_pengujian', '=', 'tbl_jns_uji.id_pengujian')->first();
+		$jnsPengajuan_ = DB::table('tbl_jns_uji')->select('jns_pengujian', 'id_pengujian')->where('id_pengujian', $id_jenis_pengujian)->first();
+        $jenisPengajuanName_ = $jnsPengajuan_->jns_pengujian;
+        $id_user 	= $pengajuan->id_kontak_pengusul;
 		$email = DB::table('tbl_pelanggan')->select(DB::raw('emails'))->where('id_pelanggan', $id_user )->get()->first();
 		$email_to = $email->emails;
 
@@ -904,6 +909,7 @@ class DataPengajuan4Controller extends Controller
 			'role_id'		=> Session::get('_ROLEID')
 		);
 		$history 	= DB::table('tbl_history_pengajuan')->insert($data);
+        // Log::info("DEBUG LOG tbl_history_pengajuan : " . $history);
 		if($status == 3){
 		$subjek = "Approve";}else {$subjek = "Reject"; }
 
@@ -931,100 +937,308 @@ class DataPengajuan4Controller extends Controller
 		}
 		}
 
+        // --- Nomor Internal ---
+        $tgl_order = date("Y-m-d",strtotime($pengajuan->created_at_kalibrasi));
+        $bln = date("m",strtotime($pengajuan->created_at_kalibrasi));
+        $tgl_no_internal = date("d",strtotime($pengajuan->created_at_kalibrasi));
+        $increment = substr($pengajuan->no_berita_acara,14);
+
+        // Log::info('$pengajuan->created_at_kalibrasi : ' . $pengajuan->created_at_kalibrasi);
+        // Log::info('$tgl_order : ' . $tgl_order );
+        // Log::info('$bln : '. $bln);
+        // Log::info('$tgl_no_internal : '. $tgl_no_internal);
+        // Log::info('$increment : '. $increment);
+
+
+        $kode_ba = DB::table('tbl_uji_kalibrasi')
+				->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
+                ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")
+                ->groupBy('id_pengajuan',DB::raw("DATE_FORMAT(created_at, '%Y-%m-%d')"))
+				->orderBy("id_pengajuan", "asc")
+				->get();
+
+        $ids = array_column(json_decode(json_encode($kode_ba)), 'id_pengajuan');
+		$index = array_search($pengajuan->id_pengajuan, $ids);
+
+        $kode_ba_parse = $index + 1;
+		$pjg = strlen($kode_ba_parse);
+
+        if ($pjg == 1) {
+            $inc = "000" . $kode_ba_parse;
+        } else if ($pjg == 2) {
+            $inc = "00" . $kode_ba_parse;
+        } else if ($pjg == 3) {
+            $inc = "0" . $kode_ba_parse;
+        } else {
+            $inc = $kode_ba_parse;
+        }
+
+        $tanpa_increment_ba = substr($pengajuan->no_berita_acara,0,14);
+		$tanpa_huruf_depan = substr($tanpa_increment_ba,2);
+
+        // Nomor internal final
+        $nomor_final_internal = '';
+        if (!empty($pengajuan->no_berita_acara)) {
+            $nomor_final_internal = "IN".$tanpa_huruf_depan.$bln.$tgl_no_internal.$inc;
+        }
+
+        $nextApprovalActivity = DB::table('tbl_approval')->select(DB::raw('min(urutan) as urutan, aktivitas'))->where([['deleted_at', null],['id_jns_uji',$id_jenis_pengujian],['urutan','=', $urutan + 1]])->where('id_satker', $id_satker)->orderBy('urutan', 'ASC')->first();
 
 		if ($status > 1) {
-		//workflow inbox untuk next approver
-		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
+		    //workflow inbox untuk next approver
+            if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Analis' || substr(Session::get('_LEVEL_NAME'), 0, 7) == 'Auditor' || substr(Session::get('_LEVEL_NAME'), 0, 11) == 'Tim Penilai' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Lead Auditor') {
 
-				if ($jml_approver > 1) { //cek jika urutan saat ini approver >
-					if ($diff > 0) {
-							if (isset($req['approver'])) {
-							 if ($cinbox[0]->approve == 1) {
-							 Log::info('approve sarwo 2');
-							 foreach ($req['approver'] as $key => $value) {
-								$_role 			= 0;
-								$val 			= explode('Þ', $value);
-								$data_inbox 	= array(
-								'id_pengajuan'	=> $id_pengajuan,
-								'approval_by' 	=> (int)$val[0],
-								'role' 			=> (int)$val[3],
-								'status' 		=> 1,
-								'urutan' 		=> (int)$val[2],
-								'created_at'	=> date('Y-m-d H:i:s') );
+                if ($jml_approver > 1) { //cek jika urutan saat ini approver >
+                    if ($diff > 0) {
+                        if (isset($req['approver'])) {
+                            if ($cinbox[0]->approve == 1) {
+                                Log::info('approve sarwo 2');
+                                foreach ($req['approver'] as $key => $value) {
+                                    $_role 			= 0;
+                                    $val 			= explode('Þ', $value);
+                                    $data_inbox 	= array(
+                                    'id_pengajuan'	=> $id_pengajuan,
+                                    'approval_by' 	=> (int)$val[0],
+                                    'role' 			=> (int)$val[3],
+                                    'status' 		=> 1,
+                                    'urutan' 		=> (int)$val[2],
+                                    'created_at'	=> date('Y-m-d H:i:s') );
 
-								$inbox = DB::table('tbl_inbox')->insert($data_inbox);
-							}
-						   }
-						}
-					}
-				}
-		else{
-			if (isset($req['approver'])) {
+                                    $inbox = DB::table('tbl_inbox')->insert($data_inbox);
 
-				//Log::info('approve sarwo 3');
-				foreach ($req['approver'] as $key => $value) {
-					$_role 			= 0;
-					$val 			= explode('Þ', $value);
-					$data_inbox 	= array(
-					'id_pengajuan'	=> $id_pengajuan,
-					'approval_by' 	=> (int)$val[0],
-					'role' 			=> (int)$val[3],
-					'status' 		=> 1,
-					'urutan' 		=> (int)$val[2],
-					'created_at'	=> date('Y-m-d H:i:s') );
+                                    $nama_level = DB::table('tbl_level')->select('nama_level')->where('id', $val[3])->first();
+                                    $toNotif = "";
 
-					$inbox = DB::table('tbl_inbox')->insert($data_inbox);
-				}
-			 }
-		    }
-			Log::info('end analis');
+                                    if(substr($nama_level->nama_level, 0, 8) == 'Penyelia' ||
+                                            substr($nama_level->nama_level, 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                                        substr($nama_level->nama_level, 0, 6) == 'Analis' ||
+                                        substr($nama_level->nama_level, 0, 7) == 'Auditor' ||
+                                        substr($nama_level->nama_level, 0, 11) == 'Tim Penilai' ||
+                                        substr($nama_level->nama_level, 0, 12) == 'Lead Auditor' ||
+                                        substr($nama_level->nama_level, 0, 21) == 'Verifikator/Validator'){
+                                        $toNotif = " no " . $nomor_final_internal;
+                                    }else if(substr($nama_level->nama_level, 0, 16) == 'Customer Service' ||
+                                            substr($nama_level->nama_level, 0, 12) == 'CS Pelatihan' ||
+                                            substr($nama_level->nama_level, 0, 9) == 'Bendahara' ||
+                                            substr($nama_level->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                            substr($nama_level->nama_level, 0, 3) == 'PJI'){
+                                        $toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+                                    }else{
+                                        $toNotif = " no " . $pengajuan->no_berita_acara;
+                                    }
+                                    if($pengajuan->no_berita_acara == null){
+                                        $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                                    }
+                                    $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
+                                    NotificationMessage::create([
+                                        'user_id' => $val[0],
+                                        'no_order' => $id_pengajuan,
+                                        'pesan' => $notifMessage,
+                                        'note' => $notes,
+                                        'status' => strtolower($subjek),
+                                        'category' => 'app',
+                                        'module' => $jenisPengajuanName_
+                                    ]);
+
+                                    // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                    (new NatsService())->publish('notifications.'. $val[0], $notifMessage);
+
+                                }
+                            }
+                        }
+                    }
+                }
+                else{
+                    if (isset($req['approver'])) {
+
+                        //Log::info('approve sarwo 3');
+                        foreach ($req['approver'] as $key => $value) {
+                            $_role 			= 0;
+                            $val 			= explode('Þ', $value);
+                            $data_inbox 	= array(
+                            'id_pengajuan'	=> $id_pengajuan,
+                            'approval_by' 	=> (int)$val[0],
+                            'role' 			=> (int)$val[3],
+                            'status' 		=> 1,
+                            'urutan' 		=> (int)$val[2],
+                            'created_at'	=> date('Y-m-d H:i:s') );
+
+                            $inbox = DB::table('tbl_inbox')->insert($data_inbox);
+
+                            $nama_level = DB::table('tbl_level')->select('nama_level')->where('id', $val[3])->first();
+                            $toNotif = "";
+
+                            if(substr($nama_level->nama_level, 0, 8) == 'Penyelia' ||
+                                    substr($nama_level->nama_level, 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                                substr($nama_level->nama_level, 0, 6) == 'Analis' ||
+                                substr($nama_level->nama_level, 0, 7) == 'Auditor' ||
+                                substr($nama_level->nama_level, 0, 11) == 'Tim Penilai' ||
+                                substr($nama_level->nama_level, 0, 12) == 'Lead Auditor' ||
+                                substr($nama_level->nama_level, 0, 21) == 'Verifikator/Validator'){
+                                $toNotif = " no " . $nomor_final_internal;
+                            }else if(substr($nama_level->nama_level, 0, 16) == 'Customer Service' ||
+                                    substr($nama_level->nama_level, 0, 12) == 'CS Pelatihan' ||
+                                    substr($nama_level->nama_level, 0, 9) == 'Bendahara' ||
+                                    substr($nama_level->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                    substr($nama_level->nama_level, 0, 3) == 'PJI'){
+                                $toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+                            }else{
+                                $toNotif = " no " . $pengajuan->no_berita_acara;
+                            }
+                            if($pengajuan->no_berita_acara == null){
+                                $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                            }
+                            $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
+                            NotificationMessage::create([
+                                'user_id' => $val[0],
+                                'no_order' => $id_pengajuan,
+                                'pesan' => $notifMessage,
+                                'note' => $notes,
+                                'status' => strtolower($subjek),
+                                'category' => 'app',
+                                'module' => $jenisPengajuanName_
+                            ]);
+
+                            // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                            (new NatsService())->publish('notifications.'. $val[0], $notifMessage);
+
+                        }
+                    }
+                }
+                Log::info('end analis');
+            }
+            else
+            {
+                if ($jml_approver > 1) {
+
+                    if ($diff > 0) {
+                        if (isset($req['approver'])) {
+                            foreach ($req['approver'] as $key => $value) {
+                                $_role 			= 0;
+                                $val 			= explode('Þ', $value);
+                                $data_inbox 	= array(
+                                'id_pengajuan'	=> $id_pengajuan,
+                                'approval_by' 	=> (int)$val[0],
+                                'role' 			=> (int)$val[3],
+                                'status' 		=> 1,
+                                'urutan' 		=> (int)$val[2],
+                                'created_at'	=> date('Y-m-d H:i:s') );
+
+                                $inbox = DB::table('tbl_inbox')->insert($data_inbox);
+
+                                $nama_level = DB::table('tbl_level')->select('nama_level')->where('id', $val[3])->first();
+                                $toNotif = "";
+
+                                if(substr($nama_level->nama_level, 0, 8) == 'Penyelia' ||
+                                        substr($nama_level->nama_level, 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                                    substr($nama_level->nama_level, 0, 6) == 'Analis' ||
+                                    substr($nama_level->nama_level, 0, 7) == 'Auditor' ||
+                                    substr($nama_level->nama_level, 0, 11) == 'Tim Penilai' ||
+                                    substr($nama_level->nama_level, 0, 12) == 'Lead Auditor' ||
+                                    substr($nama_level->nama_level, 0, 21) == 'Verifikator/Validator'){
+                                    $toNotif = " no " . $nomor_final_internal;
+                                }else if(substr($nama_level->nama_level, 0, 16) == 'Customer Service' ||
+                                        substr($nama_level->nama_level, 0, 12) == 'CS Pelatihan' ||
+                                        substr($nama_level->nama_level, 0, 9) == 'Bendahara' ||
+                                        substr($nama_level->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                        substr($nama_level->nama_level, 0, 3) == 'PJI'){
+                                    $toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+                                }else{
+                                    $toNotif = " no " . $pengajuan->no_berita_acara;
+                                }
+                                if($pengajuan->no_berita_acara == null){
+                                    $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                                }
+                                $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
+                                NotificationMessage::create([
+                                    'user_id' => $val[0],
+                                    'no_order' => $id_pengajuan,
+                                    'pesan' => $notifMessage,
+                                    'note' => $notes,
+                                    'status' => strtolower($subjek),
+                                    'category' => 'app',
+                                    'module' => $jenisPengajuanName_
+                                ]);
+
+                                // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                                (new NatsService())->publish('notifications.'. $val[0], $notifMessage);
+
+                            }
+
+                    //$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
+                        }
+                    }
+
+                }else{
+                    if (isset($req['approver'])) {
+
+                        foreach ($req['approver'] as $key => $value) {
+                            $_role 			= 0;
+                            $val 			= explode('Þ', $value);
+                            $data_inbox 	= array(
+                            'id_pengajuan'	=> $id_pengajuan,
+                            'approval_by' 	=> (int)$val[0],
+                            'role' 			=> (int)$val[3],
+                            'status' 		=> 1,
+                            'urutan' 		=> (int)$val[2],
+                            'created_at'	=> date('Y-m-d H:i:s') );
+
+                            $inbox = DB::table('tbl_inbox')->insert($data_inbox);
+
+                            $nama_level = DB::table('tbl_level')->select('nama_level')->where('id', $val[3])->first();
+                            $toNotif = "";
+
+                            if(substr($nama_level->nama_level, 0, 8) == 'Penyelia' ||
+                                    substr($nama_level->nama_level, 0, 30) == 'Manajer/Pengelola Laboratorium' ||
+                                substr($nama_level->nama_level, 0, 6) == 'Analis' ||
+                                substr($nama_level->nama_level, 0, 7) == 'Auditor' ||
+                                substr($nama_level->nama_level, 0, 11) == 'Tim Penilai' ||
+                                substr($nama_level->nama_level, 0, 12) == 'Lead Auditor' ||
+                                substr($nama_level->nama_level, 0, 21) == 'Verifikator/Validator'){
+                                $toNotif = " no " . $nomor_final_internal;
+                            }else if(substr($nama_level->nama_level, 0, 16) == 'Customer Service' ||
+                                    substr($nama_level->nama_level, 0, 12) == 'CS Pelatihan' ||
+                                    substr($nama_level->nama_level, 0, 9) == 'Bendahara' ||
+                                    substr($nama_level->nama_level, 0, 29) == 'Manajer/Pengelola Jasa Teknis' ||
+                                    substr($nama_level->nama_level, 0, 3) == 'PJI'){
+                                $toNotif = " no " . $pengajuan->no_berita_acara ." / " . $nomor_final_internal;
+                            }else{
+                                $toNotif = " no " . $pengajuan->no_berita_acara;
+                            }
+                            if($pengajuan->no_berita_acara == null){
+                                $toNotif = " " . $pengajuan->nama_kontak_pengusul;
+                            }
+                            $notifMessage = 'Informasi dengan' . $toNotif . ' akan ' . $nextApprovalActivity->aktivitas;
+                            NotificationMessage::create([
+                                'user_id' => $val[0],
+                                'no_order' => $id_pengajuan,
+                                'pesan' => $notifMessage,
+                                'note' => $notes,
+                                'status' => strtolower($subjek),
+                                'category' => 'app',
+                                'module' => $jenisPengajuanName_
+                            ]);
+
+                            // event(new \App\Events\NotificationMessage($notifMessage, $val[0]));
+                            (new NatsService())->publish('notifications.'. $val[0], $notifMessage);
+                        }
+
+                    }
+                }
+            }
 		}
-		else
-		{
-		if ($jml_approver > 1) {
 
-			if ($diff > 0) {
-					if (isset($req['approver'])) {
-					foreach ($req['approver'] as $key => $value) {
-						$_role 			= 0;
-						$val 			= explode('Þ', $value);
-						$data_inbox 	= array(
-						'id_pengajuan'	=> $id_pengajuan,
-						'approval_by' 	=> (int)$val[0],
-						'role' 			=> (int)$val[3],
-						'status' 		=> 1,
-						'urutan' 		=> (int)$val[2],
-						'created_at'	=> date('Y-m-d H:i:s') );
+        $satkerNotify = DB::table('tbl_satuankerja')->where('id_satker', $id_satker)->first();
+        if(!empty($satkerNotify->wa_instance) && !empty(env('WA_SERVER_URL'))){
+            SendWaNotification::dispatch($id_pengajuan, $pengajuan, $next, $req, $satkerNotify);
+        }
 
-						$inbox = DB::table('tbl_inbox')->insert($data_inbox);
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Status berhasil diperbarui',
+            'data' => $pengajuan
+        ]);
 
-					}
-
-			//$update = DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update($dt_updt);
-				   }
-			}
-
-		}else{
-			if (isset($req['approver'])) {
-
-				foreach ($req['approver'] as $key => $value) {
-					$_role 			= 0;
-					$val 			= explode('Þ', $value);
-					$data_inbox 	= array(
-					'id_pengajuan'	=> $id_pengajuan,
-					'approval_by' 	=> (int)$val[0],
-					'role' 			=> (int)$val[3],
-					'status' 		=> 1,
-					'urutan' 		=> (int)$val[2],
-					'created_at'	=> date('Y-m-d H:i:s') );
-
-					$inbox = DB::table('tbl_inbox')->insert($data_inbox);
-				}
-
-			}
-		}
-		}
-		}
 		//return redirect()->action('DataPengajuan4Controller@index');
 	}
 

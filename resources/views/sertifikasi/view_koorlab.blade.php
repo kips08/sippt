@@ -1174,6 +1174,13 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			lang: 'en',
 			minDate: date_now
 		});
+
+        var tanggal_saat_ini = new Date();
+        tanggal_saat_ini.setDate(tanggal_saat_ini.getDate() + 1);
+
+        var min_tgl_berakhir = new Date();
+        min_tgl_berakhir.setDate(min_tgl_berakhir.getDate() + 1);
+
 		$('#tgl_mulai_rapat').datetimepicker({
 			dayOfWeekStart: 1,
 			changeYear: false,
@@ -1181,8 +1188,23 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			scrollInput: false,
 			//format:'y-m-d',
 			lang: 'en',
-			minDate: date_now
+			// minDate: date_now
+            minDate: tanggal_saat_ini
 		});
+
+         $("#tgl_mulai_rapat").change(() => {
+            let _tgl_mulai_rapat = $('#tgl_mulai_rapat').val();
+
+            var _min_tgl_berakhir = new Date( _tgl_mulai_rapat );
+            $('#tgl_berakhir').val("")
+
+            _min_tgl_berakhir.setDate(_min_tgl_berakhir.getDate() + 1);
+
+            // $('#tgl_berakhir').datetimepicker('setOptions', {
+            $('#tgl_berakhir_rapat').datetimepicker( {
+                minDate: _min_tgl_berakhir
+            });
+        });
 
 		$('#tgl_berakhir_rapat').datetimepicker({
 			dayOfWeekStart: 1,
@@ -1191,7 +1213,8 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			scrollInput: false,
 			//format:'d-m-Y',
 			lang: 'en',
-			minDate: date_now
+			// minDate: date_now
+            minDate: min_tgl_berakhir
 		});
        	$('.tambahjdw').click(function() {
 			$('#modaljdw').modal({

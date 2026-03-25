@@ -303,7 +303,7 @@
                                                 </tr>
                                                 <tr style="vertical-align: middle;">
                                                     <td width="30%" align="right" class="form-control-label">
-                                                        <label>Baristand Tempat Uji</label></td>
+                                                        <label>Balai Tempat Uji</label></td>
                                                     <td width="2%" class="form-control-label"><label>:</label></td>
                                                     <td>
                                                         <span
@@ -313,7 +313,7 @@
                                                                 <select name="satker" id="satker"
                                                                     class="form-control layanan select2"
                                                                     data-dependent="jns_uji" style="width: 70%;">
-                                                                    <option value="0" selected>-Pilih Baristand-
+                                                                    <option value="0" selected>-Pilih Balai-
                                                                     </option>
                                                                     @if (!empty($satker))
                                                                         @foreach ($satker as $s)

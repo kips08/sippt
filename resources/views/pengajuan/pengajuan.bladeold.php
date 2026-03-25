@@ -223,7 +223,7 @@
 				   <div class="form-group row">
 				   <div class="col-lg-6 mt-3 mt-lg-0">              
                        <label for="form-field-mask-1">
-                        Baristand Tempat Uji
+                        Balai Tempat Uji
                        </label>                     
                       <div class="input-group input-group-fade">
                         <input type="text" class="form-control form-control-lg" id="form-field-mask-4" />                       
@@ -684,14 +684,14 @@
                             </td>
                         </tr>
                         <tr style="vertical-align: middle;">
-                            <td width="30%" align="right" class="form-control-label"><label>Baristand Tempat Uji</label></td>
+                            <td width="30%" align="right" class="form-control-label"><label>Balai Tempat Uji</label></td>
                             <td width="2%" class="form-control-label"><label>:</label></td>
                             <td>
                                 <span class="label label-danger pull-right satker_err"></span>
                                 <div class="form-group" >
                                     <div class="form-line" >
                                         <select name="satker" id="satker" class="form-control layanan select2" data-dependent="jns_uji" style="width: 100%;">
-                                            <option value="0" selected>-Pilih Baristand-</option>
+                                            <option value="0" selected>-Pilih Balai-</option>
                                             @if(!empty($satker))
                                                 @foreach ($satker as $s)
                                                     <option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>

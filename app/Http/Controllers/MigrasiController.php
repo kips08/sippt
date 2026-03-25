@@ -78,14 +78,60 @@ class MigrasiController extends Controller
 
 					try {
 						$satker = Session::get('_KODESATKER');
-						
-						$tgl_pengujian  = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
-						$tgl_selesai    = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
-						$tgl_bayar      = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
-						$tgl_pengesahan = $this->transformDate($row["TANGGAL PENGESAHAN"] ?? $row["TANGGAL BAYAR"], $baris, 'TANGGAL PENGESAHAN');
-						
-						$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
-						//return $vendor;
+					
+					$tgl_pengujian  = $this->transformDate($row["TANGGAL"] ?? null, $baris, 'TANGGAL');
+					$tgl_selesai    = $this->transformDate($row["TANGGAL SELESAI"] ?? null, $baris, 'TANGGAL SELESAI');
+					$tgl_bayar      = $this->transformDate($row["TANGGAL BAYAR"] ?? null, $baris, 'TANGGAL BAYAR');
+					$tgl_pengesahan = $this->transformDate($row["TANGGAL PENGESAHAN"] ?? $row["TANGGAL BAYAR"], $baris, 'TANGGAL PENGESAHAN');
+					
+					// Validasi PROVINSI dan KABKOT terhadap database
+					$validProvinsi = true;
+					$validKabkot = true;
+					$errorProvinsiKabkot = '';
+
+					if(isset($row["PROVINSI"]) && $row["PROVINSI"] !== null) {
+						$cekProvinsi = DB::table('tbl_provinsi')->where('kode_provinsi', $row["PROVINSI"])->first();
+						if(!$cekProvinsi) {
+							$validProvinsi = false;
+							$errorProvinsiKabkot = "Kode Provinsi '{$row["PROVINSI"]}' tidak ditemukan di database pada baris {$baris}";
+						}
+					}
+
+					if(isset($row["KABKOT"]) && $row["KABKOT"] !== null) {
+						$cekKabkot = DB::table('tbl_kabupaten')->where('kode_kabupaten', $row["KABKOT"])->first();
+						if(!$cekKabkot) {
+							$validKabkot = false;
+							$errorProvinsiKabkot = "Kode Kabupaten/Kota '{$row["KABKOT"]}' tidak ditemukan di database pada baris {$baris}";
+						}
+					}
+
+					if(!$validProvinsi && !$validKabkot) {
+						$errorProvinsiKabkot = "Kode Provinsi '{$row["PROVINSI"]}' dan Kode Kabupaten/Kota '{$row["KABKOT"]}' tidak ditemukan di database pada baris {$baris}";
+					}
+
+					if(!$validProvinsi || !$validKabkot) {
+						$datas = [
+							"No order" => $row["No order"] ?? '',
+							"NAMA PELANGGAN" => $row["NAMA PELANGGAN"] ?? '',
+							"TOTAL BAYAR" => '',
+							"KETERANGAN " => '',
+							"URAIAN " => '',
+							"KETERANGAN  LAINYA" => '',
+							"JENIS PELANGGAN" => '',
+							"TANGGAL" => '',
+							"TANGGAL SELESAI" => '',
+							"TANGGAL BAYAR" => '',
+							"TANGGAL PENGESAHAN" => '',
+							"PROVINSI" => $row["PROVINSI"] ?? '',
+							"KABKOT" => $row["KABKOT"] ?? '',
+							"data" => $errorProvinsiKabkot
+						];
+						$data[] = $datas;
+						continue;
+					}
+
+					$vendor = Peserta::where('no_berita_acara',$row["No order"])->where('id_satker',$satker)->where('kode_uji',$kode_uji)->first();
+					//return $vendor;
 						if($kode_uji == "10" || $kode_uji == "08" || $kode_uji == "07" || $kode_uji == "09" ){
 							// if(count($row) == 9){
 								if($row["No order"] !== null){

@@ -943,13 +943,6 @@ class DataPengajuan4Controller extends Controller
         $tgl_no_internal = date("d",strtotime($pengajuan->created_at_kalibrasi));
         $increment = substr($pengajuan->no_berita_acara,14);
 
-        // Log::info('$pengajuan->created_at_kalibrasi : ' . $pengajuan->created_at_kalibrasi);
-        // Log::info('$tgl_order : ' . $tgl_order );
-        // Log::info('$bln : '. $bln);
-        // Log::info('$tgl_no_internal : '. $tgl_no_internal);
-        // Log::info('$increment : '. $increment);
-
-
         $kode_ba = DB::table('tbl_uji_kalibrasi')
 				->selectRaw("id_pengajuan, DATE_FORMAT(created_at, '%Y-%m-%d') as created")
                 ->whereRaw("DATE_FORMAT(created_at, '%Y-%m-%d') = '$tgl_order'")

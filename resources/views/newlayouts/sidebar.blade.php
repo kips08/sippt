@@ -1171,7 +1171,7 @@
                                       </span>
                                     </a>
                                   </li>
-        
+
                                   <li class="nav-item {{ Request::is('list-materi*') ? 'active' : '' }}">
                                     <a href="{{ url('/list-materi') }}" class="nav-link">
                                       <span class="nav-text">
@@ -1330,6 +1330,14 @@
                                                 </span>
                                             </a>
                                         </li>
+                                        <li class="nav-item {{ Request::is('persyaratan-dokumen-sertifikasi') ? 'active' : '' }}">
+                                            <a href="{{ url('/persyaratan-dokumen-sertifikasi') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                        <span>Persyaratan Dokumen <br/>
+                                                            Sertifikasi</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                     @endif
                                 </ul>
                             </div>
@@ -1367,9 +1375,9 @@
                           </li>
                         </ul>
                       </div>
-              
+
                       <b class="sub-arrow"></b>
-              
+
                     </li> -->
                   @endif --}}
 

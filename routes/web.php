@@ -1120,8 +1120,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get("/plg-detail/{kode}", "DashboardDetailController@OrderDetail3");
 	Route::get("/order-detail", "DashboardDetailController@OrderDetail2");
 	Route::post("/delete-data-api", "DashboardDetailController@delete_data_api");
-	
-	Route::get("/data-aplikasi", "DashboardDetailController@DataAplikasi");	
+
+	Route::get("/data-aplikasi", "DashboardDetailController@DataAplikasi");
 	Route::post("/data-aplikasi-ajax", "DashboardDetailController@DataAplikasiAjax");
 	Route::post("/data-aplikasi/send-to-api", "DashboardDetailController@sendToApi");
 
@@ -1210,6 +1210,14 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::put('/metode/{id}', 'MetodeController@update');
 	Route::post('/metode/{type}', 'MetodeController@store');
 	Route::get('/metode/{type}', 'MetodeController@index');
+
+    Route::get("persyaratan-dokumen-sertifikasi", "PersyaratanDokumenSertifikasiController@index" );
+    Route::get("persyaratan-dokumen-sertifikasi/data", "PersyaratanDokumenSertifikasiController@getData" );
+    Route::post("persyaratan-dokumen-sertifikasi", "PersyaratanDokumenSertifikasiController@store" );
+    Route::delete("persyaratan-dokumen-sertifikasi/{id}", "PersyaratanDokumenSertifikasiController@destroy");
+    Route::get("persyaratan-dokumen-sertifikasi/{id}", "PersyaratanDokumenSertifikasiController@show");
+    Route::put("persyaratan-dokumen-sertifikasi/{id}", "PersyaratanDokumenSertifikasiController@update");
+
 });
 
 Route::get("/forgetpassword", 'ForgotPasswordController@index');

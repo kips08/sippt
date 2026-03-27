@@ -118,7 +118,8 @@
 
     /* Card scroll styling */
     .card {
-        overflow: hidden;
+        overflow: visible;
+        margin-right: 70px;
     }
 
     .card-body {
@@ -234,7 +235,7 @@
     <div class="card-body" id="showtable">
         <div class="table-scroll-container">
             <div class="table-responsive">
-                <table id="tblDataAplikasi" class="d-style w-50 p-3 table text-dark-m1 text-95 border-y-1 brc-black-tp11 dtr-table">
+                <table id="tblDataAplikasi" class="d-style w-100 p-3 table text-dark-m1 text-95 border-y-1 brc-black-tp11" style="min-width: 2500px;">
                     <thead>
                         <tr>
                             <th style="text-align:center; width:2%;">
@@ -557,12 +558,9 @@ $(document).ready(function(){
                     "sLast": "Terakhir"
                 }
             },
-            responsive: {
-                details: {
-                    type: 'column',
-                    target: 1
-                }
-            },
+            responsive: false,
+            scrollX: true,
+            autoWidth: false,
             drawCallback: function() {
                 // Attach checkbox handlers after table redraw
                 attachCheckboxHandlers();

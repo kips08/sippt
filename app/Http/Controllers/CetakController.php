@@ -518,7 +518,7 @@ class CetakController extends Controller
 					}else
 					{
 						//asli cap basah
-						DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1,'tgl_cetak_lhu' => $date_now, 'tgl_cetak_asli' => $date_now, 'cetak_asli_by' => $user_id));
+						DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print'=>1, 'tgl_cetak_asli' => $date_now, 'cetak_asli_by' => $user_id));
 					}
 				}
 				

@@ -83,7 +83,7 @@ $jml_sample = $ceksample->count;
                           </a>
 
                           <span class="step-description">
-                            Produk Sertifikasi 
+                            Produk Sertifikasi
                         </span>
                         </li>
 
@@ -100,7 +100,7 @@ $jml_sample = $ceksample->count;
                           </a>
 
                           <span class="step-description">
-                            Metode Sertifikasi 
+                            Metode Sertifikasi
                         </span>
                         </li>
 
@@ -128,13 +128,13 @@ $jml_sample = $ceksample->count;
 					<div class="row">
 					<div class="col-12">
 					 </div>
-					 </div>			  
+					 </div>
 
 					</div>
 					 <div id="step-2">
 					<div class="row">
-					<div class="col-12">                            
-							 
+					<div class="col-12">
+
 						<div class="card" style="display: none;">
 						  <div class="card-body">
 							<div class="row">
@@ -183,7 +183,21 @@ $jml_sample = $ceksample->count;
                                                 @endif
                                  </select>
                             </div>
-                        </div>        
+                        </div>
+
+                        <div class="row align-items-center" style="margin-top: 20px;">
+                            <div class="col-4">
+                                <label>Sub Jenis Sertifikasi</label><span class="label label-danger pull-right sub_jenis_sertifikasi_error"></span>
+                            </div>
+                            <div class="col-8">
+                                <select type="text" class="form-control select2" id="sub_jns_sertifikasi" name="detail_nama_bahan" style="width: 100%;">
+                                    <option value="">Pilih Sub Jenis Sertifikasi</option>
+                                    @foreach ($sub_jns_sert as $js)
+                                        <option value="{{$js->id}}">{{$js->name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
 
                         <div class="row align-items-center" style="margin-top: 20px;">
                             <div class="col-4">
@@ -226,8 +240,8 @@ $jml_sample = $ceksample->count;
                         </div>
 			  </div>
                <div class="mb-2 mb-sm-0">
-			     <button type="button" class="btn btn-primary text-95 radius-round border-2 brc-black-tp10 yes_save" id="yes_save"><i class="fa fa-plus"></i>Tambah Sertifikasi</button>				 
-                        
+			     <button type="button" class="btn btn-primary text-95 radius-round border-2 brc-black-tp10 yes_save" id="yes_save"><i class="fa fa-plus"></i>Tambah Sertifikasi</button>
+
                </div>
 
 			   </form>
@@ -235,7 +249,7 @@ $jml_sample = $ceksample->count;
           </div>
           <!-- /.col-md-6 -->
         </div>
-		
+
 							  <div class="card-body">
 									<div class="row">
 										<!-- list parameter yang sudah dipilih -->
@@ -244,6 +258,7 @@ $jml_sample = $ceksample->count;
 												<thead><tr>
 													<th style="text-align:center; width:4%">No.</th>
 													<th style="text-align:center; width:20%">Jenis Sertifikasi</th>
+                                                    <th style="text-align:center; width:20%">Sub Jenis Sertifikasi</th>
 													<th style="text-align:center; width:20%">Keterangan Sertifikasi</th>
 													<?php if( $pengajuan->id_jenis_pengujian == 9)
 													{
@@ -269,6 +284,7 @@ $jml_sample = $ceksample->count;
 																echo '<tr>';
 																echo '<td align="center" style="vertical-align: middle;">'.$i++.'.</td>';
 																echo '<td style="vertical-align: middle;">'.$n->nama_bahan.'</td>';
+                                                                echo '<td style="vertical-align: middle;">'.$n->sub_jenis_sertifikasi.'</td>';
 																echo '<td style="vertical-align: middle;">'.$n->ket_sample.'</td>';
 																if($pengajuan->id_jenis_pengujian == 9){
 																echo '<td style="vertical-align: middle;">'.$n->latlot.'</td>';
@@ -282,11 +298,11 @@ $jml_sample = $ceksample->count;
 													?>
 												</tbody>
 											</table>
-											
-											
-											
+
+
+
 										</div>
-									</div>		
+									</div>
 							</div>
 
 
@@ -307,10 +323,10 @@ $jml_sample = $ceksample->count;
                           <h3 class="text-400 text-success mt-4"> Congrats! </h3>
                           Your product is ready to ship! Click finish to continue!
                          </div>
-                      </div>				  
-                    </div><!-- /#smartwizard-1 -->				
-                   </div><!-- /.card-body --> 
-				  
+                      </div>
+                    </div><!-- /#smartwizard-1 -->
+                   </div><!-- /.card-body -->
+
 
                   </div><!-- /.card-body -->
                 </div><!-- /.card -->
@@ -325,9 +341,32 @@ $jml_sample = $ceksample->count;
 <link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
 <script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
 <script src="{{asset('assets/select2.min.js')}}" defer></script>
-<link href="{{url('css/select2.min.css')}}" rel="stylesheet" type="text/css" />  
+<link href="{{url('css/select2.min.css')}}" rel="stylesheet" type="text/css" />
 <script>
 $(document).ready(function () {
+
+    $('#sub_jns_sertifikasi').select2();
+
+    let subJenisSert = "{{ $pengajuan->ket_jns_pengujian }}";
+    subJenisSert = subJenisSert.toLowerCase().replace("sertifikasi ",""); //"Sertifikasi Produk", "Sertifikasi Prosesi", "Industri Hijau", "Sertifikasi Mutu"
+    console.log(subJenisSert);
+
+    let listSubJnsSert = @json($sub_jns_sert);
+    console.log(listSubJnsSert);
+
+    listSubJnsSert.forEach( (item, index) => {
+
+        let itemName = item.name;
+        itemName = itemName.toLowerCase().replace("sistem manajemen ","");
+
+        console.log(itemName);
+
+        if( subJenisSert == itemName){
+            $("#sub_jns_sertifikasi").val(item.id).trigger("change");
+        }
+
+    });
+
   var stepCount = $('#smartwizard-1').find('li > a').length
   var left = (100 / (stepCount * 2))
   $('#smartwizard-1').find('.wizard-progressbar').css( {left: left+'%', right: left+'%'} )
@@ -353,7 +392,7 @@ $(document).ready(function () {
       $('<button class="btn btn-outline-secondary sw-btn-prev radius-l-1 mr-2px" disabled><i class="fa fa-arrow-left mr-15" ></i> Sebelumnya </button>'),
 
     $('<button class="btn btn-outline-primary sw-btn-hide radius-r-1">Selanjutnya <i class="fa fa-arrow-right mr-15"></i></button>')
-     .on('click', function(){	 
+     .on('click', function(){
 	var id_pengajuan = $('#id_pengajuan').val();
 	_token = "{{ csrf_token() }}";
 	//console.log(id_pengajuan);
@@ -364,7 +403,7 @@ $(document).ready(function () {
     return false
 	}
 	$("#submit").attr("disabled", true);
-	//alert(id_pengajuan);	
+	//alert(id_pengajuan);
 	$.ajax({
 		url:"{{ url('sample/submit') }}",
 		method: "POST",
@@ -376,10 +415,10 @@ $(document).ready(function () {
 		$("#submit").attr("disabled", false);
 		window.open(url, '_self');
 
-		
+
 		},
 	});
-      }),		  
+      }),
 
      $('<button class="btn btn-green sw-btn-finish radius-r-1">Finish <i class="fa fa-check mr-15"></i></button>')
           .on('click', function(){
@@ -400,10 +439,10 @@ $(document).ready(function () {
     // hide/show card toolbar buttons
     // if we are not in the first step, previous button should be enabled, otherwise disabled
     if (stepNumber > 0) {
-      $('#wizard-1-prev').removeAttr('disabled')  
+      $('#wizard-1-prev').removeAttr('disabled')
     }
     else {
-      $('#wizard-1-prev').attr('disabled', '')     
+      $('#wizard-1-prev').attr('disabled', '')
     }
 
     // if we are in the last step, next button should be hidden, and finish button shown instead
@@ -416,7 +455,7 @@ $(document).ready(function () {
       $('#wizard-1-finish').addClass('d-none')
     }
  })
- 
+
 $("#success-alert").hide();
 $('.del_user').click(function(){
 	var val = $(this).get(0).id;
@@ -439,9 +478,9 @@ $('.yes_del').click(function(){
 		url : url,
 		type : "POST",
 		success:function(response){
-			$('#confirm_del').modal('hide');			
+			$('#confirm_del').modal('hide');
 			location.reload();
-		
+
 		},
 		error:function(XMLHttpRequest){
 			console.log(XMLHttpRequest);
@@ -461,8 +500,9 @@ $('.yes_save').click(function(){
 	var qty 		= $('#qty').val();
 	var latlot 		= $('#latlot').val();
 	var lokasi 		= $('#lokasi').val();
-	
-	
+    let subJnsSertifikasi = $("#sub_jns_sertifikasi").val();
+
+
 	if (nama_bahan == '')
 	{
 	alert('Pilih Sample');
@@ -479,6 +519,12 @@ $('.yes_save').click(function(){
 	alert('Isi Lokasi');
 	return false
 	}
+
+    if( subJnsSertifikasi == ''){
+        alert('Pilih Sub Jenis Sertifikasi yang di inginkan');
+	    return false
+    }
+
 	if(ket_sample == ''){
     alert('Isikan Keterangan Sertifikasi yang di inginkan');
 	return false
@@ -491,16 +537,16 @@ $('.yes_save').click(function(){
 		url : url,
 		error:function(XMLHttpRequest){console.log(XMLHttpRequest)},
 		success:function(response){
-			if(response != 'taken'){			
+			if(response != 'taken'){
 			location.reload();
 			$("#yes_save").attr("disabled", false);
-				
+
 			}
 		}
-	})	
-	
-	
-});	
+	})
+
+
+});
 $(function() {
     $('#example88').dataTable({
         "scrollX" : true
@@ -527,8 +573,8 @@ $(function() {
     },
     minLength: 1
  });
- 
- 
+
+
  // $( "#nama_bahan2" ).autocomplete({
     // source: function(request, response) {
      // $.ajax({
@@ -549,7 +595,7 @@ $(function() {
     // },
     // minLength: 1
  // });
- 
+
  $('#draft').click(function(){
   url = "{{ url('depan') }}";
   window.location.replace(url);

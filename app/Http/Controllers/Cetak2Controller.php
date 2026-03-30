@@ -593,7 +593,7 @@ class Cetak2Controller extends Controller
 		if ($sample->kode_lhu != null) {
 			if ($tampung_temp[0] == 't1') {
 				if ($sample->jml_print_elektro == 0) {
-					//salinan elektronik
+					//asli elektronik
 					DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'lhu_original' => $filename, 'lhu_tte_user_kiri' => $user_kiri, 'lhu_tte_user_kanan' => $user_kanan, 'tgl_cetak_lhu' => $date_now));
 					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $sample->id_pengajuan)->update(array('file_lhu' => 'TTE'));
 	
@@ -620,11 +620,11 @@ class Cetak2Controller extends Controller
 					$paath = public_path('LHU/ori/' . $filename);
 					$fpdi->Output($paath, 'F'); // Simpan file gabungan ke disk
 				} else {
-					DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1, 'tgl_cetak_lhu' => $date_now));
+					DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro' => 1));
 				}
 			} else {
 				//asli cap basah
-				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print' => 1, 'tgl_cetak_asli' => $date_now));
+				DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print' => 1, 'tgl_cetak_asli' => $date_now, 'cetak_asli_by' => $user_id));
 			}
 		}
 

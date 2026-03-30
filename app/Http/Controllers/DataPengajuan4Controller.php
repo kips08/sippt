@@ -276,6 +276,7 @@ class DataPengajuan4Controller extends Controller
 				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
 			->groupBy('users.id','users.name')
+            // ->groupBy('tbl_uji_parameter.id', 'tbl_uji_parameter.kriteria_uji')
            	->get();
          	//   dd($pic_ppc);
 			$select = array('a.*','b.*','c.*');

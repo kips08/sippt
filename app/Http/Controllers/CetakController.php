@@ -512,7 +512,7 @@ class CetakController extends Controller
 							file_put_contents(base_path().'/public/LHU/ori/'.$filename,$pdf_simpan->output());
 							// Storage::put('LHU/ori/'.$filename, $pdf->output());
 						}else{
-							DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1,'tgl_cetak_lhu' => $date_now));
+							DB::table('tbl_uji_sample')->where('id_sample', $id)->update(array('jml_print_elektro'=>1));
 						}
 						
 					}else

@@ -89,7 +89,7 @@ class Sample3Controller extends Controller
 
 	public function fetchParam()
 	{
-		//dd('demo'); 
+		//dd('demo');
 		$select = array('tbl_uji_kalibrasi.*', 'tbl_jns_uji.jns_pengujian');
 		$param = DB::table('tbl_uji_parameter')->whereNull('deleted_at')->get();
 		$data = array();
@@ -116,11 +116,21 @@ class Sample3Controller extends Controller
 		$jns_sert = DB::table('tbl_jns_sertifikasi')->get();
 		$opsi 			= !empty($pengajuan->opsi_paket) ? $pengajuan->opsi_paket : '';
 		$id_satker 		= !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
+        $sub_jns_sert   = DB::table("tbl_sub_jns_sertifikasi as sert")
+                            ->select('sert.id','sert.name')
+                            // ->join('tbl_persyaratan_dokumen_sertifikasi as syarat_dokumen','syarat_dokumen.id_sub_jns_sertifikasi','=','sert.id')
+                            // ->where('syarat_dokumen.id_satuankerja', $id_satker)
+                            // ->groupBy('sert.id')
+                            ->get();
 
-		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
+		$selected_param = DB::table('tbl_uji_kalibrasi')
+                            ->select('tbl_uji_kalibrasi.*','tbl_uji_sample.*','tsjs.name as sub_jenis_sertifikasi')
+                            ->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')
+                            ->leftJoin('tbl_sub_jns_sertifikasi as tsjs','tsjs.id', '=','tbl_uji_sample.detail_nama_bahan')
+                            ->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
-		return view('sertifikasi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
+		//dd($pengajuan);sample/view_koorlab
+		return view('sertifikasi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert, 'sub_jns_sert' => $sub_jns_sert]);
 	}
 
 	public function chooseParam2($id)
@@ -134,7 +144,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('sertifikasi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -149,7 +159,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('sertifikasi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -165,7 +175,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);		
+		//dd($pengajuan);
 		return view('pelatihan/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -180,7 +190,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('inspeksi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -195,7 +205,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('rekayasa/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -210,7 +220,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('konsultasi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -225,7 +235,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('inkubator/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -240,7 +250,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('teknologi/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -255,7 +265,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('lainya/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -270,7 +280,7 @@ class Sample3Controller extends Controller
 
 		$selected_param = DB::table('tbl_uji_kalibrasi')->join('tbl_uji_sample', 'tbl_uji_kalibrasi.id_pengajuan', '=', 'tbl_uji_sample.id_pengajuan')->where('tbl_uji_kalibrasi.id_pengajuan', $id_pengajuan)->get();
 
-		//dd($pengajuan);sample/view_koorlab		
+		//dd($pengajuan);sample/view_koorlab
 		return view('rancangbangun/sampleUji', ['param' => $selected_param, 'id_pengajuan' => $id_pengajuan, 'pengajuan' => $pengajuan, 'satker' => $id_satker, 'jns_sert' => $jns_sert]);
 	}
 
@@ -280,6 +290,7 @@ class Sample3Controller extends Controller
 		$data 			= array();
 		$id_pengajuan 	= $request->input('id_pengajuan');
 		$nama_bahan 	= $request->input('nama_bahan');
+        $detail_nama_bahan = $request->input('detail_nama_bahan');
 		$ket_sample 	= $request->input('ket_sample');
 		$sample_satker 	= $request->input('sample_satker');
 		$satuan 		= $request->input('satuan');
@@ -307,6 +318,7 @@ class Sample3Controller extends Controller
 		$data = array(
 			'id_pengajuan'			=> $id_pengajuan,
 			'nama_bahan'	    	=> $nama_bahan,
+            'detail_nama_bahan'     => $detail_nama_bahan,
 			'ket_sample'	    	=> $ket_sample,
 			'sample_satker'	    	=> $sample_satker,
 			'qty'					=> $qty,

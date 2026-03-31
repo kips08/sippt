@@ -276,6 +276,7 @@ class DataPengajuan4Controller extends Controller
 				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
 			})
 			->groupBy('users.id','users.name')
+            // ->groupBy('tbl_uji_parameter.id', 'tbl_uji_parameter.kriteria_uji')
            	->get();
          	//   dd($pic_ppc);
 			$select = array('a.*','b.*','c.*');
@@ -543,7 +544,28 @@ class DataPengajuan4Controller extends Controller
 				$survey_balai = DB::table('tbl_satuankerja')->select('survey')->where('id_satker', $pengajuan->id_satker)->first();
 				$view = 'sertifikasi/view_pelanggan';
 
-				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'survey_balai' => $survey_balai,'list_bayar' => $list_bayar]);
+                $id_satker 	  = !empty($pengajuan->id_satker) ? $pengajuan->id_satker : '';
+                $sub_jns_sertifikasi_ids = $sample->pluck('detail_nama_bahan');
+                $dokumenTelahAda = $lampiran->pluck('dokumen')->toArray();
+                $dokumenTelahAda = "'" . implode("','", $dokumenTelahAda) . "'";
+
+                $list_syarat_dokumen_kelengkapan = DB::table("tbl_sub_jns_sertifikasi as sert")
+                            ->select(
+                                'sert.id as id_sub_jenis_sertifikasi','sert.name as sub_jenis_sertifikasi',
+                                'syarat_dokumen.id as id_persyaratan_dokumen_sertifikasi','syarat_dokumen.name as dokumen',
+                                DB::raw("(
+                                    CASE
+                                        WHEN syarat_dokumen.name IN (".$dokumenTelahAda.") THEN 1
+                                        ELSE 0
+                                    END
+                                ) as is_availabel")
+                            )
+                            ->join('tbl_persyaratan_dokumen_sertifikasi as syarat_dokumen','syarat_dokumen.id_sub_jns_sertifikasi','=','sert.id')
+                            ->where('syarat_dokumen.id_satuankerja', $id_satker)
+                            ->whereIn('syarat_dokumen.id_sub_jns_sertifikasi', $sub_jns_sertifikasi_ids)
+                            ->get();
+
+				return view($view,['pengajuan' => $pengajuan,'statuse'=>$status,'sample'=>$sample,'pic_ppc'=>$pic_ppc,'jdwl'=>$jdwl,'jdwl_rpt' =>$jdwl_rpt ,'history'=>$history,'files'=>$files, 'parameter_uji' => $parameter_uji, 'next_approver'=>$next_approver,'next_approver_skip'=>$next_approver_skip,'oto'=>$stat,'total_bayar'=>$total_bayar,'lampiran'=>$lampiran,'kop'=>$kop,'footer'=>$footer,'footnote'=>$footnote,'ttd'=>$ttd,'survey_balai' => $survey_balai,'list_bayar' => $list_bayar, 'list_syarat_dokumen_kelengkapan' => $list_syarat_dokumen_kelengkapan]);
 			}
             else if (substr(Session::get('_LEVEL_NAME'), 0, 9) == 'Bendahara'){
 				$view = 'sertifikasi/view_bendahara';

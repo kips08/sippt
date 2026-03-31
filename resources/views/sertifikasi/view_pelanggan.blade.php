@@ -659,7 +659,10 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 		<tr>
 			<td>
 				@if($next_urutan == 2)
-					<button type="button" id="kelengkapan dokumen" class="btn btn-success pull-left inputlamp" ><i class="fa fa-download fa-lg"></i> Upload Dokumen</button>
+
+                    @if( count($list_syarat_dokumen_kelengkapan) == 0)
+                        <button type="button" id="kelengkapan dokumen" class="btn btn-success pull-left inputlamp" ><i class="fa fa-download fa-lg"></i> Upload Dokumen</button>
+                    @endif
 				@elseif($next_urutan == 18)
 					<button type="button" id="kelengkapan audit tahap 2" class="btn btn-success pull-left inputlamp" ><i class="fa fa-download fa-lg"></i> Upload Dokumen</button>
 				@elseif($next_urutan == 20)
@@ -681,6 +684,32 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 						<?php
 						$i = 1;
 						$total = 0;
+
+                        $availabel_dokumen_syarat = [];
+
+                        if( $next_urutan == 2 ){
+                            if( count($list_syarat_dokumen_kelengkapan) > 0){
+                                foreach($list_syarat_dokumen_kelengkapan as $itemsdk){
+
+                                    if( $itemsdk->is_availabel == 0 ){
+                                        echo '<tr>';
+                                            echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                                            echo '<td style="vertical-align: middle;">' . $itemsdk->dokumen . '</td>';
+                                            echo '<td style="vertical-align: middle;">' . '</td>';
+                                            echo '<td style="vertical-align: middle;">' . '</td>';
+                                            echo '<td style="vertical-align: middle;">' .
+                                                '<button type="button" id="'.$itemsdk->dokumen.'" class="btn btn-success inputlamp" data-toggle="tooltip" data-placement="top" title="Upload Dokumen ' .$itemsdk->dokumen. '" >
+                                                    <i class="fa fa-upload fa-lg"></i>
+                                                </button>'
+                                            . '</td>';
+                                        echo '</tr>';
+                                    }else{
+                                        $availabel_dokumen_syarat[] = $itemsdk->dokumen;
+                                    }
+                                }
+                            }
+                        }
+
 						if (!empty($lampiran)) {
 							foreach ($lampiran as $n) {
 								$download = URL('sert/'.$n->file);
@@ -691,6 +720,8 @@ $isi_survey = !empty($pengajuan->survey) ? $pengajuan->survey : 0;
 								echo '<td style="vertical-align: middle;">' . $n->keterangan . '</td>';
 								echo '<td style="vertical-align: middle;">';
 								if($next_urutan == 2 && $user_id == $n->created_by && $n->dokumen == 'kelengkapan dokumen'){
+									echo '<button type="button" id="' . $n->id . '" class="btn btn-danger btn_del_dokumen"><i class="fa fa-trash"></i></button>';
+								}elseif($next_urutan == 2 && $user_id == $n->created_by && in_array($n->dokumen,$availabel_dokumen_syarat)){
 									echo '<button type="button" id="' . $n->id . '" class="btn btn-danger btn_del_dokumen"><i class="fa fa-trash"></i></button>';
 								}elseif (($next_urutan == 18 || $next_urutan == 22) && $user_id == $n->created_by && $n->dokumen == 'kelengkapan audit tahap 2') {
 									echo '<button type="button" id="' . $n->id . '" class="btn btn-danger btn_del_dokumen"><i class="fa fa-trash"></i></button>';

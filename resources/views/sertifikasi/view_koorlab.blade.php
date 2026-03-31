@@ -62,6 +62,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
                 </div>
 				<button class="btn btn-success" id="tbh_keterangan" style="margin-bottom: 10px;"><i class="fa fa-plus"></i></button>
 			</div>
+            <div id="loading_add_analis"></div>
 			<div class="modal-footer">
 				<input type="hidden" name="id_prm" id="id_prm">
 				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
@@ -582,15 +583,24 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																	<tr>
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Produk</th>
+                                                                        <th style="text-align:center; width:10%">Keterangan</th>
 																		<th style="text-align:center; width:15%">Parameter</th>
 																		<th style="text-align:center; width:10%">Team Audit</th>
 																	</tr>
 																</thead>
 																<tbody>
 																	<?php
+                                                                    $id_sample_sebelumnya = 0;
+                                                                    $list_id_param_per_sample = [];
+
 																	$i = 1;
 																	if (!empty($parameter_uji)) {
-																		foreach ($parameter_uji as $h) {
+
+                                                                        foreach ($parameter_uji as $i_) {
+                                                                            $list_id_param_per_sample[$i_->id_sample][] = $i_->id;
+                                                                        }
+
+																		foreach ($parameter_uji as $indx => $h) {
 																			$info2 = $h->id;
 																			if ($h->st == 2 || $h->st == 4) {
 																				$stat = "Approve";
@@ -602,9 +612,17 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<tr>';
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
-																			echo '</tr>';
+                                                                            if( $id_sample_sebelumnya != $h->id_sample){
+                                                                                $str_id_params_persample = implode('|',$list_id_param_per_sample[$h->id_sample]);
+																			    // echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Auditt</button></td>';
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $str_id_params_persample . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
+                                                                            }else{
+                                                                                echo '<td style="vertical-align: middle;"></td>';
+                                                                            }
+                                                                            $id_sample_sebelumnya = $h->id_sample;
+                                                                            echo '</tr>';
 																		}
 																	}
 
@@ -655,15 +673,24 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																	<tr>
 																		<th style="text-align:center; width:4%">No.</th>
 																		<th style="text-align:center; width:10%">Produk</th>
+                                                                        <th style="text-align:center; width:10%">Keterangan</th>
 																		<th style="text-align:center; width:15%">Parameter</th>
 																		<th style="text-align:center; width:10%">Team Audit</th>
 																	</tr>
 																</thead>
 																<tbody>
 																	<?php
+                                                                    $id_sample_sebelumnya = 0;
+                                                                    $list_id_param_per_sample = [];
+
 																	$i = 1;
 																	if (!empty($parameter_uji)) {
-																		foreach ($parameter_uji as $h) {
+
+                                                                        foreach ($parameter_uji as $i_) {
+                                                                            $list_id_param_per_sample[$i_->id_sample][] = $i_->id;
+                                                                        }
+
+																		foreach ($parameter_uji as $indx => $h) {
 																			$info2 = $h->id;
 																			if ($h->st == 2 || $h->st == 4) {
 																				$stat = "Approve";
@@ -675,9 +702,17 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																			echo '<tr>';
 																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->nama_bahan . '</td>';
+                                                                            echo '<td style="vertical-align: middle;">' . $h->ket_sample . '</td>';
 																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
-																			echo '</tr>';
+                                                                            if( $id_sample_sebelumnya != $h->id_sample){
+                                                                                $str_id_params_persample = implode('|',$list_id_param_per_sample[$h->id_sample]);
+																			    // echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $str_id_params_persample . '" class="btn btn-success btn_analis disabled"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
+                                                                            }else{
+                                                                                echo '<td style="vertical-align: middle;"></td>';
+                                                                            }
+                                                                            $id_sample_sebelumnya = $h->id_sample;
+                                                                            echo '</tr>';
 																		}
 																	}
 
@@ -1402,6 +1437,7 @@ $('.inputlamp').click(function(){
 			var id_pengajuan = "{{@$id_pengajuan}}";
 			var id_analis2 = document.getElementsByName('id_analis[]');
 			var id_prm = $('#id_prm').val();
+            var id_prms = id_prm.split('|');
 
             var tampungs = "";
             for (var i = 0; i < id_analis2.length; i++) {
@@ -1409,29 +1445,75 @@ $('.inputlamp').click(function(){
                 tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
             }
 
-			$.ajax({
-				data: {
-					id: id_prm,
-					id_analis: tampungs,
-					id_pengajuan: id_pengajuan,
-					_token: "{{ csrf_token() }}"
-				},
-				url: url,
-				type: "POST",
-				success: function(response) {
-					$('#modalana').modal('hide');
-					var status = 'diterima';
+            if( id_prms.length == 1){
+                $.ajax({
+                    data: {
+                        id: id_prm,
+                        id_analis: tampungs,
+                        id_pengajuan: id_pengajuan,
+                        _token: "{{ csrf_token() }}"
+                    },
+                    url: url,
+                    type: "POST",
+                    success: function(response) {
+                        $('#modalana').modal('hide');
+                        var status = 'diterima';
 
-					$("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
-					$("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-						$("#success-alert").alert('close');
-						location.reload();
-					});
-				},
-				error: function(XMLHttpRequest) {
-					console.log(XMLHttpRequest);
-				}
-			});
+                        $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+                        $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                            $("#success-alert").alert('close');
+                            location.reload();
+                        });
+                    },
+                    error: function(XMLHttpRequest) {
+                        console.log(XMLHttpRequest);
+                    }
+                });
+
+            }else if( id_prms.length > 1){
+
+                // disable
+                $("#tbh_analis").prop("disabled", true);
+                $("#loading_add_analis").html('<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>');
+
+                let semuaIdx = id_prms.length - 1;
+
+                id_prms.forEach((item, idx) => {
+
+                    $.ajax({
+                        data: {
+                            id: item,
+                            id_analis: tampungs,
+                            id_pengajuan: id_pengajuan,
+                            _token: "{{ csrf_token() }}"
+                        },
+                        url: url,
+                        type: "POST",
+                        success: function(response) {
+
+                            if( idx == semuaIdx){
+                                $('#modalana').modal('hide');
+                                var status = 'diterima';
+
+                                $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+                                $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                                    $("#success-alert").alert('close');
+                                    location.reload();
+                                });
+
+                                // enable
+                                $("#tbh_analis").prop("disabled", false);
+                                $("#loading_add_analis").html('');
+                            }
+                        },
+                        error: function(XMLHttpRequest) {
+                            console.log(XMLHttpRequest);
+                        }
+                    });
+
+                });
+            }
+
 		});
 
 		$('.ya_app').click(function() {

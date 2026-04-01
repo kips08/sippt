@@ -412,7 +412,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_pengujian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "01";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -479,7 +479,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -1736,7 +1736,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_inspeksi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "07";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -1802,7 +1802,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_inspeksi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2053,7 +2053,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_tekpro;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "08";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -2118,7 +2118,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_tekpro, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2372,7 +2372,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_konsultasi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "09";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -2436,7 +2436,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_konsultasi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2689,7 +2689,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_inkubasi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "10";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -2754,7 +2754,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_inkubasi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3006,7 +3006,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_ti;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "11";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -3071,7 +3071,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3323,7 +3323,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_jasalainnya;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "12";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -3388,7 +3388,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_jasalainnya, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3640,7 +3640,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_rbpi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "15";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -3705,7 +3705,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_rbpi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample, 
+						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3964,7 +3964,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "16";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -4031,7 +4031,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sample,
+						'jml_sample' => $request->jml_sample ?? 0,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -4299,7 +4299,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "17";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -4366,7 +4366,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sample,
+						'jml_sample' => $request->jml_sample ?? 0,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -8555,7 +8555,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "19";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -8622,7 +8622,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sample,
+						'jml_sample' => $request->jml_sample ?? 0,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,

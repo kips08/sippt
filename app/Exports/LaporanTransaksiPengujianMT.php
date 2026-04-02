@@ -56,7 +56,30 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         $valueSheet[5] =  ["","","","","",""];
        // dd($this->jnsRpt);
         
-        $valueSheet[6] =  ["No","Nomor Internal","Tanggal Pengajuan","Tanggal Mulai","Tanggal Selesai","Kategori","Nama Penyelia","Nama Analis","Kode Laboratorium","Nama Laboratorium","Nama Sample","Acuan Peraturan","Parameter Uji","Keterangan","Metode Uji","Hasil Uji","Satuan","Baku Mutu","Keterangan Uji","Status Akhir","SLA/Waktu Selesai"];
+        $valueSheet[6] =  [
+            "No",
+            "Nomor Internal",
+            "Tanggal Pengajuan",
+            "Tanggal Mulai",
+            "Tanggal Selesai",
+            "Kategori",
+            "Nama Penyelia",
+            "Nama Analis",
+            "Kode Laboratorium",
+            "Nama Laboratorium",
+            "Nama Sample",
+            "Acuan Peraturan",
+            "Parameter Uji",
+            "Keterangan",
+            "Metode Uji",
+            "Hasil Uji",
+            "Satuan",
+            "Baku Mutu",
+            "Keterangan Uji",
+            "Status Akhir",
+            "SLA/Waktu Selesai",
+            "SLA/Waktu Selesai (Hari)"
+        ];
 
         
         $x=7;
@@ -152,6 +175,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $lamakerja = round($totalwaktu / 60, 2);
 
             $st = $trasaksi->waktu . "/" . $lamakerja . " -Jam";
+            $lamakerja_hari = round($lamakerja / 24, 2);
+            $st_hari = $trasaksi->waktu . "/" . $lamakerja_hari . " -Hari";
             
             if ($trasaksi->status == 4) {
                 $status = "Sudah Selesai";
@@ -203,7 +228,8 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $trasaksi->bakumutu,
                     $trasaksi->uraian_pengujian,
                     $status,
-                    $st
+                    $st,
+                    $st_hari
                 ];
             
 
@@ -243,7 +269,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             AfterSheet::class    => function(AfterSheet $event) {
 
 
-                $stylest="B1:U1";
+                $stylest="B1:W1";
 
                 
                 $event->sheet->getDelegate()->getStyle($stylest)
@@ -258,7 +284,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
     {
         
         
-        $mergeCells="B1:U1";
+        $mergeCells="B1:W1";
         
 
         $sheet->mergeCells($mergeCells);
@@ -273,7 +299,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
         ];
 
      
-        $sheet->getStyle('B7:U'.$this->rowAkhir)->applyFromArray($styleArray);
+        $sheet->getStyle('B7:W'.$this->rowAkhir)->applyFromArray($styleArray);
     
         
 

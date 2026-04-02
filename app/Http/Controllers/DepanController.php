@@ -3996,7 +3996,6 @@ class DepanController extends Controller
 			$pelanggan = DB::table('rpt_uji_kalibrasi')
 				->select(DB::raw('count(DISTINCT rpt_uji_kalibrasi.nama_pelanggan, jenis_pelanggan) as count'))
 				->where('rpt_uji_kalibrasi.id_satker', $idsatker)
-				->where('kode_uji', $kode_uji)
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
@@ -4342,6 +4341,8 @@ class DepanController extends Controller
 				$pelanggan->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$pelanggan1->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$pelanggan2->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 				
@@ -4362,6 +4363,8 @@ class DepanController extends Controller
 				$pelanggan->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$pelanggan1->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
+				
+				$pelanggan2->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 
 				$order->whereBetween('tanggal_selesai', [[Carbon::parse(date('Y-m-d', strtotime($tgl1)))->startOfDay(), Carbon::parse(date('Y-m-d', strtotime($tgl2)))->endOfDay()]]);
 				

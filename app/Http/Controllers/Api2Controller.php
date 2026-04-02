@@ -4240,7 +4240,7 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sampel' => 'integer|min:0',
+			'jml_sample' => 'integer|min:0',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
@@ -4299,7 +4299,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sampel ?? 0;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "17";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -4366,7 +4366,7 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sampel ?? 0,
+						'jml_sample' => $request->jml_sample ?? 0,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -7535,7 +7535,7 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_sampel' => 'integer|min:0',
+			'jml_sample' => 'integer|min:0',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
@@ -7615,7 +7615,7 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->uraian_verifikasi;
 			$insert->uraian_pengujian = $request->keterangan_lainnya;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sampel;
+			$insert->jml_sample = $request->jml_sample;
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
@@ -7683,7 +7683,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->keterangan_lainnya,
 						'jenis_sertifikasi' => $jenis_verifikasi,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sampel,
+						'jml_sample' => $request->jml_sample,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,

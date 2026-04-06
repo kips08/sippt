@@ -389,6 +389,10 @@ class DashboardDetailController extends Controller
                                 WHEN tbl_jns_uji.jns_pengujian = 'Alih Teknologi dan RBPI' THEN 'Laporan'
                                 WHEN tbl_jns_uji.jns_pengujian = 'Inkubator Bisnis' THEN 'Laporan'
                                 WHEN tbl_jns_uji.jns_pengujian = 'Rancang Bangun' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Penyelenggara Uji Profisiensi' THEN 'Laporan'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Produsen Bahan Acuan' THEN 'Sample'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Verifikasi' THEN 'Sample'
+                                WHEN tbl_jns_uji.jns_pengujian = 'Pemeriksaan Produk Halal' THEN 'Sample'
                                 ELSE 'Tidak Diketahui'
                                 END as satuan_uraian_layanan"
                             ),
@@ -520,7 +524,7 @@ class DashboardDetailController extends Controller
                                     WHEN rpt_uji_kalibrasi.kode_uji = '15' THEN 'Rancang Bangun'
                                     WHEN rpt_uji_kalibrasi.kode_uji = '16' THEN 'Penyelenggara Uji Profisiensi'
                                     WHEN rpt_uji_kalibrasi.kode_uji = '17' THEN 'Produsen Bahan Acuan'
-                                    WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Verifikasi TKDN'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Verifikasi'
                                     WHEN rpt_uji_kalibrasi.kode_uji = '19' THEN 'Pemeriksaan Produk Halal'
                                     ELSE 'Tidak Diketahui'
                                 END as jenis_pelayanan
@@ -536,7 +540,29 @@ class DashboardDetailController extends Controller
                             DB::raw("
                                 COALESCE(rpt_uji_kalibrasi.jml_sample, 0) as jumlah_sample"
                             ),
-                            'rpt_uji_kalibrasi.tanggal as satuan_uraian_layanan',
+                            DB::raw("
+                                CASE 
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '01' THEN 'Sample'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '02' THEN 'Sample'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '03' THEN 'Alat'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '05' THEN 'Sertifikat'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '06' THEN 'Orang'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '07' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '08' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '09' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '11' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '12' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '13' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '14' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '10' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '15' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '16' THEN 'Laporan'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '17' THEN 'Sample'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN 'Sample'
+                                    WHEN rpt_uji_kalibrasi.kode_uji = '19' THEN 'Sample'
+                                    ELSE 'Tidak Diketahui'
+                                END as satuan_uraian_layanan
+                            "),
                             'rpt_uji_kalibrasi.tanggal_bayar',
                             'rpt_uji_kalibrasi.tanggal_pengesahan',
                             DB::raw("'' as kode_pelanggan"),

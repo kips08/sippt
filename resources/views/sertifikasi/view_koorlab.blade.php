@@ -65,6 +65,7 @@ $rupiah 	= 'Rp ' . number_format($total_bayar, 0, ',', '.');
             <div id="loading_add_analis"></div>
 			<div class="modal-footer">
 				<input type="hidden" name="id_prm" id="id_prm">
+                <input type="hidden" name="id_sample" id="id_sample">
 				<button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
 				<button type="button" class="btn btn-warning tbh_analis" id="tbh_analis">Tambah Team Audit</button>
 			</div>
@@ -396,38 +397,123 @@ $tgl_berakhir = !empty($jdwl->tgl_berakhir) ? date('d-m-Y', strtotime($jdwl->tgl
 $tgl_mulai_rapat = !empty($jdwl_rpt->tgl_mulai) ? date('d-m-Y', strtotime($jdwl_rpt->tgl_mulai)) : '-';
 $tgl_berakhir_rapat = !empty($jdwl_rpt->tgl_berakhir) ? date('d-m-Y', strtotime($jdwl_rpt->tgl_berakhir)) : '-';
 
-$cek_ngaudit = DB::table('tbl_uji_parameter')
-				->select('id')
-				->where('id_pengajuan', $id_pengajuan)
-				->whereRaw("(case when
-				(select users.id
-					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id
-					join tbl_level on tbl_level.id = users.`level`
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
-					and SUBSTRING(nama_level,1,12) = 'Lead Auditor' limit 1) is not null
-				then 1
-				else 0 end +
+// $cek_ngaudit = DB::table('tbl_uji_parameter')
+// 				->select('id')
+// 				->where('id_pengajuan', $id_pengajuan)
+// 				->whereRaw("(case when
+// 				(select users.id
+// 					from tbl_jadwalkomite
+// 					join users on users.id = tbl_jadwalkomite.user_id
+// 					join tbl_level on tbl_level.id = users.`level`
+// 					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
+// 					and SUBSTRING(nama_level,1,12) = 'Lead Auditor' limit 1) is not null
+// 				then 1
+// 				else 0 end +
 
-				case when
-				(select users.id
-					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id
-					join tbl_level on tbl_level.id = users.`level`
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
-					and SUBSTRING(nama_level,1,7) = 'Auditor' limit 1) is not null
-				then 1
-				else 0 end +
+// 				case when
+// 				(select users.id
+// 					from tbl_jadwalkomite
+// 					join users on users.id = tbl_jadwalkomite.user_id
+// 					join tbl_level on tbl_level.id = users.`level`
+// 					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
+// 					and SUBSTRING(nama_level,1,7) = 'Auditor' limit 1) is not null
+// 				then 1
+// 				else 0 end +
 
-				case when
-				(select users.id
-					from tbl_jadwalkomite
-					join users on users.id = tbl_jadwalkomite.user_id
-					join tbl_level on tbl_level.id = users.`level`
-					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
-					and SUBSTRING(nama_level,1,11) = 'Tim Penilai' limit 1) is not null
-				then 1
-				else 0 end ) = 2")->first();
+// 				case when
+// 				(select users.id
+// 					from tbl_jadwalkomite
+// 					join users on users.id = tbl_jadwalkomite.user_id
+// 					join tbl_level on tbl_level.id = users.`level`
+// 					where tbl_jadwalkomite.id_param = tbl_uji_parameter.id
+// 					and SUBSTRING(nama_level,1,11) = 'Tim Penilai' limit 1) is not null
+// 				then 1
+// 				else 0 end ) = 2")->first();
+
+// $cek_ngaudit->id = null;
+
+$param_with_role = DB::table('tbl_uji_parameter as tbl_uji_parameter_')
+                    ->select([
+                        "tbl_uji_parameter_.id", "tbl_uji_parameter_.id_sample","kriteria_uji",
+                        "tbl_uji_sample.nama_bahan","tbl_uji_sample.ket_sample",
+                        DB::raw("
+                            (case
+                                    when LOWER(REPLACE(kriteria_uji, ' ', '')) like '%a)auditorkepala%' then 'Lead Auditor'
+                                    when LOWER(REPLACE(kriteria_uji, ' ', '')) like '%b)auditor%' then 'Auditor'
+                                    when LOWER(REPLACE(kriteria_uji, ' ', '')) like '%c)tenagaahli%' then 'Tim Penilai'
+                                    when LOWER(REPLACE(kriteria_uji, ' ', '')) like '%d)petugaspengambilcontoh%' then 'PPC'
+                                    when LOWER(REPLACE(kriteria_uji, ' ', '')) like '%jasaperdiemuntuk%' then 'Lead Auditor|Auditor|Tim Penilai|PPC'
+                                    ELSE (
+
+                                        select GROUP_CONCAT(
+                                            (case
+                                                when LOWER(REPLACE(tup.kriteria_uji, ' ', '')) like '%a)auditorkepala%' then 'Lead Auditor'
+                                                when LOWER(REPLACE(tup.kriteria_uji, ' ', '')) like '%b)auditor%' then 'Auditor'
+                                                when LOWER(REPLACE(tup.kriteria_uji, ' ', '')) like '%c)tenagaahli%' then 'Tim Penilai'
+                                                when LOWER(REPLACE(tup.kriteria_uji, ' ', '')) like '%d)petugaspengambilcontoh%' then 'PPC'
+                                                when LOWER(REPLACE(tup.kriteria_uji, ' ', '')) like '%jasaperdiemuntuk%' then 'Lead Auditor|Auditor|Tim Penilai|PPC'
+                                                ELSE NULL
+                                            end)
+                                            SEPARATOR '|'
+                                        ) AS nama_level from tbl_uji_parameter as tup where tup.id_sample = tbl_uji_parameter_.id_sample GROUP BY tup.id_sample
+                                    )
+                            end) as levels
+                        "),
+                    ])
+                    ->leftJoin('tbl_uji_sample','tbl_uji_sample.id_sample','tbl_uji_parameter_.id_sample')
+
+                    // ->leftJoin("tbl_jadwalkomite",'tbl_jadwalkomite.id_param','tbl_uji_parameter_.id')
+                    // ->leftJoin("users", "users.id", "tbl_jadwalkomite.user_id")
+                    // ->leftJoin("tbl_level","tbl_level.id", "users.level")
+                    // ->whereNot('users.user_id', 0)
+
+                    ->where("tbl_uji_parameter_.id_pengajuan", $id_pengajuan)
+                    ->get();
+
+$jdwl_komite_ = DB::table('tbl_jadwalkomite')
+    ->select(['id_tr','id_param','user_id','id_pengajuan','tbl_level.nama_level'])
+    ->join("users", "users.id", "tbl_jadwalkomite.user_id")
+    ->join("tbl_level","tbl_level.id", "users.level")
+    ->where("id_pengajuan", $id_pengajuan)
+    // ->whereNot('user_id', 0)
+    ->get();
+
+$newjdwlkomite = [];
+foreach($jdwl_komite_ as $jdwlkomite_){
+    $newjdwlkomite[$jdwlkomite_->id_param][] = $jdwlkomite_->nama_level;
+}
+
+$cek_ngaudit = (object)[];
+$cek_ngaudit->id = null;
+$level_unavailable_in_param = [];
+foreach($param_with_role as $pwr){
+
+    $user_levels = explode("|",$pwr->levels);
+    $available_level = $newjdwlkomite[$pwr->id] ? $newjdwlkomite[$pwr->id] : [];
+
+    foreach($user_levels as $ul){
+
+        $needed_level_ = $ul;
+        $needed_level = strtolower(str_replace(' ', '', $ul));
+        $needed_level_caracter_length = strlen($needed_level);
+
+        for($a = 0; $a < count($available_level) ; $a++){
+            if($needed_level == substr( strtolower(str_replace(' ', '',  $available_level[$a])) , 0, $needed_level_caracter_length) || $needed_level == 'ppc' ){ // dan jika ppc boleh tidak di pilih
+                break;
+            }
+            if( count($available_level) == ($a + 1) ){
+                $level_unavailable_in_param[] = [
+                    "id_param" => $pwr->id,
+                    "sample" => $pwr->nama_bahan,
+                    "ket_sample" => $pwr->ket_sample,
+                    "param" => $pwr->kriteria_uji,
+                    "level" => $needed_level_
+                ];
+                $cek_ngaudit->id = $pwr->id;
+            }
+        }
+    }
+}
 
 ?>
 <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
@@ -617,7 +703,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
                                                                             if( $id_sample_sebelumnya != $h->id_sample){
                                                                                 $str_id_params_persample = implode('|',$list_id_param_per_sample[$h->id_sample]);
 																			    // echo '<td style="vertical-align: middle;"><button type="button" id="' . $info2 . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Auditt</button></td>';
-                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $str_id_params_persample . '" class="btn btn-success btn_analis"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
+                                                                                echo '<td style="vertical-align: middle;"><button type="button" id="' . $str_id_params_persample . '" class="btn btn-success btn_analis" data-id-sample="'.$h->id_sample.'"><i class="fa fa-check"></i> Pilih Team Audit</button></td>';
                                                                             }else{
                                                                                 echo '<td style="vertical-align: middle;"></td>';
                                                                             }
@@ -634,7 +720,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 													</p>
 
 																										                                                <p class="card-text">
-														<div class="table-responsive">
+														{{-- <div class="table-responsive">
 															<table id="example88" class="table table-bordered table-striped">
 																<thead>
 																	<tr>
@@ -646,23 +732,111 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																</thead>
 																<tbody>
 																	<?php
-																	$i = 1;
-																	if (!empty($pic_ppc)) {
-																		foreach ($pic_ppc as $h) {
-																			$info1 = $h->id_tr;     echo '<tr>';
-																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;"><b>' . $h->name . '</b> - '. $h->nama_level .' </td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';
-																			echo '</tr>';
-																		}
-																	}
+																	// $i = 1;
+																	// if (!empty($pic_ppc)) {
+																	// 	foreach ($pic_ppc as $h) {
+																	// 		$info1 = $h->id_tr;     echo '<tr>';
+																	// 		echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+																	// 		echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
+																	// 		echo '<td style="vertical-align: middle;"><b>' . $h->name . '</b> - '. $h->nama_level .' </td>';
+																	// 		echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del"><i class="fa fa-trash"></i> Delete</button></td>';
+																	// 		echo '</tr>';
+																	// 	}
+																	// }
 
 
 																	?>
 																</tbody>
 															</table>
+														</div> --}}
+
+                                                        {{-- tabel hasil penambahan analis terbaru telah di siapkan, agar tampilan analis per sample dan per parameter terlihat jelas --}}
+                                                        <div class="table-responsive">
+															<table id="example88" class="table table-bordered table-striped">
+																<thead>
+																	<tr>
+																		<th style="text-align:center; width:4%">No.</th>
+                                                                        <th style="text-align:center; width:10%">Produk</th>
+                                                                        <th style="text-align:center; width:10%">Keterangan</th>
+																		<th style="text-align:center; width:10%">Parameter</th>
+																		<th style="text-align:center; width:15%">Nama Team</th>
+																		<th style="text-align:center; width:10%">Action</th>
+																	</tr>
+																</thead>
+																<tbody>
+																	<?php
+
+                                                                        if (!empty($pic_ppc)) {
+                                                                            $model_data_pic_ppc = [];
+                                                                            foreach($pic_ppc as $itemppc){
+                                                                                $model_data_pic_ppc[$itemppc->id_sample][$itemppc->id_param][] = [
+                                                                                    "nama_bahan" => $itemppc->nama_bahan,
+                                                                                    "ket_sample" => $itemppc->ket_sample,
+                                                                                    "id_tr" => $itemppc->id_tr,
+                                                                                    "kriteria_uji" => $itemppc->kriteria_uji,
+                                                                                    "user_id" => $itemppc->user_id,
+                                                                                    "nama_level" => $itemppc->nama_level,
+                                                                                    "name" => $itemppc->name,
+                                                                                ];
+                                                                            }
+
+                                                                            if( count($model_data_pic_ppc) > 0 ){
+                                                                                $iii = 1;
+                                                                                foreach($model_data_pic_ppc as $item_id_sample => $item_ppc){
+
+                                                                                    $sample_params = $model_data_pic_ppc[$item_id_sample];
+                                                                                    $jmlrowpersample = 0;
+
+                                                                                    foreach($sample_params as $item_id_param => $item_prm){
+                                                                                        $jdwl_kmte = $model_data_pic_ppc[$item_id_sample][$item_id_param];
+                                                                                        $jmlrowpersample = $jmlrowpersample + count($jdwl_kmte);
+                                                                                    }
+
+                                                                                    $idxsample_param = 0;
+                                                                                    foreach($sample_params as $item_id_param => $item_prm){
+
+                                                                                        $jdwl_kmte = $model_data_pic_ppc[$item_id_sample][$item_id_param];
+                                                                                        $jmljdwl_kmte = count($jdwl_kmte);
+
+                                                                                        $idxjdwl_kmte = 0;
+                                                                                        foreach($jdwl_kmte as $item_jdwl_kmte){
+                                                                                            $info1 = $item_jdwl_kmte['id_tr'];
+
+                                                                                            echo '<tr>';
+
+                                                                                            if( $idxsample_param == 0 && $idxjdwl_kmte == 0){
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" align="center" style="vertical-align: middle;">' . $iii++ . '.</td>';
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" style="vertical-align: middle;">' . $item_jdwl_kmte['nama_bahan'] . '</td>';
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" style="vertical-align: middle;">' . $item_jdwl_kmte['ket_sample'] . '</td>';
+                                                                                            }else{
+
+                                                                                            }
+
+                                                                                            if( $idxjdwl_kmte == 0){
+                                                                                                echo '<td rowspan="'.$jmljdwl_kmte.'" style="vertical-align: middle;">' . $item_jdwl_kmte['kriteria_uji'] . '</td>';
+                                                                                            }else{
+
+                                                                                            }
+
+                                                                                            echo '<td style="vertical-align: middle;"><b>' . $item_jdwl_kmte['name'] . '</b> - '. $item_jdwl_kmte['nama_level'] .' </td>';
+                                                                                            echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del btn-sm"><i class="fa fa-trash"></i> Delete</button></td>';
+
+                                                                                            echo '</tr>';
+
+                                                                                            $idxjdwl_kmte++;
+                                                                                        }
+
+                                                                                        $idxsample_param++;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+
+																	?>
+																</tbody>
+															</table>
 														</div>
+
 													</p>
 													@else
 
@@ -722,7 +896,7 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 														</div>
 													</p>
 																										                                                                  <p class="card-text">
-														<div class="table-responsive">
+														{{-- <div class="table-responsive">
 															<table id="example88" class="table table-bordered table-striped">											<thead>
 																	<tr>
 																		<th style="text-align:center; width:4%">No.</th>
@@ -733,18 +907,104 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 																</thead>
 																<tbody>
 																	<?php
-																	$i = 1;
-																	if (!empty($pic_ppc)) {
-																		foreach ($pic_ppc as $h) {
-																			$info1 = $h->id_tr;     echo '<tr>';
-																			echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
-																			echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
-																			echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis disabled"><i class="fa fa-trash"></i> Delete</button></td>';
-																			echo '</tr>';
-																		}
-																	}
+																	// $i = 1;
+																	// if (!empty($pic_ppc)) {
+																	// 	foreach ($pic_ppc as $h) {
+																	// 		$info1 = $h->id_tr;     echo '<tr>';
+																	// 		echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+																	// 		echo '<td style="vertical-align: middle;">' . $h->kriteria_uji . '</td>';
+																	// 		echo '<td style="vertical-align: middle;">' . $h->name . '</td>';
+																	// 		echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis disabled"><i class="fa fa-trash"></i> Delete</button></td>';
+																	// 		echo '</tr>';
+																	// 	}
+																	// }
 
+
+																	?>
+																</tbody>
+															</table>
+														</div> --}}
+
+                                                        <div class="table-responsive">
+															<table id="example88" class="table table-bordered table-striped">
+																<thead>
+																	<tr>
+																		<th style="text-align:center; width:4%">No.</th>
+                                                                        <th style="text-align:center; width:10%">Produk</th>
+                                                                        <th style="text-align:center; width:10%">Keterangan</th>
+																		<th style="text-align:center; width:10%">Parameter</th>
+																		<th style="text-align:center; width:15%">Nama Team</th>
+																		<th style="text-align:center; width:10%">Action</th>
+																	</tr>
+																</thead>
+																<tbody>
+																	<?php
+
+                                                                        if (!empty($pic_ppc)) {
+                                                                            $model_data_pic_ppc = [];
+                                                                            foreach($pic_ppc as $itemppc){
+                                                                                $model_data_pic_ppc[$itemppc->id_sample][$itemppc->id_param][] = [
+                                                                                    "nama_bahan" => $itemppc->nama_bahan,
+                                                                                    "ket_sample" => $itemppc->ket_sample,
+                                                                                    "id_tr" => $itemppc->id_tr,
+                                                                                    "kriteria_uji" => $itemppc->kriteria_uji,
+                                                                                    "user_id" => $itemppc->user_id,
+                                                                                    "nama_level" => $itemppc->nama_level,
+                                                                                    "name" => $itemppc->name,
+                                                                                ];
+                                                                            }
+
+                                                                            if( count($model_data_pic_ppc) > 0 ){
+                                                                                $iii = 1;
+                                                                                foreach($model_data_pic_ppc as $item_id_sample => $item_ppc){
+
+                                                                                    $sample_params = $model_data_pic_ppc[$item_id_sample];
+                                                                                    $jmlrowpersample = 0;
+
+                                                                                    foreach($sample_params as $item_id_param => $item_prm){
+                                                                                        $jdwl_kmte = $model_data_pic_ppc[$item_id_sample][$item_id_param];
+                                                                                        $jmlrowpersample = $jmlrowpersample + count($jdwl_kmte);
+                                                                                    }
+
+                                                                                    $idxsample_param = 0;
+                                                                                    foreach($sample_params as $item_id_param => $item_prm){
+
+                                                                                        $jdwl_kmte = $model_data_pic_ppc[$item_id_sample][$item_id_param];
+                                                                                        $jmljdwl_kmte = count($jdwl_kmte);
+
+                                                                                        $idxjdwl_kmte = 0;
+                                                                                        foreach($jdwl_kmte as $item_jdwl_kmte){
+                                                                                            $info1 = $item_jdwl_kmte['id_tr'];
+
+                                                                                            echo '<tr>';
+
+                                                                                            if( $idxsample_param == 0 && $idxjdwl_kmte == 0){
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" align="center" style="vertical-align: middle;">' . $iii++ . '.</td>';
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" style="vertical-align: middle;">' . $item_jdwl_kmte['nama_bahan'] . '</td>';
+                                                                                                echo '<td rowspan="'.$jmlrowpersample.'" style="vertical-align: middle;">' . $item_jdwl_kmte['ket_sample'] . '</td>';
+                                                                                            }else{
+
+                                                                                            }
+
+                                                                                            if( $idxjdwl_kmte == 0){
+                                                                                                echo '<td rowspan="'.$jmljdwl_kmte.'" style="vertical-align: middle;">' . $item_jdwl_kmte['kriteria_uji'] . '</td>';
+                                                                                            }else{
+
+                                                                                            }
+
+                                                                                            echo '<td style="vertical-align: middle;"><b>' . $item_jdwl_kmte['name'] . '</b> - '. $item_jdwl_kmte['nama_level'] .' </td>';
+                                                                                            echo '<td style="vertical-align: middle;"><button type="button" id="' . $info1 . '" class="btn btn-danger btn_analis_del btn-sm disabled"><i class="fa fa-trash"></i> Delete</button></td>';
+
+                                                                                            echo '</tr>';
+
+                                                                                            $idxjdwl_kmte++;
+                                                                                        }
+
+                                                                                        $idxsample_param++;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
 
 																	?>
 																</tbody>
@@ -1161,19 +1421,135 @@ $cek_ngaudit = DB::table('tbl_uji_parameter')
 			keterang +='</select>	</div>  <div class="form-group"></div> <hr>';
 		$('#tbh_keterangan').click(function(){
 
+            let list_parameter_uji = @json($parameter_uji);
+            let id_prm_ = $('#id_prm').val();
+            let id_prms_ = id_prm_.split('|');
+            // console.log(id_prms_);
+
+            let list_param_per_sample = list_parameter_uji.filter(itemData =>
+                id_prms_.includes(itemData.id.toString())
+            );
+
+            // console.log(list_param_per_sample);
+
+            let name_level_param = {
+                "Jasa perdiem untuk": "Lead Auditor|Auditor|Tim Penilai|PPC",
+                "a) Auditor Kepala": "Lead Auditor",
+                "b) Auditor": "Auditor",
+                "c) Tenaga ahli": "Tim Penilai",
+                "d) Petugas pengambil contoh": "PPC"
+            };
+            let jumlah_name_level_param = Object.keys(name_level_param).length;
+
+            let general_param_ids = [];
+            let user_levels_show = [];
+            let sample_param_level = [];
+
+            list_param_per_sample.forEach((itemData) => {
+
+                let clean_kriteria_uji = itemData.kriteria_uji
+                    .replace(/\s/g, "")
+                    .toLowerCase();
+
+                // console.log(clean_kriteria_uji);
+
+                let idx_nlp = 1;
+
+                for (let key in name_level_param) {
+
+                    let clean_key = key.replace(/\s/g, "").toLowerCase();
+
+                    // console.log("hasil dari " + itemData.id + " ke - "+ idx_nlp + " : " + (name_level_param.length == idx_nlp) +" dengan total "+ jumlah_name_level_param );
+
+                    if (clean_kriteria_uji.includes(clean_key)) {
+
+                        user_levels_show.push(name_level_param[key]);
+
+                        if('Jasa perdiem untuk'.replace(/\s/g, "").toLowerCase() == clean_key ){
+                            general_param_ids.push(itemData.id);
+                        }else{
+                            let level_k = name_level_param[key].replace(/\s/g, "").toLowerCase();
+                            sample_param_level[level_k] = {
+                                "id_sample" : itemData.id_sample,
+                                "id_param" : itemData.id,
+                                "nama_level" : name_level_param[key]
+                            };
+                        }
+
+                        break; // keluar dari loop key
+                    }
+
+                    if(jumlah_name_level_param == idx_nlp ){
+                        general_param_ids.push(itemData.id);
+                    }
+
+                    idx_nlp = idx_nlp + 1;
+                }
+
+            });
+
+            // console.log(sample_param_level);
+            // console.log(general_param_ids);
+            // console.log(user_levels_show)
+
+
             var id_compnent_item_analis = Date.now() + Math.random().toString(16).slice(2);
 
             var keterang_ = '<div id="'+id_compnent_item_analis+'"> <div class="form-group row"> <div class="col-10"> <select name="id_analis[]" id="id_analis" class="form-control select2" onChange="cekaudit(this)"><option selected value="0" disabled>-- Pilih Team Audit --</option>';
 
-            <?php if(!empty($analis)){ ?>
-                <?php foreach($analis as $analisas){ ?>
-                    keterang_ += '<option value="<?= $analisas->id ?>"><?= $analisas->name ?> - <?= $analisas->nama_level ?></option>';
-                <?php } ?>
-            <?php } ?>
+            // <?php if(!empty($analis)){ ?>
+            //     <?php foreach($analis as $analisas){ ?>
+            //         // if (user_levels_show.includes("<?= $analisas->nama_level ?>")){
+            //             keterang_ += '<option value="<?= $analisas->id ?>"><?= $analisas->name ?> - <?= $analisas->nama_level ?></option>';
+            //         // }
+            //     <?php } ?>
+            // <?php } ?>
+
+            let analis_ = @json($analis);
+            // console.log(analis_);
+            if( analis_.length > 0 ){
+                analis_.forEach( (item_analis_) => {
+
+                    let nama_level_analis = item_analis_.nama_level;
+                    nama_level_analis = nama_level_analis.replace(/\s/g, "").toLowerCase();
+
+                    for(i = 0 ; i < user_levels_show.length ; i++) {
+                        let needed_level = user_levels_show[i].replace(/\s/g, "").toLowerCase();
+                        let needed_level_caracter_length = needed_level.length;
+                        // console.log("cek : "+ needed_level);
+                        if(
+                            needed_level == nama_level_analis.substring(0, needed_level_caracter_length) ||
+                            (
+                                needed_level == 'Lead Auditor|Auditor|Tim Penilai|PPC'.replace(/\s/g, "").toLowerCase()
+                                // && needed_level.includes(nama_level_analis)
+                            )
+                        ){
+                            // console.log("nah ketemu : "+ needed_level);
+                            // // versi awal
+                            // keterang_ += '<option value="'+ item_analis_.id + '">' + item_analis_.name + ' - ' + item_analis_.nama_level +'</option>';
+
+                            let level_param_detail = sample_param_level[needed_level];
+                            // console.log("cek ada gk ketika "+ needed_level)
+                            // console.log(level_param_detail)
+                            let addtional_param_ids = [];
+                            if( level_param_detail != null ){
+                                addtional_param_ids.push(level_param_detail.id_param);
+                            }
+                            addtional_param_ids = [...addtional_param_ids, ...general_param_ids];
+                            addtional_param_ids = addtional_param_ids.join('|'); // array ke string | kalo string ke array str.split('|');
+                            let param_ids_owned = addtional_param_ids;
+
+                            keterang_ += '<option value="'+ item_analis_.id + "||" + param_ids_owned + '">' + item_analis_.name + ' - ' + item_analis_.nama_level +'</option>';
+                            break;
+                        }
+                    }
+                })
+            }
 
 			keterang_ +='</select></div> <div class="col-2"><button class="btn btn-danger btn-del-item-analis btn-sm" value="'+id_compnent_item_analis+'"><i class="fa fa-minus"></i></button></div>	</div>  <div class="form-group"></div> <hr></div>';
 
 			const para = document.createElement("div");
+            para.setAttribute("class", "dinamis_select_analis");
 			html = keterang_.trim(); // Never return a space text node as a result
 			para.innerHTML = html;
 			document.getElementById("div_keterangan").appendChild(para);
@@ -1429,6 +1805,13 @@ $('.inputlamp').click(function(){
 			var dt = val.split('Þ');
 			$('#id_prm').val(dt[0]);
 
+            let id_sample = $(this).data("id-sample");
+            // console.log("id sample : "+ id_sample );
+            $("#id_sample").val(id_sample);
+
+            //hapus semua isi select pilihan team analis ketika pernah muncul agar daftarnya ke reset
+            $(".dinamis_select_analis").remove();
+
 		});
 
 		$('.tbh_analis').click(function() {
@@ -1438,81 +1821,151 @@ $('.inputlamp').click(function(){
 			var id_analis2 = document.getElementsByName('id_analis[]');
 			var id_prm = $('#id_prm').val();
             var id_prms = id_prm.split('|');
+            var id_sample = $("#id_sample").val();
 
-            var tampungs = "";
-            for (var i = 0; i < id_analis2.length; i++) {
-                var a = id_analis2[i];
-                tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
-            }
+            // var tampungs = "";
+            // for (var i = 0; i < id_analis2.length; i++) {
+            //     var a = id_analis2[i];
+            //     tampungs = tampungs + ((i > 0) ? "Þ " : "") + a.value;
+            // }
 
-            if( id_prms.length == 1){
+            // if( id_prms.length == 1){
+            //     $.ajax({
+            //         data: {
+            //             id: id_prm,
+            //             id_analis: tampungs,
+            //             id_pengajuan: id_pengajuan,
+            //             _token: "{{ csrf_token() }}"
+            //         },
+            //         url: url,
+            //         type: "POST",
+            //         success: function(response) {
+            //             $('#modalana').modal('hide');
+            //             var status = 'diterima';
+
+            //             $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+            //             $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+            //                 $("#success-alert").alert('close');
+            //                 location.reload();
+            //             });
+            //         },
+            //         error: function(XMLHttpRequest) {
+            //             console.log(XMLHttpRequest);
+            //         }
+            //     });
+
+            // }else if( id_prms.length > 1){
+
+            //     // disable
+            //     $("#tbh_analis").prop("disabled", true);
+            //     $("#loading_add_analis").html('<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>');
+
+            //     let semuaIdx = id_prms.length - 1;
+
+            //     id_prms.forEach((item, idx) => {
+
+            //         $.ajax({
+            //             data: {
+            //                 id: item,
+            //                 id_analis: tampungs,
+            //                 id_pengajuan: id_pengajuan,
+            //                 _token: "{{ csrf_token() }}"
+            //             },
+            //             url: url,
+            //             type: "POST",
+            //             success: function(response) {
+
+            //                 if( idx == semuaIdx){
+            //                     $('#modalana').modal('hide');
+            //                     var status = 'diterima';
+
+            //                     $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+            //                     $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+            //                         $("#success-alert").alert('close');
+            //                         location.reload();
+            //                     });
+
+            //                     // enable
+            //                     $("#tbh_analis").prop("disabled", false);
+            //                     $("#loading_add_analis").html('');
+            //                 }
+            //             },
+            //             error: function(XMLHttpRequest) {
+            //                 console.log(XMLHttpRequest);
+            //             }
+            //         });
+
+            //     });
+            // }
+
+            // disable
+            $("#tbh_analis").prop("disabled", true);
+            $("#loading_add_analis").html('<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>');
+
+            let semuaIdx = id_prms.length - 1;
+
+            id_prms.forEach((item, idx) => {
+
+                // let idAnalisAnalis = [];
+                let strIdAnalisAnalis = "";
+                let idxIdAnalisAnalis = 0;
+
+                for (var i = 0; i < id_analis2.length; i++) {
+                    var a = id_analis2[i].value;
+                    let analisValueComponent = a.split('||'); // index 0 id analis, index 1 id params nya
+                    let analisId = analisValueComponent[0];
+                    let params = analisValueComponent[1] ?? [];
+                    if( params.includes(item) ){
+                        // idAnalisAnalis.push(analisId);
+                        strIdAnalisAnalis = strIdAnalisAnalis + ((idxIdAnalisAnalis > 0) ? "Þ " : "") + analisId;
+                        idxIdAnalisAnalis++;
+                    }
+                }
+
+                // console.log("param : "+item+" analisnya "+ strIdAnalisAnalis);
+
+                // let modelPost = {
+                //     id: item,
+                //     id_analis: strIdAnalisAnalis,
+                //     id_pengajuan: id_pengajuan,
+                //     id_sample: id_sample,
+                //     _token: "{{ csrf_token() }}"
+                // };
+                // console.log(modelPost);
+
                 $.ajax({
                     data: {
-                        id: id_prm,
-                        id_analis: tampungs,
+                        id: item,
+                        id_analis: strIdAnalisAnalis,
                         id_pengajuan: id_pengajuan,
+                        id_sample: id_sample,
                         _token: "{{ csrf_token() }}"
                     },
                     url: url,
                     type: "POST",
                     success: function(response) {
-                        $('#modalana').modal('hide');
-                        var status = 'diterima';
 
-                        $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
-                        $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                            $("#success-alert").alert('close');
-                            location.reload();
-                        });
+                        if( idx == semuaIdx){
+                            $('#modalana').modal('hide');
+                            var status = 'diterima';
+
+                            $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
+                            $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
+                                $("#success-alert").alert('close');
+                                location.reload();
+                            });
+
+                            // enable
+                            $("#tbh_analis").prop("disabled", false);
+                            $("#loading_add_analis").html('');
+                        }
                     },
                     error: function(XMLHttpRequest) {
                         console.log(XMLHttpRequest);
                     }
                 });
 
-            }else if( id_prms.length > 1){
-
-                // disable
-                $("#tbh_analis").prop("disabled", true);
-                $("#loading_add_analis").html('<div style="padding:10px"><img src="<?php echo URL('assets/loading.gif'); ?>" alt="Please Wait"/> <span>Loading...</span></div>');
-
-                let semuaIdx = id_prms.length - 1;
-
-                id_prms.forEach((item, idx) => {
-
-                    $.ajax({
-                        data: {
-                            id: item,
-                            id_analis: tampungs,
-                            id_pengajuan: id_pengajuan,
-                            _token: "{{ csrf_token() }}"
-                        },
-                        url: url,
-                        type: "POST",
-                        success: function(response) {
-
-                            if( idx == semuaIdx){
-                                $('#modalana').modal('hide');
-                                var status = 'diterima';
-
-                                $("#id_text").html('<b>Success,</b>seting analis ' + id_pengajuan + ' telah ' + status);
-                                $("#success-alert").fadeTo(2000, 500).slideUp(500, function() {
-                                    $("#success-alert").alert('close');
-                                    location.reload();
-                                });
-
-                                // enable
-                                $("#tbh_analis").prop("disabled", false);
-                                $("#loading_add_analis").html('');
-                            }
-                        },
-                        error: function(XMLHttpRequest) {
-                            console.log(XMLHttpRequest);
-                        }
-                    });
-
-                });
-            }
+            });
 
 		});
 
@@ -1641,7 +2094,9 @@ $('.inputlamp').click(function(){
 			var cek_ngaudit = <?php echo isset($cek_ngaudit->id)? $cek_ngaudit->id : 0; ?>;
 
 			if (cek_ngaudit != 0) {
-				alert('1 Param 1 Lead Auditor, 1 Auditor, 1 Tim Penilai');
+				// alert('1 Param 1 Lead Auditor, 1 Auditor, 1 Tim Penilai');
+                let unavailable = @json($level_unavailable_in_param);
+                alert("Sampel "+ unavailable[0].sample + " " + unavailable[0].ket_sample + " pada param "+ unavailable[0].param +" harus memilih "+ unavailable[0].level +" dahulu");
 				return false;
 			} else {
 

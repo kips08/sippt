@@ -263,7 +263,8 @@ class DataPengajuan4Controller extends Controller
 
 			$select = array('tbl_jadwalkomite.*','users.name','tbl_uji_parameter.kriteria_uji as kriteria_uji','tbl_uji_sample.*');
 			$pic_ppc = DB::table('tbl_jadwalkomite')->select($select)
-			->selectRaw("GROUP_CONCAT(tbl_level.nama_level SEPARATOR ', ') AS nama_level")
+			// ->selectRaw("GROUP_CONCAT(tbl_level.nama_level SEPARATOR ', ') AS nama_level")
+            ->selectRaw("tbl_level.nama_level AS nama_level")
 			->Join('tbl_uji_parameter', 'tbl_jadwalkomite.id_param', '=', 'tbl_uji_parameter.id')
 			->Join('tbl_uji_sample', 'tbl_uji_sample.id_sample', '=', 'tbl_uji_parameter.id_sample')
 			->LeftJoin('users', 'tbl_jadwalkomite.user_id', '=', 'users.id')
@@ -273,10 +274,14 @@ class DataPengajuan4Controller extends Controller
 			->where(function($q){
 				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
 				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
-				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'")
+                ->orwhereRaw("SUBSTRING(nama_level,1,3) = 'PPC'")
+                ;
 			})
-			->groupBy('users.id','users.name')
+			// ->groupBy('users.id','users.name')
             // ->groupBy('tbl_uji_parameter.id', 'tbl_uji_parameter.kriteria_uji')
+            ->orderBy('tbl_jadwalkomite.id_sample','asc')
+            ->orderBy('tbl_jadwalkomite.id_param','asc')
            	->get();
          	//   dd($pic_ppc);
 			$select = array('a.*','b.*','c.*');
@@ -354,7 +359,9 @@ class DataPengajuan4Controller extends Controller
 			->where(function($q){
 				$q->whereRaw("SUBSTRING(nama_level,1,7) = 'Auditor'")
 				->orwhereRaw("SUBSTRING(nama_level,1,11) = 'Tim Penilai'")
-				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'");
+				->orwhereRaw("SUBSTRING(nama_level,1,12) = 'Lead Auditor'")
+                ->orwhereRaw("SUBSTRING(nama_level,1,3) = 'PPC'")
+                ;
 			})
 			->groupBy('users.id','users.name')
 			->get();

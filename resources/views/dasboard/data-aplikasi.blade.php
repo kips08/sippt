@@ -241,6 +241,7 @@
                             <th style="text-align:center; width:2%;">
                                 <input type="checkbox" id="chk_all" class="checkbox-custom" title="Select All">
                             </th>
+                            <th style="text-align:center; width:3%;">Status</th>
                             <th style="text-align:center; width:4%">No.</th>
                             <th style="text-align:center; width:10%;">Satuan Kerja</th>
                             <th style="text-align:center; width:10%;">No. Order</th>
@@ -386,9 +387,17 @@ $(document).ready(function(){
                     sortable: false,
                     render: function (data, type, row, meta) {
                         var rowId = 'row_' + row.no_order;
-                        var isDisabled = row.status_dashboard == 1 ? 'disabled' : '';
-                        var title = row.status_dashboard == 1 ? 'Data sudah dikirim ke API' : '';
-                        return '<input type="checkbox" class="row-checkbox checkbox-custom" data-id="' + rowId + '" ' + isDisabled + ' title="' + title + '">';
+                        return '<input type="checkbox" class="row-checkbox checkbox-custom" data-id="' + rowId + '">';
+                    }
+                },
+                {
+                    data: 'status_dashboard',
+                    sortable: false,
+                    render: function (data, type, row, meta) {
+                        if (data == 1) {
+                            return '<i class="fa fa-check-circle" style="color: #28a745; font-size: 18px;" title="Data sudah dikirim ke API"></i>';
+                        }
+                        return '';
                     }
                 },
                 {
@@ -574,10 +583,6 @@ $(document).ready(function(){
     function attachCheckboxHandlers() {
         $(document).off('change', '.row-checkbox');
         $(document).on('change', '.row-checkbox', function() {
-            // Prevent selection of disabled checkboxes
-            if ($(this).prop('disabled')) {
-                return false;
-            }
             var rowId = $(this).data('id');
             if ($(this).is(':checked')) {
                 // Check if selection would exceed 100
@@ -602,15 +607,7 @@ $(document).ready(function(){
         $(document).on('change', '#chk_all', function() {
             var isChecked = $(this).is(':checked');
             if (isChecked) {
-                // Count non-disabled checkboxes
-                var availableCheckboxes = 0;
-                var selectedCount = 0;
-                $('#tblDataAplikasi tbody tr').each(function() {
-                    var $checkbox = $(this).find('.row-checkbox');
-                    if (!$checkbox.prop('disabled')) {
-                        availableCheckboxes++;
-                    }
-                });
+                var availableCheckboxes = $('#tblDataAplikasi tbody tr').find('.row-checkbox').length;
                 
                 if (availableCheckboxes > 100) {
                     alert('Hanya dapat memilih maksimal 100 data!');
@@ -621,10 +618,6 @@ $(document).ready(function(){
             
             $('#tblDataAplikasi tbody tr').each(function() {
                 var $checkbox = $(this).find('.row-checkbox');
-                // Skip disabled checkboxes
-                if ($checkbox.prop('disabled')) {
-                    return true; // continue
-                }
                 var rowId = $checkbox.data('id');
                 $checkbox.prop('checked', isChecked);
                 if (isChecked) {

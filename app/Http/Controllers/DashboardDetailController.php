@@ -350,8 +350,8 @@ class DashboardDetailController extends Controller
                             'tbl_satuankerja.nama_satker',
                             'tbl_uji_kalibrasi.no_berita_acara as no_order',
                             'tbl_jns_uji.jns_pengujian as jenis_pelayanan',
-                            DB::raw("'' as jenis_sertifikasi"),
-                            DB::raw("'' as jenis_verifikasi"),
+                            DB::raw(" CASE WHEN tbl_jns_uji.jns_pengujian = 'Sertifikasi' THEN tbl_uji_kalibrasi.ket_jns_pengujian ELSE '' END as jenis_sertifikasi"),
+                            DB::raw(" CASE WHEN tbl_jns_uji.jns_pengujian = 'Verifikasi' THEN tbl_uji_kalibrasi.ket_jns_pengujian ELSE '' END as jenis_verifikasi"),
                             'tbl_uji_kalibrasi.created_at as tgl_order',
                             DB::raw("
                                 (
@@ -529,8 +529,8 @@ class DashboardDetailController extends Controller
                                     ELSE 'Tidak Diketahui'
                                 END as jenis_pelayanan
                             "),
-                            'rpt_uji_kalibrasi.jenis_sertifikasi',
-                            DB::raw("'' as jenis_verifikasi"),
+                            DB::raw(" CASE WHEN rpt_uji_kalibrasi.kode_uji = '05' THEN rpt_uji_kalibrasi.jenis_sertifikasi ELSE '' END as jenis_sertifikasi"),
+                            DB::raw(" CASE WHEN rpt_uji_kalibrasi.kode_uji = '18' THEN rpt_uji_kalibrasi.jenis_sertifikasi ELSE '' END as jenis_verifikasi"),
                             'rpt_uji_kalibrasi.tanggal as tgl_order',
                             'rpt_uji_kalibrasi.tanggal_selesai as tgl_selesai',
                             'rpt_uji_kalibrasi.ket_pengujian as keterangan_layanan',

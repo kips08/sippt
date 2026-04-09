@@ -820,17 +820,41 @@ class DashboardDetailController extends Controller
 
             } catch (\GuzzleHttp\Exception\RequestException $e) {
                 $errorMsg = $e->getMessage();
+                $errorDetails = [];
                 
                 if ($e->hasResponse()) {
                     $errorBody = $e->getResponse()->getBody()->getContents();
-                    $errorMsg = $errorBody;
+                    $decodedError = json_decode($errorBody, true);
+                    
+                    if ($decodedError && isset($decodedError['errors'])) {
+                        // Parse validation errors dari API
+                        $errorMessages = [];
+                        foreach ($decodedError['errors'] as $field => $messages) {
+                            // Hapus prefix index (e.g. "0.tanggal_bayar" -> "tanggal_bayar")
+                            $cleanField = preg_replace('/^\d+\./', '', $field);
+                            // Ganti underscore dengan spasi dan capitalize
+                            $readableField = ucwords(str_replace('_', ' ', $cleanField));
+                            foreach ($messages as $msg) {
+                                // Ganti "validation.required" jadi pesan yang lebih readable
+                                $readableMsg = str_replace('validation.', '', $msg);
+                                $errorMessages[] = $readableField . ': ' . $readableMsg;
+                            }
+                        }
+                        $errorMsg = implode(', ', $errorMessages);
+                        $errorDetails = $decodedError['errors'];
+                    } else if ($decodedError && isset($decodedError['message'])) {
+                        $errorMsg = $decodedError['message'];
+                    } else {
+                        $errorMsg = $errorBody;
+                    }
                 }
 
                 Log::error('External API Error: ' . $errorMsg);
 
                 return response()->json([
                     'success' => false,
-                    'message' => 'Gagal mengirim ke API eksternal: ' . $errorMsg
+                    'message' => 'Gagal mengirim ke API eksternal: ' . $errorMsg,
+                    'errors' => $errorDetails
                 ], 500);
             }
 

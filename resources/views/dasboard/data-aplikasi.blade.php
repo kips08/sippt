@@ -280,6 +280,9 @@
         <div class="modal-content">
             <div class="modal-header" style="border-bottom: 1px solid #dee2e6;">
                 <h5 class="modal-title" id="modalProgressLabel">Mengirim Data ke API</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
             <div class="modal-body">
                 <div class="progress-info">
@@ -711,7 +714,7 @@ $(document).ready(function(){
                 // All done
                 $('#progressStatus').html('<strong style="color: #28a745;">✓ Selesai!</strong> ' + successCount + ' berhasil, ' + errorCount + ' gagal.');
                 setTimeout(function() {
-                    $('#modalProgress').modal('hide');
+                    // $('#modalProgress').modal('hide');
                     if (errorCount === 0) {
                         alert('Semua data berhasil dikirim!');
                         selectedRows = {};
@@ -763,11 +766,29 @@ $(document).ready(function(){
                     var errMsg = 'Error';
                     try {
                         var resp = JSON.parse(xhr.responseText);
-                        errMsg = resp.message || error;
+                        if (resp.errors && typeof resp.errors === 'object') {
+                            // Parse validation errors detail
+                            var errList = [];
+                            $.each(resp.errors, function(field, messages) {
+                                // Hapus prefix index (e.g. "0.tanggal_bayar" -> "tanggal_bayar")
+                                var cleanField = field.replace(/^\d+\./, '');
+                                // Capitalize dan ganti underscore
+                                var readableField = cleanField.replace(/_/g, ' ').replace(/\b\w/g, function(l){ return l.toUpperCase(); });
+                                if (Array.isArray(messages)) {
+                                    messages.forEach(function(msg) {
+                                        var readableMsg = msg.replace('validation.', '');
+                                        errList.push(readableField + ' ' + readableMsg);
+                                    });
+                                }
+                            });
+                            errMsg = errList.join(', ');
+                        } else {
+                            errMsg = resp.message || error;
+                        }
                     } catch(e) {
                         errMsg = error || 'Gagal mengirim';
                     }
-                    updateItemStatus(current, false, errMsg.substring(0, 30));
+                    updateItemStatus(current, false, errMsg);
                     current++;
                     
                     // Update progress

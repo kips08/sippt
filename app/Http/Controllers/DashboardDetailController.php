@@ -311,7 +311,7 @@ class DashboardDetailController extends Controller
                 $delete = DB::table('rpt_uji_kalibrasi')->where('id_pengajuan',  $key)->delete();
             }
         }
-        return redirect($rpt);
+        return redirect()->back();
     }
 
     public function DataAplikasi()

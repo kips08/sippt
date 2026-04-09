@@ -3987,9 +3987,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -3999,9 +3999,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -4012,9 +4012,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -4025,9 +4025,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$target = DB::table('tbl_jns_uji')
@@ -4043,9 +4043,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
@@ -4055,9 +4055,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
@@ -4067,9 +4067,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '05');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+					$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -4100,9 +4100,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4112,9 +4112,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -4126,9 +4126,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4139,9 +4139,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4151,9 +4151,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4163,9 +4163,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4182,9 +4182,9 @@ class DepanController extends Controller
 				//   ->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4215,9 +4215,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4227,9 +4227,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -4240,9 +4240,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
@@ -4252,9 +4252,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4266,9 +4266,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4280,9 +4280,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -4299,9 +4299,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '05');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
+						$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("PRODUK", "SISTEM MANAJEMEN MUTU", "INDUSTRI HIJAU", "PROFESI", "EKOLABEL", "SKEM", "SISTEM HACCP", "SISTEM K3", "SISTEM MANAJEMEN LINGKUNGAN", "SISTEM MANAJEMEN KEAMANAN PANGAN"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -7839,9 +7839,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -7851,9 +7851,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -7864,9 +7864,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 
@@ -7877,9 +7877,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$target = DB::table('tbl_jns_uji')
@@ -7895,9 +7895,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$pelanggan1 = DB::table('rpt_uji_kalibrasi')
@@ -7907,9 +7907,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 			$pelanggan2 = DB::table('rpt_uji_kalibrasi')
@@ -7919,9 +7919,9 @@ class DepanController extends Controller
 				->where('rpt_uji_kalibrasi.kode_uji', '18');
 			if ($kode_uji != "ALL") {
 				if ($kode_uji == "OLD") {
-					$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+					$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 				} else {
-					$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+					$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 				}
 			}
 		} else {
@@ -7951,9 +7951,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -7963,9 +7963,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				//->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -7977,9 +7977,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
@@ -7989,9 +7989,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8001,9 +8001,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8013,9 +8013,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8032,9 +8032,9 @@ class DepanController extends Controller
 				//   ->where('rpt_uji_kalibrasi.id_satker', $idsatker);
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8065,9 +8065,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pnbp = $pnbp->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pnbp = $pnbp->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8077,9 +8077,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan = $pelanggan->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan = $pelanggan->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				// ->count('rpt_uji_kalibrasi.nama_pelanggan');
@@ -8090,9 +8090,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan1 = $pelanggan1->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan1 = $pelanggan1->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 				$pelanggan2 = DB::table('rpt_uji_kalibrasi')
@@ -8102,9 +8102,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$pelanggan2 = $pelanggan2->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$pelanggan2 = $pelanggan2->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8116,9 +8116,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$order = $order->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$order = $order->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8130,9 +8130,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$sample = $sample->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$sample = $sample->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 
@@ -8149,9 +8149,9 @@ class DepanController extends Controller
 					->where('rpt_uji_kalibrasi.kode_uji', '18');
 				if ($kode_uji != "ALL") {
 					if ($kode_uji == "OLD") {
-						$pengajuanf = $pengajuanf->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
+						$hasil = $hasil->whereNotIn('rpt_uji_kalibrasi.jenis_sertifikasi', array("TKDN", "GRK DAN NEK", "EKOLABEL"));
 					} else {
-						$pengajuanf = $pengajuanf->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
+						$hasil = $hasil->where('rpt_uji_kalibrasi.jenis_sertifikasi', $kode_uji);
 					}
 				}
 

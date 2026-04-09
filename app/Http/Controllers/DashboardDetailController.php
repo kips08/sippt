@@ -741,8 +741,8 @@ class DashboardDetailController extends Controller
                     'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
                     'tanggal_bayar' => $tanggalBayar,
                     'tanggal_pengesahan' => $tanggalBayar,
-                    'jenis_sertifikasi' => null,
-                    'jenis_verifikasi' => null,
+                    'jenis_sertifikasi' => $row['jenis_sertifikasi'] ?? '',
+                    'jenis_verifikasi' => $row['jenis_verifikasi'] ?? '',
                     'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,
                     'pelanggan' => [
                         'nama_pelanggan' => $row['nama_perusahaan'] ?? '',

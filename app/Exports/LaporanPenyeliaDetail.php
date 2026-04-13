@@ -56,7 +56,9 @@ class LaporanPenyeliaDetail implements
                 "Kategori Pengujian","Nama Penyelia","Nama Analis","Parameter","Keterangan Parameter",
                 "Status Akreditasi","Status Subkon","Hasil Uji","Satuan","Acuan","Metode Uji",
                 "Persyaratan / Baku Mutu", "Tanggal Order","Tanggal Mulai Uji",
-                "Tanggal Selesai Uji","Tanggal Selesai LHU","SPM","SPM Real (Hari Kerja)"
+                "Tanggal Selesai Uji",
+                // "Tanggal Selesai LHU",
+                "SPM","SPM Real (Hari Kerja)"
             ]
         ];
 
@@ -151,6 +153,8 @@ class LaporanPenyeliaDetail implements
             $userAnalis   = $users[$inboxRecord->approval_by] ?? null;
             $jadwalData   = $jadwal[$t->id_param] ?? null;
             $generate_lhu = $ujiSample[$t->id_pengajuan][0] ?? null;
+            $tgl_analisis = DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $t->id_pengajuan)->where('urutan',10)->latest()->first();
+            $tgl_mulai_pengujian = !empty($tgl_analisis->created_at)? date_format(date_create($tgl_analisis->created_at), 'Y-m-d H:i:s'): '';
 
             // Hitung selisih hari
             $date1 = new DateTime($generate_lhu->tgl_generate_lhu);
@@ -178,8 +182,8 @@ class LaporanPenyeliaDetail implements
                 $jadwalData->metode_uji ?? '',
                 ($jadwalData->standart ?? '') . ' / ' . ($jadwalData->bakumutu ?? ''),
                 $t->tgl_order,
-                $t->tgl_bayar,
-                $generate_lhu->tgl_generate_lhu ?? '',
+                // $t->tgl_bayar,
+                $tgl_mulai_pengujian,
                 $t->tgl_generate_lhu,
                 $t->spm,
                 $selisih

@@ -1927,12 +1927,12 @@
                                                 foreach ($data_sample as $rows) {
                                                     if ($rows->lhu_tte_user_kanan != null) {
                                                         if ($rows->status_tte_kanan == 0) {
-                                                            echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
+                                                            // echo '<i>File LHU dengan nomer sample ' . $rows->kode_sample . ' sudah terkirim dan akan dilakukan TTE</i><br>';
                                                         } else {
                                                             $file = URL('/LHU/sign/' . $rows->lhu_tte);
                                                             $link = '<a href="' . $file . '" target="_blank" download><i class="icon-download-alt"> </i> ' . $rows->kode_sample . ' </a>';
                                                             //$no_billing
-                                                            echo 'File LHU TTE :' . $link . '<br>';
+                                                            // echo 'File LHU TTE :' . $link . '<br>';
                                                         }
                                                     } else {
                                                     }
@@ -1958,7 +1958,7 @@
                                             $link = '<a href="' . $download . '" target="_blank" ><i class="icon-download-alt"> </i> ' . $file_tampung . ' </a>';
                                             //$no_billing
                                             if ($file_lhu2 != 'TTE') {
-                                                echo '<p class="text-break">File LHU :' . $link . '</p></br>';
+                                                // echo '<p class="text-break">File LHU :' . $link . '</p></br>';
                                             }
                                             // }
                                         } else {

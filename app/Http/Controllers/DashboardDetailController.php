@@ -434,14 +434,46 @@ class DashboardDetailController extends Controller
                 $query->where('tbl_uji_kalibrasi.kode_uji', $request->filter_jenis_pengujian);
             }
     
+            // 🔎 FILTER TANGGAL - Tentukan kolom berdasarkan pilihan
+            $dateColumn = 'tbl_uji_kalibrasi.created_at'; // default: tanggal
+            $filterDateColumn = $request->filter_date_column ?? 'tanggal';
+            switch ($filterDateColumn) {
+                case 'tanggal_bayar':
+                    $dateColumn = 'tbl_uji_kalibrasi.tgl_bayar';
+                    break;
+                case 'selesai':
+                    // tgl_selesai is a subquery, filter using created_at as fallback
+                    // We'll use a raw subquery for the selesai date
+                    $dateColumn = DB::raw("(Select tgl_generate_lhu FROM tbl_uji_sample WHERE tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan ORDER BY id_sample DESC LIMIT 1)");
+                    break;
+                case 'order':
+                    $dateColumn = 'tbl_uji_kalibrasi.created_at';
+                    break;
+                case 'pengesahan':
+                    // tanggal_pengesahan is empty string for transaksi, fallback to created_at
+                    $dateColumn = 'tbl_uji_kalibrasi.created_at';
+                    break;
+                default:
+                    $dateColumn = 'tbl_uji_kalibrasi.created_at';
+                    break;
+            }
+
             // 🔎 FILTER TANGGAL DARI
             if (!empty($request->filter_date_from)) {
-                $query->whereDate('tbl_uji_kalibrasi.created_at', '>=', $request->filter_date_from);
+                if ($filterDateColumn == 'selesai') {
+                    $query->whereRaw("DATE((Select tgl_generate_lhu FROM tbl_uji_sample WHERE tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan ORDER BY id_sample DESC LIMIT 1)) >= ?", [$request->filter_date_from]);
+                } else {
+                    $query->whereDate($dateColumn, '>=', $request->filter_date_from);
+                }
             }
     
             // 🔎 FILTER TANGGAL SAMPAI
             if (!empty($request->filter_date_to)) {
-                $query->whereDate('tbl_uji_kalibrasi.created_at', '<=', $request->filter_date_to);
+                if ($filterDateColumn == 'selesai') {
+                    $query->whereRaw("DATE((Select tgl_generate_lhu FROM tbl_uji_sample WHERE tbl_uji_sample.id_pengajuan=tbl_uji_kalibrasi.id_pengajuan ORDER BY id_sample DESC LIMIT 1)) <= ?", [$request->filter_date_to]);
+                } else {
+                    $query->whereDate($dateColumn, '<=', $request->filter_date_to);
+                }
             }
     
             // 🔎 SEARCH
@@ -589,14 +621,35 @@ class DashboardDetailController extends Controller
                 $query->where('rpt_uji_kalibrasi.kode_uji', $request->filter_jenis_pengujian);
             }
     
+            // 🔎 FILTER TANGGAL - Tentukan kolom berdasarkan pilihan
+            $dateColumn = 'rpt_uji_kalibrasi.tanggal'; // default: tanggal
+            $filterDateColumn = $request->filter_date_column ?? 'tanggal';
+            switch ($filterDateColumn) {
+                case 'tanggal_bayar':
+                    $dateColumn = 'rpt_uji_kalibrasi.tanggal_bayar';
+                    break;
+                case 'selesai':
+                    $dateColumn = 'rpt_uji_kalibrasi.tanggal_selesai';
+                    break;
+                case 'order':
+                    $dateColumn = 'rpt_uji_kalibrasi.tanggal';
+                    break;
+                case 'pengesahan':
+                    $dateColumn = 'rpt_uji_kalibrasi.tanggal_pengesahan';
+                    break;
+                default:
+                    $dateColumn = 'rpt_uji_kalibrasi.tanggal';
+                    break;
+            }
+
             // 🔎 FILTER TANGGAL DARI
             if (!empty($request->filter_date_from)) {
-                $query->whereDate('rpt_uji_kalibrasi.tanggal', '>=', $request->filter_date_from);
+                $query->whereDate($dateColumn, '>=', $request->filter_date_from);
             }
     
             // 🔎 FILTER TANGGAL SAMPAI
             if (!empty($request->filter_date_to)) {
-                $query->whereDate('rpt_uji_kalibrasi.tanggal', '<=', $request->filter_date_to);
+                $query->whereDate($dateColumn, '<=', $request->filter_date_to);
             }
     
             // 🔎 SEARCH

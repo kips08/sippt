@@ -194,6 +194,18 @@
             </div>
             <div class="col-md-2">
                 <div class="form-group">
+                    <label for="filter_date_column">Pilihan Tanggal</label>
+                    <select id="filter_date_column" class="form-control" style="width: 100%;">
+                        <option value="tanggal">Tanggal</option>
+                        <option value="tanggal_bayar">Tanggal Bayar</option>
+                        <option value="selesai">Tgl Selesai</option>
+                        <option value="order">Tgl Order</option>
+                        <option value="pengesahan">Tgl Pengesahan</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
                     <label for="filter_date_from">Tanggal Dari</label>
                     <input type="date" id="filter_date_from" class="form-control">
                 </div>
@@ -204,15 +216,15 @@
                     <input type="date" id="filter_date_to" class="form-control">
                 </div>
             </div>
-            <div class="col-md-2" style="display: flex; align-items: flex-end;">
-                <div class="form-group" style="width: 100%; margin-bottom: 0;">
-                    <button id="btn_filter" class="btn btn-primary btn-sm" style="width: 48%; margin-right: 5px;">
-                        <i class="fa fa-filter"></i> Filter
-                    </button>
-                    <button id="btn_reset" class="btn btn-secondary btn-sm" style="width: 48%;">
-                        <i class="fa fa-refresh"></i> Reset
-                    </button>
-                </div>
+        </div>
+        <div class="row" style="margin-top: 5px;">
+            <div class="col-md-12" style="text-align: right;">
+                <button id="btn_filter" class="btn btn-primary btn-sm" style="margin-right: 5px;">
+                    <i class="fa fa-filter"></i> Filter
+                </button>
+                <button id="btn_reset" class="btn btn-secondary btn-sm">
+                    <i class="fa fa-refresh"></i> Reset
+                </button>
             </div>
         </div>
     </div>
@@ -372,12 +384,14 @@ $(document).ready(function(){
                         d.filter_satker = savedFilters.satker || '';
                         d.filter_jenis_pengujian = savedFilters.jenis_pengujian || '';
                         d.filter_jenis_isi = savedFilters.jenis_isi || '';
+                        d.filter_date_column = savedFilters.date_column || $('#filter_date_column').val();
                         d.filter_date_from = savedFilters.date_from || $('#filter_date_from').val();
                         d.filter_date_to = savedFilters.date_to || $('#filter_date_to').val();
                     } else {
                         d.filter_satker = $('#filter_satker').val();
                         d.filter_jenis_pengujian = $('#filter_jenis_pengujian').val();
                         d.filter_jenis_isi = $('#filter_jenis_isi').val();
+                        d.filter_date_column = $('#filter_date_column').val();
                         d.filter_date_from = $('#filter_date_from').val();
                         d.filter_date_to = $('#filter_date_to').val();
                     }
@@ -855,6 +869,7 @@ $(document).ready(function(){
         $('#filter_satker').val('');
         $('#filter_jenis_pengujian').val('');
         $('#filter_jenis_isi').val('');
+        $('#filter_date_column').val('tanggal');
         $('#filter_date_from').val('');
         $('#filter_date_to').val('');
         // Clear localStorage
@@ -865,7 +880,7 @@ $(document).ready(function(){
     });
 
     // Enter key on filter fields
-    $('#filter_satker, #filter_jenis_pengujian, #filter_jenis_isi, #filter_date_from, #filter_date_to').on('keypress', function(e) {
+    $('#filter_satker, #filter_jenis_pengujian, #filter_jenis_isi, #filter_date_column, #filter_date_from, #filter_date_to').on('keypress', function(e) {
         if (e.which === 13) {
             table.draw();
         }
@@ -877,6 +892,7 @@ $(document).ready(function(){
             satker: $('#filter_satker').val(),
             jenis_pengujian: $('#filter_jenis_pengujian').val(),
             jenis_isi: $('#filter_jenis_isi').val(),
+            date_column: $('#filter_date_column').val(),
             date_from: $('#filter_date_from').val(),
             date_to: $('#filter_date_to').val()
         };
@@ -930,6 +946,9 @@ $(document).ready(function(){
             }
             if (savedFilters.jenis_isi) {
                 $('#filter_jenis_isi').val(savedFilters.jenis_isi);
+            }
+            if (savedFilters.date_column) {
+                $('#filter_date_column').val(savedFilters.date_column);
             }
             if (savedFilters.date_from) {
                 $('#filter_date_from').val(savedFilters.date_from);

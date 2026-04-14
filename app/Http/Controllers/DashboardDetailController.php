@@ -766,6 +766,7 @@ class DashboardDetailController extends Controller
                 $tanggalOrder = isset($row['tgl_order']) ? date('Y-m-d', strtotime($row['tgl_order'])) : '';
                 $tanggalSelesai = isset($row['tgl_selesai']) ? date('Y-m-d', strtotime($row['tgl_selesai'])) : '';
                 $tanggalBayar = isset($row['tanggal_bayar']) ? date('Y-m-d', strtotime($row['tanggal_bayar'])) : '';
+                $tanggalPengesahan = !empty($row['tanggal_pengesahan']) ? date('Y-m-d', strtotime($row['tanggal_pengesahan'])) : $tanggalBayar;
 
                 // Get provinsi info
                 $provinsi = DB::table('tbl_provinsi')
@@ -793,7 +794,7 @@ class DashboardDetailController extends Controller
                     'total_bayar' => (int)($row['total_bayar'] ?? 0),
                     'jumlah_sample' => (int)($row['jumlah_sample'] ?? 0),
                     'tanggal_bayar' => $tanggalBayar,
-                    'tanggal_pengesahan' => $tanggalBayar,
+                    'tanggal_pengesahan' => $tanggalPengesahan,
                     'jenis_sertifikasi' => $row['jenis_sertifikasi'] ?? '',
                     'jenis_verifikasi' => $row['jenis_verifikasi'] ?? '',
                     'satuan_uraian_layanan' => $row['satuan_uraian_layanan'] ?? null,

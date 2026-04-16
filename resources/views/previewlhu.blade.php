@@ -20,13 +20,13 @@
 </style>
 <div class="container-login100">
 	<div class="row">
-		<div class="col-md-8">
+		<div class="col-md-12">
 			<h3 style="color:#1a9ed6;">Preview LHU </h3>
 			<div id="pdf-wrapper"></div>
 		</div>
-		<div class="col-md-4">			
-        	@include('page.img_right')
-		</div>
+		<!-- <div class="col-md-4">			
+        @	include('page.img_right')
+		</div> -->
 	</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>

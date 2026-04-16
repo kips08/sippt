@@ -1521,8 +1521,8 @@ $('.yes_rej').click(function(){
 				<div class="input-group" id="input-group-${counter_identitas}">
 				<select class="form-control" id="kl_name_standart_${counter_identitas}" name="kl_name_standart[]">
 					<option value="">-pilih nama alat-</option>
-					@foreach($nama_alat as $row1)
-					<option value="{{ $row1->nama_alat }}">{{ $row1->nama }} | {{ $row1->nama_alat }}</option>
+					@foreach($ketelusuran as $row1)
+					<option value="{{ $row1->nama }}">{{ $row1->nama }} | {{ $row1->ketelusuran }}</option>
 					@endforeach
 				</select>
 				<span class="input-group-btn">

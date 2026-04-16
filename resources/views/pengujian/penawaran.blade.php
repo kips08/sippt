@@ -55,6 +55,7 @@
     $spm = !empty($pengajuan->spm) ? $pengajuan->spm : '';
     $kode_uji = !empty($pengajuan->kode_uji) ? $pengajuan->kode_uji : '';
     $merek_sample = !empty($pengajuan->merek_sample) ? $pengajuan->merek_sample : '';
+    $kl_name_metode = !empty($pengajuan->kl_name_metode) ? $pengajuan->kl_name_metode : '';
     $email = !empty($datasatker->email) ? $datasatker->email : '';
     $website = !empty($datasatker->website) ? $datasatker->website : '';
     $nama_satker = !empty($datasatker->nama_satker) ? $datasatker->nama_satker : '';
@@ -181,6 +182,8 @@
                             ucwords($sp->ket_sample) .
                             '</b> <br>
                              ' . $lokasi . '
+                             <br>
+                             Metode Uji : ' . $kl_name_metode . '
                             </td>
                     	</tr>
                     	<tr>

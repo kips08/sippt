@@ -188,14 +188,14 @@
            
 			</tr>
 			<tr style="vertical-align: middle;">
-				<td width="15%" align="right" class="form-control-label"><label>Baristand Tempat Sertifikasi</label></td>
+				<td width="15%" align="right" class="form-control-label"><label>Balai Tempat Sertifikasi</label></td>
 				<td width="2%" class="form-control-label"><label>:</label></td>
 				<td>
 					<span class="label label-danger pull-right satker_err"></span>
 					<div class="form-group">
 						<div class="form-line">
 							<select name="satker" id="satker" class="form-control layanan" data-dependent="jns_uji">
-								<option value="0" selected>-Pilih Baristand-</option>
+								<option value="0" selected>-Pilih Balai-</option>
 								@if(!empty($satker))
 									@foreach ($satker as $s)
 										<option value="{{ $s->id_satker }}">{{$s->nama_satker}}</option>

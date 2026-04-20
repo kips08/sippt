@@ -73,7 +73,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             ,"Hasil UJi" //11
             ,"Tanggal Order" //12
             ,"Tanggal Mulai Uji" //13
-            ,"Tanggal Selesai Approve Hasil Uji" //14
+            ,"Tanggal Approve Analis" //14
             ,"Tanggal Selesai LHU" //15
             ,"SPM Real Hari Kerja" //16
         ];
@@ -92,7 +92,9 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $user = DB::table('users')->where('id',$inbox->approval_by)->first();
             $jadwal = DB::table('tbl_jadwalkomite')->where('id_param',$trasaksi->id_param)->first();
             $user_analis = DB::table('users')->where('id',$user_id)->first();
-            $generate_lhu = DB::table('tbl_uji_sample')->where('id_pengajuan',$trasaksi->id_pengajuan)->orderBy('id_sample','DESC')->first();
+            // $generate_lhu = DB::table('tbl_uji_sample')->where('id_pengajuan',$trasaksi->id_pengajuan)->orderBy('id_sample','DESC')->first();
+            $tgl_analisis = DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $trasaksi->id_pengajuan)->where('urutan',11)->latest()->first();
+            $tgl_mulai_pengujian = !empty($tgl_analisis->created_at)? date_format(date_create($tgl_analisis->created_at), 'Y-m-d H:i:s'): '';
 
             $date1 = new DateTime($generate_lhu->tgl_generate_lhu);
             $date2 = new DateTime($trasaksi->tgl_bayar);
@@ -113,7 +115,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
                     $jadwal->hasil_analisa, //11
                     $trasaksi->tgl_order, //12
                     $trasaksi->tgl_bayar, //13
-                    $generate_lhu->tgl_generate_lhu, //14
+                    $tgl_mulai_pengujian, //14
                     $trasaksi->tgl_generate_lhu, //15
                     $tgl //16
                 ];

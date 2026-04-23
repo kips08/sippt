@@ -332,10 +332,13 @@ class UploadController extends Controller
 			$simponi_payload = '{"method": "billingcode_v5","data": '.json_encode($req_data).'}';
 
 			// Log request ke Simponi
-			Log::info('Simponi Request', [
-				'id_pengajuan' => $id_pengajuan,
-				'url' => $simponi_url,
-				'payload' => $simponi_payload
+			$user_login = Auth::user();
+			LogModel::create([
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi - Request",
+				'keterangan' => "id_pengajuan: ".$id_pengajuan." | url: ".$simponi_url." | payload: ".$simponi_payload
 			]);
 
 			$client = new \GuzzleHttp\Client();      
@@ -350,10 +353,12 @@ class UploadController extends Controller
 			$hasil = $response->getBody();
 
 			// Log response dari Simponi
-			Log::info('Simponi Response', [
-				'id_pengajuan' => $id_pengajuan,
-				'status_code' => $statusCode,
-				'response' => (string) $hasil
+			LogModel::create([
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi - Response",
+				'keterangan' => "id_pengajuan: ".$id_pengajuan." | status_code: ".$statusCode." | response: ".(string) $hasil
 			]);
 			$array  = json_decode($hasil); 
 		

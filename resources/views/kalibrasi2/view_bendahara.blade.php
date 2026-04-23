@@ -1323,6 +1323,7 @@ $('#upload2b').click(function(){
 	$('#upload_bayar2').modal('show');	
 	 $('#upload_form2').off('submit').on('submit', function(event){
 	   event.preventDefault();
+	   event.stopImmediatePropagation();
 	   if (isSubmittingSimponi) return false;
 	   isSubmittingSimponi = true;
 	  var bill = $('#no_billing').val();	 
@@ -1351,7 +1352,8 @@ $('#upload2b').click(function(){
 	   {
 	   isSubmittingSimponi = false;
 	   }
-	  })
+	  });
+	  return false;
 	 });
 
 });

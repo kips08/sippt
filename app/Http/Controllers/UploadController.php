@@ -239,11 +239,11 @@ class UploadController extends Controller
 			$id_pengajuan = $request->id_pengajuan;
 
 			// Prevent duplicate requests for the same id_pengajuan within 30 seconds
-			// $lockKey = 'simponi_lock_' . $id_pengajuan;
-			// if (Cache::has($lockKey)) {
-			// 	return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
-			// }
-			// Cache::put($lockKey, true, 30); // Lock for 30 seconds
+			$lockKey = 'simponi_lock_' . $id_pengajuan;
+			if (Cache::has($lockKey)) {
+				return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
+			}
+			Cache::put($lockKey, true, 30); // Lock for 30 seconds
 
 			$idsatker = Session::get('_ID_SATKER');
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();

@@ -1860,6 +1860,7 @@
                     $('#upload_bayar2').modal('show');
                     $('#upload_form2').off('submit').on('submit', function(event) {
                         event.preventDefault();
+                        event.stopImmediatePropagation();
                         if (isSubmittingSimponi) return false;
                         isSubmittingSimponi = true;
                         $('.upload-image').text('Loading...');
@@ -1892,7 +1893,8 @@
                                 $('.upload-image').attr('disabled', false);
                                 alert('Gagal Generate')
                             }
-                        })
+                        });
+                        return false;
                     });
 
                 });

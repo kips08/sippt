@@ -1324,7 +1324,7 @@ $cek_simponi3 = $cekbayar3->count;
 				keyboard: false
 			});
 			$('#upload_bayar2').modal('show');	
-			$('#upload_form2').on('submit', function(event){
+			$('#upload_form2').off('submit').on('submit', function(event){
 				event.preventDefault();
 				$('.upload-image').text('Loading...');
 				$('.upload-image').attr('disabled', 'disabled');
@@ -1367,7 +1367,7 @@ $cek_simponi3 = $cekbayar3->count;
 				keyboard: false
 			});
 			$('#upload_bayar2').modal('show');	
-			$('#upload_form2').on('submit', function(event){
+			$('#upload_form2').off('submit').on('submit', function(event){
 			event.preventDefault();
 			var bill = $('#no_billing').val();	 
 			var id_pengajuan = "{{@$id_pengajuan}}";
@@ -1458,7 +1458,7 @@ $('#upload2d').click(function(){
 	$('#upload_bayar2').modal('show');	
 	$('.upload-image').text('Cek');
 	$('#text_simponi').text('Silakan Klik Tombol Cek');
-	$('#upload_form2').on('submit', function(event){
+	$('#upload_form2').off('submit').on('submit', function(event){
 	event.preventDefault();
 	var bill = $('#no_billing').val();	 
 	var id_pengajuan = "{{@$id_pengajuan}}";

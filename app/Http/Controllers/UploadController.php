@@ -256,7 +256,7 @@ class UploadController extends Controller
 				'id_satker' => $idsatker,
 				'tanggal' => date("Y-m-d H:i:s"),
 				'activity' => "Generate Simponi - Entry",
-				'keterangan' => "reqId: ".$requestId." | id_pengajuan: ".$id_pengajuan." | time: ".microtime(true)." | ip: ".$request->ip()." | user_agent: ".substr($request->userAgent(), 0, 100)
+				'keterangan' => "reqId: ".$requestId." | id_pengajuan: ".$id_pengajuan." | time: ".microtime(true)." | user_agent: ".substr($request->userAgent(), 0, 100)
 			]);
 
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();

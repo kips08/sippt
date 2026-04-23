@@ -243,7 +243,7 @@ class UploadController extends Controller
 			if (Cache::has($lockKey)) {
 				return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
 			}
-			Cache::put($lockKey, true, 30); // Lock for 30 seconds
+			Cache::put($lockKey, true, 10); // Lock for 10 seconds (safety fallback)
 
 			$idsatker = Session::get('_ID_SATKER');
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
@@ -395,11 +395,16 @@ class UploadController extends Controller
 					];
 					DB::table('tbl_billing')->insert($data_file); 
 				} else {
+					Cache::forget($lockKey); // Release lock on error
 					throw new \Exception('Masalah data kirim simponi: '.$hasil);
 				}       
 			} else {
+				Cache::forget($lockKey); // Release lock on error
 				throw new \Exception('Masalah data kirim simponi, status code: ' . $statusCode);
 			}
+
+			// Release lock after successful processing
+			Cache::forget($lockKey);
 
 			// Handle file upload
 			if (is_null($request->file('gambar'))) {    

@@ -359,6 +359,7 @@ class UploadController extends Controller
 			// Handle Simponi response
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
+			dd($hasil);
 
 			// Log response dari Simponi
 			LogModel::create([

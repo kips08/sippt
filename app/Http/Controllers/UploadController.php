@@ -238,6 +238,9 @@ class UploadController extends Controller
 		// try {
 			$id_pengajuan = $request->id_pengajuan;
 
+			// Debug: unique request ID to trace duplicate calls
+			$requestId = uniqid('simponi_', true);
+
 			// Prevent duplicate requests - Cache::add is atomic (returns false if key already exists)
 			// $lockKey = 'simponi_lock_' . $id_pengajuan;
 			// if (!Cache::add($lockKey, true, 10)) {
@@ -245,6 +248,17 @@ class UploadController extends Controller
 			// }
 
 			$idsatker = Session::get('_ID_SATKER');
+
+			// Debug log: trace function entry
+			$user_login = Auth::user();
+			LogModel::create([
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi - Entry",
+				'keterangan' => "reqId: ".$requestId." | id_pengajuan: ".$id_pengajuan." | time: ".microtime(true)." | ip: ".$request->ip()." | user_agent: ".substr($request->userAgent(), 0, 100)
+			]);
+
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
 			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
 
@@ -340,13 +354,12 @@ class UploadController extends Controller
 			$simponi_payload = '{"method": "billingcode_v5","data": '.json_encode($req_data).'}';
 
 			// Log request ke Simponi
-			$user_login = Auth::user();
 			LogModel::create([
 				'user_name' => $user_login->username,
 				'id_satker' => $idsatker,
 				'tanggal' => date("Y-m-d H:i:s"),
 				'activity' => "Generate Simponi - Request",
-				'keterangan' => "id_pengajuan: ".$id_pengajuan." | url: ".$simponi_url." | payload: ".$simponi_payload
+				'keterangan' => "reqId: ".$requestId." | id_pengajuan: ".$id_pengajuan." | url: ".$simponi_url
 			]);
 
 			$client = new \GuzzleHttp\Client();      
@@ -366,10 +379,9 @@ class UploadController extends Controller
 				'id_satker' => $idsatker,
 				'tanggal' => date("Y-m-d H:i:s"),
 				'activity' => "Generate Simponi - Response",
-				'keterangan' => "id_pengajuan: ".$id_pengajuan." | status_code: ".$statusCode." | response: ".(string) $hasil
+				'keterangan' => "reqId: ".$requestId." | id_pengajuan: ".$id_pengajuan." | status_code: ".$statusCode." | response: ".(string) $hasil
 			]);
 			$array  = json_decode($hasil); 
-			dd($array);
 		
 			if ($statusCode >= 200 && $statusCode < 300) {
 				$kode = $array->code; 

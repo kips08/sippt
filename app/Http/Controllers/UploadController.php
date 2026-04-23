@@ -242,10 +242,10 @@ class UploadController extends Controller
 			$requestId = uniqid('simponi_', true);
 
 			// Prevent duplicate requests - Cache::add is atomic (returns false if key already exists)
-			// $lockKey = 'simponi_lock_' . $id_pengajuan;
-			// if (!Cache::add($lockKey, true, 10)) {
-			// 	return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
-			// }
+			$lockKey = 'simponi_lock_' . $id_pengajuan;
+			if (!Cache::add($lockKey, true, 10)) {
+				return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
+			}
 
 			$idsatker = Session::get('_ID_SATKER');
 
@@ -407,16 +407,16 @@ class UploadController extends Controller
 					];
 					DB::table('tbl_billing')->insert($data_file); 
 				} else {
-					// Cache::forget($lockKey); // Release lock on error
+					Cache::forget($lockKey); // Release lock on error
 					throw new \Exception('Masalah data kirim simponi: '.$hasil);
 				}       
 			} else {
-				// Cache::forget($lockKey); // Release lock on error
+				Cache::forget($lockKey); // Release lock on error
 				throw new \Exception('Masalah data kirim simponi, status code: ' . $statusCode);
 			}
 
 			// Release lock after successful processing
-			// Cache::forget($lockKey);
+			Cache::forget($lockKey);
 
 			// Handle file upload
 			if (is_null($request->file('gambar'))) {    

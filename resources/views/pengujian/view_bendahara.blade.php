@@ -1302,7 +1302,7 @@
                                         </div>
 
                                         <div class="form-group">
-                                            <button class="btn btn-success upload-image" type="button">Generate</button>
+                                            <button class="btn btn-success upload-image" id="btn-generate-simponi" type="button">Generate</button>
                                         </div>
                                     </form>
                                 </div>
@@ -1675,11 +1675,18 @@
                 });
 
                 // Direct click handler instead of form submit to prevent native form POST
-                $(document).off('click', '.upload-image').on('click', '.upload-image', function() {
-                    if (isSubmittingSimponi) return false;
-                    isSubmittingSimponi = true;
-                    $('.upload-image').text('Loading...');
-                    $('.upload-image').attr('disabled', 'disabled');
+                $(document).off('click', '#btn-generate-simponi').on('click', '#btn-generate-simponi', function(e) {
+                    e.preventDefault();
+                    var $btn = $(this);
+                    
+                    // Synchronous strict lock to prevent double execution absolutely
+                    if ($btn.data('is-processing')) {
+                        return false;
+                    }
+                    $btn.data('is-processing', true);
+                    $btn.html('<i class="fa fa-spinner fa-spin"></i> Loading...');
+                    $btn.prop('disabled', true);
+                    
                     var id_pengajuan = "{{ @$id_pengajuan }}";
                     var lk = "{{ URL('DataPengajuan/view') }}/" + id_pengajuan;
 
@@ -1692,13 +1699,14 @@
                         cache: false,
                         processData: false,
                         success: function(data) {
-                            isSubmittingSimponi = false;
+                            // Don't reset lock on success, we are redirecting
                             window.location = lk;
                         },
                         error: function(XMLHttpRequest) {
-                            isSubmittingSimponi = false;
-                            $('.upload-image').text('Generate');
-                            $('.upload-image').attr('disabled', false);
+                            // Release lock on error
+                            $btn.data('is-processing', false);
+                            $btn.html('Generate');
+                            $btn.prop('disabled', false);
                             alert('Gagal Generate')
                         }
                     });

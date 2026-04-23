@@ -359,7 +359,6 @@ class UploadController extends Controller
 			// Handle Simponi response
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
-			dd($hasil);
 
 			// Log response dari Simponi
 			LogModel::create([
@@ -370,6 +369,7 @@ class UploadController extends Controller
 				'keterangan' => "id_pengajuan: ".$id_pengajuan." | status_code: ".$statusCode." | response: ".(string) $hasil
 			]);
 			$array  = json_decode($hasil); 
+			dd($array);
 		
 			if ($statusCode >= 200 && $statusCode < 300) {
 				$kode = $array->code; 

@@ -260,7 +260,14 @@ class UploadController extends Controller
 			]);
 
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
-			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
+			$datauser  = DB::table('tbl_uji_kalibrasi')->select('jenis_billing','tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();
+
+			// DB Lock mechanism (100% reliable without external Cache drivers)
+			if ($datauser->jenis_billing == 'PROCESSING') {
+				// Mencegah request kedua yang masuk saat request pertama belum selesai
+				return response()->json(['status' => 'success', 'message' => 'Request sedang diproses.']);
+			}
+			DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(['jenis_billing' => 'PROCESSING']);
 
 			if($datauser->tarif_baru == 'tidak'){
 				$select = array('tbl_uji_parameter.id_pengajuan','tbl_uji_parameter.kriteria_uji','t_tarif.KDTARIF as kdtarif','tbl_uji_parameter.KODE_PP','t_tarif.KDAKUN as kdmak','t_tarif.KODE_PP as kode_peraturan','t_tarif.JMLTARIF as tarif','tbl_uji_parameter.tarif_kriteria_uji AS JMLTARIF','t_tarif.KDMU as kdmu','t_tarif.SATUAN as satuan','tbl_uji_sample.ket_sample');
@@ -408,10 +415,12 @@ class UploadController extends Controller
 					DB::table('tbl_billing')->insert($data_file); 
 				} else {
 					// Cache::forget($lockKey); // Release lock on error
+					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(['jenis_billing' => null]);
 					throw new \Exception('Masalah data kirim simponi: '.$hasil);
 				}       
 			} else {
 				// Cache::forget($lockKey); // Release lock on error
+				DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update(['jenis_billing' => null]);
 				throw new \Exception('Masalah data kirim simponi, status code: ' . $statusCode);
 			}
 

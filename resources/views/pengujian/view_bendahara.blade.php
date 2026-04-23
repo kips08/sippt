@@ -1302,7 +1302,7 @@
                                         </div>
 
                                         <div class="form-group">
-                                            <button class="btn btn-success upload-image" type="submit">Generate</button>
+                                            <button class="btn btn-success upload-image" type="button">Generate</button>
                                         </div>
                                     </form>
                                 </div>
@@ -1672,44 +1672,35 @@
                         keyboard: false
                     });
                     $('#upload_bayar2').modal('show');
-                    // Re-bind submit handler setiap kali modal dibuka, pastikan hanya 1 handler
-                    $('#upload_form2').off('submit').on('submit', function(event) {
-                        event.preventDefault();
-                        event.stopImmediatePropagation();
-                        if (isSubmittingSimponi) return false;
-                        isSubmittingSimponi = true;
-                        $('.upload-image').text('Loading...');
-                        $('.upload-image').attr('disabled', 'disabled');
-                        var bill = $('#no_billing').val();
-                        var id_pengajuan = "{{ @$id_pengajuan }}";
-                        var lk = "{{ URL('DataPengajuan/view') }}/" + id_pengajuan;
-                        var file = $('#gambar2').val();
+                });
 
-                        var dt = $("#upload_form2").serialize();
-                        var formData = new FormData();
-                        formData.append('id_pengajuan', id_pengajuan);
-                        formData.append('gambar', document.querySelector('#gambar').files[0]);
+                // Direct click handler instead of form submit to prevent native form POST
+                $(document).off('click', '.upload-image').on('click', '.upload-image', function() {
+                    if (isSubmittingSimponi) return false;
+                    isSubmittingSimponi = true;
+                    $('.upload-image').text('Loading...');
+                    $('.upload-image').attr('disabled', 'disabled');
+                    var id_pengajuan = "{{ @$id_pengajuan }}";
+                    var lk = "{{ URL('DataPengajuan/view') }}/" + id_pengajuan;
 
-                        $.ajax({
-                            url: "{{ route('Upload.simponi') }}",
-                            method: "POST",
-                            data: new FormData(this),
-                            dataType: 'JSON',
-                            contentType: false,
-                            cache: false,
-                            processData: false,
-                            success: function(data) {
-                                isSubmittingSimponi = false;
-                                window.location = lk;
-                            },
-                            error: function(XMLHttpRequest) {
-                                isSubmittingSimponi = false;
-                                $('.upload-image').text('Generate');
-                                $('.upload-image').attr('disabled', false);
-                                alert('Gagal Generate')
-                            }
-                        });
-                        return false;
+                    $.ajax({
+                        url: "{{ route('Upload.simponi') }}",
+                        method: "POST",
+                        data: new FormData($('#upload_form2')[0]),
+                        dataType: 'JSON',
+                        contentType: false,
+                        cache: false,
+                        processData: false,
+                        success: function(data) {
+                            isSubmittingSimponi = false;
+                            window.location = lk;
+                        },
+                        error: function(XMLHttpRequest) {
+                            isSubmittingSimponi = false;
+                            $('.upload-image').text('Generate');
+                            $('.upload-image').attr('disabled', false);
+                            alert('Gagal Generate')
+                        }
                     });
                 });
 

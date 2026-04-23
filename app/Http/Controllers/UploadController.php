@@ -235,7 +235,7 @@ class UploadController extends Controller
 	}		
 	public function Storesimponi(Request $request)
 	{
-		// try {
+		try {
 			$id_pengajuan = $request->id_pengajuan;
 
 			// Debug: unique request ID to trace duplicate calls
@@ -410,7 +410,7 @@ class UploadController extends Controller
 						'tgl_jam_billing'=>$array->response->data[2],
 						'tgl_jam_expired_billing' => $array->response->data[3],
 						'created_by' => Auth::user()->id,
-						'file' => $hasil
+						'file' => (string) $hasil
 					];
 					DB::table('tbl_billing')->insert($data_file); 
 				} else {
@@ -441,20 +441,24 @@ class UploadController extends Controller
 				return response()->json(['status'=>'success','message'=>'Berhasil']);
 			}   
 
-		// } catch (\Exception $e) {
-		// 	// Log the exception
-		// 	$user_login = Auth::user();
-		// 	$data = [
-		// 		'user_name' => $user_login->username,
-		// 		'id_satker' => $idsatker,
-		// 		'tanggal' => date("Y-m-d H:i:s"),
-		// 		'activity' => "Generate Simponi",
-		// 		'keterangan' => $e->getMessage()
-		// 	];
-		// 	LogModel::create($data);
+		} catch (\Exception $e) {
+			// Pastikan lock dilepas jika terjadi error
+			DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $request->id_pengajuan)->update(['jenis_billing' => null]);
+			
+			// Log the exception
+			$user_login = Auth::user();
+			$idsatker = Session::get('_ID_SATKER');
+			$data = [
+				'user_name' => $user_login->username,
+				'id_satker' => $idsatker,
+				'tanggal' => date("Y-m-d H:i:s"),
+				'activity' => "Generate Simponi - Error",
+				'keterangan' => substr($e->getMessage(), 0, 500)
+			];
+			LogModel::create($data);
 
-		// 	return response()->json(['status' => 'error', 'pesan' => $e->getMessage()]);
-		// }
+			return response()->json(['status' => 'error', 'pesan' => $e->getMessage()], 500);
+		}
 	}	  
 	public function StoreUploadFile2(Request $request)
     {

@@ -93,7 +93,7 @@ ShouldAutoSize,WithTitle,WithStyles,WithColumnFormatting,WithEvents
             $jadwal = DB::table('tbl_jadwalkomite')->where('id_param',$trasaksi->id_param)->first();
             $user_analis = DB::table('users')->where('id',$user_id)->first();
             // $generate_lhu = DB::table('tbl_uji_sample')->where('id_pengajuan',$trasaksi->id_pengajuan)->orderBy('id_sample','DESC')->first();
-            $tgl_analisis = DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $trasaksi->id_pengajuan)->where('urutan',11)->latest()->first();
+            $tgl_analisis = DB::table('tbl_history_pengajuan')->where('id_pengajuan',  $trasaksi->id_pengajuan)->where('urutan',10)->latest()->first();
             $tgl_mulai_pengujian = !empty($tgl_analisis->created_at)? date_format(date_create($tgl_analisis->created_at), 'Y-m-d H:i:s'): '';
 
             $date1 = new DateTime($generate_lhu->tgl_generate_lhu);

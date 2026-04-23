@@ -391,8 +391,7 @@ class UploadController extends Controller
 			$array  = json_decode($hasil); 
 		
 			if ($statusCode >= 200 && $statusCode < 300) {
-				$kode = $array->code; 
-				if($array->response->code == '00'){    
+				if(isset($array->response) && $array->response->code == '00'){    
 					$g_billing = DB::table('tbl_uji_kalibrasi')->select('generate_billing')->where('id_pengajuan', $id_pengajuan)->first();
 					$plus_g_billing = (int)$g_billing->generate_billing + 1;   
 					DB::table('tbl_uji_kalibrasi')->where('id_pengajuan', $id_pengajuan)->update([

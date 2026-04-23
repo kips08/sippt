@@ -1462,6 +1462,7 @@
                     });
                     $("#confirm_rej").modal('show');
                 });
+                var isSubmittingSimponi = false;
                 $('#upload2b').click(function() {
                     // alert('demo1');
                     $('#upload_bayar2').modal({
@@ -1471,6 +1472,8 @@
                     $('#upload_bayar2').modal('show');
                     $('#upload_form2').off('submit').on('submit', function(event) {
                         event.preventDefault();
+                        if (isSubmittingSimponi) return false;
+                        isSubmittingSimponi = true;
                         $('.upload-image').text('Loading...');
                         $('.upload-image').attr('disabled', 'disabled');
                         var bill = $('#no_billing').val();
@@ -1492,9 +1495,11 @@
                             cache: false,
                             processData: false,
                             success: function(data) {
+                                isSubmittingSimponi = false;
                                 window.location = lk;
                             },
                             error: function(XMLHttpRequest) {
+                                isSubmittingSimponi = false;
                                 $('.upload-image').text('Generate');
                                 $('.upload-image').attr('disabled', false);
                                 alert('Gagal Generate')

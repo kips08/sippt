@@ -1672,45 +1672,46 @@
                         keyboard: false
                     });
                     $('#upload_bayar2').modal('show');
-                    $('#upload_form2').off('submit').on('submit', function(event) {
-                        event.preventDefault();
-                        if (isSubmittingSimponi) return false;
-                        isSubmittingSimponi = true;
-                        $('.upload-image').text('Loading...');
-                        $('.upload-image').attr('disabled', 'disabled');
-                        var bill = $('#no_billing').val();
-                        var id_pengajuan = "{{ @$id_pengajuan }}";
-                        var lk = "{{ URL('DataPengajuan/view') }}/" + id_pengajuan;
-                        var file = $('#gambar2').val();
+                });
+                
+                $('#upload_form2').off('submit').on('submit', function(event) {
+                    event.preventDefault();
+                    if (isSubmittingSimponi) return false;
+                    isSubmittingSimponi = true;
+                    $('.upload-image').text('Loading...');
+                    $('.upload-image').attr('disabled', 'disabled');
+                    var bill = $('#no_billing').val();
+                    var id_pengajuan = "{{ @$id_pengajuan }}";
+                    var lk = "{{ URL('DataPengajuan/view') }}/" + id_pengajuan;
+                    var file = $('#gambar2').val();
 
-                        var dt = $("#upload_form2").serialize();
-                        var formData = new FormData();
-                        formData.append('id_pengajuan', id_pengajuan);
-                        formData.append('gambar', document.querySelector('#gambar').files[0]);
+                    var dt = $("#upload_form2").serialize();
+                    var formData = new FormData();
+                    formData.append('id_pengajuan', id_pengajuan);
+                    formData.append('gambar', document.querySelector('#gambar').files[0]);
 
-                        $.ajax({
-                            url: "{{ route('Upload.simponi') }}",
-                            method: "POST",
-                            data: new FormData(this),
-                            dataType: 'JSON',
-                            contentType: false,
-                            cache: false,
-                            processData: false,
-                            success: function(data) {
-                                if (data.status == 'error') {
-                                    alert('Gagal Generate');
-                                }
-                                isSubmittingSimponi = false;
-                                window.location = lk;
-                            },
-                            error: function(XMLHttpRequest) {
-                                isSubmittingSimponi = false;
-                                $('.upload-image').text('Generate');
-                                $('.upload-image').attr('disabled', false);
-                                alert('Gagal Generate')
+                    $.ajax({
+                        url: "{{ route('Upload.simponi') }}",
+                        method: "POST",
+                        data: new FormData(this),
+                        dataType: 'JSON',
+                        contentType: false,
+                        cache: false,
+                        processData: false,
+                        success: function(data) {
+                            if (data.status == 'error') {
+                                alert('Gagal Generate');
                             }
-                        })
-                    });
+                            isSubmittingSimponi = false;
+                            window.location = lk;
+                        },
+                        error: function(XMLHttpRequest) {
+                            isSubmittingSimponi = false;
+                            $('.upload-image').text('Generate');
+                            $('.upload-image').attr('disabled', false);
+                            alert('Gagal Generate')
+                        }
+                    })
                 });
 
                 $('#upload2d').click(function() {

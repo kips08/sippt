@@ -12,6 +12,7 @@ use App\Models\Log as LogModel;
 use Auth;
 use Session;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 class UploadController extends Controller
 {
@@ -236,6 +237,14 @@ class UploadController extends Controller
 	{
 		// try {
 			$id_pengajuan = $request->id_pengajuan;
+
+			// Prevent duplicate requests for the same id_pengajuan within 30 seconds
+			$lockKey = 'simponi_lock_' . $id_pengajuan;
+			if (Cache::has($lockKey)) {
+				return response()->json(['status' => 'error', 'message' => 'Request sedang diproses, mohon tunggu.']);
+			}
+			Cache::put($lockKey, true, 30); // Lock for 30 seconds
+
 			$idsatker = Session::get('_ID_SATKER');
 			$datasatker  = DB::table('tbl_satuankerja')->select('KDSATKER')->where('tbl_satuankerja.id_satker', $idsatker)->first();
 			$datauser  = DB::table('tbl_uji_kalibrasi')->select('tarif_baru','company_biaya','no_berita_acara','merek_sample')->where('tbl_uji_kalibrasi.id_pengajuan',$id_pengajuan)->first();

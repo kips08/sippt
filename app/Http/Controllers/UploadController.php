@@ -329,16 +329,32 @@ class UploadController extends Controller
 
 
 			// Send POST request to Simponi
+			$simponi_payload = '{"method": "billingcode_v5","data": '.json_encode($req_data).'}';
+
+			// Log request ke Simponi
+			Log::info('Simponi Request', [
+				'id_pengajuan' => $id_pengajuan,
+				'url' => $simponi_url,
+				'payload' => $simponi_payload
+			]);
+
 			$client = new \GuzzleHttp\Client();      
 			$response = $client->post($simponi_url, [
 				'form_params' => [
-					'simponi_req' =>  '{"method": "billingcode_v5","data": '.json_encode($req_data).'}',
+					'simponi_req' => $simponi_payload,
 				],
 			]);  
 
 			// Handle Simponi response
 			$statusCode = $response->getStatusCode();
 			$hasil = $response->getBody();
+
+			// Log response dari Simponi
+			Log::info('Simponi Response', [
+				'id_pengajuan' => $id_pengajuan,
+				'status_code' => $statusCode,
+				'response' => (string) $hasil
+			]);
 			$array  = json_decode($hasil); 
 		
 			if ($statusCode >= 200 && $statusCode < 300) {

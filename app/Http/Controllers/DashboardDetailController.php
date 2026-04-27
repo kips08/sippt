@@ -308,6 +308,33 @@ class DashboardDetailController extends Controller
                 ->where('rpt_uji_kalibrasi.id_pengajuan',$key)
                 ->first();
             if($cek){
+                // Cek apakah ada record lain dengan no_berita_acara dan id_satker yang sama
+                $duplicateCount = DB::table('rpt_uji_kalibrasi')
+                    ->where('no_berita_acara', $cek->no_berita_acara)
+                    ->where('id_satker', $cek->id_satker)
+                    ->count();
+
+                // Jika hanya 1 record (yang akan dihapus), jalankan DELETE ke API eksternal
+                if($duplicateCount == 1){
+                    try {
+                        $client = new \GuzzleHttp\Client();
+                        $response = $client->delete(env('EXTERNAL_API_URL'), [
+                            'query' => [
+                                'satker_id' => $cek->id_satker,
+                                'no_order'  => $cek->no_berita_acara,
+                            ],
+                            'headers' => [
+                                'Accept'        => 'application/json',
+                                'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
+                            ],
+                            'timeout' => 30,
+                        ]);
+                        Log::info('Delete API eksternal berhasil - no_order: ' . $cek->no_berita_acara . ', satker_id: ' . $cek->id_satker);
+                    } catch (\Exception $e) {
+                        Log::error('Delete API eksternal gagal - no_order: ' . $cek->no_berita_acara . ', satker_id: ' . $cek->id_satker . ', error: ' . $e->getMessage());
+                    }
+                }
+
                 $delete = DB::table('rpt_uji_kalibrasi')->where('id_pengajuan',  $key)->delete();
             }
         }

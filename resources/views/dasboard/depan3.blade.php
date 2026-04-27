@@ -73,6 +73,7 @@
        <button id="upload" name="upload" class="btn btn-danger">Upload Data</button> 
 	   <button id="upload" onclick="document.location='{{url('/template/Data_upload3.xlsx')}}'" class="btn btn-primary">Download Template</button>
 	   <button id="api" name="api" class="btn btn-danger">Sinkronisasi API</button> 
+	   <button id="btnJenisSertifikasi" class="btn btn-info" data-toggle="modal" data-target="#modalJenisSertifikasi"><i class="fa fa-list mr-1"></i>Jenis Sertifikasi</button>
 	   
 	   </div>
 	</div>
@@ -420,6 +421,47 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary btn-submit">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Jenis Sertifikasi -->
+<div class="modal fade" id="modalJenisSertifikasi" tabindex="-1" role="dialog" aria-labelledby="modalJenisSertifikasiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title" id="modalJenisSertifikasiLabel"><i class="fa fa-list mr-2"></i>Daftar Jenis Sertifikasi</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-striped">
+          <thead class="thead-dark">
+            <tr>
+              <th style="width:5%; text-align:center;">No</th>
+              <th style="text-align:center;">Nama Sertifikasi</th>
+              <th style="text-align:center;">Kode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center;">1</td><td>Sertifikasi Produk</td><td><span class="badge badge-primary">PRODUK</span></td></tr>
+            <tr><td style="text-align:center;">2</td><td>Sertifikasi Sistem Manajemen Mutu</td><td><span class="badge badge-primary">SISTEM MANAJEMEN MUTU</span></td></tr>
+            <tr><td style="text-align:center;">3</td><td>Sertifikasi Industri Hijau</td><td><span class="badge badge-success">INDUSTRI HIJAU</span></td></tr>
+            <tr><td style="text-align:center;">4</td><td>Sertifikasi Profesi</td><td><span class="badge badge-primary">PROFESI</span></td></tr>
+            <tr><td style="text-align:center;">5</td><td>Sertifikasi Ekolabel</td><td><span class="badge badge-success">EKOLABEL</span></td></tr>
+            <tr><td style="text-align:center;">6</td><td>Sertifikasi Sistem Kinerja Energi Minimum</td><td><span class="badge badge-warning">SKEM</span></td></tr>
+            <tr><td style="text-align:center;">7</td><td>Sertifikasi Sistem HACCP</td><td><span class="badge badge-info">SISTEM HACCP</span></td></tr>
+            <tr><td style="text-align:center;">8</td><td>Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja</td><td><span class="badge badge-danger">SISTEM K3</span></td></tr>
+            <tr><td style="text-align:center;">9</td><td>Sertifikasi Sistem Manajemen Lingkungan</td><td><span class="badge badge-success">SISTEM MANAJEMEN LINGKUNGAN</span></td></tr>
+            <tr><td style="text-align:center;">10</td><td>Sertifikasi Sistem Manajemen Keamanan Pangan</td><td><span class="badge badge-info">SISTEM MANAJEMEN KEAMANAN PANGAN</span></td></tr>
+            <tr><td style="text-align:center;">11</td><td>Sertifikasi Lainnya</td><td><span class="badge badge-secondary">LAINNYA</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
       </div>
     </div>
   </div>

@@ -73,6 +73,7 @@
        <button id="upload" name="upload" class="btn btn-danger">Upload Data</button> 
 	   <button id="upload" onclick="document.location='{{url('/template/Data_upload12.xlsx')}}'" class="btn btn-primary">Download Template</button>
 	   <button id="api" name="api" class="btn btn-danger">Sinkronisasi API</button> 
+	   <button id="btnJenisSertifikasi" class="btn btn-info" data-toggle="modal" data-target="#modalJenisSertifikasi"><i class="fa fa-list mr-1"></i>Jenis Verifikasi</button>
 	   
 	   </div>
 	</div>
@@ -414,6 +415,41 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary btn-submit">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Jenis Sertifikasi -->
+<div class="modal fade" id="modalJenisSertifikasi" tabindex="-1" role="dialog" aria-labelledby="modalJenisSertifikasiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title" id="modalJenisSertifikasiLabel"><i class="fa fa-list mr-2"></i>Daftar Jenis Sertifikasi</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-striped">
+          <thead class="thead-dark">
+            <tr>
+              <th style="width:5%; text-align:center;">No</th>
+              <th style="text-align:center;">Nama Sertifikasi</th>
+              <th style="text-align:center;">Kode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center;">1</td><td>Verifikasi TKDN</td><td><span class="badge badge-primary">TKDN</span></td></tr>
+            <tr><td style="text-align:center;">2</td><td>Validasi dan Verifikasi GRK dan NEK</td><td><span class="badge badge-success">GRK DAN NEK</span></td></tr>
+            <tr><td style="text-align:center;">3</td><td>Verifikasi Ekolabel</td><td><span class="badge badge-info">EKOLABEL</span></td></tr>
+            <tr><td style="text-align:center;">4</td><td>Verifikasi Bahan Baku Beralkohol</td><td><span class="badge badge-warning">ALKOHOL</span></td></tr>
+            <tr><td style="text-align:center;">5</td><td>Verifikasi Lainnya</td><td><span class="badge badge-secondary">LAINNYA</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
       </div>
     </div>
   </div>

@@ -169,6 +169,9 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post("/halal/insert/{id}","Api2Controller@post_halal2");
     Route::post("/halal/non_aktif/{id}","Api2Controller@post_nonaktif_halal2");
 
+    //proyeksi penerimaan
+    Route::post("/proyeksi_penerimaan/insert/{id}","Api2Controller@post_proyeksi_penerimaan");
+
 });
 
 // Cronjob: kirim data tbl_uji_kalibrasi (transaksi) ke API dashboard BSKJI

@@ -10828,4 +10828,174 @@ class Api2Controller extends Controller
 			], 500);
 		}
 	}
+
+	public function post_proyeksi_penerimaan($id = 0, Request $request)
+	{
+		$id = base64_decode($id);
+		$tgl = date('Y-m-d H:i:s');
+		$input = $request->all();
+		$user_id = Auth::user()->id;
+
+		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'Satker Tidak Ditemukan',
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 404,
+				'message' => 'Satker Tidak Ditemukan'
+			], 404);
+		}
+
+		$user = DB::table('users')->where('id', $user_id)->first();
+		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'User Tidak Ditemukan',
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 404,
+				'message' => 'User Tidak Ditemukan'
+			], 404);
+		}
+
+		$rules = [
+			'jenis_layanan' => 'required',
+			'jenis_klasifikasi' => 'nullable',
+			'proyeksi_penerimaan' => 'required|integer|min:1',
+			'tahun' => 'required|integer'
+		];
+
+		$validator = Validator::make($request->all(), $rules);
+		if ($validator->fails()) {
+
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'Error Proyeksi Penerimaan: ' . $validator->errors()->first(),
+					'note' => 'Error Proyeksi Penerimaan: ' . $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 400,
+				'message' => $validator->errors()->first()
+			], 422);
+		}
+
+		$cek = DB::table('rpt_uji_kalibrasi_total')
+			->where('id_satker', $id)
+			->where('jenis_layanan', $request->jenis_layanan)
+			->where('jenis_klasifikasi', $request->jenis_klasifikasi)
+			->where('tahun', $request->tahun)
+			->first();
+
+		if ($cek == null) {
+			$insert = DB::table('rpt_uji_kalibrasi_total')->insert([
+				'id_satker' => $id,
+				'jenis_layanan' => $request->jenis_layanan,
+				'jenis_klasifikasi' => $request->jenis_klasifikasi,
+				'proyeksi_penerimaan' => $request->proyeksi_penerimaan,
+				'tahun' => $request->tahun,
+				'created_by' => $user_id,
+				'created_at' => $tgl,
+				'updated_by' => $user_id,
+				'updated_at' => $tgl
+			]);
+
+			if ($insert) {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di tambah',
+				], 200);
+			} else {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Gagal Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di tambah',
+				], 400);
+			}
+
+		} else {
+			$tes = DB::table('rpt_uji_kalibrasi_total')
+				->where('id_satker', $id)
+				->where('jenis_layanan', $request->jenis_layanan)
+				->where('jenis_klasifikasi', $request->jenis_klasifikasi)
+				->where('tahun', $request->tahun)
+				->update([
+					'proyeksi_penerimaan' => $request->proyeksi_penerimaan,
+					'updated_by' => $user_id,
+					'updated_at' => $tgl
+				]);
+
+			if ($tes >= 1) {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
+
+			} else {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Tidak Ada Perubahan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data tidak ada perubahan',
+				], 200);
+			}
+
+		}
+
+	}
 }

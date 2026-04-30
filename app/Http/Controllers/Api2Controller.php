@@ -34,6 +34,14 @@ class Api2Controller extends Controller
 		return response()->json($all, 200);
 	}
 
+	public function get_negara2()
+	{
+		$all = DB::table('tbl_negara')
+			->select('ID as kode_negara', 'nama_negara')
+			->get();
+		return response()->json($all, 200);
+	}
+
 	public function get_provinsi2()
 	{
 		$all = DB::table('tbl_provinsi')
@@ -10898,9 +10906,47 @@ class Api2Controller extends Controller
 			], 422);
 		}
 
+		$jenis_layanan = strtoupper($request->jenis_layanan);
+		if ($jenis_layanan == 'PENGUJIAN') {
+			$jenis_layanan = '01';
+		} elseif ($jenis_layanan == 'KALIBRASI') {
+			$jenis_layanan = '03';
+		} elseif ($jenis_layanan == 'SERTIFIKASI') {
+			$jenis_layanan = '05';
+		} elseif ($jenis_layanan == 'PELATIHAN') {
+			$jenis_layanan = '06';
+		} elseif ($jenis_layanan == 'INSPEKSI TEKNIS') {
+			$jenis_layanan = '07';
+		} elseif ($jenis_layanan == 'TEKNOLOGI PROSES') {
+			$jenis_layanan = '08';
+		} elseif ($jenis_layanan == 'KONSULTASI') {
+			$jenis_layanan = '09';
+		} elseif ($jenis_layanan == 'INKUBATOR') {
+			$jenis_layanan = '10';
+		} elseif ($jenis_layanan == 'TEKNOLOGI INFORMASI') {
+			$jenis_layanan = '11';
+		} elseif ($jenis_layanan == 'JASA LAINNYA') {
+			$jenis_layanan = '12';
+		} elseif ($jenis_layanan == 'RANCANG BANGUN') {
+			$jenis_layanan = '15';
+		} elseif ($jenis_layanan == 'UJI PROFISIENSI') {
+			$jenis_layanan = '16';
+		} elseif ($jenis_layanan == 'PRODUSEN BAHAN ACUAN') {
+			$jenis_layanan = '17';
+		} elseif ($jenis_layanan == 'VERIFIKASI') {
+			$jenis_layanan = '18';
+		} elseif ($jenis_layanan == 'HALAL') {
+			$jenis_layanan = '19';
+		} else {
+			return response()->json([
+				'status' => 400,
+				'message' => 'Jenis Layanan Tidak Valid'
+			], 404);
+		}
+
 		$cek = DB::table('rpt_uji_kalibrasi_total')
 			->where('id_satker', $id)
-			->where('jenis_layanan', $request->jenis_layanan)
+			->where('jenis_layanan', $jenis_layanan)
 			->where('jenis_klasifikasi', $request->jenis_klasifikasi)
 			->where('tahun', $request->tahun)
 			->first();
@@ -10908,7 +10954,7 @@ class Api2Controller extends Controller
 		if ($cek == null) {
 			$insert = DB::table('rpt_uji_kalibrasi_total')->insert([
 				'id_satker' => $id,
-				'jenis_layanan' => $request->jenis_layanan,
+				'jenis_layanan' => $jenis_layanan,
 				'jenis_klasifikasi' => $request->jenis_klasifikasi,
 				'proyeksi_penerimaan' => $request->proyeksi_penerimaan,
 				'tahun' => $request->tahun,
@@ -10919,7 +10965,7 @@ class Api2Controller extends Controller
 			]);
 
 			if ($insert) {
-				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Tambahkan';
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => '-',
@@ -10934,7 +10980,7 @@ class Api2Controller extends Controller
 					'message' => 'Data berhasil di tambah',
 				], 200);
 			} else {
-				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Gagal Di Tambahkan';
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Gagal Di Tambahkan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => '-',
@@ -10953,7 +10999,7 @@ class Api2Controller extends Controller
 		} else {
 			$tes = DB::table('rpt_uji_kalibrasi_total')
 				->where('id_satker', $id)
-				->where('jenis_layanan', $request->jenis_layanan)
+				->where('jenis_layanan', $jenis_layanan)
 				->where('jenis_klasifikasi', $request->jenis_klasifikasi)
 				->where('tahun', $request->tahun)
 				->update([
@@ -10963,7 +11009,7 @@ class Api2Controller extends Controller
 				]);
 
 			if ($tes >= 1) {
-				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Ubah';
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Ubah';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => '-',
@@ -10979,7 +11025,7 @@ class Api2Controller extends Controller
 				], 200);
 
 			} else {
-				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $request->jenis_layanan . ' Tahun ' . $request->tahun . ' Tidak Ada Perubahan';
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Tidak Ada Perubahan';
 				NotificationMessage::create([
 					'user_id' => $user_id,
 					'no_order' => '-',

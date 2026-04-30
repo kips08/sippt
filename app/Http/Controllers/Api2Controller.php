@@ -34,6 +34,14 @@ class Api2Controller extends Controller
 		return response()->json($all, 200);
 	}
 
+	public function get_negara2()
+	{
+		$all = DB::table('tbl_negara')
+			->select('ID as kode_negara', 'nama_negara')
+			->get();
+		return response()->json($all, 200);
+	}
+
 	public function get_provinsi2()
 	{
 		$all = DB::table('tbl_provinsi')
@@ -357,12 +365,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_sample' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -418,6 +427,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -480,6 +490,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -683,12 +694,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_kalibrasi' => 'required',
-			'jml_alat' => 'integer|min:0',
+			'jml_alat' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -744,6 +756,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -805,6 +818,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_kalibrasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_alat, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -1006,12 +1020,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_sertifikasi' => 'required',
-			'jml_sertifikat' => 'integer|min:0',
+			'jml_sertifikat' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -1104,6 +1119,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -1166,6 +1182,7 @@ class Api2Controller extends Controller
 						'jenis_sertifikasi' => $jenis_sertifikasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sertifikat, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -1365,12 +1382,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_pelatihan' => 'required',
-			'jml_peserta' => 'integer|min:0',
+			'jml_peserta' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -1425,6 +1443,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -1485,6 +1504,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_pelatihan, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_peserta, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -1682,12 +1702,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inspeksi' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_sample' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -1742,6 +1763,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -1803,6 +1825,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian_inspeksi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2001,12 +2024,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_tekpro' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_alat' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -2053,12 +2077,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_tekpro;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_alat ?? 0;
 			$insert->kode_uji = "08";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -2118,7 +2143,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_tekpro, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_alat ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2318,12 +2344,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_konsultasi' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_laporan' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -2372,12 +2399,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_konsultasi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_laporan ?? 0;
 			$insert->kode_uji = "09";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -2436,7 +2464,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_konsultasi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_laporan ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2635,12 +2664,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_inkubasi' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_laporan' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -2689,12 +2719,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_inkubasi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_laporan ?? 0;
 			$insert->kode_uji = "10";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -2754,7 +2785,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_inkubasi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_laporan ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -2952,12 +2984,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_ti' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_laporan' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -3006,12 +3039,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_ti;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_laporan ?? 0;
 			$insert->kode_uji = "11";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -3071,7 +3105,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_laporan ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3269,12 +3304,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_jasalainnya' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_laporan' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -3323,12 +3359,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_jasalainnya;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_laporan ?? 0;
 			$insert->kode_uji = "12";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -3388,7 +3425,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_jasalainnya, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_laporan ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3586,12 +3624,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_rbpi' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_alat' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -3640,12 +3679,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian_rbpi;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_alat ?? 0;
 			$insert->kode_uji = "15";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -3705,7 +3745,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_rbpi, 
 						'total_bayar' => $request->total_bayar, 
-						'jml_sample' => $request->jml_sample ?? 0, 
+						'jml_sample' => $request->jml_alat ?? 0, 
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -3904,12 +3945,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_laporan' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -3964,12 +4006,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->keterangan_lainnya;
 			$insert->uraian_pengujian = $request->uraian;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_sample ?? 0;
+			$insert->jml_sample = $request->jml_laporan ?? 0;
 			$insert->kode_uji = "16";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -4031,7 +4074,8 @@ class Api2Controller extends Controller
 						'ket_pengujian' => $request->keterangan_lainnya,
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_sample ?? 0,
+						'jml_sample' => $request->jml_laporan ?? 0,
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -4240,12 +4284,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_sample' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -4305,6 +4350,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -4367,6 +4413,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample ?? 0,
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -4576,12 +4623,12 @@ class Api2Controller extends Controller
 	// 		'nama_pelanggan' => 'required',
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
-	// 		'jml_sample' => 'integer|min:0',
+	// 		'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -4907,12 +4954,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -5238,12 +5285,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -5569,12 +5616,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -5900,12 +5947,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -6231,12 +6278,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -6561,12 +6608,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -6892,12 +6939,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -7223,12 +7270,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_sertifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -7535,12 +7582,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_verifikasi' => 'required',
-			'jml_verifikasi' => 'integer|min:0',
+			'jml_sample' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -7615,12 +7663,13 @@ class Api2Controller extends Controller
 			$insert->ket_pengujian = $request->uraian_verifikasi;
 			$insert->uraian_pengujian = $request->keterangan_lainnya;
 			$insert->total_bayar = $request->total_bayar;
-			$insert->jml_sample = $request->jml_verifikasi;
+			$insert->jml_sample = $request->jml_sample ?? 0;
 			$insert->kode_uji = "18";
 			$insert->st = "1";
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -7683,7 +7732,8 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->keterangan_lainnya,
 						'jenis_sertifikasi' => $jenis_verifikasi,
 						'total_bayar' => $request->total_bayar,
-						'jml_sample' => $request->jml_verifikasi,
+						'jml_sample' => $request->jml_sample ?? 0,
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -7884,12 +7934,12 @@ class Api2Controller extends Controller
 	// 		'nama_pelanggan' => 'required',
 	// 		'keterangan_verifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -8191,12 +8241,12 @@ class Api2Controller extends Controller
 	// 		'keterangan_verifikasi' => 'required',
 	// 		'jml_sertifikat' => 'required|integer|min:0',
 
-			// 'jml_sample' => 'integer|min:0',
+			// 'jml_sample' => 'integer|min:1',
 	// 		'total_bayar' => 'integer|min:0',
 	// 		'tanggal_order' => 'required|date_format:d-m-Y',
 	// 		'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 	// 		'tanggal_bayar' => 'required|date_format:d-m-Y',
-	// 		'tanggal_pengesahan' => 'date_format:d-m-Y'
+	// 		'tanggal_pengesahan' => 'nullable|date_format:d-m-Y'
 	// 	];
 
 	// 	$tanggal_pengesahan = $request->tanggal_pengesahan;
@@ -8496,12 +8546,13 @@ class Api2Controller extends Controller
 			'no_order' => 'required',
 			'nama_pelanggan' => 'required',
 			'keterangan_uji' => 'required',
-			'jml_sample' => 'integer|min:0',
+			'jml_sample' => 'integer|min:1',
 			'total_bayar' => 'integer|min:0',
 			'tanggal_order' => 'required|date_format:d-m-Y',
 			'tanggal_selesai' => 'nullable|date_format:d-m-Y',
 			'tanggal_bayar' => 'required|date_format:d-m-Y',
-			'tanggal_pengesahan' => 'date_format:d-m-Y',
+			'tanggal_pengesahan' => 'nullable|date_format:d-m-Y',
+			'kode_negara' => 'required|integer|exists:tbl_negara,ID',
 			'kode_provinsi' => 'required|integer|exists:tbl_provinsi,kode_provinsi',
 			'kode_kabupaten' => 'required|integer|exists:tbl_kabupaten,kode_kabupaten',
 			'jenis_pelanggan' => 'required|in:INDUSTRI,NON-INDUSTRI'
@@ -8561,6 +8612,7 @@ class Api2Controller extends Controller
 			$insert->created_by = $user_id;
 			$insert->tanggal_bayar = date('Y-m-d', strtotime($request->tanggal_bayar));
 			$insert->tanggal_pengesahan = date('Y-m-d', strtotime($tanggal_pengesahan));
+			$insert->kode_negara = $request->kode_negara;
 			$insert->kode_provinsi = $request->kode_provinsi;
 			$insert->kode_kabupaten = $request->kode_kabupaten;
 			$insert->save();
@@ -8623,6 +8675,7 @@ class Api2Controller extends Controller
 						'uraian_pengujian' => $request->uraian,
 						'total_bayar' => $request->total_bayar,
 						'jml_sample' => $request->jml_sample ?? 0,
+						'kode_negara' => $request->kode_negara,
 						'kode_provinsi' => $request->kode_provinsi,
 						'kode_kabupaten' => $request->kode_kabupaten,
 						'status_dashboard' => 0,
@@ -10782,5 +10835,213 @@ class Api2Controller extends Controller
 				'date' => $today
 			], 500);
 		}
+	}
+
+	public function post_proyeksi_penerimaan($id = 0, Request $request)
+	{
+		$id = base64_decode($id);
+		$tgl = date('Y-m-d H:i:s');
+		$input = $request->all();
+		$user_id = Auth::user()->id;
+
+		$cek_satker = DB::table('tbl_satuankerja')->where('id_satker', $id)->first();
+		if ($cek_satker == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'Satker Tidak Ditemukan',
+					'note' => 'Satker Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 404,
+				'message' => 'Satker Tidak Ditemukan'
+			], 404);
+		}
+
+		$user = DB::table('users')->where('id', $user_id)->first();
+		if ($user == null) {
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'User Tidak Ditemukan',
+					'note' => 'User Tidak Ditemukan',
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 404,
+				'message' => 'User Tidak Ditemukan'
+			], 404);
+		}
+
+		$rules = [
+			'jenis_layanan' => 'required',
+			'jenis_klasifikasi' => 'nullable',
+			'proyeksi_penerimaan' => 'required|integer|min:1',
+			'tahun' => 'required|integer'
+		];
+
+		$validator = Validator::make($request->all(), $rules);
+		if ($validator->fails()) {
+
+			NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => 'Error Proyeksi Penerimaan: ' . $validator->errors()->first(),
+					'note' => 'Error Proyeksi Penerimaan: ' . $validator->errors()->first(),
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+
+			return response()->json([
+				'status' => 400,
+				'message' => $validator->errors()->first()
+			], 422);
+		}
+
+		$jenis_layanan = strtoupper($request->jenis_layanan);
+		if ($jenis_layanan == 'PENGUJIAN') {
+			$jenis_layanan = '01';
+		} elseif ($jenis_layanan == 'KALIBRASI') {
+			$jenis_layanan = '03';
+		} elseif ($jenis_layanan == 'SERTIFIKASI') {
+			$jenis_layanan = '05';
+		} elseif ($jenis_layanan == 'PELATIHAN') {
+			$jenis_layanan = '06';
+		} elseif ($jenis_layanan == 'INSPEKSI TEKNIS') {
+			$jenis_layanan = '07';
+		} elseif ($jenis_layanan == 'TEKNOLOGI PROSES') {
+			$jenis_layanan = '08';
+		} elseif ($jenis_layanan == 'KONSULTASI') {
+			$jenis_layanan = '09';
+		} elseif ($jenis_layanan == 'INKUBATOR') {
+			$jenis_layanan = '10';
+		} elseif ($jenis_layanan == 'TEKNOLOGI INFORMASI') {
+			$jenis_layanan = '11';
+		} elseif ($jenis_layanan == 'JASA LAINNYA') {
+			$jenis_layanan = '12';
+		} elseif ($jenis_layanan == 'RANCANG BANGUN') {
+			$jenis_layanan = '15';
+		} elseif ($jenis_layanan == 'UJI PROFISIENSI') {
+			$jenis_layanan = '16';
+		} elseif ($jenis_layanan == 'PRODUSEN BAHAN ACUAN') {
+			$jenis_layanan = '17';
+		} elseif ($jenis_layanan == 'VERIFIKASI') {
+			$jenis_layanan = '18';
+		} elseif ($jenis_layanan == 'HALAL') {
+			$jenis_layanan = '19';
+		} else {
+			return response()->json([
+				'status' => 400,
+				'message' => 'Jenis Layanan Tidak Valid'
+			], 404);
+		}
+
+		$cek = DB::table('rpt_uji_kalibrasi_total')
+			->where('id_satker', $id)
+			->where('jenis_layanan', $jenis_layanan)
+			->where('jenis_klasifikasi', $request->jenis_klasifikasi)
+			->where('tahun', $request->tahun)
+			->first();
+
+		if ($cek == null) {
+			$insert = DB::table('rpt_uji_kalibrasi_total')->insert([
+				'id_satker' => $id,
+				'jenis_layanan' => $jenis_layanan,
+				'jenis_klasifikasi' => $request->jenis_klasifikasi,
+				'proyeksi_penerimaan' => $request->proyeksi_penerimaan,
+				'tahun' => $request->tahun,
+				'created_by' => $user_id,
+				'created_at' => $tgl,
+				'updated_by' => $user_id,
+				'updated_at' => $tgl
+			]);
+
+			if ($insert) {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di tambah',
+				], 200);
+			} else {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Gagal Di Tambahkan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Failed',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => false,
+					'message' => 'Data gagal di tambah',
+				], 400);
+			}
+
+		} else {
+			$tes = DB::table('rpt_uji_kalibrasi_total')
+				->where('id_satker', $id)
+				->where('jenis_layanan', $jenis_layanan)
+				->where('jenis_klasifikasi', $request->jenis_klasifikasi)
+				->where('tahun', $request->tahun)
+				->update([
+					'proyeksi_penerimaan' => $request->proyeksi_penerimaan,
+					'updated_by' => $user_id,
+					'updated_at' => $tgl
+				]);
+
+			if ($tes >= 1) {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Berhasil Di Ubah';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data berhasil di ubah',
+				], 200);
+
+			} else {
+				$message = 'Proyeksi Penerimaan Satker ' . $id . ' Layanan ' . $jenis_layanan . ' Tahun ' . $request->tahun . ' Tidak Ada Perubahan';
+				NotificationMessage::create([
+					'user_id' => $user_id,
+					'no_order' => '-',
+					'pesan' => $message,
+					'note' => $message,
+					'status' => 'Success',
+					'category' => 'API',
+					'module' => 'PROYEKSI PENERIMAAN'
+				]);
+				return response([
+					'status' => true,
+					'message' => 'Data tidak ada perubahan',
+				], 200);
+			}
+
+		}
+
 	}
 }

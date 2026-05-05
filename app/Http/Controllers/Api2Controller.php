@@ -408,12 +408,37 @@ class Api2Controller extends Controller
 			], 422);
 		}
 
+		$jenis_klasifikasi = $request->jenis_klasifikasi;
+		if (strtoupper($jenis_klasifikasi) == 'FISIKA') {
+			$jenis_klasifikasi = 'FISIKA';
+		} elseif (strtoupper($jenis_klasifikasi) == 'KIMIA') {
+			$jenis_klasifikasi = 'KIMIA';
+		} elseif (strtoupper($jenis_klasifikasi) == 'MEKANIK') {
+			$jenis_klasifikasi = 'MEKANIK';
+		} elseif (strtoupper($jenis_klasifikasi) == 'MIKROBIOLOGI') {
+			$jenis_klasifikasi = 'MIKROBIOLOGI';
+		} elseif (strtoupper($jenis_klasifikasi) == 'LINGKUNGAN') {
+			$jenis_klasifikasi = 'LINGKUNGAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'ELEKTRONIKA') {
+			$jenis_klasifikasi = 'ELEKTRONIKA';
+		} elseif (strtoupper($jenis_klasifikasi) == 'TELEMATIKA') {
+			$jenis_klasifikasi = 'TELEMATIKA';
+		} elseif (strtoupper($jenis_klasifikasi) == 'KELISTRIKAN') {
+			$jenis_klasifikasi = 'KELISTRIKAN';
+		} else {
+			return response()->json([
+				'status' => 400,
+				'message' => 'Jenis Klasifikasi Tidak Valid'
+			], 404);
+		}
+
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '01')->first();
 		if ($cek->jml == 0) {
 			$insert = new ApiModel;
 			$insert->no_berita_acara = $request->no_order;
 			$insert->nama_pelanggan = $request->nama_pelanggan;
 			$insert->jenis_pelanggan = $request->jenis_pelanggan;
+			$insert->jenis_sertifikasi = $jenis_klasifikasi;
 			$insert->id_satker = $id;
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
@@ -488,6 +513,7 @@ class Api2Controller extends Controller
 						'merek_sample' => $request->keterangan_uji, 
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_pengujian, 
+						'jenis_sertifikasi' => $jenis_klasifikasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_sample ?? 0, 
 						'kode_negara' => $request->kode_negara,
@@ -737,12 +763,41 @@ class Api2Controller extends Controller
 			], 422);
 		}
 
+		$jenis_klasifikasi = $request->jenis_klasifikasi;
+		if (strtoupper($jenis_klasifikasi) == 'SUHU DAN KELEMBABAN') {
+			$jenis_klasifikasi = 'SUHU DAN KELEMBABAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'MASSA DAN BESARAN TERKAIT') {
+			$jenis_klasifikasi = 'MASSA DAN BESARAN TERKAIT';
+		} elseif (strtoupper($jenis_klasifikasi) == 'PANJANG DAN BESARAN TERKAIT') {
+			$jenis_klasifikasi = 'PANJANG DAN BESARAN TERKAIT';
+		} elseif (strtoupper($jenis_klasifikasi) == 'KELISTRIKAN DAN KEMAGNETAN') {
+			$jenis_klasifikasi = 'KELISTRIKAN DAN KEMAGNETAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'WAKTU DAN FREKUENSI') {
+			$jenis_klasifikasi = 'WAKTU DAN FREKUENSI';
+		} elseif (strtoupper($jenis_klasifikasi) == 'AKUSTIK DAN GETARAN') {
+			$jenis_klasifikasi = 'AKUSTIK DAN GETARAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'FOTOMETRI DAN RADIOMETRI') {
+			$jenis_klasifikasi = 'FOTOMETRI DAN RADIOMETRI';
+		} elseif (strtoupper($jenis_klasifikasi) == 'INSTRUMEN PENGUJIAN') {
+			$jenis_klasifikasi = 'INSTRUMEN PENGUJIAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'RADIASI PENGIONAN') {
+			$jenis_klasifikasi = 'RADIASI PENGIONAN';
+		} elseif (strtoupper($jenis_klasifikasi) == 'PERALATAN KESEHATAN') {
+			$jenis_klasifikasi = 'PERALATAN KESEHATAN';
+		} else {
+			return response()->json([
+				'status' => 400,
+				'message' => 'Jenis Klasifikasi Tidak Valid'
+			], 404);
+		}
+
 		$cek = DB::table('rpt_uji_kalibrasi')->select(DB::raw('count(id_pengajuan) as jml'))->where('no_berita_acara', $request->no_order)->where('id_satker', $id)->where('kode_uji', '03')->first();
 		if ($cek->jml == 0) {
 			$insert = new ApiModel;
 			$insert->no_berita_acara = $request->no_order;
 			$insert->nama_pelanggan = $request->nama_pelanggan;
 			$insert->jenis_pelanggan = $request->jenis_pelanggan;
+			$insert->jenis_sertifikasi = $jenis_klasifikasi;
 			$insert->id_satker = $id;
 			$insert->tanggal = date('Y-m-d', strtotime($request->tanggal_order));
 			$insert->tanggal_selesai = date('Y-m-d', strtotime($request->tanggal_selesai));
@@ -816,6 +871,7 @@ class Api2Controller extends Controller
 						'merek_sample' => $request->keterangan_kalibrasi, 
 						'ket_pengujian' => $request->keterangan_lainnya, 
 						'uraian_pengujian' => $request->uraian_kalibrasi, 
+						'jenis_sertifikasi' => $jenis_klasifikasi, 
 						'total_bayar' => $request->total_bayar, 
 						'jml_sample' => $request->jml_alat, 
 						'kode_negara' => $request->kode_negara,

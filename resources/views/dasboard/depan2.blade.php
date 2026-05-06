@@ -79,7 +79,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
        <button id="upload" name="upload" class="btn btn-danger">Upload Data</button> 
 	   <button id="upload" onclick="document.location='{{url('/template/Data_upload2.xlsx')}}'" class="btn btn-primary">Download Template</button>
 	   <button id="api" name="api" class="btn btn-danger">Sinkronisasi API</button> 
-	   
+	   <button id="btnJenisKalibrasi" class="btn btn-info" data-toggle="modal" data-target="#modalJenisKalibrasi"><i class="fa fa-list mr-1"></i>Jenis Kalibrasi</button>
 	   </div>
 	</div>
   <div class="row pt-3">
@@ -397,6 +397,46 @@ $tll =  DB::table('rpt_uji_kalibrasi')
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary btn-submit">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Jenis Kalibrasi -->
+<div class="modal fade" id="modalJenisKalibrasi" tabindex="-1" role="dialog" aria-labelledby="modalJenisKalibrasiLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title" id="modalJenisKalibrasiLabel"><i class="fa fa-list mr-2"></i>Daftar Jenis Kalibrasi</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-striped">
+          <thead class="thead-dark">
+            <tr>
+              <th style="width:5%; text-align:center;">No</th>
+              <th style="text-align:center;">Nama Klasifikasi</th>
+              <th style="text-align:center;">Kode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center;">1</td><td>Suhu dan Kelembaban</td><td><span class="badge badge-primary">SUHU DAN KELEMBABAN</span></td></tr>
+            <tr><td style="text-align:center;">2</td><td>Massa dan Besaran Terkait</td><td><span class="badge badge-primary">MASSA DAN BESARAN TERKAIT</span></td></tr>
+            <tr><td style="text-align:center;">3</td><td>Panjang dan Besaran Terkait</td><td><span class="badge badge-success">PANJANG DAN BESARAN TERKAIT</span></td></tr>
+            <tr><td style="text-align:center;">4</td><td>Kelistrikan dan Kemagnetan</td><td><span class="badge badge-info">KELISTRIKAN DAN KEMAGNETAN</span></td></tr>
+            <tr><td style="text-align:center;">5</td><td>Waktu dan Frekuensi</td><td><span class="badge badge-success">WAKTU DAN FREKUENSI</span></td></tr>
+            <tr><td style="text-align:center;">6</td><td>Akustik dan Getaran</td><td><span class="badge badge-warning">AKUSTIK DAN GETARAN</span></td></tr>
+            <tr><td style="text-align:center;">7</td><td>Fotometri dan Radiometri</td><td><span class="badge badge-info">FOTOMETRI DAN RADIOMETRI</span></td></tr>
+            <tr><td style="text-align:center;">8</td><td>Instrumen Pengujian</td><td><span class="badge badge-primary">INSTRUMEN PENGUJIAN</span></td></tr>
+            <tr><td style="text-align:center;">9</td><td>Radiasi Pengionan</td><td><span class="badge badge-danger">RADIASI PENGIONAN</span></td></tr>
+            <tr><td style="text-align:center;">10</td><td>Peralatan Kesehatan</td><td><span class="badge badge-danger">PERALATAN KESEHATAN</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
       </div>
     </div>
   </div>

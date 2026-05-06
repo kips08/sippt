@@ -279,7 +279,44 @@ class MigrasiController extends Controller
 						} elseif($kode_uji == "03"){
 							// if(count($row) == 10){  
 								if($row["No order"] !== null){
-									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
+									if(isset($row["No order"])  && isset($row["NAMA PELANGGAN"])  && isset($row["JENIS PELANGGAN"])  && isset($row["TOTAL BAYAR"])  && isset($row["JUMLAH ALAT"]) && isset($row["JENIS KLASIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){
+
+										// Validasi JENIS KLASIFIKASI
+										$allowedKlasifikasi03 = [
+											'SUHU DAN KELEMBABAN',
+											'MASSA DAN BESARAN TERKAIT',
+											'PANJANG DAN BESARAN TERKAIT',
+											'KELISTRIKAN DAN KEMAGNETAN',
+											'WAKTU DAN FREKUENSI',
+											'AKUSTIK DAN GETARAN',
+											'FOTOMETRI DAN RADIOMETRI',
+											'INSTRUMEN PENGUJIAN',
+											'RADIASI PENGIONAN',
+											'PERALATAN KESEHATAN',
+										];
+										$jenisKlasifikasi03 = strtoupper(trim($row["JENIS KLASIFIKASI"]));
+										if(!in_array($jenisKlasifikasi03, $allowedKlasifikasi03)) {
+											$datas = [
+												"No order" => $row["No order"] ?? '',
+												"NAMA PELANGGAN" => $row["NAMA PELANGGAN"] ?? '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"JENIS KLASIFIKASI" => $row["JENIS KLASIFIKASI"] ?? '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"TANGGAL PENGESAHAN" => '',
+												"PROVINSI" => $row["PROVINSI"] ?? '',
+												"KABKOT" => $row["KABKOT"] ?? '',
+												"data" => "JENIS KLASIFIKASI '{$row["JENIS KLASIFIKASI"]}' tidak valid pada baris {$baris}. Nilai yang diperbolehkan: " . implode(', ', $allowedKlasifikasi03)
+											];
+											$data[] = $datas;
+											continue;
+										}
+
 										if($vendor === null) {
 											$cek = Peserta::create([
 												'no_berita_acara'=>$row["No order"],
@@ -291,6 +328,7 @@ class MigrasiController extends Controller
 												'uraian_pengujian' => isset($row["KETERANGAN  LAINYA"])?$row["KETERANGAN  LAINYA"]:'-', //
 												'jml_sample' => $row["JUMLAH ALAT"],
 												'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+												'jenis_sertifikasi' => $jenisKlasifikasi03,
 												'kode_uji'=> $kode_uji,
 												'st'=> 2,
 												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
@@ -347,6 +385,7 @@ class MigrasiController extends Controller
 												'merek_sample'=> isset($row["KETERANGAN KALIBRASI"])?$row["KETERANGAN KALIBRASI"]:'-',
 												'ket_pengujian'=> isset($row["URAIAN  KALIBRASI"])?$row["URAIAN  KALIBRASI"]:'-',
 												'jml_sample' => $row["JUMLAH ALAT"],
+												'jenis_sertifikasi' => $jenisKlasifikasi03,
 												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
 												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
 												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
@@ -1304,6 +1343,189 @@ class MigrasiController extends Controller
 							// 		"data" =>"Gagal"
 							// 	];
 							// }
+						}elseif($kode_uji == "01"){
+							// if(count($row) == 10){ 
+								if($row["No order"] !== null){
+									if(isset($row["No order"]) && isset($row["NAMA PELANGGAN"]) && isset($row["TOTAL BAYAR"]) && isset($row["JUMLAH SAMPLE"]) && isset($row["JENIS PELANGGAN"]) && isset($row["JENIS KLASIFIKASI"]) && isset($row["TANGGAL"]) && isset($row["TANGGAL SELESAI"]) && isset($row["TANGGAL BAYAR"]) && isset($row["PROVINSI"]) && isset($row["KABKOT"])){									
+
+										// Validasi JENIS KLASIFIKASI
+										$allowedKlasifikasi01 = [
+											'FISIKA',
+											'KIMIA',
+											'MEKANIK',
+											'MIKROBIOLOGI',
+											'LINGKUNGAN',
+											'ELEKTRONIKA',
+											'TELEMATIKA',
+											'KELISTRIKAN',
+										];
+										$jenisKlasifikasi01 = strtoupper(trim($row["JENIS KLASIFIKASI"]));
+										if(!in_array($jenisKlasifikasi01, $allowedKlasifikasi01)) {
+											$datas = [
+												"No order" => $row["No order"] ?? '',
+												"NAMA PELANGGAN" => $row["NAMA PELANGGAN"] ?? '',
+												"TOTAL BAYAR" => '',
+												"KETERANGAN " => '',
+												"URAIAN " => '',
+												"KETERANGAN  LAINYA" => '',
+												"JENIS PELANGGAN" => '',
+												"JENIS KLASIFIKASI" => $row["JENIS KLASIFIKASI"] ?? '',
+												"TANGGAL" => '',
+												"TANGGAL SELESAI" => '',
+												"TANGGAL BAYAR" => '',
+												"TANGGAL PENGESAHAN" => '',
+												"PROVINSI" => $row["PROVINSI"] ?? '',
+												"KABKOT" => $row["KABKOT"] ?? '',
+												"data" => "JENIS KLASIFIKASI '{$row["JENIS KLASIFIKASI"]}' tidak valid pada baris {$baris}. Nilai yang diperbolehkan: " . implode(', ', $allowedKlasifikasi01)
+											];
+											$data[] = $datas;
+											continue;
+										}
+
+										if($vendor === null) {
+											$cek = Peserta::create([
+												'no_berita_acara'=>$row["No order"],
+												'nama_pelanggan'=>$row["NAMA PELANGGAN"],
+												'id_satker'=>  $satker,
+												'total_bayar'=>$row["TOTAL BAYAR"],
+												'merek_sample' =>isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+												'ket_pengujian' => isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-', 
+												'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-', 
+												'jml_sample' => $row["JUMLAH SAMPLE"],
+												'jenis_pelanggan' => $row["JENIS PELANGGAN"],
+												'jenis_sertifikasi' => $jenisKlasifikasi01,
+												'kode_uji'=> $kode_uji,
+												'st'=> 2,
+												'tanggal' => date('Y-m-d', strtotime($tgl_pengujian)),
+												'tanggal_selesai' => date('Y-m-d', strtotime($tgl_selesai)),
+												'tanggal_bayar' => date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
+												'created_by' => $user_id,
+												'created_at' => date('Y-m-d H:i:s')
+											]);       
+											if($cek){										
+												$datas = array_merge(
+													$row,
+													[
+														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
+														"data" => "Tambah"
+													]
+												);   
+											}else{
+												$datas = [
+													"No order" => '',
+													"NAMA PELANGGAN" => '',
+													"TOTAL BAYAR" => '',
+													"KETERANGAN " => '',
+													"URAIAN " => '',
+													"KETERANGAN  LAINYA" => '',
+													"JENIS PELANGGAN" => '',
+													"TANGGAL" => '',
+													"TANGGAL SELESAI" => '',
+													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
+													"data" =>"Gagal Ditambahkan"
+												];
+											}
+										} else  { 
+											// dd($row[0]);
+											$cek = DB::table('rpt_uji_kalibrasi')
+											->where('no_berita_acara', '=', $row["No order"])
+											->where('id_satker', '=', $satker)
+											->where('kode_uji', '=', $kode_uji)
+											->update(array(
+												'updated_by'=>$user_id,
+												'st'=> 2,
+												'nama_pelanggan'=> $row["NAMA PELANGGAN"],
+												'jenis_pelanggan'=> $row["JENIS PELANGGAN"],
+												'total_bayar'=> $row["TOTAL BAYAR"],
+												'merek_sample'=> isset($row["KETERANGAN PENGUJIAN"])?$row["KETERANGAN PENGUJIAN"]:'-',
+												'ket_pengujian'=> isset($row["URAIAN PENGUJIAN"])?$row["URAIAN PENGUJIAN"]:'-',
+												'uraian_pengujian' => isset($row["KETERANGAN LAINYA"])?$row["KETERANGAN LAINYA"]:'-',
+												'jml_sample'=> $row["JUMLAH SAMPLE"],
+												'jenis_sertifikasi' => $jenisKlasifikasi01,
+												'tanggal'=> date('Y-m-d', strtotime($tgl_pengujian)),
+												'tanggal_selesai'=> date('Y-m-d', strtotime($tgl_selesai)),
+												'tanggal_bayar'=> date('Y-m-d', strtotime($tgl_bayar)),
+												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
+												'kode_provinsi' => $row["PROVINSI"],
+												'kode_kabupaten' => $row["KABKOT"],
+												'updated_at' => date('Y-m-d H:i:s')
+											));
+											if($cek){										
+												$datas = array_merge(
+													$row,
+													[
+														"tgl_selesai" => date('Y-m-d', strtotime($tgl_selesai)),
+														"tgl_order" => date('Y-m-d', strtotime($tgl_pengujian)),
+														"tgl_bayar" => date('Y-m-d', strtotime($tgl_bayar)),
+														"tgl_pengesahan" => date('Y-m-d', strtotime($tgl_pengesahan)),
+														"data" => "Ubah"
+													]
+												);  
+											}else{
+												$datas = [
+													"No order" => '',
+													"NAMA PELANGGAN" => '',
+													"TOTAL BAYAR" => '',
+													"KETERANGAN " => '',
+													"URAIAN " => '',
+													"KETERANGAN  LAINYA" => '',
+													"JENIS PELANGGAN" => '',
+													"TANGGAL" => '',
+													"TANGGAL SELESAI" => '',
+													"TANGGAL BAYAR" => '',
+													"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
+													"data" =>"Gagal Ditambahkan"
+												];
+											}
+										}
+									}else {
+										$datas = [
+											"No order" => '',
+											"NAMA PELANGGAN" => '',
+											"TOTAL BAYAR" => '',
+											"KETERANGAN " => '',
+											"URAIAN " => '',
+											"KETERANGAN  LAINYA" => '',
+											"JENIS PELANGGAN" => '',
+											"TANGGAL" => '',
+											"TANGGAL SELESAI" => '',
+											"TANGGAL BAYAR" => '',
+											"TANGGAL PENGESAHAN" => '',
+													"PROVINSI" => '',
+													"KABKOT" => '',
+											"data" =>"Format Tidak Sesuai di baris {$baris}"
+										];
+									}
+								}
+								
+							// }else{
+							// 	$datas = [
+							// 		"No order" => '',
+							// 		"NAMA PELANGGAN" => '',
+							// 		"TOTAL BAYAR" => '',
+							// 		"KETERANGAN " => '',
+							// 		"URAIAN " => '',
+							// 		"KETERANGAN  LAINYA" => '',
+							// 		"JENIS PELANGGAN" => '',
+							// 		"TANGGAL" => '',
+							// 		"TANGGAL SELESAI" => '',
+							// 		"TANGGAL BAYAR" => '',
+							// "TANGGAL PENGESAHAN" => '',
+							// 		"data" =>"Gagal"
+							// 	];
+							// }
+							// dd($datas);
 						}else {
 							// if(count($row) == 10){ 
 								if($row["No order"] !== null){

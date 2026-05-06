@@ -86,6 +86,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
         <button id="upload" name="upload" class="btn btn-danger">Upload Data</button> 
       <button id="upload" onclick="document.location='{{url('/template/Data_upload.xlsx')}}'" class="btn btn-primary">Download Template</button>
         <button id="api" name="api" class="btn btn-danger">Sinkronisasi API</button> 
+	   <button id="btnJenisPengujian" class="btn btn-info" data-toggle="modal" data-target="#modalJenisPengujian"><i class="fa fa-list mr-1"></i>Jenis Pengujian</button>
       
       </div>
   </div>
@@ -424,6 +425,45 @@ $tll =  DB::table('rpt_uji_kalibrasi')
     </div>
   </div>
 </div>
+
+<!-- Modal Jenis Pengujian -->
+<div class="modal fade" id="modalJenisPengujian" tabindex="-1" role="dialog" aria-labelledby="modalJenisPengujianLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title" id="modalJenisPengujianLabel"><i class="fa fa-list mr-2"></i>Daftar Jenis Pengujian</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-striped">
+          <thead class="thead-dark">
+            <tr>
+              <th style="width:5%; text-align:center;">No</th>
+              <th style="text-align:center;">Nama Klasifikasi</th>
+              <th style="text-align:center;">Kode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center;">1</td><td>Fisika</td><td><span class="badge badge-primary">FISIKA</span></td></tr>
+            <tr><td style="text-align:center;">2</td><td>Kimia</td><td><span class="badge badge-primary">KIMIA</span></td></tr>
+            <tr><td style="text-align:center;">3</td><td>Mekanik</td><td><span class="badge badge-success">MEKANIK</span></td></tr>
+            <tr><td style="text-align:center;">4</td><td>Mikrobiologi</td><td><span class="badge badge-info">MIKROBIOLOGI</span></td></tr>
+            <tr><td style="text-align:center;">5</td><td>Lingkungan</td><td><span class="badge badge-success">LINGKUNGAN</span></td></tr>
+            <tr><td style="text-align:center;">6</td><td>Elektronika</td><td><span class="badge badge-warning">ELEKTRONIKA</span></td></tr>
+            <tr><td style="text-align:center;">7</td><td>Telematika</td><td><span class="badge badge-info">TELEMATIKA</span></td></tr>
+            <tr><td style="text-align:center;">8</td><td>Kelistrikan</td><td><span class="badge badge-danger">KELISTRIKAN</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
   <div class="modal fade modal-lg" id="api2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-scrollable" role="document">
                   <div class="modal-content custom2">

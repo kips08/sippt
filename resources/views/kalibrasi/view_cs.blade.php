@@ -1830,6 +1830,12 @@
                                                         </select>
                                                     </div>
                                                 </div>
+                                                <div class="form-group">
+                                                    <label><br>Yang Menyerahkan</label><span
+                                                        class="label label-danger pull-right sample_uji_error"></span>
+                                                    <input type="text" name="menyerahkan-p" class="form-control"
+                                                        id="menyerahkan-p" placeholder="Yang Menyerahkan" required>
+                                                </div>
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary"
@@ -3391,9 +3397,10 @@
             $('#printP').click(function() {
                 var akses = "{{ $akses }}";
                 var id_pengajuan = "{{ @$id_pengajuan }}";
+                var menyerahkan = $('#menyerahkan-p').val();
                 var footnote_id = $('#footnote-p').val();
                 var form = '';
-                var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}`;
+                var url = `{{ URL('form5/penerimaan') }}/${id_pengajuan}?footnoteId=${footnote_id}&menyerahkan=${menyerahkan}`;
                 window.open(url, '_blank');
             });
 

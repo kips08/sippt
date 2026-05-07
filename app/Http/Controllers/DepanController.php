@@ -9608,6 +9608,115 @@ class DepanController extends Controller
 			return $view;
 		}
 	}
+	public function proyeksi_penerimaan(Request $request){
+		$level = Session::get('_LEVEL_NAME');
+		$user_id = Auth::user()->id;
+		$akses = Session::get('_AKSES');
+		$role_id = Session::get('_ROLEID');
+		$idsatker = Session::get('_ID_SATKER');
+		$kode = base64_encode($idsatker);
+
+		$satker = DB::table('tbl_satuankerja')->whereNull('deleted_at')->get();
+
+		if ($request->has('idsatker')) {
+			$idsatker = $request->input('idsatker');
+			session(['idsatker' => $idsatker]);
+		} else {
+			if ($request->session()->has('idsatker')) {
+				$idsatker = $request->session()->get('idsatker', 'All');
+			}
+		}
+
+		$tgl1 = date('Y'); //awal bulan (tahun)
+		if ($request->has('tgl1')) {
+			$tgl1 = $request->input('tgl1');
+			session(['rpt1-tgl1' => $tgl1]);
+		} else {
+			if ($request->session()->has('rpt1-tgl1')) {
+				$tgl1 = $request->session()->get('rpt1-tgl1', date('Y'));
+			}
+		}
+
+		$tgl2 = date('Y');  //akhir bulan (tahun)
+		if ($request->has('tgl2')) {
+			$tgl2 = $request->input('tgl2');
+			session(['rpt1-tgl2' => $tgl2]);
+		} else {
+			if ($request->session()->has('rpt1-tgl2')) {
+				$tgl2 = $request->session()->get('rpt1-tgl2', date('Y'));
+			}
+		}
+
+		$pengajuanf = DB::table('rpt_uji_kalibrasi_total')
+			->select('rpt_uji_kalibrasi_total.*', 'tbl_satuankerja.nama_satker')
+			->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi_total.id_satker");
+
+		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
+			if ($idsatker != 'All') {
+				$pengajuanf->where('rpt_uji_kalibrasi_total.id_satker', $idsatker);
+			}
+		} else {
+            // For non-admin, force idsatker
+            $real_idsatker = Session::get('_ID_SATKER');
+			$pengajuanf->where('rpt_uji_kalibrasi_total.id_satker', $real_idsatker);
+		}
+
+		$pengajuanf->whereBetween('rpt_uji_kalibrasi_total.tahun', [$tgl1, $tgl2]);
+
+		$pengajuan = $pengajuanf->get();
+
+        // Dummy data for other variables to prevent view errors if they are still referenced
+		$pnbp = 0;
+		$order = 0;
+		$sample = 0;
+		$pelanggan = 0;
+		$pelanggan1 = 0;
+		$pelanggan2 = 0;
+		$target = 0;
+		$hasil = 0;
+        $metode = "0";
+        $based = "order";
+
+        if ($request->has('export')) {
+            switch ($request->input('export')) {
+                case 'xls':
+                    $namaFile = "Laporan Proyeksi Penerimaan Periode " . $tgl1 . " hingga " . $tgl2 . ".xlsx";
+                    $user = User::find(Auth::user()->id);
+                    $file = Excel::download(new \App\Exports\LaporanNonTransaksi($user->name, $tgl1, $tgl2, $pengajuan, 'proyeksi_penerimaan'), $namaFile);
+                    return $file;
+                    break;
+                case 'pdf':
+                    // Note: PDF template might need adjustment for proyeksi_penerimaan
+                    $user = User::find(Auth::user()->id);
+                    $namaFile = "Laporan-Proyeksi-Penerimaan-" . $tgl1 . "-sd-" . $tgl2 . ".pdf";
+                    $pdf = PDF::loadview('dasboard/pdf-depan1', ['pengajuan' => $pengajuan, 'tgl' => date('d-m-Y'), 'periode' => $tgl1 . "  hingga  " . $tgl2, 'oleh' => $user->name]);
+                    $pdf->setPaper('legal', 'landscape');
+                    $pdf->setWarnings(false);
+                    return $pdf->download($namaFile);
+                    break;
+            }
+        }
+
+		$view = view('dasboard/depan16', [
+			'pengajuan' => $pengajuan,
+			'kode' => $kode,
+			'based' => $based,
+			'satker' => $satker,
+			'pnbp' => $pnbp,
+			'target' => $target,
+			'hasil' => $hasil,
+			'order' => $order,
+			'pelanggan' => $pelanggan,
+			'pelanggan1' => $pelanggan1,
+			'pelanggan2' => $pelanggan2,
+			'idsatker' => $idsatker,
+			'sample' => $sample,
+			'tgl1' => $tgl1,
+			'tgl2' => $tgl2,
+			'metode' => $metode
+		]);
+		return $view;
+	}
 	public function getprop(Request $request)
 	{
 		$result = DB::table('tbl_pelanggan')->select(DB::raw('count(id_pelanggan) as jml'))->get();

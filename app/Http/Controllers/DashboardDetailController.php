@@ -948,4 +948,194 @@ class DashboardDetailController extends Controller
             ], 500);
         }
     }
+
+    public function ProyeksiPenerimaan()
+    {
+        return view('dasboard.proyeksi-penerimaan');
+    }
+
+    public function ProyeksiPenerimaanAjax(Request $request)
+    {
+        $columns = [
+            0 => 'rpt_uji_kalibrasi_total.id',
+            1 => 'tbl_satuankerja.nama_satker',
+            2 => 'rpt_uji_kalibrasi_total.jenis_layanan',
+            3 => 'rpt_uji_kalibrasi_total.jenis_klasifikasi',
+            4 => 'rpt_uji_kalibrasi_total.proyeksi_penerimaan',
+            5 => 'rpt_uji_kalibrasi_total.tahun',
+            6 => 'rpt_uji_kalibrasi_total.created_at',
+            7 => 'rpt_uji_kalibrasi_total.updated_at',
+        ];
+
+        $totalData = DB::table('rpt_uji_kalibrasi_total')->count();
+        $totalFiltered = $totalData;
+
+        $limit  = $request->length;
+        $start  = $request->start;
+        $order  = $columns[$request->input('order.0.column')] ?? 'rpt_uji_kalibrasi_total.id';
+        $dir    = $request->input('order.0.dir') ?? 'DESC';
+
+        $query = DB::table('rpt_uji_kalibrasi_total')
+                    ->select(
+                        'rpt_uji_kalibrasi_total.id',
+                        'rpt_uji_kalibrasi_total.id_satker',
+                        'tbl_satuankerja.nama_satker',
+                        'rpt_uji_kalibrasi_total.jenis_layanan',
+                        'rpt_uji_kalibrasi_total.jenis_klasifikasi',
+                        'rpt_uji_kalibrasi_total.proyeksi_penerimaan',
+                        'rpt_uji_kalibrasi_total.tahun',
+                        'rpt_uji_kalibrasi_total.created_at',
+                        'rpt_uji_kalibrasi_total.updated_at'
+                    )
+                    ->LeftJoin('tbl_satuankerja', 'rpt_uji_kalibrasi_total.id_satker', '=', 'tbl_satuankerja.id_satker')
+                    ->orderBy('rpt_uji_kalibrasi_total.id', 'DESC');
+
+        // 🔎 FILTER SATUAN KERJA
+        if (!empty($request->filter_satker)) {
+            $query->where('rpt_uji_kalibrasi_total.id_satker', $request->filter_satker);
+        }
+
+        // 🔎 FILTER JENIS LAYANAN
+        if (!empty($request->filter_jenis_layanan)) {
+            $query->where('rpt_uji_kalibrasi_total.jenis_layanan', $request->filter_jenis_layanan);
+        }
+
+        // 🔎 FILTER JENIS KLASIFIKASI
+        if (!empty($request->filter_jenis_klasifikasi)) {
+            $query->where('rpt_uji_kalibrasi_total.jenis_klasifikasi', $request->filter_jenis_klasifikasi);
+        }
+
+        // 🔎 FILTER TAHUN
+        if (!empty($request->filter_tahun)) {
+            $query->where('rpt_uji_kalibrasi_total.tahun', $request->filter_tahun);
+        }
+
+        // 🔎 SEARCH
+        if (!empty($request->search['value'])) {
+            $search = $request->search['value'];
+
+            $query->where(function ($q) use ($search) {
+                $q->where('tbl_satuankerja.nama_satker', 'LIKE', "%{$search}%")
+                ->orWhere('rpt_uji_kalibrasi_total.jenis_layanan', 'LIKE', "%{$search}%")
+                ->orWhere('rpt_uji_kalibrasi_total.jenis_klasifikasi', 'LIKE', "%{$search}%")
+                ->orWhere('rpt_uji_kalibrasi_total.tahun', 'LIKE', "%{$search}%");
+            });
+
+            $totalFiltered = $query->count();
+        }
+
+        if (empty($request->search['value'])) {
+            $totalFiltered = $query->count();
+        }
+
+        $data = $query
+            ->offset($start)
+            ->limit($limit)
+            ->orderBy($order, $dir)
+            ->get();
+
+        return response()->json([
+            "draw"            => intval($request->draw),
+            "recordsTotal"    => $totalData,
+            "recordsFiltered" => $totalFiltered,
+            "data"            => $data
+        ]);
+    }
+    public function sendToApiProyeksi(Request $request)
+    {
+        try {
+            $data = $request->input('data', []);
+
+            if (empty($data)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tidak ada data untuk dikirim'
+                ]);
+            }
+
+            $transformedData = [];
+            $idsToUpdate = [];
+            
+            foreach ($data as $row) {
+                if (!empty($row['id'])) {
+                    $idsToUpdate[] = $row['id'];
+                }
+
+                $transformedData[] = [
+                    'id_satker' => (int)($row['id_satker'] ?? 0),
+                    'tanggal_update' => date('Y-m-d H:i:s'),
+                    'jenis_pelayanan' => $row['jenis_layanan'] ?? '',
+                    'proyeksi_penerimaan' => (float)($row['proyeksi_penerimaan'] ?? 0)
+                ];
+            }
+
+            $client = new \GuzzleHttp\Client();
+            
+            try {
+                $response = $client->post(env('EXTERNAL_API_URL_PROYEKSI'), [
+                    'json' => $transformedData,
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . (env('EXTERNAL_API_TOKEN') ?? ''),
+                        'Content-Type' => 'application/json'
+                    ],
+                    'timeout' => 30
+                ]);
+
+                $responseBody = json_decode($response->getBody()->getContents(), true);
+
+                // Update status di rpt_uji_kalibrasi_total (jika ada kolom status nantinya, kita persiapkan)
+                // DB::table('rpt_uji_kalibrasi_total')->whereIn('id', $idsToUpdate)->update(['status_dashboard' => 1]);
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data berhasil dikirim ke API eksternal',
+                    'count' => count($transformedData),
+                    'response' => $responseBody
+                ]);
+
+            } catch (\GuzzleHttp\Exception\RequestException $e) {
+                $errorMsg = $e->getMessage();
+                $errorDetails = [];
+                
+                if ($e->hasResponse()) {
+                    $errorBody = $e->getResponse()->getBody()->getContents();
+                    $decodedError = json_decode($errorBody, true);
+                    
+                    if ($decodedError && isset($decodedError['errors'])) {
+                        $errorMessages = [];
+                        foreach ($decodedError['errors'] as $field => $messages) {
+                            $cleanField = preg_replace('/^\d+\./', '', $field);
+                            $readableField = ucwords(str_replace('_', ' ', $cleanField));
+                            foreach ($messages as $msg) {
+                                $readableMsg = str_replace('validation.', '', $msg);
+                                $errorMessages[] = $readableField . ': ' . $readableMsg;
+                            }
+                        }
+                        $errorMsg = implode(', ', $errorMessages);
+                        $errorDetails = $decodedError['errors'];
+                    } else if ($decodedError && isset($decodedError['message'])) {
+                        $errorMsg = $decodedError['message'];
+                    } else {
+                        $errorMsg = $errorBody;
+                    }
+                }
+
+                \Illuminate\Support\Facades\Log::error('External API Error (Proyeksi): ' . $errorMsg);
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal mengirim ke API eksternal: ' . $errorMsg,
+                    'errors' => $errorDetails
+                ], 500);
+            }
+
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Send to API Error (Proyeksi): ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

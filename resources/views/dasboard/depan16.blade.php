@@ -1,0 +1,683 @@
+@extends('layouts.app')
+@section('title','Dashboard Proyeksi Penerimaan')
+@section('judul_utama','Dashboard')
+@section('judul_sub','Proyeksi Penerimaan')
+<link href="{{url('highcarts/code/css/highcharts.css')}}" rel="stylesheet" type="text/css" />
+<style>
+ .custom2 {
+        width: 600px;
+        min-height: 400px;
+ }
+ </style>
+@section('isi')
+<?php
+$tll =  DB::table('rpt_uji_kalibrasi')
+            ->distinct()
+			->where('kode_uji', '17')
+            ->count('rpt_uji_kalibrasi.nama_pelanggan');
+
+?>
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Message</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+        <table class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table" id="upload-res">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>No Order</th>
+                <th>Nama Pelanggan</th>
+                <th>Jenis Pelanggan</th>
+                <th>Tanggal Order</th>
+                <th>Tanggal Selesai</th>
+                <th>Tanggal Bayar</th>
+                
+                <th>Tanggal Pengesahan</th>
+                <th>Provinsi</th>
+                <th>Kabupaten</th>
+                <th>Keterangan</th>
+                <th>Uraian</th>
+                <th>Keterangan Lainnya</th>
+                <!-- <th>Jumlah</th> -->
+                <th>Total Bayar</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+        </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="exampleModalgagal" tabindex="-1" role="dialog" aria-labelledby="exampleModalgagalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalgagalLabel">Message</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Data Gagal Ditambahkan mohon cek kembali format file, format data dan sheet harus 1</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card-body">
+
+  <div class="row pt-3">
+      <div class="col-md-6">
+        <!-- <button id="upload" name="upload" class="btn btn-danger">Upload Data</button> 
+      <button id="upload" onclick="document.location='{{url('/template/Data_upload.xlsx')}}'" class="btn btn-primary">Download Template</button>
+        <button id="api" name="api" class="btn btn-danger">Sinkronisasi API</button>  -->
+      
+      </div>
+  </div>
+  <div class="row pt-3">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">
+            Filter
+            </h5>
+          <div class="card-toolbar">
+            <a href="#" data-action="toggle" class="card-toolbar-btn text-grey-d1">
+              <i class="fa fa-chevron-up"></i>
+            </a>
+          </div>
+        </div>
+        <div class="card-body">
+        <form method="get" id="form1" name="form1" action="{{ url('non-transaksi/produsen-bahan-acuan') }}">
+		<?php
+		$akses = Session::get('_AKSES');
+		?>
+		@if (Session::get('_LEVEL_NAME') == 'Admin') 
+         <div class="form-group row">
+            <div class="col-md-2">
+              <label for="based-on" class="mb-0">
+                Satker
+              </label>
+            </div>
+            <div class="col-md-6">
+			
+              <select class="ace-select text-dark-m1 bgc-default-l5 bgc-h-warning-l3 brc-default-m3 brc-h-warning-m1" id="idsatker" name="idsatker">
+                <option value="All" <?php echo $idsatker=="All"?"selected":""?> >Semua Balai</option>
+                @foreach ($satker as $s)
+				<option value="{{ $s->id_satker }}" <?php echo $s->id_satker == $idsatker?"selected":""?> > {{$s->nama_satker}}</option>
+                @endforeach
+              </select>
+            </div>
+          </div>		  	  
+		  @endif	  
+   
+          <div class="form-group row">
+            <div class="col-md-2">
+                <label for="tgl1" class="mb-0">
+                  Tahun
+                </label>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group">
+                <input class="form-control " name="tgl1" id="tgl1" placeholder="tahun Mulai"  type="number" min="1900" value="{{$tgl1}}" > 
+                <span class="input-group-text">s/d</span>
+                <input class="form-control " name="tgl2" id="tgl2" placeholder="tahun Selesai"  type="number" min="1900"  value="{{$tgl2}}" > 
+              </div>
+            </div>
+          </div>
+          <!-- <div class="form-group row">
+            <div class="col-md-2">
+                <label for="metode" class="mb-0">
+                  Metode Laporan
+                </label>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group">
+                <select class="form-control" name="metode" id="metode">                  
+                  <option <?php if($metode == "0"){echo 'selected';} ?> value="0">SEMUA</option>
+                  <option <?php if($metode == "1"){echo 'selected';} ?> value="1">API</option>
+                  <option <?php if($metode == "2"){echo 'selected';} ?> value="2">UPLOAD</option>
+                  <option <?php if($metode == "3"){echo 'selected';} ?> value="3">Tidak Diketahui</option>
+                </select>
+              </div>
+            </div>
+          </div> -->
+          <div class="form-group row">
+            <div class="offset-md-2 col-md-10 text-nowrap">
+              <button class="btn btn-outline-primary" type="button" id="btnFilter">
+              <i class="fa fa-search mr-1"></i>
+              Filter
+            </button>
+
+            <!-- <button class="btn btn-outline-secondary" type="button"  id="btnExcel">
+              <i class="fa fa-file-excel mr-1"></i>
+              Excel
+            </button>
+            <button class="btn btn-outline-secondary" type="button"  id="btnPdf">
+              <i class="fa fa-file-pdf mr-1"></i>
+              PDF
+            </button> -->
+            </div>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>  
+<br>
+
+  <div class="row pt-3">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <form id="form-delete" action="{{ url('delete-data-api') }}" method="post">
+          {{csrf_field()}}
+        <table id="example88" class="d-style w-100 table text-dark-m1 text-95 border-y-1 brc-black-tp11 collapsed dtr-table">
+          <thead>
+            <tr>
+              <th class="td-toggle-details border-0 bgc-white shadow-sm"></th>						
+              <th style="text-align:center; width:4%">No.</th>	
+              <!-- <th style="text-align:center; width:4%">Pilih</th> -->     
+              <th style="text-align:center; width:20%">Satuan Kerja</th>
+              <th style="text-align:center; width:20%">Jenis Layanan</th>
+              <th style="text-align:center; width:20%">Jenis Klasifikasi</th>     
+              <th style="text-align:center; width:15%">Proyeksi Penerimaan</th>
+              <th style="text-align:center; width:10%">Tahun</th>
+              <th style="text-align:center; width:15%">Tanggal Dibuat</th>
+            </tr>
+          </thead>
+          <tbody class="pos-rel">
+            <?php
+            $i = 1;
+            if (!empty($pengajuan)) {
+              foreach ($pengajuan as $n) {
+                echo '<tr>';
+                echo '<td class="td-toggle-details pos-rel">
+                              <div class="position-lc h-95 ml-1px border-l-3 brc-purple-m1"></div>
+                            </td>';
+                echo '<td align="center" style="vertical-align: middle;">' . $i++ . '.</td>';
+                // echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id.'" ></td>';
+                echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
+                echo '<td style="vertical-align: middle;">'. $n->jenis_layanan . '</td>'; 
+                echo '<td style="vertical-align: middle;">'. $n->jenis_klasifikasi . '</td>';
+                echo '<td style="vertical-align: right;">Rp '. number_format($n->proyeksi_penerimaan, 0,",","."). '</td>'; 
+                echo '<td style="vertical-align: middle; text-align: center;">'. $n->tahun . '</td>';  
+                echo '<td style="vertical-align: middle; text-align: center;">'.date("d-m-Y H:i:s", strtotime($n->created_at)).'</td>';
+                echo '</tr>';
+              }
+            }
+            ?>
+          </tbody>
+        </table>
+        <input type="hidden" name="rpt" id="rpt" value="rpt15">
+        <!-- <button type="button" class="btn btn-primary" id="btn_cek_all">Ceklis All</button>
+        <button type="button" class="btn btn-danger " data-toggle="modal" data-target="#deletemodal">
+          Hapus
+        </button> -->
+        </form>
+      </div>			
+    </div>
+  </div>
+<!-- Modal -->
+<div class="modal fade" id="deletemodal" tabindex="-1" role="dialog" aria-labelledby="deletemodalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deletemodalLabel">Konfirmasi</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Yakin Untuk Hapus Data?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-submit">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="modal fade modal-lg" id="api2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable" role="document">
+                  <div class="modal-content custom2">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="exampleModalLabel2">
+                        API Sinkronisasi
+                      </h5>
+
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+
+                    <div class="modal-body">
+                    <div class="mt-3 alert text-white bgc-purple-d3 radius-0 border-0 text-105 py-3 pos-rel shadow">
+                    <div class="position-tl h-100 w-100 bgc-green-tp1 opacity-5 border-none border-l-4 brc-black-tp5"></div>
+                    <div class="pos-rel">
+                      <i class="fa fa-check text-140 mr-2 text-yellow-l4 align-sub"></i>
+                      Untuk GET gunakan api berikut :<br>	
+                      TRIAL :<br>					
+            https://newtesting-bskji.kemenperin.go.id/api/produsen_bahan_acuan/{{$kode}}<br>	
+            PRODUCTION :<br>	
+            https://sippt-bskji.kemenperin.go.id/api/produsen_bahan_acuan/{{$kode}}<br>	
+                    </div>
+                      </div>
+                  <div role="alert" class="alert alert-warning bgc-warning-l4 brc-warning-m3 border-2 d-flex align-items-center">
+                        <i class="fas fa-exclamation-circle mr-3 fa-2x text-orange"></i>
+                        <div class="text-dark-tp2">
+                          POST TRIAL :<br>https://newtesting-bskji.kemenperin.go.id/api/produsen_bahan_acuan/insert/{{$kode}}<br>
+              POST PRODUCTION :<br>						https://sippt-bskji.kemenperin.go.id/api/produsen_bahan_acuan/insert/{{$kode}}<br>
+                        </div>
+
+                        <button type="button" class="close align-self-start ml-auto text-danger-d2 text-150" data-dismiss="alert" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>	
+                    </div>
+
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Close
+                      </button>                 
+                    </div>
+                  </div>
+                </div>
+              </div>	
+  <!-- Modal -->
+  <div class="modal fade" id="upload2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Upload Data</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="col-md-12">
+              <form method="post" id="upload_form" enctype="multipart/form-data">					  
+              <div class="alert alert-danger print-error-msg" style="display:none">
+                <ul></ul>
+              </div>
+
+              <input type="hidden" name="_token" value="{{ csrf_token() }}">
+              @if ($errors->any())
+                  <div class="alert alert-danger">
+                    <ul>
+                      @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                      @endforeach
+                    </ul>
+                  </div>
+                @endif
+                <div class="form-group">						 
+                <input type="hidden" name="id_pengajuan" value ="{{@$id_pengajuan}}" class="form-control">
+                <input type="hidden" name="kode_uji" value ="17" class="form-control">
+                <label>Upload File: (Max : 2 mb) (*Format File : .xls)</label>
+                <input type="file" name="gambar" id="gambar" class="form-control" accept=".xls, .xlsx">
+                
+              </div>
+
+              <div class="form-group">
+                <button class="btn btn-success upload-image" type="submit">Upload</button>
+              </div>
+                        </form>
+              </div>
+        </div>      
+      </div>
+    </div>
+  </div>	
+</div>
+<link href="{{url('assets/datetimepicker/jquery.datetimepicker.css')}}" rel="stylesheet" type="text/css" />
+<script src="{{url('assets/datetimepicker/jquery.datetimepicker.js')}}"></script>
+<script src="{{ asset('assets/highcharts.js') }}"></script>
+<script src="{{ asset('assets/highcharts-more.js') }}"></script>
+<script src="{{ asset('assets/solid-gauge.js') }}"></script>
+<script src="{{ asset('assets/drilldown.js') }}"></script>
+<link href="{{ asset('assets/1.12.1-jquery-ui.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/3.2.1-font-awesome.css') }}" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+$(document).ready(function(){  
+ // alert('dev');
+  
+  $('.tgl').datetimepicker({
+    dayOfWeekStart : 1,
+    changeYear: false,
+    timepicker:false,
+    scrollInput:false,
+    format:'Y',
+    lang:'en',
+		maxDate: new Date()
+  }); 
+reloadGauge();   
+});
+
+function reloadGauge(){
+  var plan = <?php echo $target ? : 0; ?>;
+	var actual = <?php echo $hasil ? $hasil : 0; ?>;
+	var tahun = <?php echo date('Y', strtotime($tgl1)); ?>;
+	getgaug(tahun,plan,actual);
+
+ }
+ 
+ function getgaug(tahun, plan, pnbp){
+            var chartype = {
+                type: 'solidgauge'
+            }
+            var chartitle = null
+            var chartpane = {
+                center: ['50%', '85%'],
+                size: '140%',
+                startAngle: -90,
+                endAngle: 90,
+                background: {
+                    backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || '#EEE',
+                    innerRadius: '60%',
+                    outerRadius: '100%',
+                    shape: 'arc'
+                }
+            }
+            var chartooltip = {
+                enabled: false
+            }
+            var chartyaxis = {
+                stops: [
+                    [0.1, '#55BF3B'], // green
+                    [0.5, '#DDDF0D'], // yellow
+                    [0.9, '#DF5353'] // red
+                ],
+                lineWidth: 0,
+                minorTickInterval: null,
+                tickPixelInterval: 400,
+                tickWidth: 0,
+                title: {
+                    y: -70
+                },
+                labels: {
+                    y: 16
+                }
+            }
+            var chartplotoptions = {
+                solidgauge: {
+                    dataLabels: {
+                        y: 5,
+                        borderWidth: 0,
+                        useHTML: true
+                    }
+                }
+            }
+            var gaugeOptions = {
+                chart:chartype,
+                title: chartitle,
+                pane: chartpane,
+                tooltip:chartooltip,
+                yAxis: chartyaxis,
+                plotOptions: chartplotoptions
+            };				
+
+            $('#container-speed').highcharts(Highcharts.merge(gaugeOptions, {
+
+                yAxis: {
+                    min: 0,
+                    max: plan,
+                    title: {
+                        text: 'Target Vs Actual'
+                    }
+                },
+                credits: {
+                    enabled: false
+                },
+                series: [{
+                    name: 'Target',
+                    data: [pnbp],
+                    dataLabels: {
+                        format: '<div style="text-align:center"><span style="font-size:25px;color:' +
+                            ((Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black') + '">{y}</span><br/>' +
+                               '<span style="font-size:12px;color:silver">(Rp.)</span></div>'
+                    },
+                    tooltip: {
+                        valueSuffix: ' (Rp.)'
+                    }
+                }]
+            }));
+			
+			
+			var chartitle = {
+                text: 'Sumber Pendapatan PNPB'
+            }
+            $('#pnpb').highcharts({
+                title: chartitle
+                // series: treeseries
+            });		
+	
+   }
+	
+
+function DeleteRpt(id){		
+		$.ajax({
+            url: "{{url('destroy-rpt-kalibrasi')}}/" + id,
+            type: "GET",
+            dataType: 'json',
+            success: function(data) {          
+				window.location.reload();
+                swal("success", "data berhasil di delete", "success");
+            },
+            error: function(data) {
+                // console.log('Error:', data);
+                swal("error", "error delete data.er:" + data, "error");
+            }
+        });   
+	}
+
+	$("#success-alert").hide();
+	$("input").attr("autocomplete", "off");
+	$(function() {
+		$('#example88').dataTable({
+			responsive: true
+		});
+	});
+    getJml1();
+    getJml2();
+    getJml3();
+	$('#api').click(function(){
+		$('#api2').modal({
+			backdrop: 'static',
+			keyboard: false
+		});
+	  $('#api2').modal('show');	
+
+	});
+  $('#exampleModal').on('hidden.bs.modal', function () {
+    window.location.reload();
+  });
+  $('#exampleModalgagal').on('hidden.bs.modal', function () {
+    window.location.reload();
+  });
+	$('#upload').click(function(){
+	  $('#upload2').modal({
+			backdrop: 'static',
+			keyboard: false
+	  });
+	  $('#upload2').modal('show');	
+	  $('#upload_form').on('submit', function(event){
+	  event.preventDefault();		 
+	  var id_pengajuan = "{{@$id_pengajuan}}";
+	  var kode_uji = "17";
+	  var lk = "{{ URL('non-transaksi/produsen-bahan-acuan') }}";
+	  var dt = $("#upload_form").serialize();
+	  var formData = new FormData();
+    
+		$(".upload-image").attr("disabled", true);
+		$(".upload-image").text("Proses....");
+	  formData.append('id_pengajuan',id_pengajuan);
+	  formData.append('kode_uji',kode_uji);
+	  formData.append('gambar', document.querySelector('#gambar').files[0]);
+	  $.ajax({
+	   url:"{{route('Upload.store7')}}",
+	   method:"POST",
+	   data:new FormData(this),
+	   dataType:'JSON',
+	   contentType: false,
+	   cache: false,
+	   processData: false,
+	   success:function(data)
+	   {
+      // console.log(data.pesan[0]["JENIS PELANGGAN"]);
+	    // window.location = lk;
+		  $(".upload-image").attr("disabled", false);
+		  $(".upload-image").text("Upload");
+	    $('#upload2').modal('hide');
+      if(data.status == 200){
+        $('#exampleModal').modal('show');
+        var jum = data.pesan.length;
+        var kode_uji = data.kode_uji;
+
+        var html = "<tbody>";
+        var satu = 0;
+        for (let i = 0; i < jum; i++) {
+          satu++;
+            html += "<tr>"; 
+            html += "<td>"+satu+"</td>";
+            html += "<td>"+data.pesan[i]["No order"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["NAMA PELANGGAN"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["JENIS PELANGGAN"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
+            
+            html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
+            html += "<td>"+data.pesan[i]["PROVINSI"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["KABKOT"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["KETERANGAN PENGUJIAN"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["URAIAN PENGUJIAN"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["KETERANGAN LAINYA"] ?? ''+"</td>";
+            // html += "<td>"+data.pesan[i]["JUMLAH SAMPLE"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["TOTAL BAYAR"] ?? ''+"</td>";
+            html += "<td>"+data.pesan[i]["data"] ?? ''+"</td>";
+            html += "</tr>";
+        }
+        html += "<tbody>";
+
+        $('#upload-res').append(html);
+      }else{
+        $('#exampleModalgagal').modal('show');
+      }
+	   }
+	  })
+	 });
+	});
+	
+  $('#btnFilter').click(function(){
+    document.form1.target = "_self";
+    if ($('#export').length) { $('#export').remove(); }
+    document.form1.submit();
+  });
+
+  $('#btnExcel').click(function(){
+    if ($('#export').length) { $('#export').remove(); }
+    $('#form1').append('<input type="hidden" id="export" name="export" value="xls" />');
+      document.form1.target = "_blank";
+      document.form1.submit();
+  });
+
+  $('#btnPdf').click(function(){
+    if ($('#export').length) { $('#export').remove(); }
+    $('#form1').append('<input type="hidden" id="export" name="export" value="pdf" />');
+      document.form1.target = "_blank";
+      document.form1.submit();
+  });
+
+ function getJml1(){
+    var url = "{{ route('data_request4') }}"; 
+
+    $.ajax({
+        data: {dataRequest:'plg',kode:'17', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){
+            $("#totalbox1").text(response);
+			//alert($dataReq);
+        }
+    });
+}
+function getJml2(){
+    var url = "{{ route('data_request3') }}";       
+
+    $.ajax({
+        data: {dataRequest:'plg',kode:'17', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){           
+            $("#totalbox2").text(response);
+			//$("#tahun").text(tahun);
+        }
+    });
+}
+
+//box 4 (waiting)
+function getJml3(){
+    var url = "{{ route('data_request3') }}";       
+
+    $.ajax({
+        data: {dataRequest:'pnpb',kode:'17', _token: "{{ csrf_token() }}",},
+        url: url,
+        type:'POST',
+        // dataType:'json',
+        error:function(XMLHttpRequest){
+            console.log(XMLHttpRequest);
+        },
+        success:function(response){   
+            //error_log('sarwo');
+           // debugger;
+            // console.log(response);			
+          	var pnbp = parseFloat(response)/1000000;
+			var rp = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 0
+}).format(parseInt(pnbp || 0));
+			$('#pnbp').val(pnbp);	
+      if(rp==''){
+        rp="0";
+      }
+			$("#totalbox4").text(rp);	
+            //error_log			
+        }
+    });
+}
+
+  $('.btn-submit').click(function(){
+      document.getElementById('form-delete').submit();
+  });
+
+  $('#btn_cek_all').click(function(){
+    if($('input:checkbox').is(':checked')){
+      $('input:checkbox').attr('checked', false);   
+    }else{
+      $('input:checkbox').attr('checked', true);   
+    }
+  });
+</script>
+ 
+@endsection

@@ -463,6 +463,8 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/non-transaksi/penyelenggara-uji-profisiensi', 'DepanController@depan14')->name('non-transaksi.penyelenggara-uji-profisiensi');
 	//Produsen Bahan Acuan
 	Route::get('/non-transaksi/produsen-bahan-acuan', 'DepanController@depan15')->name('non-transaksi.produsen-bahan-acuan');
+	//Proyeksi Penerimaan
+	Route::get('/non-transaksi/proyeksi-penerimaan', 'DepanController@proyeksi_penerimaan')->name('non-transaksi.proyeksi-penerimaan');
 
 	//Route::get('/penerimaan', 'PenerimaanController@index')->name('penerimaan');
 	Route::get('/users', 'UsersController@index')->name('user');
@@ -1124,6 +1126,11 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get("/data-aplikasi", "DashboardDetailController@DataAplikasi");
 	Route::post("/data-aplikasi-ajax", "DashboardDetailController@DataAplikasiAjax");
 	Route::post("/data-aplikasi/send-to-api", "DashboardDetailController@sendToApi");
+
+	// Proyeksi Penerimaan
+	Route::get("/proyeksi-penerimaan", "DashboardDetailController@ProyeksiPenerimaan");
+	Route::post("/proyeksi-penerimaan-ajax", "DashboardDetailController@ProyeksiPenerimaanAjax");
+	Route::post("/proyeksi-penerimaan/send-to-api", "DashboardDetailController@sendToApiProyeksi");
 
 	// API for filters
 	Route::get("/api/get-satker", "DashboardDetailController@getApiSatker");

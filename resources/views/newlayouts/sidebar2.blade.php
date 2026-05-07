@@ -166,6 +166,17 @@
                                     </a>
                                 </li>
                             </ul>
+                            <ul class="submenu-inner">
+                                <li class="nav-item {{ Request::is('non-transaksi/proyeksi-penerimaan*') ? 'active' : '' }}">
+                                    <a href="{{ url('/non-transaksi/proyeksi-penerimaan') }}" class="nav-link">
+                                        <span class="nav-text">
+                                            <span>Proyeksi Penerimaan</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+
+
                         </div>
                     </li>
                 @else
@@ -334,6 +345,15 @@
                                         <a href="{{ url('/non-transaksi/jasa-lainnya') }}" class="nav-link">
                                             <span class="nav-text">
                                                 <span>Jasa Lainnya</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                                <ul class="submenu-inner">
+                                    <li class="nav-item {{ Request::is('non-transaksi/proyeksi-penerimaan*') ? 'active' : '' }}">
+                                        <a href="{{ url('/non-transaksi/proyeksi-penerimaan') }}" class="nav-link">
+                                            <span class="nav-text">
+                                                <span>Proyeksi Penerimaan</span>
                                             </span>
                                         </a>
                                     </li>
@@ -1862,6 +1882,15 @@
                                     <i class="nav-icon fa fa-tachometer-alt"></i>
                                     <span class="nav-text fadeable">
                                         <span>DATA APLIKASI</span>
+                                    </span>
+                                </a>
+                                <b class="sub-arrow"></b>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ url('proyeksi-penerimaan') }}" class="nav-link">
+                                    <i class="nav-icon fa fa-tachometer-alt"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>PROYEKSI PENERIMAAN</span>
                                     </span>
                                 </a>
                                 <b class="sub-arrow"></b>

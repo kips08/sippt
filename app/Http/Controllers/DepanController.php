@@ -9648,8 +9648,13 @@ class DepanController extends Controller
 		}
 
 		$pengajuanf = DB::table('rpt_uji_kalibrasi_total')
-			->select('rpt_uji_kalibrasi_total.*', 'tbl_satuankerja.nama_satker')
-			->leftjoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi_total.id_satker");
+					->select(
+						'rpt_uji_kalibrasi_total.*',
+						'tbl_satuankerja.nama_satker',
+						DB::raw("tbl_jns_uji.jns_pengujian as jenis_layanan")
+					)
+					->leftJoin("tbl_satuankerja", "tbl_satuankerja.id_satker", "rpt_uji_kalibrasi_total.id_satker")
+					->join("tbl_jns_uji","tbl_jns_uji.kode_uji","rpt_uji_kalibrasi_total.jenis_layanan");
 
 		if (substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_' || substr(Session::get('_LEVEL_NAME'), 0, 12) == 'Kepala Balai' || substr(Session::get('_LEVEL_NAME'), 0, 29) == 'Manajer/Pengelola Jasa Teknis' || substr(Session::get('_LEVEL_NAME'), 0, 3) == 'PJI' || substr(Session::get('_LEVEL_NAME'), 0, 15) == 'Manajer Lembaga') {
 			if ($idsatker != 'All') {
@@ -9663,7 +9668,7 @@ class DepanController extends Controller
 
 		$pengajuanf->whereBetween('rpt_uji_kalibrasi_total.tahun', [$tgl1, $tgl2]);
 
-		$pengajuan = $pengajuanf->get();
+		$pengajuan = $pengajuanf->distinct()->get();
 
         // Dummy data for other variables to prevent view errors if they are still referenced
 		$pnbp = 0;

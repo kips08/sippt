@@ -194,7 +194,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <!-- <th style="text-align:center; width:4%">Pilih</th> -->     
               <th style="text-align:center; width:20%">Satuan Kerja</th>
               <th style="text-align:center; width:20%">Jenis Layanan</th>
-              <th style="text-align:center; width:20%">Jenis Klasifikasi</th>     
+              <!-- <th style="text-align:center; width:20%">Jenis Klasifikasi</th>      -->
               <th style="text-align:center; width:15%">Proyeksi Penerimaan</th>
               <th style="text-align:center; width:10%">Tahun</th>
               <th style="text-align:center; width:15%">Tanggal Dibuat</th>
@@ -213,7 +213,7 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 // echo '<td align="center" style="vertical-align: middle;"><input type="checkbox" name="id_api[]" id="id_api" value="'.$n->id.'" ></td>';
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->jenis_layanan . '</td>'; 
-                echo '<td style="vertical-align: middle;">'. $n->jenis_klasifikasi . '</td>';
+                // echo '<td style="vertical-align: middle;">'. $n->jenis_klasifikasi . '</td>';
                 echo '<td style="vertical-align: right;">Rp '. number_format($n->proyeksi_penerimaan, 0,",","."). '</td>'; 
                 echo '<td style="vertical-align: middle; text-align: center;">'. $n->tahun . '</td>';  
                 echo '<td style="vertical-align: middle; text-align: center;">'.date("d-m-Y H:i:s", strtotime($n->created_at)).'</td>';

@@ -82,14 +82,14 @@
  <div class="box-header">
 
     <div class="card-body">
-        <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Negara</button></a>
+        <!-- <a href="#"><button class="btn btn-success add_user"><i class="fa fa-plus"></i> Add Negara</button></a> -->
     </div>
 
-	<ol class="breadcrumb hide">
+	<!-- <ol class="breadcrumb hide">
         <li><a href="#">Negara</a></li>
         <li><a href="#">UI</a></li>
         <li class="active">General</li>
-      </ol>
+      </ol> -->
 </div>
 <div class="card-body">
 <div class='alert alert-info alert-dismissable' id="success-alert" style="display: none;">
@@ -106,7 +106,7 @@
 			<th style="text-align:center; width:37%">Negara</th>
 
 
-			<th style="text-align:center; width:30%">Action</th>
+			<!-- <th style="text-align:center; width:30%">Action</th> -->
 		</tr>
 		</thead>
 		<tbody class="pos-rel">
@@ -127,10 +127,10 @@
 						echo '<td style="vertical-align: middle;">'.$n->ID.'</td>';
 						echo '<td style="vertical-align: middle;">'.$n->nama_negara.'</td>';
 
-						echo '<td align="center" style="vertical-align: middle;">
-						<a href="'.$view_sub.'" title="Daftar Provinsi"><button class="btn btn-xs btn-info"><i class="fa fa-bars"></i> Daftar Provinsi</button></a>
-			<a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
-			<a href="#" title="Delete" id="'.$n->ID.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
+			// 			echo '<td align="center" style="vertical-align: middle;">
+			// 			<a href="'.$view_sub.'" title="Daftar Provinsi"><button class="btn btn-xs btn-info"><i class="fa fa-bars"></i> Daftar Provinsi</button></a>
+			// <a href="#" title="Edit" id="'.$info.'" class="edit_user"><button class="btn btn-xs btn-success"><i class="fa fa-edit"></i> Edit</button></a>
+			// <a href="#" title="Delete" id="'.$n->ID.'" class="del_user"><button class="btn btn-xs btn-danger"><i class="fa fa-trash-o"></i> Delete</button></a></td>';
 						echo '</tr>';
 					}
 				}

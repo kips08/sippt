@@ -14,13 +14,13 @@ class NegaraController extends Controller
     //
 
 	public function index(){
-		if(Session::get('_AREA') > 0){
+		// if(Session::get('_AREA') > 0){
 			$negara = DB::table('tbl_negara')->where('deleted_at', null)->get();
 			return view('negara',['negara' => $negara]);
-		}else{
-			// return response()->json(['error' => 'Unauthenticated.'], 401);
-			return abort(401);
-		}
+		// }else{
+		// 	// return response()->json(['error' => 'Unauthenticated.'], 401);
+		// 	return abort(401);
+		// }
 	}
 
 	public function indexs(){

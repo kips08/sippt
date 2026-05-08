@@ -1161,6 +1161,13 @@
                                     @endif
                                     
                                     @if (Session::get('_LEVEL_NAME') == 'Admin' || substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
+                                        <li class="nav-item {{ Request::is('negara*') ? 'active' : '' }}">
+                                            <a href="{{ url('/negara') }}" class="nav-link">
+                                                <span class="nav-text">
+                                                    <span>Negara</span>
+                                                </span>
+                                            </a>
+                                        </li>
                                         <li class="nav-item {{ Request::is('provinsi*') ? 'active' : '' }}">
                                             <a href="{{ url('/provinsi') }}" class="nav-link">
                                                 <span class="nav-text">

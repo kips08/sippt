@@ -87,7 +87,16 @@ class MigrasiController extends Controller
 					// Validasi PROVINSI dan KABKOT terhadap database
 					$validProvinsi = true;
 					$validKabkot = true;
+					$validNegara = true;
 					$errorProvinsiKabkot = '';
+
+					if(isset($row["NEGARA"]) && $row["NEGARA"] !== null) {
+						$cekNegara = DB::table('tbl_negara')->where('ID', $row["NEGARA"])->first();
+						if(!$cekNegara) {
+							$validNegara = false;
+							$errorProvinsiKabkot = "Kode Negara '{$row["NEGARA"]}' tidak ditemukan di database pada baris {$baris}";
+						}
+					}
 
 					if(isset($row["PROVINSI"]) && $row["PROVINSI"] !== null) {
 						$cekProvinsi = DB::table('tbl_provinsi')->where('kode_provinsi', $row["PROVINSI"])->first();
@@ -105,11 +114,11 @@ class MigrasiController extends Controller
 						}
 					}
 
-					if(!$validProvinsi && !$validKabkot) {
-						$errorProvinsiKabkot = "Kode Provinsi '{$row["PROVINSI"]}' dan Kode Kabupaten/Kota '{$row["KABKOT"]}' tidak ditemukan di database pada baris {$baris}";
+					if(!$validProvinsi && !$validKabkot && !$validNegara) {
+						$errorProvinsiKabkot = "Kode Provinsi '{$row["PROVINSI"]}' dan Kode Kabupaten/Kota '{$row["KABKOT"]}' dan Kode Negara '{$row["NEGARA"]}' tidak ditemukan di database pada baris {$baris}";
 					}
 
-					if(!$validProvinsi || !$validKabkot) {
+					if(!$validProvinsi || !$validKabkot || !$validNegara) {
 						$datas = [
 							"No order" => $row["No order"] ?? '',
 							"NAMA PELANGGAN" => $row["NAMA PELANGGAN"] ?? '',
@@ -154,6 +163,7 @@ class MigrasiController extends Controller
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 													'kode_provinsi' => $row["PROVINSI"],
 													'kode_kabupaten' => $row["KABKOT"],
+													'kode_negara' => $row["NEGARA"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -207,6 +217,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));	
 												
@@ -337,6 +348,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -392,6 +404,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -486,6 +499,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -541,6 +555,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 											
@@ -634,6 +649,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);   
@@ -688,6 +704,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -780,6 +797,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);      
@@ -833,6 +851,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at'=> date('Y-m-d H:i:s')
 											));
 
@@ -927,6 +946,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);          
@@ -982,6 +1002,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											
@@ -1075,6 +1096,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -1128,6 +1150,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1220,6 +1243,7 @@ class MigrasiController extends Controller
 													'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 													'kode_provinsi' => $row["PROVINSI"],
 													'kode_kabupaten' => $row["KABKOT"],
+													'kode_negara' => $row["NEGARA"],
 													'created_by' => $user_id,
 													'created_at' => date('Y-m-d H:i:s')
 											]);     
@@ -1274,6 +1298,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){
@@ -1402,6 +1427,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);       
@@ -1457,6 +1483,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										
@@ -1549,6 +1576,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'created_by' => $user_id,
 												'created_at' => date('Y-m-d H:i:s')
 											]);       
@@ -1603,6 +1631,7 @@ class MigrasiController extends Controller
 												'tanggal_pengesahan' => date('Y-m-d', strtotime($tgl_pengesahan)),
 												'kode_provinsi' => $row["PROVINSI"],
 												'kode_kabupaten' => $row["KABKOT"],
+												'kode_negara' => $row["NEGARA"],
 												'updated_at' => date('Y-m-d H:i:s')
 											));
 											if($cek){										

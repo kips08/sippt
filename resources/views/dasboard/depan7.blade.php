@@ -26,8 +26,8 @@
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
                 <th>Tanggal Bayar</th>
-                
                 <th>Tanggal Pengesahan</th>
+                <th>Negara</th>
                 <th>Provinsi</th>
                 <th>Kabupaten</th>
                 <th>Keterangan</th>
@@ -305,6 +305,7 @@
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:5%">Nomor Order</th>
               <th style="text-align:center; width:5%">Nama Pelanggan/Jenis Pelanggan</th>              
+              <th style="text-align:center; width:10%">Negara</th>
               <th style="text-align:center; width:10%">Provinsi</th>
               <th style="text-align:center; width:10%">Kabupaten</th>
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
@@ -346,6 +347,7 @@
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->nama_negara ?? '') . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
                 echo '<td style="vertical-align: middle;">'. $n->nama_kabupaten . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
@@ -716,8 +718,8 @@
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
-            
             html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
+            html += "<td>"+(data.pesan[i]["NEGARA"] ?? '')+"</td>";
             html += "<td>"+data.pesan[i]["PROVINSI"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KABKOT"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN "]??''+"</td>";

@@ -30,11 +30,12 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 <th>No Order</th>
                 <th>Nama Pelanggan</th>
                 <th>Jenis Pelanggan</th>
+                <th>Jenis Klasifikasi</th>
                 <th>Tanggal Order</th>
                 <th>Tanggal Selesai</th>
                 <th>Tanggal Bayar</th>
-                
                 <th>Tanggal Pengesahan</th>
+                <th>Negara</th>
                 <th>Provinsi</th>
                 <th>Kabupaten</th>
                 <th>Keterangan</th>
@@ -312,6 +313,8 @@ $tll =  DB::table('rpt_uji_kalibrasi')
               <th style="text-align:center; width:17%">Satker</th>
               <th style="text-align:center; width:5%">Nomor Order</th>   
 			        <th style="text-align:center; width:10%">Nama Pelanggan/Jenis</th>
+              <th style="text-align:center; width:10%">Jenis Klasifikasi</th>
+              <th style="text-align:center; width:10%">Negara</th>
               <th style="text-align:center; width:10%">Provinsi</th>
               <th style="text-align:center; width:10%">Kabupaten</th>
 			        <th style="text-align:center; width:17%">Tanggal Order</th>
@@ -354,6 +357,8 @@ $tll =  DB::table('rpt_uji_kalibrasi')
                 echo '<td style="vertical-align: middle;">' . $n->nama_satker. '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->no_berita_acara . '</td>'; 
                 echo '<td style="vertical-align: middle;">Nama : '. $n->nama_pelanggan . '<br> Jenis : '. $n->jenis_pelanggan . '</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->jenis_sertifikasi ?? '') . '</td>';
+                echo '<td style="vertical-align: middle;">'. ($n->nama_negara ?? '') . '</td>';
                 echo '<td style="vertical-align: middle;">'. $n->nama_provinsi . '</td>'; 
                 echo '<td style="vertical-align: middle;">'. $n->nama_kabupaten . '</td>'; 
                 echo '<td style="vertical-align: middle;">'.date("d-m-Y", strtotime($n->tanggal)).'</td>';
@@ -763,11 +768,12 @@ function reloadGauge(){
             html += "<td>"+data.pesan[i]["No order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["NAMA PELANGGAN"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["JENIS PELANGGAN"] ?? '' +"</td>";
+            html += "<td>"+(data.pesan[i]["JENIS KLASIFIKASI"] ?? '')+"</td>";
             html += "<td>"+data.pesan[i]["tgl_order"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_selesai"] ?? '' +"</td>";
             html += "<td>"+data.pesan[i]["tgl_bayar"] ?? '' +"</td>";
-            
             html += "<td>"+data.pesan[i]["tgl_pengesahan"] ?? '' +"</td>";
+            html += "<td>"+(data.pesan[i]["NEGARA"] ?? '')+"</td>";
             html += "<td>"+data.pesan[i]["PROVINSI"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KABKOT"] ?? ''+"</td>";
             html += "<td>"+data.pesan[i]["KETERANGAN KALIBRASI"] ?? '' +"</td>";

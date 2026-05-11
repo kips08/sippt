@@ -353,15 +353,14 @@
 							
 							if($exp == null && $n->lunas == null){
 								$stat = 'Manual';
+							}elseif ($n->lunas != null) {
+								$stat = 'Lunas';
 							}elseif ($exp != null && $n->lunas == null) {
 								if(date("Y-m-d",strtotime($exp->tgl_jam_expired_billing)) <= date("Y-m-d")){
 									$stat = "<div style='background-color:red;color:white;'> Expired</div>";
 								}else{
 									$stat = date("d-m-Y",strtotime($exp->tgl_jam_expired_billing));
-								}
-								
-							}elseif($n->lunas != null){
-								$stat = 'Lunas';
+								}								
 							}else{
 								$stat = 'Lunas';
 							}

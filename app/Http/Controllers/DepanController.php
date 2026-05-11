@@ -175,6 +175,7 @@ class DepanController extends Controller
 				'tbl_uji_kalibrasi.file_billing',
 				'tbl_uji_kalibrasi.cara_bayar',
 				'tbl_uji_kalibrasi.no_billing',
+				'tbl_uji_kalibrasi.lunas',
 				'tbl_grk.start_date_deskreview',
 				'tbl_grk.end_date_deskreview',
 			);

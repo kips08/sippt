@@ -305,6 +305,7 @@ class DashboardDetailController extends Controller
         }
         foreach ($id as $key) {
             $cek = DB::table('rpt_uji_kalibrasi')
+                ->join('tbl_jns_uji','tbl_jns_uji.kode_uji','rpt_uji_kalibrasi.kode_uji')
                 ->where('rpt_uji_kalibrasi.id_pengajuan',$key)
                 ->first();
             if($cek){
@@ -320,6 +321,7 @@ class DashboardDetailController extends Controller
                         $client = new \GuzzleHttp\Client();
                         $response = $client->delete(env('EXTERNAL_API_URL'), [
                             'query' => [
+                                'jenis_pelayanan' => $cek->jns_pengujian,
                                 'satker_id' => $cek->id_satker,
                                 'no_order'  => $cek->no_berita_acara,
                             ],

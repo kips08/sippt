@@ -108,4 +108,109 @@ class NotificationController extends Controller
     // {
     //     $this->natService->publish('notifications', 'hellow');
     // }
+
+    public function adminList()
+    {
+        return view('notification-list');
+    }
+
+    public function adminListAjax(Request $request)
+    {
+        $columns = [
+            0 => 'tbl_notification.id',
+            1 => 'tbl_notification.id',
+            2 => 'users.name',
+            3 => 'tbl_satuankerja.nama_satker',
+            4 => 'tbl_notification.no_order',
+            5 => 'tbl_notification.category',
+            6 => 'tbl_notification.pesan',
+            7 => 'tbl_notification.note',
+            8 => 'tbl_notification.status',
+            9 => 'tbl_notification.is_read',
+            10 => 'tbl_notification.module',
+            11 => 'tbl_notification.created_at',
+        ];
+
+        $idsatker = \Session::get('_ID_SATKER');
+
+        $query = \DB::table('tbl_notification')
+            ->join('users', 'users.id', '=', 'tbl_notification.user_id')
+            ->join('tbl_level', 'users.level', '=', 'tbl_level.id')
+            ->join('tbl_satuankerja', 'tbl_satuankerja.id_satker', '=', 'tbl_level.id_satker')
+            ->where('tbl_satuankerja.id_satker', $idsatker)
+            ->select(
+                'tbl_notification.id',
+                'tbl_notification.user_id',
+                'users.name as user_name',
+                'tbl_satuankerja.nama_satker',
+                'tbl_notification.no_order',
+                'tbl_notification.category',
+                'tbl_notification.pesan',
+                'tbl_notification.note',
+                'tbl_notification.status',
+                'tbl_notification.is_read',
+                'tbl_notification.module',
+                'tbl_notification.created_at',
+                'tbl_notification.updated_at'
+            );
+
+        // Filter by date range
+        if ($request->from_date) {
+            $query->whereDate('tbl_notification.created_at', '>=', $request->from_date);
+        }
+        if ($request->to_date) {
+            $query->whereDate('tbl_notification.created_at', '<=', $request->to_date);
+        }
+
+        // Filter by category
+        if ($request->filter_category) {
+            $query->where('tbl_notification.category', $request->filter_category);
+        }
+
+        // Filter by status
+        if ($request->filter_status) {
+            $query->where('tbl_notification.status', $request->filter_status);
+        }
+
+        $totalData = $query->count();
+        $totalFiltered = $totalData;
+
+        // Search
+        $searchValue = $request->input('search.value');
+        if (!empty($searchValue)) {
+            $query->where(function ($q) use ($searchValue) {
+                $q->where('tbl_notification.no_order', 'like', '%' . $searchValue . '%')
+                  ->orWhere('tbl_notification.pesan', 'like', '%' . $searchValue . '%')
+                  ->orWhere('tbl_notification.note', 'like', '%' . $searchValue . '%')
+                  ->orWhere('tbl_notification.category', 'like', '%' . $searchValue . '%')
+                  ->orWhere('tbl_notification.status', 'like', '%' . $searchValue . '%')
+                  ->orWhere('tbl_notification.module', 'like', '%' . $searchValue . '%')
+                  ->orWhere('users.name', 'like', '%' . $searchValue . '%');
+            });
+            $totalFiltered = $query->count();
+        }
+
+        // Order
+        $orderColumnIndex = $request->input('order.0.column', 0);
+        $orderDir = $request->input('order.0.dir', 'desc');
+        if (isset($columns[$orderColumnIndex])) {
+            $query->orderBy($columns[$orderColumnIndex], $orderDir);
+        } else {
+            $query->orderBy('tbl_notification.created_at', 'desc');
+        }
+
+        // Pagination
+        $start = $request->input('start', 0);
+        $length = $request->input('length', 10);
+        $data = $query->skip($start)->take($length)->get();
+
+        $json_data = [
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => intval($totalData),
+            'recordsFiltered' => intval($totalFiltered),
+            'data' => $data,
+        ];
+
+        return response()->json($json_data);
+    }
 }

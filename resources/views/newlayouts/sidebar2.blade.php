@@ -1908,6 +1908,14 @@
 
                         @if (Session::get('_LEVEL_NAME') == 'Admin' || substr(Session::get('_LEVEL_NAME'), 0, 6) == 'Admin_')
                             <li class="nav-item">
+                                <a href="{{ url('/notification-list') }}" class="nav-link">
+                                    <i class="nav-icon fa fa-bell"></i>
+                                    <span class="nav-text fadeable">
+                                        <span>Notification List</span>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a href="#" class="nav-link dropdown-toggle collapsed">
                                     <i class="nav-icon fa fa-cog"></i>
                                     <span class="nav-text fadeable">

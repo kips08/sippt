@@ -485,6 +485,9 @@ Route::group(['middleware' => ['auth', 'web']], function () {
 	Route::get('/user/log-activity', 'UsersController@logActivity');
 	Route::get('/user/get-login-logs', 'UsersController@getLoginLogs');
 
+	Route::get('/notification-list', 'NotificationController@adminList');
+	Route::get('/notification-list/ajax', 'NotificationController@adminListAjax');
+
 	Route::get('/user/pusat-bantuan', 'UsersController@pusatBantuan');
 	Route::post('/user/pusat-bantuan', 'UsersController@storePusatBantuan');
 	Route::post('/user/pusat-bantuan/hapus', 'UsersController@delPusatBantuan');
